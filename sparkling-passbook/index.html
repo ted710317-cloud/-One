@@ -3,44 +3,317 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="zh_TW">
+    <meta property="og:image" content="./assets/teacher-avatar.jpg">
+    <script>
+        try {
+            var savedTheme = localStorage.getItem('passbook_theme');
+            if (savedTheme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                var cs = document.querySelector('meta[name="color-scheme"]');
+                if (cs) cs.content = 'dark';
+            }
+        } catch (_) {}
+    </script>
     <title id="page-title">羚藝汽泡水電子存摺</title>
+    <link rel="icon" type="image/jpeg" href="./assets/avatar-icon.jpg">
+    <link rel="apple-touch-icon" href="./assets/teacher-avatar.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="./config.js"></script>
     <style>
+        :root {
+            color-scheme: light;
+            --bg: #FAF5E8;
+            --surface: #FFFDF9;
+            --surface-alt: #F3EBD8;
+            --text: #2A211C;
+            --text-secondary: #4D3F36;
+            --text-muted: #706055;
+            --border: #E2D5BA;
+            --primary: #0F6E66;
+            --primary-hover: #0B554F;
+            --primary-soft: #E5F3F0;
+            --primary-border: rgba(15, 110, 102, 0.28);
+            --accent: #B83B28;
+            --accent-hover: #992F1F;
+            --accent-soft: #FCECE8;
+            --accent-border: rgba(184, 59, 40, 0.28);
+            --gold: #B7791F;
+            --gold-hover: #966115;
+            --gold-soft: #FDF3DC;
+            --gold-border: rgba(183, 121, 31, 0.34);
+            --info: #2C5E8A;
+            --info-soft: #E9F1F8;
+            --info-border: rgba(44, 94, 138, 0.28);
+            --shadow-sm: 0 1px 4px rgba(42, 33, 28, 0.05);
+            --shadow-md: 0 10px 26px rgba(42, 33, 28, 0.1);
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --radius-sm: 9px;
+        }
+
+        [data-theme="dark"] {
+            color-scheme: dark;
+            --bg: #151412;
+            --surface: #1F1D1A;
+            --surface-alt: #2A2622;
+            --text: #F2ECE1;
+            --text-secondary: #D7CEC0;
+            --text-muted: #A69A89;
+            --border: #3F3830;
+            --primary: #34D3BE;
+            --primary-hover: #28B9A6;
+            --primary-soft: rgba(52, 211, 190, 0.14);
+            --primary-border: rgba(52, 211, 190, 0.34);
+            --accent: #EE7A66;
+            --accent-hover: #F59280;
+            --accent-soft: rgba(238, 122, 102, 0.14);
+            --accent-border: rgba(238, 122, 102, 0.34);
+            --gold: #F2BA49;
+            --gold-hover: #F7CA6B;
+            --gold-soft: rgba(242, 186, 73, 0.14);
+            --gold-border: rgba(242, 186, 73, 0.34);
+            --info: #78AEE0;
+            --info-soft: rgba(120, 174, 224, 0.14);
+            --info-border: rgba(120, 174, 224, 0.34);
+            --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.25);
+            --shadow-md: 0 10px 26px rgba(0, 0, 0, 0.42);
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: "Noto Sans TC", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            line-height: 1.65;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        svg.lucide, [data-lucide] { stroke-width: 1.75; }
+        .tabular-nums { font-variant-numeric: tabular-nums; }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
         @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
         .toast-animate { animation: slideIn 0.3s ease-out forwards; }
         .hidden-view { display: none !important; }
+
+        .pb-topbar {
+            background-color: var(--surface);
+            color: var(--text);
+            border-bottom: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+        }
+        .brand-avatar {
+            border-radius: 999px;
+            border: 1.5px solid var(--gold);
+            box-shadow: 0 2px 6px rgba(42, 33, 28, 0.14);
+            object-fit: cover;
+        }
+        .brand-badge-neutral {
+            background-color: var(--primary-soft);
+            color: var(--primary);
+            border: 1.5px solid var(--primary-border);
+            border-radius: var(--radius-sm);
+        }
+
+        .pb-card {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+        }
+        .skill-card {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+        }
+        .skill-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-md);
+        }
+        .pb-hero {
+            background: linear-gradient(135deg, #132D32 0%, #114E52 55%, #184354 100%);
+            border: 1.5px solid rgba(212, 166, 74, 0.45);
+            border-radius: var(--radius-lg);
+            color: #F2ECE1;
+            box-shadow: var(--shadow-md);
+        }
+
+        .pb-input {
+            background-color: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            outline: none;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        .pb-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px var(--primary-soft);
+        }
+        .pb-pill-input {
+            background-color: var(--surface-alt);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            outline: none;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+        }
+        .pb-pill-input:focus {
+            background-color: var(--surface);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px var(--primary-soft);
+        }
+
+        .pb-btn {
+            border-radius: var(--radius-sm);
+            font-weight: 700;
+            transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+        }
+        .pb-btn-soft {
+            background-color: var(--surface-alt);
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+        }
+        .pb-btn-soft:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        .pb-btn-primary {
+            background-color: var(--primary);
+            color: #FFFFFF;
+            border: 1px solid transparent;
+        }
+        [data-theme="dark"] .pb-btn-primary {
+            color: #0E2320;
+        }
+        .pb-btn-primary:hover { background-color: var(--primary-hover); }
+
+        .pb-btn-accent {
+            background-color: var(--accent);
+            color: #FFFFFF;
+            border: 1px solid transparent;
+        }
+        [data-theme="dark"] .pb-btn-accent {
+            color: #260B07;
+        }
+        .pb-btn-accent:hover { background-color: var(--accent-hover); }
+
+        .pb-btn-gold {
+            background-color: var(--gold);
+            color: #FFFFFF;
+            border: 1px solid transparent;
+        }
+        [data-theme="dark"] .pb-btn-gold {
+            color: #241804;
+        }
+        .pb-btn-gold:hover { background-color: var(--gold-hover); }
+
+        .pb-tab-teacher {
+            color: var(--text-muted);
+            border-bottom: 2px solid transparent;
+            transition: color 0.15s ease, border-color 0.15s ease;
+        }
+        .pb-tab-teacher:hover { color: var(--text); }
+        .pb-tab-teacher.is-active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .pb-tab-stu {
+            background-color: var(--surface-alt);
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            transition: all 0.15s ease;
+        }
+        .pb-tab-stu:hover { color: var(--text); border-color: var(--primary-border); }
+        .pb-tab-stu.is-active {
+            background-color: var(--primary-soft);
+            color: var(--primary);
+            border-color: var(--primary-border);
+        }
+
+        .pb-teacher-stu-card {
+            background-color: var(--surface);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-md);
+            transition: all 0.15s ease;
+        }
+        .pb-teacher-stu-card:hover { border-color: var(--primary-border); }
+        .pb-teacher-stu-card.is-selected {
+            background-color: var(--primary-soft);
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 0 1px var(--primary-border);
+        }
+
+        .pb-table-head {
+            background-color: var(--surface-alt);
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--border);
+        }
+        .pb-table-body > tr {
+            border-bottom: 1px solid var(--border);
+            transition: background-color 0.12s ease;
+        }
+        .pb-table-body > tr:last-child { border-bottom: none; }
+        .pb-table-body > tr:hover { background-color: var(--surface-alt); }
+
+        .author-seal-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--surface);
+            border: 1.5px solid var(--gold);
+            border-radius: 999px;
+            padding: 5px 14px 5px 6px;
+            color: var(--text-secondary);
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .author-seal-badge:hover {
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+            color: var(--primary);
+        }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col">
 
     <!-- Loading 遮罩 -->
-    <div id="loading-overlay" class="fixed inset-0 bg-slate-900/50 z-50 flex flex-col items-center justify-center text-white gap-3" style="display: none;">
+    <div id="loading-overlay" class="fixed inset-0 bg-black/55 z-50 flex flex-col items-center justify-center text-white gap-3" style="display: none;">
         <div class="w-10 h-10 border-4 border-white border-t-transparent rounded-full animate-spin"></div>
         <p id="loading-text" class="font-medium text-sm">與雲端試算表同步中...</p>
     </div>
 
     <!-- 幹部設定彈出視窗 -->
-    <div id="modal-role" class="hidden-view fixed inset-0 bg-slate-900/50 z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-xl p-6 w-full max-w-sm shadow-xl">
-            <h3 class="font-bold mb-4 text-lg flex items-center gap-2"><i data-lucide="award" class="text-amber-500"></i> 設定幹部與薪水</h3>
+    <div id="modal-role" class="hidden-view fixed inset-0 bg-black/55 z-50 flex items-center justify-center p-4">
+        <div class="pb-card p-6 w-full max-w-sm shadow-xl" style="box-shadow: var(--shadow-md);">
+            <h3 class="font-bold mb-4 text-lg flex items-center gap-2" style="color: var(--text);">
+                <i data-lucide="award" style="color: var(--gold);"></i> 設定幹部與薪水
+            </h3>
             <input type="hidden" id="role-stu-id">
             <div class="space-y-4">
                 <div>
-                    <label class="block text-xs font-medium text-slate-500 mb-1">幹部名稱 (留白即為移除)</label>
-                    <input type="text" id="role-name" placeholder="例如：班長、風紀股長" class="w-full border rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-amber-500">
+                    <label class="block text-xs font-medium mb-1" style="color: var(--text-muted);">幹部名稱 (留白即為移除)</label>
+                    <input type="text" id="role-name" placeholder="例如：班長、風紀股長" class="pb-input w-full px-3 py-2 text-sm">
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-medium text-slate-500 mb-1">薪水點數</label>
-                        <input type="number" id="role-salary" min="0" placeholder="0" class="w-full border rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-amber-500">
+                        <label class="block text-xs font-medium mb-1" style="color: var(--text-muted);">薪水點數</label>
+                        <input type="number" id="role-salary" min="0" placeholder="0" class="pb-input w-full px-3 py-2 text-sm tabular-nums">
                     </div>
                     <div>
-                        <label class="block text-xs font-medium text-slate-500 mb-1">發放週期</label>
-                        <select id="role-cycle" class="w-full border rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-amber-500">
+                        <label class="block text-xs font-medium mb-1" style="color: var(--text-muted);">發放週期</label>
+                        <select id="role-cycle" class="pb-input w-full px-3 py-2 text-sm">
                             <option value="weekly">每週</option>
                             <option value="monthly">每月</option>
                             <option value="none">無</option>
@@ -49,35 +322,35 @@
                 </div>
             </div>
             <div class="mt-6 flex gap-3">
-                <button onclick="app.closeModal('modal-role')" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 py-2 rounded-lg text-sm transition">取消</button>
-                <button onclick="app.submitRole()" class="flex-1 bg-amber-500 hover:bg-amber-600 text-white py-2 rounded-lg text-sm shadow transition font-medium">儲存設定</button>
+                <button onclick="app.closeModal('modal-role')" class="pb-btn pb-btn-soft flex-1 py-2 text-sm">取消</button>
+                <button onclick="app.submitRole()" class="pb-btn pb-btn-gold flex-1 py-2 text-sm shadow">儲存設定</button>
             </div>
         </div>
     </div>
 
     <!-- 老師管理登入彈出視窗 -->
-    <div id="modal-teacher-login" class="hidden-view fixed inset-0 bg-slate-900/50 z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl p-6 w-full max-w-sm shadow-2xl border border-slate-100">
+    <div id="modal-teacher-login" class="hidden-view fixed inset-0 bg-black/55 z-50 flex items-center justify-center p-4">
+        <div class="pb-card p-6 w-full max-w-sm" style="box-shadow: var(--shadow-md);">
             <div class="flex items-center justify-between mb-4">
-                <h3 class="font-bold text-lg flex items-center gap-2 text-slate-800">
-                    <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                <h3 class="font-bold text-lg flex items-center gap-2" style="color: var(--text);">
+                    <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background-color: var(--primary-soft); color: var(--primary);">
                         <i data-lucide="shield-check" class="w-5 h-5"></i>
                     </div>
                     老師管理登入
                 </h3>
-                <button onclick="app.closeModal('modal-teacher-login')" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg">
+                <button onclick="app.closeModal('modal-teacher-login')" class="p-1 rounded-lg transition" style="color: var(--text-muted);">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
             <div class="space-y-4">
                 <div>
-                    <label class="block text-xs font-semibold text-slate-500 mb-1.5">管理密碼</label>
-                    <input type="password" id="modal-login-pwd" placeholder="請輸入管理密碼" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition" onkeypress="if(event.key === 'Enter') app.loginTeacherFromModal()">
+                    <label class="block text-xs font-semibold mb-1.5" style="color: var(--text-muted);">管理密碼</label>
+                    <input type="password" id="modal-login-pwd" placeholder="請輸入管理密碼" class="pb-input w-full px-3.5 py-2.5 text-sm" onkeypress="if(event.key === 'Enter') app.loginTeacherFromModal()">
                 </div>
             </div>
             <div class="mt-6 flex gap-3">
-                <button onclick="app.closeModal('modal-teacher-login')" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 py-2.5 rounded-xl text-sm font-medium transition">取消</button>
-                <button onclick="app.loginTeacherFromModal()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 rounded-xl text-sm shadow transition font-bold flex items-center justify-center gap-1.5">
+                <button onclick="app.closeModal('modal-teacher-login')" class="pb-btn pb-btn-soft flex-1 py-2.5 text-sm">取消</button>
+                <button onclick="app.loginTeacherFromModal()" class="pb-btn pb-btn-primary flex-1 py-2.5 text-sm shadow flex items-center justify-center gap-1.5">
                     <i data-lucide="log-in" class="w-4 h-4"></i> 登入後台
                 </button>
             </div>
@@ -86,37 +359,50 @@
 
     <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-2 max-w-sm"></div>
 
-    <header class="bg-blue-600 text-white shadow-md">
-        <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center gap-3">
-            <div class="flex items-center gap-2 cursor-pointer select-none" onclick="app.showOverview()" title="返回全班總表">
-                <i data-lucide="droplets" class="w-6 h-6 text-blue-200"></i>
-                <h1 id="header-title" class="text-xl font-bold tracking-wide">羚藝氣泡水電子存摺</h1>
+    <header class="pb-topbar sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex justify-between items-center gap-2 sm:gap-3">
+            <div class="flex items-center gap-2.5 cursor-pointer select-none min-w-0 flex-1" onclick="app.showOverview()" title="返回全班總表">
+                <div id="brand-avatar-wrap" class="shrink-0 flex items-center">
+                    <img id="brand-avatar-img" src="./assets/avatar-icon.jpg" alt="老師頭像" width="40" height="40" class="brand-avatar w-[34px] h-[34px] sm:w-[40px] sm:h-[40px]" onerror="app.handleBrandAvatarError()">
+                </div>
+                <div id="brand-neutral-badge" class="hidden-view brand-badge-neutral w-[34px] h-[34px] sm:w-[40px] sm:h-[40px] flex items-center justify-center shrink-0">
+                    <i data-lucide="book-open-check" class="w-5 h-5"></i>
+                </div>
+                <h1 id="header-title" class="text-base sm:text-xl font-extrabold tracking-wide truncate min-w-0" style="color: var(--text);">羚藝汽泡水電子存摺</h1>
             </div>
-            <!-- 公開模式操作（總表／個人歷史） -->
-            <div id="public-header-actions" class="flex items-center gap-2 sm:gap-3">
-                <button onclick="app.fetchCloudData(true)" class="bg-blue-500 hover:bg-blue-700 px-3 py-1.5 rounded text-sm transition flex items-center gap-1.5 shadow-sm" title="重新同步雲端資料">
-                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-                    <span class="hidden sm:inline">重新整理</span>
+            <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+                <button id="btn-theme-toggle" onclick="app.toggleTheme()" class="pb-btn pb-btn-soft px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm flex items-center gap-1.5" title="切換淺色／護眼深色模式" aria-label="切換淺色或深色模式">
+                    <i id="theme-icon-moon" data-lucide="moon" class="w-4 h-4"></i>
+                    <i id="theme-icon-sun" data-lucide="sun" class="w-4 h-4 hidden-view"></i>
+                    <span id="theme-toggle-label" class="hidden sm:inline">護眼深色</span>
                 </button>
-                <button onclick="app.openTeacherLoginModal()" class="bg-white/15 hover:bg-white/25 border border-white/30 text-white px-3 py-1.5 rounded text-sm transition flex items-center gap-1.5 shadow-sm font-medium">
-                    <i data-lucide="lock" class="w-3.5 h-3.5"></i>
-                    <span>老師管理</span>
-                </button>
-            </div>
-            <!-- 老師模式操作 -->
-            <div id="user-info" class="hidden-view flex items-center gap-2 sm:gap-3">
-                <span id="welcome-text" class="text-sm font-bold bg-blue-700 px-2.5 py-1 rounded">老師您好</span>
-                <button id="btn-back-to-teacher" onclick="app.goBackToTeacher()" class="hidden-view bg-amber-500 hover:bg-amber-600 px-3 py-1.5 rounded text-sm transition shadow flex items-center gap-1.5 font-bold">
-                    <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
-                    <span class="hidden sm:inline">返回管理</span>
-                </button>
-                <button onclick="app.fetchCloudData(true)" class="bg-blue-500 hover:bg-blue-700 px-3 py-1.5 rounded text-sm transition flex items-center gap-1.5 shadow-sm" title="重新同步雲端資料">
-                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-                    <span class="hidden sm:inline">重新整理</span>
-                </button>
-                <button onclick="app.logout()" class="bg-rose-600 hover:bg-rose-700 px-3 py-1.5 rounded text-sm transition shadow flex items-center gap-1 font-medium">
-                    <i data-lucide="log-out" class="w-3.5 h-3.5"></i> 登出
-                </button>
+                <!-- 公開模式操作（總表／個人歷史） -->
+                <div id="public-header-actions" class="flex items-center gap-1.5 sm:gap-2.5">
+                    <button onclick="app.fetchCloudData(true)" class="pb-btn pb-btn-soft px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm flex items-center gap-1.5" title="重新同步雲端資料">
+                        <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                        <span class="hidden sm:inline">重新整理</span>
+                    </button>
+                    <button onclick="app.openTeacherLoginModal()" class="pb-btn pb-btn-primary px-2.5 sm:px-3.5 py-1.5 text-xs sm:text-sm flex items-center gap-1.5 shadow-sm">
+                        <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                        <span>老師管理</span>
+                    </button>
+                </div>
+                <!-- 老師模式操作 -->
+                <div id="user-info" class="hidden-view flex items-center gap-1.5 sm:gap-2.5">
+                    <span id="welcome-text" class="hidden md:inline text-xs font-bold px-2.5 py-1 rounded-full" style="background-color: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-border);">老師您好</span>
+                    <button id="btn-back-to-teacher" onclick="app.goBackToTeacher()" class="hidden-view pb-btn pb-btn-gold px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm shadow-sm flex items-center gap-1.5">
+                        <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                        <span class="hidden sm:inline">返回管理</span>
+                    </button>
+                    <button onclick="app.fetchCloudData(true)" class="pb-btn pb-btn-soft px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm flex items-center gap-1.5" title="重新同步雲端資料">
+                        <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                        <span class="hidden sm:inline">重新整理</span>
+                    </button>
+                    <button onclick="app.logout()" class="pb-btn pb-btn-accent px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm shadow-sm flex items-center gap-1">
+                        <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                        <span>登出</span>
+                    </button>
+                </div>
             </div>
         </div>
     </header>
@@ -124,27 +410,27 @@
     <main class="flex-grow w-full max-w-7xl mx-auto px-4 py-6">
         <!-- 全班點數總表（首頁） -->
         <div id="view-overview" class="space-y-5">
-            <div id="connection-alert" class="hidden-view bg-rose-50 border border-rose-200 text-rose-700 px-4 py-3 rounded-xl text-sm flex items-center justify-between gap-3">
+            <div id="connection-alert" class="hidden-view px-4 py-3 rounded-xl text-sm flex items-center justify-between gap-3" style="background-color: var(--accent-soft); border: 1px solid var(--accent-border); color: var(--accent);">
                 <span id="connection-alert-text">無法連線至雲端試算表</span>
-                <button onclick="app.fetchCloudData(true)" class="shrink-0 bg-rose-600 hover:bg-rose-700 text-white px-3 py-1 rounded-lg text-xs font-medium transition">重試</button>
+                <button onclick="app.fetchCloudData(true)" class="pb-btn pb-btn-accent shrink-0 px-3 py-1 text-xs">重試</button>
             </div>
 
             <!-- 總表抬頭與篩選工具列 -->
-            <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="pb-card p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
-                    <div class="flex items-center gap-2">
-                        <span class="p-1.5 rounded-lg bg-blue-100 text-blue-600"><i data-lucide="layout-grid" class="w-5 h-5"></i></span>
-                        <h2 class="text-xl font-bold text-slate-800">全班點數總表</h2>
-                        <span id="overview-student-count-badge" class="bg-blue-50 text-blue-700 border border-blue-200 text-xs px-2.5 py-0.5 rounded-full font-bold">載入中...</span>
+                    <div class="flex items-center gap-2.5 flex-wrap">
+                        <span class="p-1.5 rounded-lg" style="background-color: var(--primary-soft); color: var(--primary);"><i data-lucide="layout-grid" class="w-5 h-5"></i></span>
+                        <h2 class="text-xl font-extrabold" style="color: var(--text);">全班點數總表</h2>
+                        <span id="overview-student-count-badge" class="text-xs px-2.5 py-0.5 rounded-full font-bold tabular-nums" style="background-color: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-border);">載入中...</span>
                     </div>
-                    <p class="text-xs sm:text-sm text-slate-500 mt-1">點擊自己的座號卡片，即可查看個人給點、扣點的詳細歷史紀錄。</p>
+                    <p class="text-xs sm:text-sm mt-1" style="color: var(--text-muted);">點擊自己的座號卡片，即可查看個人給點、扣點的詳細歷史紀錄。</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2.5">
                     <div class="relative flex-grow sm:flex-grow-0 sm:w-56">
-                        <input type="text" id="overview-search" placeholder="搜尋座號或姓名..." oninput="app.renderOverviewStudents()" class="w-full border border-slate-300 rounded-xl pl-8 pr-3 py-2 text-xs sm:text-sm outline-none focus:ring-2 focus:ring-blue-500 transition">
-                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-2.5 top-2.5"></i>
+                        <input type="text" id="overview-search" placeholder="搜尋座號或姓名..." oninput="app.renderOverviewStudents()" class="pb-pill-input w-full pl-9 pr-3.5 py-2 text-xs sm:text-sm">
+                        <i data-lucide="search" class="w-4 h-4 absolute left-3 top-2.5" style="color: var(--text-muted);"></i>
                     </div>
-                    <select id="overview-sort" onchange="app.renderOverviewStudents()" class="border border-slate-300 rounded-xl px-3 py-2 text-xs sm:text-sm outline-none focus:ring-2 focus:ring-blue-500 bg-white">
+                    <select id="overview-sort" onchange="app.renderOverviewStudents()" class="pb-input px-3 py-2 text-xs sm:text-sm">
                         <option value="seat-asc">座號順序 (1 → 26)</option>
                         <option value="points-desc">點數排行 (高 → 低)</option>
                         <option value="points-asc">點數排行 (低 → 高)</option>
@@ -157,8 +443,8 @@
 
             <!-- 底部一鍵分享/建置說明 -->
             <div class="text-center pt-2">
-                <a href="./setup.html" class="inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-blue-600 transition bg-white px-4 py-2 rounded-full border border-slate-200 shadow-sm">
-                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-500"></i>
+                <a href="./setup.html" class="inline-flex items-center gap-1.5 text-xs px-4 py-2 rounded-full transition shadow-sm" style="background-color: var(--surface); color: var(--text-muted); border: 1px solid var(--border);">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5" style="color: var(--gold);"></i>
                     <span>老師想複製這套電子存摺給自己班級使用？點此一鍵建立專屬網址</span>
                 </a>
             </div>
@@ -168,70 +454,68 @@
         <div id="view-student" class="hidden-view space-y-5">
             <!-- 頂部返回導覽 -->
             <div class="flex items-center justify-between">
-                <button onclick="app.showOverview()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-blue-50 hover:text-blue-700 hover:border-blue-300 shadow-sm transition font-bold text-sm group">
+                <button onclick="app.showOverview()" class="pb-btn pb-btn-soft inline-flex items-center gap-2 px-4 py-2 shadow-sm text-sm group">
                     <i data-lucide="arrow-left" class="w-4 h-4 group-hover:-translate-x-0.5 transition-transform"></i>
                     <span>返回首頁（全班總表）</span>
                 </button>
-                <div class="text-xs text-slate-400 font-medium hidden sm:block">點擊座號卡片檢視之個人明細</div>
+                <div class="text-xs font-medium hidden sm:block" style="color: var(--text-muted);">點擊座號卡片檢視之個人明細</div>
             </div>
 
-            <!-- 學生資訊卡片 -->
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                <div class="bg-gradient-to-r from-blue-50 via-sky-50 to-indigo-50 p-6 flex flex-col md:flex-row justify-between items-center gap-4">
-                    <div class="flex items-center gap-4">
-                        <div class="w-16 h-16 bg-blue-600 text-white rounded-2xl flex items-center justify-center shadow-md">
-                            <span id="stu-seat-badge" class="text-2xl font-black">1</span>
-                        </div>
-                        <div>
-                            <div class="text-xs font-semibold text-slate-500 mb-0.5">座號 <span id="stu-seat" class="font-bold text-slate-700"></span> 號</div>
-                            <h2 id="stu-name" class="text-2xl font-bold text-slate-800"></h2>
-                            <div id="stu-role-badge" class="hidden mt-1.5">
-                                <span id="stu-role" class="bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full text-xs font-bold border border-amber-200 inline-flex items-center gap-1">
-                                    <i data-lucide="award" class="w-3 h-3 text-amber-600"></i>
-                                    <span id="stu-role-text"></span>
-                                </span>
-                            </div>
+            <!-- 學生資訊卡片 (深青碧 Hero + 金邊暖金點數) -->
+            <div class="pb-hero p-6 flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="w-16 h-16 rounded-2xl flex items-center justify-center shadow-md shrink-0" style="background-color: rgba(255, 253, 249, 0.14); border: 1.5px solid rgba(253, 230, 138, 0.55); color: #FDE68A;">
+                        <span id="stu-seat-badge" class="text-2xl font-black tabular-nums">1</span>
+                    </div>
+                    <div>
+                        <div class="text-xs font-semibold mb-0.5" style="color: rgba(242, 236, 225, 0.8);">座號 <span id="stu-seat" class="font-bold tabular-nums" style="color: #FDE68A;"></span> 號</div>
+                        <h2 id="stu-name" class="text-2xl font-extrabold text-white"></h2>
+                        <div id="stu-role-badge" class="hidden mt-1.5">
+                            <span id="stu-role" class="px-2.5 py-0.5 rounded-full text-xs font-bold inline-flex items-center gap-1" style="background-color: rgba(253, 230, 138, 0.18); color: #FDE68A; border: 1px solid rgba(253, 230, 138, 0.45);">
+                                <i data-lucide="award" class="w-3 h-3"></i>
+                                <span id="stu-role-text"></span>
+                            </span>
                         </div>
                     </div>
-                    <div class="text-center md:text-right">
-                        <div class="text-xs text-slate-500 mb-1">目前累積點數</div>
-                        <div class="text-4xl font-black text-blue-600 flex items-center justify-center md:justify-end gap-1.5">
-                            <i data-lucide="coins" class="w-8 h-8 text-amber-500"></i>
-                            <span id="stu-points">0</span>
-                            <span class="text-sm font-bold text-slate-500">點</span>
-                        </div>
+                </div>
+                <div class="text-center md:text-right">
+                    <div class="text-xs mb-1" style="color: rgba(242, 236, 225, 0.8);">目前累積點數</div>
+                    <div class="text-4xl font-black flex items-center justify-center md:justify-end gap-1.5 tabular-nums" style="color: #FDE68A;">
+                        <i data-lucide="coins" class="w-8 h-8"></i>
+                        <span id="stu-points">0</span>
+                        <span class="text-sm font-bold" style="color: rgba(242, 236, 225, 0.85);">點</span>
                     </div>
                 </div>
             </div>
 
             <!-- 歷史紀錄表格區塊 -->
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-4">
-                <div class="flex items-center justify-between flex-wrap gap-3 border-b border-slate-100 pb-3">
+            <div class="pb-card p-4 sm:p-5 space-y-4">
+                <div class="flex items-center justify-between flex-wrap gap-3 pb-3" style="border-bottom: 1px solid var(--border);">
                     <div class="flex gap-2">
-                        <button id="tab-btn-stu-personal" onclick="app.switchStudentHistoryTab('personal')" class="px-3.5 py-1.5 rounded-lg text-sm font-bold bg-blue-100 text-blue-700 flex items-center gap-1.5 transition">
+                        <button id="tab-btn-stu-personal" onclick="app.switchStudentHistoryTab('personal')" class="pb-tab-stu is-active px-3.5 py-1.5 text-sm font-bold flex items-center gap-1.5">
                             <i data-lucide="user" class="w-4 h-4"></i> 個人異動紀錄
                         </button>
-                        <button id="tab-btn-stu-class" onclick="app.switchStudentHistoryTab('class')" class="px-3.5 py-1.5 rounded-lg text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center gap-1.5 transition">
+                        <button id="tab-btn-stu-class" onclick="app.switchStudentHistoryTab('class')" class="pb-tab-stu px-3.5 py-1.5 text-sm font-bold flex items-center gap-1.5">
                             <i data-lucide="users" class="w-4 h-4"></i> 全班歷史動態
                         </button>
                     </div>
                     <div id="stu-class-filter-bar" class="hidden flex items-center gap-2">
-                        <input type="text" id="stu-class-search" placeholder="搜尋座號、姓名或事由..." oninput="app.renderStudentClassHistory()" class="border rounded-lg px-2.5 py-1 text-xs outline-none focus:ring-1 focus:ring-blue-500 w-48">
+                        <input type="text" id="stu-class-search" placeholder="搜尋座號、姓名或事由..." oninput="app.renderStudentClassHistory()" class="pb-pill-input px-3 py-1 text-xs w-48">
                     </div>
                 </div>
 
                 <!-- 個人紀錄表格 -->
                 <div id="stu-personal-history-wrap" class="overflow-x-auto">
                     <table class="w-full text-left text-sm">
-                        <thead class="bg-slate-50 text-slate-600 border-b"><tr><th class="p-3">時間</th><th class="p-3">異動</th><th class="p-3">原因</th></tr></thead>
-                        <tbody id="stu-history-list" class="divide-y divide-slate-100"></tbody>
+                        <thead class="pb-table-head"><tr><th class="p-3">時間</th><th class="p-3">異動</th><th class="p-3">原因</th></tr></thead>
+                        <tbody id="stu-history-list" class="pb-table-body"></tbody>
                     </table>
                 </div>
 
                 <!-- 全班動態表格 -->
                 <div id="stu-class-history-wrap" class="hidden-view overflow-x-auto">
                     <table class="w-full text-left text-sm">
-                        <thead class="bg-slate-50 text-slate-600 border-b">
+                        <thead class="pb-table-head">
                             <tr>
                                 <th class="p-3">時間</th>
                                 <th class="p-3">座號</th>
@@ -240,13 +524,13 @@
                                 <th class="p-3">原因</th>
                             </tr>
                         </thead>
-                        <tbody id="stu-class-history-list" class="divide-y divide-slate-100"></tbody>
+                        <tbody id="stu-class-history-list" class="pb-table-body"></tbody>
                     </table>
                 </div>
 
                 <!-- 底部返回按鈕 -->
-                <div class="pt-3 border-t border-slate-100 flex justify-center">
-                    <button onclick="app.showOverview()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition shadow-sm">
+                <div class="pt-3 flex justify-center" style="border-top: 1px solid var(--border);">
+                    <button onclick="app.showOverview()" class="pb-btn pb-btn-soft inline-flex items-center gap-2 px-5 py-2.5 text-sm shadow-sm">
                         <i data-lucide="arrow-left" class="w-4 h-4"></i>
                         <span>返回全班點數總表</span>
                     </button>
@@ -257,33 +541,33 @@
         <!-- 老師專區 -->
         <div id="view-teacher" class="hidden-view space-y-5">
             <!-- 老師分頁標籤切換 -->
-            <div class="flex items-center justify-between border-b border-slate-200 gap-4 pb-1">
+            <div class="flex items-center justify-between gap-4 pb-1" style="border-bottom: 1px solid var(--border);">
                 <div class="flex gap-2 sm:gap-4">
-                    <button id="tab-btn-teacher-students" onclick="app.switchTeacherTab('students')" class="pb-2.5 px-3 text-sm sm:text-base font-bold border-b-2 border-blue-600 text-blue-600 flex items-center gap-2 transition">
+                    <button id="tab-btn-teacher-students" onclick="app.switchTeacherTab('students')" class="pb-tab-teacher is-active pb-2.5 px-3 text-sm sm:text-base font-bold flex items-center gap-2">
                         <i data-lucide="users" class="w-4 h-4"></i>
                         <span>學生點數管理</span>
                     </button>
-                    <button id="tab-btn-teacher-history" onclick="app.switchTeacherTab('history')" class="pb-2.5 px-3 text-sm sm:text-base font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-2 transition">
+                    <button id="tab-btn-teacher-history" onclick="app.switchTeacherTab('history')" class="pb-tab-teacher pb-2.5 px-3 text-sm sm:text-base font-bold flex items-center gap-2">
                         <i data-lucide="history" class="w-4 h-4"></i>
                         <span>全班歷史紀錄</span>
-                        <span id="teacher-history-badge" class="bg-blue-100 text-blue-700 text-xs px-2 py-0.5 rounded-full font-bold">0</span>
+                        <span id="teacher-history-badge" class="text-xs px-2 py-0.5 rounded-full font-bold tabular-nums" style="background-color: var(--primary-soft); color: var(--primary);">0</span>
                     </button>
                 </div>
             </div>
 
             <!-- 分頁 1: 學生列表與加扣點操作 -->
             <div id="teacher-students-section" class="space-y-6">
-                <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 flex flex-wrap gap-4 items-end justify-between">
+                <div class="pb-card p-4 flex flex-wrap gap-4 items-end justify-between">
                     <div class="flex flex-wrap gap-2">
-                        <button onclick="app.selectAllStudents()" class="bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded text-sm border transition">全選</button>
-                        <button onclick="app.clearSelection()" class="bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded text-sm border transition">清除選取</button>
-                        <button onclick="app.payAllSalaries()" class="bg-amber-500 hover:bg-amber-600 text-white px-3 py-1.5 rounded text-sm font-medium shadow flex items-center gap-1 transition ml-2"><i data-lucide="banknote" class="w-4 h-4"></i> 發放薪水</button>
+                        <button onclick="app.selectAllStudents()" class="pb-btn pb-btn-soft px-3 py-1.5 text-sm">全選</button>
+                        <button onclick="app.clearSelection()" class="pb-btn pb-btn-soft px-3 py-1.5 text-sm">清除選取</button>
+                        <button onclick="app.payAllSalaries()" class="pb-btn pb-btn-gold px-3 py-1.5 text-sm shadow flex items-center gap-1 ml-1"><i data-lucide="banknote" class="w-4 h-4"></i> 發放薪水</button>
                     </div>
                     <div class="flex flex-wrap items-end gap-2 flex-grow justify-end">
-                        <select id="bulk-action" class="border rounded px-2 py-1.5 text-sm outline-none"><option value="add">加點 (+)</option><option value="deduct">扣點 (-)</option></select>
-                        <input type="number" id="bulk-points" min="1" placeholder="點數" class="border rounded px-2 py-1.5 text-sm w-20 outline-none">
-                        <input type="text" id="bulk-reason" placeholder="原因說明" class="border rounded px-2 py-1.5 text-sm w-40 outline-none">
-                        <button onclick="app.submitBulkAction()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-1.5 rounded text-sm font-medium shadow transition flex items-center gap-1"><i data-lucide="zap" class="w-4 h-4"></i> 批量執行</button>
+                        <select id="bulk-action" class="pb-input px-2.5 py-1.5 text-sm"><option value="add">加點 (+)</option><option value="deduct">扣點 (-)</option></select>
+                        <input type="number" id="bulk-points" min="1" placeholder="點數" class="pb-input px-2.5 py-1.5 text-sm w-20 tabular-nums">
+                        <input type="text" id="bulk-reason" placeholder="原因說明" class="pb-input px-2.5 py-1.5 text-sm w-40">
+                        <button onclick="app.submitBulkAction()" class="pb-btn pb-btn-primary px-4 py-1.5 text-sm shadow flex items-center gap-1"><i data-lucide="zap" class="w-4 h-4"></i> 批量執行</button>
                     </div>
                 </div>
                 <div id="teacher-student-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3"></div>
@@ -293,54 +577,54 @@
             <div id="teacher-history-section" class="hidden-view space-y-5">
                 <!-- 統計概覽卡片 -->
                 <div class="grid grid-cols-3 gap-3">
-                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm text-center">
-                        <div class="text-xs text-slate-500 mb-1">總紀錄筆數</div>
-                        <div id="hist-stat-total-count" class="text-xl sm:text-2xl font-black text-slate-800">0</div>
+                    <div class="pb-card p-4 text-center">
+                        <div class="text-xs mb-1" style="color: var(--text-muted);">總紀錄筆數</div>
+                        <div id="hist-stat-total-count" class="text-xl sm:text-2xl font-black tabular-nums" style="color: var(--text);">0</div>
                     </div>
-                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm text-center">
-                        <div class="text-xs text-slate-500 mb-1">累積加點 (+)</div>
-                        <div id="hist-stat-total-add" class="text-xl sm:text-2xl font-black text-emerald-600">+0</div>
+                    <div class="pb-card p-4 text-center">
+                        <div class="text-xs mb-1" style="color: var(--text-muted);">累積加點 (+)</div>
+                        <div id="hist-stat-total-add" class="text-xl sm:text-2xl font-black tabular-nums" style="color: var(--primary);">+0</div>
                     </div>
-                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm text-center">
-                        <div class="text-xs text-slate-500 mb-1">累積扣點 (-)</div>
-                        <div id="hist-stat-total-deduct" class="text-xl sm:text-2xl font-black text-rose-600">-0</div>
+                    <div class="pb-card p-4 text-center">
+                        <div class="text-xs mb-1" style="color: var(--text-muted);">累積扣點 (-)</div>
+                        <div id="hist-stat-total-deduct" class="text-xl sm:text-2xl font-black tabular-nums" style="color: var(--accent);">-0</div>
                     </div>
                 </div>
 
                 <!-- 歷史紀錄篩選與工具列 -->
-                <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 flex flex-wrap gap-3 items-center justify-between">
+                <div class="pb-card p-4 flex flex-wrap gap-3 items-center justify-between">
                     <div class="flex flex-wrap items-center gap-2 flex-grow">
                         <!-- 學生下拉選單 -->
-                        <select id="teacher-hist-filter-stu" onchange="app.onTeacherHistoryFilterChange()" class="border border-slate-300 rounded-lg px-3 py-1.5 text-xs sm:text-sm outline-none focus:ring-2 focus:ring-blue-500">
+                        <select id="teacher-hist-filter-stu" onchange="app.onTeacherHistoryFilterChange()" class="pb-input px-3 py-1.5 text-xs sm:text-sm">
                             <option value="all">全班學生 (全部)</option>
                         </select>
                         <!-- 類型選單 -->
-                        <select id="teacher-hist-filter-type" onchange="app.onTeacherHistoryFilterChange()" class="border border-slate-300 rounded-lg px-3 py-1.5 text-xs sm:text-sm outline-none focus:ring-2 focus:ring-blue-500">
+                        <select id="teacher-hist-filter-type" onchange="app.onTeacherHistoryFilterChange()" class="pb-input px-3 py-1.5 text-xs sm:text-sm">
                             <option value="all">全部異動 (加/扣點)</option>
                             <option value="add">僅加點 (+)</option>
                             <option value="deduct">僅扣點 (-)</option>
                         </select>
                         <!-- 搜尋框 -->
                         <div class="relative flex-grow max-w-xs">
-                            <input type="text" id="teacher-hist-search" placeholder="搜尋座號、姓名或事由..." oninput="app.onTeacherHistoryFilterChange()" class="w-full border border-slate-300 rounded-lg pl-8 pr-3 py-1.5 text-xs sm:text-sm outline-none focus:ring-2 focus:ring-blue-500">
-                            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-2.5 top-2.5"></i>
+                            <input type="text" id="teacher-hist-search" placeholder="搜尋座號、姓名或事由..." oninput="app.onTeacherHistoryFilterChange()" class="pb-pill-input w-full pl-8 pr-3 py-1.5 text-xs sm:text-sm">
+                            <i data-lucide="search" class="w-4 h-4 absolute left-2.5 top-2" style="color: var(--text-muted);"></i>
                         </div>
-                        <button onclick="app.resetTeacherHistoryFilters()" class="text-slate-500 hover:text-slate-800 text-xs px-2 py-1.5 rounded transition">
+                        <button onclick="app.resetTeacherHistoryFilters()" class="text-xs px-2 py-1.5 rounded transition" style="color: var(--text-muted);">
                             重設
                         </button>
                     </div>
 
                     <!-- 匯出 CSV 按鈕 -->
-                    <button onclick="app.exportHistoryCsv()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium shadow transition flex items-center gap-1.5 shrink-0">
+                    <button onclick="app.exportHistoryCsv()" class="pb-btn pb-btn-primary px-3.5 py-1.5 text-xs sm:text-sm shadow flex items-center gap-1.5 shrink-0">
                         <i data-lucide="download" class="w-4 h-4"></i> 匯出 CSV
                     </button>
                 </div>
 
                 <!-- 歷史紀錄表格卡片 -->
-                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="pb-card overflow-hidden">
                     <div class="overflow-x-auto">
                         <table class="w-full text-left text-sm">
-                            <thead class="bg-slate-50 text-slate-600 border-b">
+                            <thead class="pb-table-head">
                                 <tr>
                                     <th class="p-3">時間</th>
                                     <th class="p-3">座號</th>
@@ -349,18 +633,18 @@
                                     <th class="p-3">原因</th>
                                 </tr>
                             </thead>
-                            <tbody id="teacher-history-tbody" class="divide-y divide-slate-100"></tbody>
+                            <tbody id="teacher-history-tbody" class="pb-table-body"></tbody>
                         </table>
                     </div>
 
                     <!-- 分頁控制 -->
-                    <div class="p-3 border-t border-slate-100 flex items-center justify-between flex-wrap gap-2 text-xs text-slate-500">
+                    <div class="p-3 flex items-center justify-between flex-wrap gap-2 text-xs" style="border-top: 1px solid var(--border); color: var(--text-muted);">
                         <span id="teacher-history-page-info">顯示第 0 筆</span>
                         <div class="flex items-center gap-2">
-                            <button id="btn-hist-prev" onclick="app.changeTeacherHistoryPage(-1)" class="px-2.5 py-1 rounded border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed">
+                            <button id="btn-hist-prev" onclick="app.changeTeacherHistoryPage(-1)" class="pb-btn pb-btn-soft px-2.5 py-1 disabled:opacity-40 disabled:cursor-not-allowed">
                                 上一頁
                             </button>
-                            <button id="btn-hist-next" onclick="app.changeTeacherHistoryPage(1)" class="px-2.5 py-1 rounded border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed">
+                            <button id="btn-hist-next" onclick="app.changeTeacherHistoryPage(1)" class="pb-btn pb-btn-soft px-2.5 py-1 disabled:opacity-40 disabled:cursor-not-allowed">
                                 下一頁
                             </button>
                         </div>
@@ -371,8 +655,11 @@
     </main>
 
     <!-- Creator Signature -->
-    <footer class="py-6 text-center text-xs text-slate-400 font-medium tracking-wide">
-        ✨ 偉朕老師以 Antigravity 製作
+    <footer class="py-6 text-center">
+        <a href="./setup.html" class="author-seal-badge text-xs font-semibold tracking-wide" title="前往班級電子存摺建置精靈">
+            <img src="./assets/avatar-icon.jpg" alt="偉朕老師頭像" width="28" height="28" class="w-7 h-7 rounded-full object-cover shrink-0" style="border: 1.5px solid var(--accent);" onerror="this.style.display='none'">
+            <span>偉朕老師以 Antigravity 製作</span>
+        </a>
     </footer>
 
     <script>
@@ -396,9 +683,52 @@
             },
 
             init() {
+                this.syncThemeUI();
                 this.applyUrlConfig();
                 lucide.createIcons();
                 this.fetchCloudData();
+            },
+
+            syncThemeUI() {
+                const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+                const moon = document.getElementById('theme-icon-moon');
+                const sun = document.getElementById('theme-icon-sun');
+                const label = document.getElementById('theme-toggle-label');
+                const cs = document.querySelector('meta[name="color-scheme"]');
+                if (cs) cs.content = isDark ? 'dark' : 'light';
+                if (moon) moon.classList.toggle('hidden-view', isDark);
+                if (sun) sun.classList.toggle('hidden-view', !isDark);
+                if (label) label.textContent = isDark ? '暖米淺色' : '護眼深色';
+            },
+
+            toggleTheme() {
+                const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+                const next = isDark ? 'light' : 'dark';
+                if (next === 'dark') {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                } else {
+                    document.documentElement.removeAttribute('data-theme');
+                }
+                try {
+                    localStorage.setItem('passbook_theme', next);
+                } catch (_) {}
+                this.syncThemeUI();
+                lucide.createIcons();
+            },
+
+            isValidAvatarUrl(rawUrl) {
+                const val = String(rawUrl || '').trim();
+                if (!val) return '';
+                if (/^https:\/\/[^\s"'<>]+$/i.test(val)) return val;
+                if (/^\.\/assets\/[A-Za-z0-9._-]+$/.test(val)) return val;
+                return '';
+            },
+
+            handleBrandAvatarError() {
+                const wrap = document.getElementById('brand-avatar-wrap');
+                const neutral = document.getElementById('brand-neutral-badge');
+                if (wrap) wrap.classList.add('hidden-view');
+                if (neutral) neutral.classList.remove('hidden-view');
             },
 
             applyUrlConfig() {
@@ -406,6 +736,7 @@
                 const customId = (params.get('id') || '').trim();
                 const customApi = (params.get('api') || '').trim();
                 const customTitle = (params.get('title') || '').trim().slice(0, 40);
+                const customAvatar = this.isValidAvatarUrl(params.get('avatar'));
 
                 if (customTitle) {
                     document.title = customTitle;
@@ -414,6 +745,24 @@
                     const fallbackTitle = '班級電子存摺';
                     document.title = fallbackTitle;
                     document.getElementById('header-title').textContent = fallbackTitle;
+                }
+
+                const avatarWrap = document.getElementById('brand-avatar-wrap');
+                const avatarImg = document.getElementById('brand-avatar-img');
+                const neutralBadge = document.getElementById('brand-neutral-badge');
+                const isOtherClass = Boolean(customId || customApi);
+
+                if (customAvatar && avatarImg && avatarWrap && neutralBadge) {
+                    avatarImg.src = customAvatar;
+                    avatarWrap.classList.remove('hidden-view');
+                    neutralBadge.classList.add('hidden-view');
+                } else if (isOtherClass && avatarWrap && neutralBadge) {
+                    avatarWrap.classList.add('hidden-view');
+                    neutralBadge.classList.remove('hidden-view');
+                } else if (avatarImg && avatarWrap && neutralBadge) {
+                    avatarImg.src = './assets/avatar-icon.jpg';
+                    avatarWrap.classList.remove('hidden-view');
+                    neutralBadge.classList.add('hidden-view');
                 }
             },
 
@@ -585,9 +934,9 @@
 
                 if (!this.state.cloudReady && this.state.students.length === 0) {
                     grid.innerHTML = `
-                        <div class="col-span-full py-16 text-center text-slate-400">
+                        <div class="col-span-full py-16 text-center" style="color: var(--text-muted);">
                             <div class="flex flex-col items-center gap-3">
-                                <div class="w-8 h-8 border-3 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
+                                <div class="w-8 h-8 border-4 border-t-transparent rounded-full animate-spin" style="border-color: var(--primary); border-top-color: transparent;"></div>
                                 <span class="text-sm font-medium">正在載入全班存摺點數...</span>
                             </div>
                         </div>
@@ -619,9 +968,9 @@
 
                 if (list.length === 0) {
                     grid.innerHTML = `
-                        <div class="col-span-full py-12 text-center text-slate-400">
+                        <div class="col-span-full py-12 text-center" style="color: var(--text-muted);">
                             <div class="flex flex-col items-center gap-2">
-                                <i data-lucide="search-x" class="w-8 h-8 text-slate-300"></i>
+                                <i data-lucide="search-x" class="w-8 h-8 opacity-50"></i>
                                 <span>找不到符合「${this.escapeHtml(keyword)}」的同學</span>
                             </div>
                         </div>
@@ -632,12 +981,15 @@
 
                 list.forEach(s => {
                     const div = document.createElement('div');
-                    div.className = "group relative bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-blue-400 hover:-translate-y-0.5 cursor-pointer transition flex flex-col justify-between";
+                    div.className = "group relative skill-card p-3.5 sm:p-4 cursor-pointer flex flex-col justify-between";
                     div.onclick = () => app.openStudentHistory(s.id);
                     div.title = `點擊查看 ${s.id} 號 ${s.name} 的個人點數紀錄`;
 
+                    const pts = Number(s.points) || 0;
+                    const ptsColor = pts < 0 ? 'var(--accent)' : 'var(--primary)';
+
                     const roleHtml = s.role ? `
-                        <span class="text-[10px] font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200 truncate max-w-[80px]" title="${this.escapeHtml(s.role)}">
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full truncate max-w-[80px]" style="background-color: var(--gold-soft); color: var(--gold); border: 1px solid var(--gold-border);" title="${this.escapeHtml(s.role)}">
                             ${this.escapeHtml(s.role)}
                         </span>
                     ` : '<div class="h-4"></div>';
@@ -645,20 +997,20 @@
                     div.innerHTML = `
                         <div>
                             <div class="flex justify-between items-center mb-2">
-                                <span class="text-xs font-black bg-blue-50 text-blue-700 px-2 py-0.5 rounded-lg border border-blue-100">${s.id} 號</span>
+                                <span class="text-xs font-black px-2 py-0.5 rounded-full tabular-nums" style="background-color: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-border);">${s.id} 號</span>
                                 ${roleHtml}
                             </div>
                             <div class="text-center my-1.5">
-                                <div class="font-bold text-base sm:text-lg text-slate-800 truncate">${this.escapeHtml(s.name)}</div>
+                                <div class="font-bold text-base sm:text-lg truncate" style="color: var(--text);">${this.escapeHtml(s.name)}</div>
                             </div>
                             <div class="text-center my-2">
-                                <div class="text-2xl sm:text-3xl font-black text-blue-600 flex items-center justify-center gap-1">
+                                <div class="text-2xl sm:text-3xl font-black flex items-center justify-center gap-1 tabular-nums" style="color: ${ptsColor};">
                                     <span>${s.points}</span>
-                                    <span class="text-xs font-bold text-slate-400">點</span>
+                                    <span class="text-xs font-bold" style="color: var(--text-muted);">點</span>
                                 </div>
                             </div>
                         </div>
-                        <div class="mt-2 pt-2 border-t border-slate-100 flex items-center justify-center gap-1 text-[11px] text-blue-500 font-bold group-hover:text-blue-700 transition">
+                        <div class="mt-2 pt-2 flex items-center justify-center gap-1 text-[11px] font-bold transition" style="border-top: 1px solid var(--border); color: var(--primary);">
                             <span>查看紀錄</span>
                             <i data-lucide="chevron-right" class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform"></i>
                         </div>
@@ -820,7 +1172,7 @@
                 const myHistory = this.state.history.filter(h => h.studentId === stu.id).slice(0, 100);
 
                 if (myHistory.length === 0) {
-                    tbody.innerHTML = '<tr><td colspan="3" class="p-6 text-center text-slate-400 font-medium">尚無給點、扣點異動紀錄</td></tr>';
+                    tbody.innerHTML = '<tr><td colspan="3" class="p-6 text-center font-medium" style="color: var(--text-muted);">尚無給點、扣點異動紀錄</td></tr>';
                     return;
                 }
 
@@ -828,13 +1180,12 @@
                     const ch = Number(h.change) || 0;
                     const isAdd = ch >= 0;
                     const tr = document.createElement('tr');
-                    tr.className = 'hover:bg-slate-50 transition';
                     tr.innerHTML = `
-                        <td class="p-3 text-slate-500 whitespace-nowrap text-xs">${this.escapeHtml(h.timestamp)}</td>
-                        <td class="p-3 whitespace-nowrap font-bold ${isAdd ? 'text-emerald-600' : 'text-rose-600'}">
+                        <td class="p-3 whitespace-nowrap text-xs tabular-nums" style="color: var(--text-muted);">${this.escapeHtml(h.timestamp)}</td>
+                        <td class="p-3 whitespace-nowrap font-bold tabular-nums" style="color: ${isAdd ? 'var(--primary)' : 'var(--accent)'};">
                             <span class="inline-flex items-center gap-0.5">${isAdd ? '+' : ''}${ch}</span>
                         </td>
-                        <td class="p-3 text-slate-700">${this.escapeHtml(h.reason)}</td>
+                        <td class="p-3" style="color: var(--text-secondary);">${this.escapeHtml(h.reason)}</td>
                     `;
                     tbody.appendChild(tr);
                 });
@@ -845,8 +1196,10 @@
                 grid.innerHTML = '';
                 this.state.students.forEach(s => {
                     const isSelected = this.state.selectedIds.has(s.id);
+                    const pts = Number(s.points) || 0;
+                    const ptsColor = pts < 0 ? 'var(--accent)' : 'var(--primary)';
                     const div = document.createElement('div');
-                    div.className = `relative p-3 rounded-lg border cursor-pointer transition-all ${isSelected ? 'bg-blue-50 border-blue-400 ring-1 ring-blue-400' : 'bg-white border-slate-200 hover:border-blue-300'}`;
+                    div.className = `pb-teacher-stu-card relative p-3 cursor-pointer ${isSelected ? 'is-selected' : ''}`;
 
                     div.onclick = (e) => {
                         if (e.target.closest('button')) return;
@@ -855,17 +1208,20 @@
 
                     div.innerHTML = `
                         <div class="flex justify-between items-start mb-1">
-                            <span class="text-xs font-bold text-slate-400 bg-slate-100 px-1.5 rounded">${s.id} 號</span>
+                            <span class="text-xs font-bold px-2 py-0.5 rounded-full tabular-nums inline-flex items-center gap-1" style="background-color: ${isSelected ? 'var(--primary)' : 'var(--surface-alt)'}; color: ${isSelected ? 'var(--bg)' : 'var(--text-muted)'};">
+                                ${isSelected ? '<i data-lucide="check" class="w-3 h-3"></i>' : ''}
+                                ${s.id} 號
+                            </span>
                             <div class="flex items-center gap-0.5">
-                                <button onclick="app.viewStudentHistoryInTeacher(${s.id})" class="text-slate-400 hover:text-blue-600 transition p-1" title="查看該生歷史紀錄"><i data-lucide="file-text" class="w-4 h-4"></i></button>
-                                <button onclick="app.openRoleModal(${s.id})" class="text-slate-400 hover:text-amber-500 transition p-1" title="設定幹部"><i data-lucide="award" class="w-4 h-4"></i></button>
+                                <button onclick="app.viewStudentHistoryInTeacher(${s.id})" class="transition p-1 rounded" style="color: var(--text-muted);" title="查看該生歷史紀錄"><i data-lucide="file-text" class="w-4 h-4"></i></button>
+                                <button onclick="app.openRoleModal(${s.id})" class="transition p-1 rounded" style="color: var(--gold);" title="設定幹部"><i data-lucide="award" class="w-4 h-4"></i></button>
                             </div>
                         </div>
                         <div class="text-center mb-1">
-                            <div class="font-bold text-lg truncate">${this.escapeHtml(s.name)}</div>
-                            ${s.role ? `<div class="text-[10px] text-amber-600 bg-amber-50 rounded-full inline-block px-2 border border-amber-100 mt-1 truncate max-w-full">${this.escapeHtml(s.role)}</div>` : '<div class="h-4 mt-1"></div>'}
+                            <div class="font-bold text-lg truncate" style="color: var(--text);">${this.escapeHtml(s.name)}</div>
+                            ${s.role ? `<div class="text-[10px] font-bold rounded-full inline-block px-2 mt-1 truncate max-w-full" style="background-color: var(--gold-soft); color: var(--gold); border: 1px solid var(--gold-border);">${this.escapeHtml(s.role)}</div>` : '<div class="h-4 mt-1"></div>'}
                         </div>
-                        <div class="text-2xl font-black text-center text-blue-600">${s.points}</div>
+                        <div class="text-2xl font-black text-center tabular-nums" style="color: ${ptsColor};">${s.points}</div>
                     `;
                     grid.appendChild(div);
                 });
@@ -889,13 +1245,13 @@
                 const secHistory = document.getElementById('teacher-history-section');
 
                 if (tab === 'students') {
-                    if (btnStudents) btnStudents.className = 'pb-2.5 px-3 text-sm sm:text-base font-bold border-b-2 border-blue-600 text-blue-600 flex items-center gap-2 transition';
-                    if (btnHistory) btnHistory.className = 'pb-2.5 px-3 text-sm sm:text-base font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-2 transition';
+                    if (btnStudents) btnStudents.classList.add('is-active');
+                    if (btnHistory) btnHistory.classList.remove('is-active');
                     if (secStudents) secStudents.classList.remove('hidden-view');
                     if (secHistory) secHistory.classList.add('hidden-view');
                 } else {
-                    if (btnHistory) btnHistory.className = 'pb-2.5 px-3 text-sm sm:text-base font-bold border-b-2 border-blue-600 text-blue-600 flex items-center gap-2 transition';
-                    if (btnStudents) btnStudents.className = 'pb-2.5 px-3 text-sm sm:text-base font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-2 transition';
+                    if (btnHistory) btnHistory.classList.add('is-active');
+                    if (btnStudents) btnStudents.classList.remove('is-active');
                     if (secStudents) secStudents.classList.add('hidden-view');
                     if (secHistory) secHistory.classList.remove('hidden-view');
                     this.renderTeacherHistory();
@@ -1012,22 +1368,21 @@
                 tbody.innerHTML = '';
 
                 if (paged.length === 0) {
-                    tbody.innerHTML = '<tr><td colspan="5" class="p-8 text-center text-slate-400"><div class="flex flex-col items-center gap-2"><i data-lucide="inbox" class="w-8 h-8 text-slate-300"></i><span>尚無符合條件的歷史紀錄</span></div></td></tr>';
+                    tbody.innerHTML = '<tr><td colspan="5" class="p-8 text-center" style="color: var(--text-muted);"><div class="flex flex-col items-center gap-2"><i data-lucide="inbox" class="w-8 h-8 opacity-50"></i><span>尚無符合條件的歷史紀錄</span></div></td></tr>';
                     lucide.createIcons();
                 } else {
                     paged.forEach(h => {
                         const ch = Number(h.change) || 0;
                         const isAdd = ch >= 0;
                         const tr = document.createElement('tr');
-                        tr.className = 'hover:bg-slate-50 transition';
                         tr.innerHTML = `
-                            <td class="p-3 text-slate-500 whitespace-nowrap text-xs sm:text-sm">${this.escapeHtml(h.timestamp)}</td>
-                            <td class="p-3 whitespace-nowrap"><span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-xs font-bold">${h.studentId} 號</span></td>
-                            <td class="p-3 whitespace-nowrap font-medium text-slate-800">${this.escapeHtml(h.studentName)}</td>
-                            <td class="p-3 whitespace-nowrap font-bold ${isAdd ? 'text-emerald-600' : 'text-rose-600'}">
+                            <td class="p-3 whitespace-nowrap text-xs sm:text-sm tabular-nums" style="color: var(--text-muted);">${this.escapeHtml(h.timestamp)}</td>
+                            <td class="p-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded text-xs font-bold tabular-nums" style="background-color: var(--surface-alt); color: var(--text-secondary);">${h.studentId} 號</span></td>
+                            <td class="p-3 whitespace-nowrap font-medium" style="color: var(--text);">${this.escapeHtml(h.studentName)}</td>
+                            <td class="p-3 whitespace-nowrap font-bold tabular-nums" style="color: ${isAdd ? 'var(--primary)' : 'var(--accent)'};">
                                 <span class="inline-flex items-center gap-0.5">${isAdd ? '+' : ''}${ch}</span>
                             </td>
-                            <td class="p-3 text-slate-700">${this.escapeHtml(h.reason)}</td>
+                            <td class="p-3" style="color: var(--text-secondary);">${this.escapeHtml(h.reason)}</td>
                         `;
                         tbody.appendChild(tr);
                     });
@@ -1078,14 +1433,14 @@
                 const filterBar = document.getElementById('stu-class-filter-bar');
 
                 if (tab === 'personal') {
-                    if (btnPersonal) btnPersonal.className = 'px-3 py-1.5 rounded-lg text-sm font-bold bg-blue-100 text-blue-700 flex items-center gap-1.5 transition';
-                    if (btnClass) btnClass.className = 'px-3 py-1.5 rounded-lg text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center gap-1.5 transition';
+                    if (btnPersonal) btnPersonal.classList.add('is-active');
+                    if (btnClass) btnClass.classList.remove('is-active');
                     if (wrapPersonal) wrapPersonal.classList.remove('hidden-view');
                     if (wrapClass) wrapClass.classList.add('hidden-view');
                     if (filterBar) filterBar.classList.add('hidden');
                 } else {
-                    if (btnClass) btnClass.className = 'px-3 py-1.5 rounded-lg text-sm font-bold bg-blue-100 text-blue-700 flex items-center gap-1.5 transition';
-                    if (btnPersonal) btnPersonal.className = 'px-3 py-1.5 rounded-lg text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center gap-1.5 transition';
+                    if (btnClass) btnClass.classList.add('is-active');
+                    if (btnPersonal) btnPersonal.classList.remove('is-active');
                     if (wrapPersonal) wrapPersonal.classList.add('hidden-view');
                     if (wrapClass) wrapClass.classList.remove('hidden-view');
                     if (filterBar) filterBar.classList.remove('hidden');
@@ -1107,7 +1462,7 @@
                 }).slice(0, 100);
 
                 if (list.length === 0) {
-                    tbody.innerHTML = '<tr><td colspan="5" class="p-6 text-center text-slate-400">尚無符合條件的全班紀錄</td></tr>';
+                    tbody.innerHTML = '<tr><td colspan="5" class="p-6 text-center" style="color: var(--text-muted);">尚無符合條件的全班紀錄</td></tr>';
                     return;
                 }
 
@@ -1115,13 +1470,12 @@
                     const ch = Number(h.change) || 0;
                     const isAdd = ch >= 0;
                     const tr = document.createElement('tr');
-                    tr.className = 'hover:bg-slate-50 transition';
                     tr.innerHTML = `
-                        <td class="p-3 text-slate-500 whitespace-nowrap text-xs">${this.escapeHtml(h.timestamp)}</td>
-                        <td class="p-3 whitespace-nowrap"><span class="bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded text-xs font-bold">${h.studentId} 號</span></td>
-                        <td class="p-3 whitespace-nowrap font-medium text-slate-800">${this.escapeHtml(h.studentName)}</td>
-                        <td class="p-3 whitespace-nowrap font-bold ${isAdd ? 'text-emerald-500' : 'text-rose-500'}">${isAdd ? '+' : ''}${ch}</td>
-                        <td class="p-3 text-slate-700">${this.escapeHtml(h.reason)}</td>
+                        <td class="p-3 whitespace-nowrap text-xs tabular-nums" style="color: var(--text-muted);">${this.escapeHtml(h.timestamp)}</td>
+                        <td class="p-3 whitespace-nowrap"><span class="px-1.5 py-0.5 rounded text-xs font-bold tabular-nums" style="background-color: var(--surface-alt); color: var(--text-secondary);">${h.studentId} 號</span></td>
+                        <td class="p-3 whitespace-nowrap font-medium" style="color: var(--text);">${this.escapeHtml(h.studentName)}</td>
+                        <td class="p-3 whitespace-nowrap font-bold tabular-nums" style="color: ${isAdd ? 'var(--primary)' : 'var(--accent)'};">${isAdd ? '+' : ''}${ch}</td>
+                        <td class="p-3" style="color: var(--text-secondary);">${this.escapeHtml(h.reason)}</td>
                     `;
                     tbody.appendChild(tr);
                 });
@@ -1233,8 +1587,14 @@
             showToast(msg, type = 'info') {
                 const container = document.getElementById('toast-container');
                 const toast = document.createElement('div');
-                const colors = { success: 'bg-emerald-500', error: 'bg-rose-500', warning: 'bg-amber-500', info: 'bg-blue-500' };
-                toast.className = `${colors[type]} text-white px-4 py-3 rounded-lg shadow-lg flex items-center gap-2 toast-animate font-medium text-sm`;
+                const bgMap = {
+                    success: '#0F6E66',
+                    error: '#B83B28',
+                    warning: '#B7791F',
+                    info: '#2C5E8A'
+                };
+                toast.style.backgroundColor = bgMap[type] || bgMap.info;
+                toast.className = 'text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-2 toast-animate font-medium text-sm';
                 toast.textContent = msg;
                 container.appendChild(toast);
                 setTimeout(() => {
