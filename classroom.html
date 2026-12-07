@@ -283,6 +283,24 @@
       box-shadow: 0 16px 40px rgba(217, 155, 38, 0.28);
     }
 
+    /* Featured Guide Card: Google Antigravity 教師實戰推廣使用手冊 */
+    .card-guide {
+      border-color: rgba(255, 230, 0, 0.28);
+    }
+    @media (min-width: 992px) {
+      .card-guide {
+        grid-column: 1 / -1;
+      }
+    }
+    .card-guide::before {
+      background: linear-gradient(90deg, #10b981, #ffe600, #0d9488);
+    }
+    .card-guide:hover {
+      transform: translateY(-8px);
+      border-color: rgba(255, 230, 0, 0.75);
+      box-shadow: 0 18px 44px rgba(16, 185, 129, 0.28);
+    }
+
     .card-badge {
       display: inline-flex;
       align-items: center;
@@ -483,6 +501,16 @@
       box-shadow: 0 6px 25px rgba(246, 210, 101, 0.65);
       filter: brightness(1.08);
     }
+    .btn-guide {
+      background: linear-gradient(135deg, #0d9488 0%, #10b981 55%, #f59e0b 100%);
+      color: #ffffff;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 4px 18px rgba(16, 185, 129, 0.42);
+    }
+    .btn-guide:hover {
+      box-shadow: 0 6px 25px rgba(255, 230, 0, 0.55);
+      filter: brightness(1.08);
+    }
 
     .sub-buttons {
       display: grid;
@@ -540,6 +568,9 @@
         <span>🏛️ 返回「朕的教學工坊」總大廳</span>
       </a>
       <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <a href="https://ted710317-cloud.github.io/antigravity-teacher-guide/" class="nav-link nav-link-primary" target="_blank" rel="noopener">
+          <span>📖 AI 實戰推廣使用手冊 ↗</span>
+        </a>
         <a href="./math.html" class="nav-link">
           <span>👑 前往「朕的數學遊戲吧」</span>
         </a>
@@ -552,12 +583,47 @@
       <div class="hall-sub">Imperial Teaching & Classroom Tools</div>
       <h1 class="hall-title">朕的教學工具</h1>
       <p class="hall-desc">
-        專為國中小教師量身打造的現代化智慧班級經營與教學工具庫！涵蓋《過故人莊勇者傳》唐詩探索 RPG、班級貨幣點數存摺、教師一鍵建置精靈、下課即時雲端點歌坊、講台電腦作業收繳清點佈告欄，以及國中教育會考六級分作文 AI 深度評閱診斷，打造井然有序又充滿互動樂趣的現代化教室！
+        專為國中小教師量身打造的現代化智慧班級經營與教學工具庫！涵蓋 Google Antigravity 教師實戰推廣使用手冊、《過故人莊勇者傳》唐詩探索 RPG、班級貨幣點數存摺、教師一鍵建置精靈、下課即時雲端點歌坊、講台電腦作業收繳清點佈告欄，以及國中教育會考六級分作文 AI 深度評閱診斷，打造井然有序又充滿互動樂趣的現代化教室！
       </p>
     </header>
 
-    <!-- Tools Grid (8 Classroom Tools) -->
+    <!-- Tools Grid -->
     <div class="tools-grid">
+
+      <!-- Featured Manual: Google Antigravity 教師實戰推廣使用手冊 -->
+      <div class="tool-card card-guide">
+        <div>
+          <div class="card-badge badge-emerald">📖 Antigravity 教師推廣使用說明 · 13 套技能庫 · 31 頁手冊</div>
+          <div class="tool-name">
+            <span>📖 Google Antigravity 教師實戰推廣使用手冊</span>
+          </div>
+          <div class="tool-en">Antigravity Teacher Promotion Guide &amp; Skill Hub</div>
+          <p class="tool-summary">
+            想自己做出像本工坊一樣的教學網站、互動數學遊戲與唐詩 RPG 嗎？這份實戰推廣使用說明手冊帶您從 5 分鐘零基礎安裝、Padlet 與 Chrome 外掛連線，一路到國語出題、作文紅筆批改、說數學影音評分、輔導系統同步與蜂群提示詞攻略，免寫程式就能直接複製全套幫手回班級！
+          </p>
+          <ul class="feature-list">
+            <li class="feature-item"><span class="feature-icon">💬</span> 白話指令優先＋紫色「進階程式原理」雙層設計，零程式基礎老師也能安心照著做</li>
+            <li class="feature-item"><span class="feature-icon">📦</span> 13 套教學技能一鍵打包下載（.zip），拖進 Antigravity 對話框就自動裝好</li>
+            <li class="feature-item"><span class="feature-icon">🐝</span> 完整收錄《過故人莊勇者傳》RPG 與網站優化「/swarm 蜂群提示詞三部曲」</li>
+          </ul>
+        </div>
+        <div class="btn-group">
+          <a href="https://ted710317-cloud.github.io/antigravity-teacher-guide/" class="btn-action btn-guide" target="_blank" rel="noopener">
+            <span>📖 開啟《Antigravity 教師實戰推廣使用手冊》 ↗</span>
+          </a>
+          <div class="sub-buttons">
+            <a href="https://ted710317-cloud.github.io/antigravity-teacher-guide/#ch1" class="btn-sub" target="_blank" rel="noopener">
+              <span>🚀 新手 5 分鐘入門（第 1 章）</span>
+            </a>
+            <a href="https://ted710317-cloud.github.io/antigravity-teacher-guide/#ch9" class="btn-sub" target="_blank" rel="noopener">
+              <span>🐝 蜂群做網站與 RPG 提示詞（第 9 章）</span>
+            </a>
+            <a href="https://ted710317-cloud.github.io/antigravity-teacher-guide/Antigravity%E6%95%99%E5%B8%AB%E5%AF%A6%E6%88%B0%E6%8E%A8%E5%BB%A3%E6%89%8B%E5%86%8A_%E6%9C%95%E8%80%81%E5%B8%AB.pdf" class="btn-sub" target="_blank" rel="noopener">
+              <span>📄 下載 31 頁推廣手冊（PDF）</span>
+            </a>
+          </div>
+        </div>
+      </div>
 
       <!-- Tool: 過故人莊勇者傳（唐詩探索 RPG） -->
       <div class="tool-card card-poem-rpg">
