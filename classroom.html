@@ -273,6 +273,16 @@
       box-shadow: 0 16px 40px rgba(255, 42, 133, 0.32);
     }
 
+    /* Card: 過故人莊勇者傳 RPG */
+    .card-poem-rpg::before {
+      background: linear-gradient(90deg, #2e6f5e, #d99b26, #c94a38);
+    }
+    .card-poem-rpg:hover {
+      transform: translateY(-8px);
+      border-color: rgba(217, 155, 38, 0.72);
+      box-shadow: 0 16px 40px rgba(217, 155, 38, 0.28);
+    }
+
     .card-badge {
       display: inline-flex;
       align-items: center;
@@ -463,6 +473,16 @@
       box-shadow: 0 6px 25px rgba(255, 230, 0, 0.65);
       filter: brightness(1.08);
     }
+    .btn-poem-rpg {
+      background: linear-gradient(135deg, #2e6f5e 0%, #d99b26 100%);
+      color: #ffffff;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 4px 18px rgba(217, 155, 38, 0.4);
+    }
+    .btn-poem-rpg:hover {
+      box-shadow: 0 6px 25px rgba(246, 210, 101, 0.65);
+      filter: brightness(1.08);
+    }
 
     .sub-buttons {
       display: grid;
@@ -532,12 +552,41 @@
       <div class="hall-sub">Imperial Teaching & Classroom Tools</div>
       <h1 class="hall-title">朕的教學工具</h1>
       <p class="hall-desc">
-        專為國中小教師量身打造的現代化智慧班級經營與教學工具庫！涵蓋班級貨幣點數存摺、教師一鍵建置精靈、下課即時雲端點歌坊、講台電腦作業收繳清點佈告欄，以及國中教育會考六級分作文 AI 深度評閱診斷，打造井然有序又充滿互動樂趣的現代化教室！
+        專為國中小教師量身打造的現代化智慧班級經營與教學工具庫！涵蓋《過故人莊勇者傳》唐詩探索 RPG、班級貨幣點數存摺、教師一鍵建置精靈、下課即時雲端點歌坊、講台電腦作業收繳清點佈告欄，以及國中教育會考六級分作文 AI 深度評閱診斷，打造井然有序又充滿互動樂趣的現代化教室！
       </p>
     </header>
 
-    <!-- Tools Grid (7 Classroom Tools) -->
+    <!-- Tools Grid (8 Classroom Tools) -->
     <div class="tools-grid">
+
+      <!-- Tool: 過故人莊勇者傳（唐詩探索 RPG） -->
+      <div class="tool-card card-poem-rpg">
+        <div>
+          <div class="card-badge badge-amber">⚔️ 2D DQ 風 RPG · 詩句古音朗讀 · 雙模式掌機支援</div>
+          <div class="tool-name">
+            <span>⚔️ 過故人莊勇者傳（唐詩探索 RPG）</span>
+          </div>
+          <div class="tool-en">Meng Haoran Poetry Adventure RPG</div>
+          <p class="tool-summary">
+            化身唐代詩人孟浩然！從正方形襄陽城中央廣場出發，依詩序探索「青山郭外斜」、「開軒面場圃、把酒話桑麻」與「重陽菊花田」，解鎖詩意碎片並打敗把守出口的五關詩詞怪物，邊玩邊記熟詩句與古音！
+          </p>
+          <ul class="feature-list">
+            <li class="feature-item"><span class="feature-icon">🕹️</span> 支援 iPad 橫式 Switch 與手機直式 Game Boy 類比搖桿操控</li>
+            <li class="feature-item"><span class="feature-icon">🔊</span> 標注「斜 ㄒㄧㄚˊ、還 ㄏㄞˊ、過 ㄍㄨㄛˋ」古音，附慢速朗讀邊玩邊讀</li>
+            <li class="feature-item"><span class="feature-icon">⏱️</span> 內建 Firebase 雲端即時速度榜，教師端隨時掌握全班破關用時</li>
+          </ul>
+        </div>
+        <div class="btn-group">
+          <a href="https://ted710317-cloud.github.io/lesson10-dq-rpg/" class="btn-action btn-poem-rpg" target="_blank" rel="noopener">
+            <span>⚔️ 進入《過故人莊勇者傳》RPG</span>
+          </a>
+          <div class="sub-buttons">
+            <a href="https://ted710317-cloud.github.io/lesson10-dq-rpg/?mode=teacher&room=607" class="btn-sub" target="_blank" rel="noopener">
+              <span>👩‍🏫 教師破關速度榜 (607)</span>
+            </a>
+          </div>
+        </div>
+      </div>
 
       <!-- Tool: 課堂超級抽籤機 × 討論倒數燈箱 -->
       <div class="tool-card card-picker">
