@@ -283,6 +283,26 @@
       box-shadow: 0 16px 40px rgba(217, 155, 38, 0.28);
     }
 
+    /* Card: The Legend of Social Studies Heroes 學生正式版 */
+    .card-social-arpg::before {
+      background: linear-gradient(90deg, #0d9488, #38bdf8, #f5c63b);
+    }
+    .card-social-arpg:hover {
+      transform: translateY(-8px);
+      border-color: rgba(56, 189, 248, 0.72);
+      box-shadow: 0 16px 40px rgba(13, 148, 136, 0.34);
+    }
+
+    /* Card: The Legend of Social Studies Heroes 教師開發測試版 */
+    .card-social-arpg-test::before {
+      background: linear-gradient(90deg, #9333ea, #c084fc, #f5c63b);
+    }
+    .card-social-arpg-test:hover {
+      transform: translateY(-8px);
+      border-color: rgba(192, 132, 252, 0.75);
+      box-shadow: 0 16px 40px rgba(147, 51, 234, 0.34);
+    }
+
     /* Featured Guide Card: Google Antigravity 教師實戰推廣使用手冊 */
     .card-guide {
       border-color: rgba(255, 230, 0, 0.28);
@@ -481,6 +501,11 @@
       color: #ff7ab8;
       border: 1px solid rgba(255, 42, 133, 0.4);
     }
+    .badge-purple {
+      background: rgba(168, 85, 247, 0.18);
+      color: #e9d5ff;
+      border: 1px solid rgba(192, 132, 252, 0.45);
+    }
     .btn-picker {
       background: linear-gradient(135deg, #ffe600 0%, #ff2a85 100%);
       color: #ffffff;
@@ -499,6 +524,26 @@
     }
     .btn-poem-rpg:hover {
       box-shadow: 0 6px 25px rgba(246, 210, 101, 0.65);
+      filter: brightness(1.08);
+    }
+    .btn-social-arpg {
+      background: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
+      color: #ffffff;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 4px 18px rgba(13, 148, 136, 0.45);
+    }
+    .btn-social-arpg:hover {
+      box-shadow: 0 6px 25px rgba(56, 189, 248, 0.65);
+      filter: brightness(1.08);
+    }
+    .btn-social-arpg-test {
+      background: linear-gradient(135deg, #7e22ce 0%, #a855f7 100%);
+      color: #ffffff;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 4px 18px rgba(147, 51, 234, 0.45);
+    }
+    .btn-social-arpg-test:hover {
+      box-shadow: 0 6px 25px rgba(192, 132, 252, 0.7);
       filter: brightness(1.08);
     }
     .btn-guide {
@@ -622,6 +667,62 @@
               <span>📄 下載 31 頁推廣手冊（PDF）</span>
             </a>
           </div>
+        </div>
+      </div>
+
+      <!-- Tool: 《The Legend of Social Studies Heroes》學生正式版 -->
+      <div class="tool-card card-social-arpg">
+        <div>
+          <div class="card-badge badge-teal">⚔️ 六上社會（翰林版）· 5 大主題分區探索 ARPG · 雲端存檔</div>
+          <div class="tool-name">
+            <span>⚔️ 《The Legend of Social Studies Heroes》學生正式版</span>
+          </div>
+          <div class="tool-en">Social Studies Unit 3 ARPG — Student Edition</div>
+          <p class="tool-summary">
+            六上社會（翰林版）5 大主題分區探索 ARPG！化身朕老師、阿凱或小蓮閱讀課本知識地標解除結界、手動揮劍觸發答題斬擊，挑戰黑龍套裝與全圖魔王機制並同步雲端存檔。
+          </p>
+          <ul class="feature-list">
+            <li class="feature-item"><span class="feature-icon">🗺️</span> 5 大科技主題分區：能源動力、生技倫理、資訊查核、AI 資安與未來永續</li>
+            <li class="feature-item"><span class="feature-icon">🛡️</span> 5 層紙娃娃即時換裝＋遠距文墨竹筆／黑龍重甲一體成形套裝切換</li>
+            <li class="feature-item"><span class="feature-icon">☁️</span> 支援班級＋座號＋4 碼 PIN 碼跨裝置雲端存檔與教師進度儀表板</li>
+          </ul>
+        </div>
+        <div class="btn-group">
+          <a href="https://ted710317-cloud.github.io/social6a-u3-arpg/" class="btn-action btn-social-arpg" target="_blank" rel="noopener">
+            <span>⚔️ 進入《The Legend of Social Studies Heroes》學生正式版 ↗</span>
+          </a>
+          <div class="sub-buttons">
+            <a href="https://ted710317-cloud.github.io/social6a-u3-arpg/assets-gallery.html" class="btn-sub" target="_blank" rel="noopener">
+              <span>🎨 遊戲素材圖片總覽</span>
+            </a>
+            <a href="https://ted710317-cloud.github.io/social6a-u3-arpg/?mode=teacher" class="btn-sub" target="_blank" rel="noopener">
+              <span>📊 教師進度儀表板</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tool: 《The Legend of Social Studies Heroes》教師開發測試版 -->
+      <div class="tool-card card-social-arpg-test">
+        <div>
+          <div class="card-badge badge-purple">🧪 教師專用獨立沙盒 · 免破關 1～5 區自由跳關 · 不寫入學生雲端</div>
+          <div class="tool-name">
+            <span>🧪 《The Legend of Social Studies Heroes》教師開發測試版</span>
+          </div>
+          <div class="tool-en">Social Studies Unit 3 ARPG — Teacher Sandbox</div>
+          <p class="tool-summary">
+            教師專用獨立沙盒！免登入一鍵進場，免破關 1～5 區自由跳關、一鍵傳送至魔王旁、測試擊敗魔王與裝備試穿，採用隔離儲存絕不寫入學生正式雲端。
+          </p>
+          <ul class="feature-list">
+            <li class="feature-item"><span class="feature-icon">🚀</span> 免輸入班級座號與 PIN 碼，一鍵快速進場且採本地隔離存檔</li>
+            <li class="feature-item"><span class="feature-icon">📱</span> 頂部 34px 精簡收合式懸浮選單，手機直拿也不壓縮遊戲畫面</li>
+            <li class="feature-item"><span class="feature-icon">👑</span> 支援 1～5 區快速跳關、傳送至魔王旁、測試必殺與補滿血＋500 金幣</li>
+          </ul>
+        </div>
+        <div class="btn-group">
+          <a href="https://ted710317-cloud.github.io/social6a-u3-arpg-teacher-test/" class="btn-action btn-social-arpg-test" target="_blank" rel="noopener">
+            <span>🧪 開啟《The Legend of Social Studies Heroes》教師開發測試版 ↗</span>
+          </a>
         </div>
       </div>
 
