@@ -374,12 +374,32 @@
   // ===== 2.5D World Map & Teacher Zhen Walking Hero =====
   const HERO_START = { x: 11, y: 74 };
   const heroZhenEl = document.getElementById('mapHeroZhen');
+  const heroZhenImgEl = document.getElementById('heroZhenImg');
   const heroZhenTagEl = document.getElementById('heroZhenTag');
+  ['./assets/zhen_hd_front.png', './assets/zhen_hd_side_right.png', './assets/zhen_hd_back.png'].forEach((src) => {
+    const pre = new Image();
+    pre.src = src;
+  });
   let heroState = { x: HERO_START.x, y: HERO_START.y, curIdx: -1, walkTimer: null };
 
   function placeHeroZhen(xPct, yPct, dir = 1, label = '🚩 朕老師出發！', walking = false) {
     if (!heroZhenEl) return;
-    heroZhenEl.style.setProperty('--hero-dir', String(dir));
+    const dx = Math.abs(xPct - heroState.x);
+    const dy = yPct - heroState.y;
+    let targetSprite = './assets/zhen_hd_front.png';
+    let appliedDir = 1;
+    if (walking) {
+      if (dy < -10 && dx < 8) {
+        targetSprite = './assets/zhen_hd_back.png';
+      } else {
+        targetSprite = './assets/zhen_hd_side_right.png';
+        appliedDir = dir;
+      }
+    }
+    if (heroZhenImgEl && heroZhenImgEl.getAttribute('src') !== targetSprite) {
+      heroZhenImgEl.setAttribute('src', targetSprite);
+    }
+    heroZhenEl.style.setProperty('--hero-dir', String(appliedDir));
     heroZhenEl.style.left = `${xPct}%`;
     heroZhenEl.style.top = `${yPct}%`;
     heroZhenEl.classList.toggle('is-walking', walking);
