@@ -282,13 +282,21 @@
   // Views & DOM
   const worldMapView = document.getElementById('worldMapView');
   const battleView = document.getElementById('battleView');
+  const mapScrollViewport = document.getElementById('mapScrollViewport');
   const mapBoard = document.getElementById('mapBoard');
+  const mapPanRange = document.getElementById('mapPanRange');
   const mapStatsPill = document.getElementById('mapStatsPill');
   const preloadStatusText = document.getElementById('preloadStatusText');
 
   const canvas = document.getElementById('gameCanvas');
   const ctx = canvas.getContext('2d');
   const stageFrame = document.getElementById('stageFrame');
+  const stageScrollViewport = document.getElementById('stageScrollViewport');
+  const battlePanRange = document.getElementById('battlePanRange');
+  const alertPanLeftEl = document.getElementById('alertPanLeft');
+  const alertPanRightEl = document.getElementById('alertPanRight');
+  const btnMapViewMode = document.getElementById('btnMapViewMode');
+  const btnBattleViewMode = document.getElementById('btnBattleViewMode');
   const sunCountEl = document.getElementById('sunCount');
   const seedCardsEl = document.getElementById('seedCards');
   const stoneSlotsEl = document.getElementById('stoneSlots');
@@ -358,6 +366,13 @@
     if (heroZhenTagEl && label) heroZhenTagEl.textContent = label;
     heroState.x = xPct;
     heroState.y = yPct;
+    if (isPortraitZoomActive() && mapScrollViewport) {
+      const maxScroll = Math.max(0, mapScrollViewport.scrollWidth - mapScrollViewport.clientWidth);
+      if (maxScroll > 0) {
+        const targetX = (xPct / 100) * mapScrollViewport.scrollWidth - mapScrollViewport.clientWidth * 0.42;
+        mapScrollViewport.scrollTo({ left: Math.max(0, Math.min(maxScroll, targetX)), behavior: 'smooth' });
+      }
+    }
   }
 
   function walkZhenToStage(targetIdx, st) {
@@ -507,6 +522,7 @@
     applyStageChrome();
     initState();
     resizeCanvas();
+    panBattleToRatio(0, false);
     introModal.classList.add('open');
   }
 
@@ -614,16 +630,112 @@
     return quizPool[quizIndex++];
   }
 
+  // ===== Portrait Zoom Mode Controller (1A: Anti-Misclick Scrubber + Map Scroll) =====
+  let portraitPref = 'auto'; // 'auto' | 'on' | 'off'
+  function isPortraitZoomActive() {
+    if (portraitPref === 'on') return true;
+    if (portraitPref === 'off') return false;
+    return window.innerWidth <= 760 && window.innerHeight > window.innerWidth;
+  }
+
+  function applyPortraitZoomLayout() {
+    const active = isPortraitZoomActive();
+    document.body.classList.toggle('portrait-zoom-mode', active);
+    const label = active ? '🖥️ 全景模式' : '📱 直式放大';
+    if (btnMapViewMode) {
+      btnMapViewMode.textContent = label;
+      btnMapViewMode.classList.toggle('active', active);
+    }
+    if (btnBattleViewMode) {
+      btnBattleViewMode.textContent = label;
+      btnBattleViewMode.classList.toggle('active', active);
+    }
+    resizeCanvas();
+    syncPanSliders();
+  }
+
+  function togglePortraitZoomMode() {
+    window.gameAudio.playSelect();
+    const cur = isPortraitZoomActive();
+    portraitPref = cur ? 'off' : 'on';
+    applyPortraitZoomLayout();
+    if (!cur && isPortraitZoomActive()) {
+      panMapToRatio(0);
+      panBattleToRatio(0);
+    }
+  }
+  btnMapViewMode?.addEventListener('click', togglePortraitZoomMode);
+  btnBattleViewMode?.addEventListener('click', togglePortraitZoomMode);
+
+  function panMapToRatio(ratio) {
+    if (!mapScrollViewport) return;
+    const maxScroll = Math.max(0, mapScrollViewport.scrollWidth - mapScrollViewport.clientWidth);
+    mapScrollViewport.scrollTo({ left: Math.round(maxScroll * ratio), behavior: 'smooth' });
+  }
+
+  function panBattleToRatio(ratio, smooth = true) {
+    if (!stageScrollViewport) return;
+    const maxScroll = Math.max(0, stageScrollViewport.scrollWidth - stageScrollViewport.clientWidth);
+    const left = Math.round(maxScroll * ratio);
+    if (smooth) stageScrollViewport.scrollTo({ left, behavior: 'smooth' });
+    else stageScrollViewport.scrollLeft = left;
+  }
+
+  function syncPanSliders() {
+    if (mapScrollViewport && mapPanRange) {
+      const mMax = Math.max(1, mapScrollViewport.scrollWidth - mapScrollViewport.clientWidth);
+      mapPanRange.value = String(Math.round((mapScrollViewport.scrollLeft / mMax) * 1000));
+    }
+    if (stageScrollViewport && battlePanRange) {
+      const bMax = Math.max(1, stageScrollViewport.scrollWidth - stageScrollViewport.clientWidth);
+      battlePanRange.value = String(Math.round((stageScrollViewport.scrollLeft / bMax) * 1000));
+    }
+  }
+
+  mapPanRange?.addEventListener('input', () => {
+    if (!mapScrollViewport) return;
+    const maxScroll = Math.max(0, mapScrollViewport.scrollWidth - mapScrollViewport.clientWidth);
+    mapScrollViewport.scrollLeft = (Number(mapPanRange.value) / 1000) * maxScroll;
+  });
+  mapScrollViewport?.addEventListener('scroll', syncPanSliders);
+  document.getElementById('btnMapPanLeft')?.addEventListener('click', () => { window.gameAudio.playSelect(); panMapToRatio(0); });
+  document.getElementById('btnMapPanMid')?.addEventListener('click', () => { window.gameAudio.playSelect(); panMapToRatio(0.45); });
+  document.getElementById('btnMapPanRight')?.addEventListener('click', () => { window.gameAudio.playSelect(); panMapToRatio(1); });
+
+  battlePanRange?.addEventListener('input', () => {
+    if (!stageScrollViewport) return;
+    const maxScroll = Math.max(0, stageScrollViewport.scrollWidth - stageScrollViewport.clientWidth);
+    stageScrollViewport.scrollLeft = (Number(battlePanRange.value) / 1000) * maxScroll;
+  });
+  stageScrollViewport?.addEventListener('scroll', syncPanSliders);
+  document.getElementById('btnBattlePanLeft')?.addEventListener('click', () => { window.gameAudio.playSelect(); panBattleToRatio(0); });
+  document.getElementById('btnBattlePanMid')?.addEventListener('click', () => { window.gameAudio.playSelect(); panBattleToRatio(0.48); });
+  document.getElementById('btnBattlePanRight')?.addEventListener('click', () => { window.gameAudio.playSelect(); panBattleToRatio(1); });
+
   // ===== Canvas HiDPI Resize =====
   function resizeCanvas() {
-    const rect = stageFrame.getBoundingClientRect();
+    const vp = stageScrollViewport || stageFrame;
+    const rect = vp.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
     const targetRatio = W / H;
-    let cw = rect.width;
-    let ch = rect.width / targetRatio;
-    if (ch > rect.height) {
+    let cw;
+    let ch;
+    if (isPortraitZoomActive()) {
+      // 手機直式放大模式：高度優先撐滿視窗，寬度等比放大（搭配底部大捲軸與三段定位鈕）
       ch = rect.height;
-      cw = ch * targetRatio;
+      cw = Math.max(rect.width * 1.85, ch * targetRatio);
+      ch = cw / targetRatio;
+      if (ch > rect.height) {
+        ch = rect.height;
+        cw = ch * targetRatio;
+      }
+    } else {
+      cw = rect.width;
+      ch = rect.width / targetRatio;
+      if (ch > rect.height) {
+        ch = rect.height;
+        cw = ch * targetRatio;
+      }
     }
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.style.width = `${Math.floor(cw)}px`;
@@ -631,8 +743,9 @@
     canvas.width = Math.floor(W * dpr);
     canvas.height = Math.floor(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    syncPanSliders();
   }
-  window.addEventListener('resize', resizeCanvas);
+  window.addEventListener('resize', applyPortraitZoomLayout);
 
   // ===== Seed Cards & Stone Slots =====
   function renderSeedCards() {
@@ -832,6 +945,16 @@
       bossBarFill.style.width = `${Math.max(0, (boss.hp / boss.maxHp) * 100)}%`;
     } else {
       bossBarWrap.classList.remove('show');
+    }
+
+    if (isPortraitZoomActive() && state.enemies) {
+      const dangerLeft = state.enemies.some((e) => e.x < 430);
+      const dangerRight = state.enemies.some((e) => e.x > 740);
+      alertPanLeftEl?.classList.toggle('show', dangerLeft);
+      alertPanRightEl?.classList.toggle('show', dangerRight);
+    } else {
+      alertPanLeftEl?.classList.remove('show');
+      alertPanRightEl?.classList.remove('show');
     }
   }
 
@@ -1428,6 +1551,10 @@
       spawnTutorialZombie(mainRow, 'pot', 950, 0.42);
       spawnTutorialZombie(mainRow, 'mist', 420, 0.48);
       showWaveBanner('👑 三系巨化完成！體驗寒冰與雙星！');
+    }
+    if (isPortraitZoomActive()) {
+      if (nextStep <= 2 || nextStep === 5 || nextStep === 6) panBattleToRatio(0);
+      else if (nextStep === 3 || nextStep === 7) panBattleToRatio(0.42);
     }
     renderTutorialCoach();
   }
@@ -2535,6 +2662,7 @@
   updateStudentBadges();
   renderNotes();
   renderWorldMap();
+  applyPortraitZoomLayout();
   Art.preloadImages(
     (done, total) => {
       if (preloadStatusText) preloadStatusText.textContent = `⏳ 角色圖鑑載入中 (${done}/${total})…`;

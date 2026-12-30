@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>康軒三上國語大作戰：2.5D 冒險大地圖</title>
-  <link rel="stylesheet" href="./style.css?v=20261230f">
+  <link rel="stylesheet" href="./style.css?v=20261231c">
 </head>
 <body>
   <!-- ===== VIEW 1: 六關選關大地圖 ===== -->
@@ -22,6 +22,7 @@
         <button class="ctrl-btn" id="btnStudentLoginOpen">🔑 學生登入</button>
         <button class="ctrl-btn" id="btnTestModeOpen" title="免輸入班級座號密碼直接試玩，答題不會寫入後臺紀錄">🧪 測試模式</button>
         <a class="ctrl-btn btn-teacher-link" href="./teacher.html" title="開啟教師管理與答題分析後臺">👨‍🏫 教師後臺</a>
+        <button class="ctrl-btn" id="btnMapViewMode" title="切換手機直式放大捲動／全景模式">📱 直式</button>
         <button class="ctrl-btn" id="btnMapSound">🔊 音效</button>
       </div>
     </header>
@@ -35,20 +36,30 @@
         <div class="map-stats-pill" id="mapStatsPill">⭐ 已收集星星：0 / 18</div>
       </div>
 
-      <div class="map-board" id="mapBoard">
-        <svg class="map-path-svg" viewBox="0 0 1000 500" preserveAspectRatio="none">
-          <path d="M 80 360 C 120 330, 160 280, 200 260 C 250 225, 305 170, 360 155 C 415 160, 445 275, 490 320 C 535 305, 570 205, 610 170 C 650 185, 665 290, 690 345 C 725 340, 755 305, 780 275 C 815 245, 855 205, 890 170"
-                fill="none" stroke="rgba(92, 52, 20, 0.44)" stroke-width="18" stroke-linecap="round"/>
-          <path d="M 80 360 C 120 330, 160 280, 200 260 C 250 225, 305 170, 360 155 C 415 160, 445 275, 490 320 C 535 305, 570 205, 610 170 C 650 185, 665 290, 690 345 C 725 340, 755 305, 780 275 C 815 245, 855 205, 890 170"
-                fill="none" stroke="rgba(255, 245, 190, 0.86)" stroke-width="7.5" stroke-dasharray="15 13" stroke-linecap="round"/>
-        </svg>
-        <!-- 朕老師 Q 版全身 2D HD 公仔（初始站於地圖左下海岸出發點） -->
-        <div class="map-hero-zhen" id="mapHeroZhen" style="left:11%;top:74%;">
-          <div class="hero-zhen-shadow"></div>
-          <img class="hero-zhen-img" src="./assets/teacher_zhen_full.svg" alt="朕老師 Q版全身公仔">
-          <span class="hero-zhen-tag" id="heroZhenTag">🚩 朕老師出發！</span>
+      <div class="map-scroll-viewport" id="mapScrollViewport">
+        <div class="map-board" id="mapBoard">
+          <svg class="map-path-svg" viewBox="0 0 1000 500" preserveAspectRatio="none">
+            <path d="M 80 360 C 120 330, 160 280, 200 260 C 250 225, 305 170, 360 155 C 415 160, 445 275, 490 320 C 535 305, 570 205, 610 170 C 650 185, 665 290, 690 345 C 725 340, 755 305, 780 275 C 815 245, 855 205, 890 170"
+                  fill="none" stroke="rgba(92, 52, 20, 0.44)" stroke-width="18" stroke-linecap="round"/>
+            <path d="M 80 360 C 120 330, 160 280, 200 260 C 250 225, 305 170, 360 155 C 415 160, 445 275, 490 320 C 535 305, 570 205, 610 170 C 650 185, 665 290, 690 345 C 725 340, 755 305, 780 275 C 815 245, 855 205, 890 170"
+                  fill="none" stroke="rgba(255, 245, 190, 0.86)" stroke-width="7.5" stroke-dasharray="15 13" stroke-linecap="round"/>
+          </svg>
+          <!-- 朕老師 Q 版全身 2D HD 公仔（初始站於地圖左下海岸出發點） -->
+          <div class="map-hero-zhen" id="mapHeroZhen" style="left:11%;top:74%;">
+            <div class="hero-zhen-shadow"></div>
+            <img class="hero-zhen-img" src="./assets/teacher_zhen_full.svg" alt="朕老師 Q版全身公仔">
+            <span class="hero-zhen-tag" id="heroZhenTag">🚩 朕老師出發！</span>
+          </div>
+          <!-- 關卡節點由 JS 動態填入 -->
         </div>
-        <!-- 關卡節點由 JS 動態填入 -->
+      </div>
+
+      <!-- 手機直式大地圖左右捲動控制列 -->
+      <div class="pan-nav-bar" id="mapPanBar">
+        <button type="button" class="pan-quick-btn" id="btnMapPanLeft">◀ 0～7課</button>
+        <input type="range" class="pan-range-slider" id="mapPanRange" min="0" max="1000" value="0" aria-label="左右移動大地圖視野">
+        <button type="button" class="pan-quick-btn" id="btnMapPanMid">8～10課</button>
+        <button type="button" class="pan-quick-btn" id="btnMapPanRight">11～總複習 ▶</button>
       </div>
     </div>
   </div>
@@ -66,6 +77,7 @@
       <div class="top-controls">
         <span class="student-badge-pill" id="battleStudentBadge">👤 未登入</span>
         <span class="review-counter-pill" id="reviewCounterPill">📚 複習進度：0 / 18 題</span>
+        <button class="ctrl-btn" id="btnBattleViewMode" title="切換手機直式放大捲動／全景模式">📱 直式</button>
         <button class="ctrl-btn" id="btnNotes" title="課文與字詞小抄">📖 筆記</button>
         <button class="ctrl-btn" id="btnSpeed" title="切換遊戲速度">⏩ 1x</button>
         <button class="ctrl-btn" id="btnSound" title="開關音效">🔊</button>
@@ -75,32 +87,36 @@
 
     <!-- Command Tray -->
     <section class="command-tray" aria-label="植物卡槽與元素靈石槽">
-      <div class="sun-meter" title="目前擁有的陽光能量">
-        <div class="sun-meter-top">☀️ 陽光</div>
-        <div class="sun-count" id="sunCount">150</div>
-      </div>
+      <div class="tray-utility-group">
+        <div class="sun-meter" title="目前擁有的陽光能量">
+          <div class="sun-meter-top">☀️ 陽光</div>
+          <div class="sun-count" id="sunCount">150</div>
+        </div>
 
-      <button class="btn-quiz-sun" id="btnQuizSun" title="回答第七課國語題目，獲得陽光與元素靈石">
-        <span class="btn-quiz-main">✍️ 答題拿靈石</span>
-        <span class="btn-quiz-sub">暫停 +100☀️ ＋靈石</span>
-      </button>
+        <button class="btn-quiz-sun" id="btnQuizSun" title="回答第七課國語題目，獲得陽光與元素靈石">
+          <span class="btn-quiz-main">✍️ 答題拿靈石</span>
+          <span class="btn-quiz-sub">暫停 +100☀️ ＋靈石</span>
+        </button>
+
+        <div class="stone-dock" title="點擊靈石，再點草地上的植物進行元素附魔">
+          <span class="stone-dock-label">靈石</span>
+          <div class="stone-slots" id="stoneSlots"></div>
+        </div>
+
+        <button class="btn-shovel" id="btnShovel" title="移除草地上的植物">
+          <span>🪴</span>
+          <span>鏟除</span>
+        </button>
+      </div>
 
       <div class="seed-cards" id="seedCards"></div>
-
-      <div class="stone-dock" title="點擊靈石，再點草地上的植物進行元素附魔">
-        <span class="stone-dock-label">靈石</span>
-        <div class="stone-slots" id="stoneSlots"></div>
-      </div>
-
-      <button class="btn-shovel" id="btnShovel" title="移除草地上的植物">
-        <span>🪴</span>
-        <span>鏟除</span>
-      </button>
     </section>
 
     <!-- Main 37° Perspective Canvas Stage -->
     <main class="stage-frame" id="stageFrame">
-      <canvas id="gameCanvas" width="1120" height="640"></canvas>
+      <div class="stage-scroll-viewport" id="stageScrollViewport">
+        <canvas id="gameCanvas" width="1120" height="640"></canvas>
+      </div>
 
       <div class="landscape-tip" id="landscapeTip">
         <span>📱 8×5 大戰場建議「橫放手機」遊玩，格子更大更好點！</span>
@@ -139,6 +155,14 @@
         </div>
       </div>
     </main>
+
+    <!-- 手機直式專用：左右視野大捲軸條與快切鍵（杜絕草地誤觸） -->
+    <div class="pan-nav-bar battle-pan-bar" id="battlePanBar">
+      <button type="button" class="pan-quick-btn" id="btnBattlePanLeft">🏠 左守城<span class="pan-alert-dot" id="alertPanLeft"></span></button>
+      <input type="range" class="pan-range-slider" id="battlePanRange" min="0" max="1000" value="0" aria-label="左右移動戰場視野">
+      <button type="button" class="pan-quick-btn" id="btnBattlePanMid">🎯 中段</button>
+      <button type="button" class="pan-quick-btn" id="btnBattlePanRight">⛵ 右出怪<span class="pan-alert-dot" id="alertPanRight"></span></button>
+    </div>
   </div>
 
   <!-- Intro Modal -->
@@ -292,11 +316,11 @@
     </div>
   </div>
 
-  <script src="./questions.js?v=20261230o"></script>
-  <script src="./config.js?v=20261230o"></script>
-  <script src="./backend.js?v=20261230o"></script>
-  <script src="./audio.js?v=20261230o"></script>
-  <script src="./art.js?v=20261230o"></script>
-  <script src="./game.js?v=20261230o"></script>
+  <script src="./questions.js?v=20261231a"></script>
+  <script src="./config.js?v=20261231a"></script>
+  <script src="./backend.js?v=20261231a"></script>
+  <script src="./audio.js?v=20261231a"></script>
+  <script src="./art.js?v=20261231a"></script>
+  <script src="./game.js?v=20261231a"></script>
 </body>
 </html>

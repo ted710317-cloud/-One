@@ -45,15 +45,24 @@ html, body {
   min-height: 0;
   border-radius: 24px;
   border: 3.5px solid #d99f5e;
-  background:
-    linear-gradient(180deg, rgba(16, 26, 44, 0.25) 0%, rgba(16, 26, 44, 0.04) 22%, rgba(16, 26, 44, 0.06) 78%, rgba(18, 12, 8, 0.34) 100%),
-    url('./assets/map_bg_25d.jpg') center center / cover no-repeat;
+  background: linear-gradient(180deg, #1b1530 0%, #3d2c28 100%);
   box-shadow: var(--shadow), inset 0 0 40px rgba(20, 12, 6, 0.25);
   overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 14px 18px;
+  padding: 12px 16px;
+  gap: 6px;
+}
+
+.map-scroll-viewport {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
 }
 
 .map-banner {
@@ -103,8 +112,13 @@ html, body {
 .map-board {
   position: relative;
   flex: 1;
+  width: 100%;
+  height: 100%;
   min-height: 0;
-  margin: 4px 0;
+  border-radius: 16px;
+  background:
+    linear-gradient(180deg, rgba(16, 26, 44, 0.25) 0%, rgba(16, 26, 44, 0.04) 22%, rgba(16, 26, 44, 0.06) 78%, rgba(18, 12, 8, 0.34) 100%),
+    url('./assets/map_bg_25d.jpg') center center / cover no-repeat;
   perspective: 900px;
 }
 
@@ -496,6 +510,13 @@ html, body {
 }
 .command-tray::-webkit-scrollbar { display: none; }
 
+.tray-utility-group {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
 .sun-meter {
   display: flex;
   flex-direction: column;
@@ -687,6 +708,15 @@ html, body {
   border: 3.5px solid #d99f5e;
   background: linear-gradient(180deg, #281d4c 0%, #903b58 22%, #447e36 38%, #264d1f 100%);
   box-shadow: var(--shadow);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stage-scroll-viewport {
+  width: 100%;
+  height: 100%;
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -1308,6 +1338,288 @@ html, body {
 }
 
 /* Glowing correct option & dimmed distractors in Tutorial Quiz */
+/* ===== Portrait Zoom Mode: Pan Navigation Bar & Phone Layout ===== */
+.pan-nav-bar {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(180deg, rgba(66, 36, 18, 0.96), rgba(42, 22, 11, 0.98));
+  border: 2.5px solid #d99f5e;
+  border-radius: 14px;
+  padding: 6px 8px;
+  flex-shrink: 0;
+  z-index: 10;
+}
+
+.pan-quick-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 7px 9px;
+  border-radius: 10px;
+  border: 2px solid #f59e0b;
+  background: linear-gradient(180deg, #fffbeb, #fde68a);
+  color: #451a03;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 900;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.pan-quick-btn:active { transform: scale(0.95); }
+
+.pan-alert-dot {
+  display: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ef4444;
+  border: 1.5px solid #ffffff;
+  box-shadow: 0 0 8px #ef4444;
+  animation: dotBlink 0.7s ease-in-out infinite alternate;
+}
+.pan-alert-dot.show { display: inline-block; }
+@keyframes dotBlink {
+  from { transform: scale(0.85); opacity: 0.75; }
+  to { transform: scale(1.25); opacity: 1; }
+}
+
+.pan-range-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  min-width: 72px;
+  height: 16px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #16a34a 0%, #eab308 50%, #ea580c 100%);
+  border: 2px solid #fef3c7;
+  outline: none;
+  cursor: pointer;
+}
+.pan-range-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 34px;
+  height: 28px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffffff, #fde047);
+  border: 3px solid #9a3412;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+  cursor: grab;
+}
+.pan-range-slider::-moz-range-thumb {
+  width: 34px;
+  height: 28px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffffff, #fde047);
+  border: 3px solid #9a3412;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+  cursor: grab;
+}
+
+/* Active Portrait Zoom Mode (Auto on vertical phone or manual toggle) */
+body.portrait-zoom-mode .landscape-tip { display: none !important; }
+body.portrait-zoom-mode .pan-nav-bar { display: flex; }
+
+body.portrait-zoom-mode .map-shell {
+  padding: 5px;
+  gap: 5px;
+}
+body.portrait-zoom-mode .top-bar {
+  padding: 4px 6px;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+body.portrait-zoom-mode .brand-group {
+  width: 100%;
+}
+body.portrait-zoom-mode .btn-back {
+  padding: 4px 8px;
+  font-size: 12px;
+}
+body.portrait-zoom-mode .title-text {
+  font-size: 14px;
+}
+body.portrait-zoom-mode .top-controls {
+  width: 100%;
+  justify-content: space-between;
+  gap: 2px;
+  flex-wrap: nowrap;
+}
+body.portrait-zoom-mode .review-counter-pill {
+  padding: 3px 5px;
+  font-size: 10px;
+}
+body.portrait-zoom-mode .ctrl-btn {
+  padding: 4px 5px;
+  font-size: 10.5px;
+  white-space: nowrap;
+}
+body.portrait-zoom-mode .map-canvas-wrap {
+  padding: 7px;
+  border-radius: 16px;
+}
+body.portrait-zoom-mode .map-banner {
+  gap: 5px;
+}
+body.portrait-zoom-mode .map-hero-text {
+  padding: 5px 10px;
+}
+body.portrait-zoom-mode .map-hero-text h2 {
+  font-size: 15px;
+}
+body.portrait-zoom-mode .map-hero-text p {
+  display: none;
+}
+body.portrait-zoom-mode .map-stats-pill {
+  padding: 4px 10px;
+  font-size: 12px;
+}
+body.portrait-zoom-mode .map-scroll-viewport {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+body.portrait-zoom-mode .map-scroll-viewport::-webkit-scrollbar { display: none; }
+body.portrait-zoom-mode .map-board {
+  flex: none;
+  width: 980px;
+  height: 100%;
+}
+body.portrait-zoom-mode .node-landmark {
+  width: 70px;
+  height: 70px;
+}
+body.portrait-zoom-mode .stage-node.grand-book .node-landmark {
+  width: 104px;
+  height: 104px;
+}
+body.portrait-zoom-mode .node-card {
+  min-width: 100px;
+  padding: 3px 7px;
+}
+body.portrait-zoom-mode .node-card-sub {
+  display: block;
+}
+body.portrait-zoom-mode .hero-zhen-img {
+  height: 82px;
+}
+body.portrait-zoom-mode .hero-zhen-tag {
+  display: block;
+}
+
+/* Battle View Portrait Dual-Row Tray + Zoomed Battlefield */
+body.portrait-zoom-mode .app-shell {
+  padding: 4px;
+  gap: 4px;
+}
+body.portrait-zoom-mode .command-tray {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  padding: 4px 5px;
+  overflow-x: visible;
+}
+body.portrait-zoom-mode .tray-utility-group {
+  width: 100%;
+  justify-content: space-between;
+  gap: 3px;
+  overflow-x: visible;
+}
+body.portrait-zoom-mode .sun-meter {
+  min-width: 40px;
+  padding: 2px 3px;
+}
+body.portrait-zoom-mode .sun-meter-top { font-size: 9px; }
+body.portrait-zoom-mode .sun-count { font-size: 15px; }
+body.portrait-zoom-mode .btn-quiz-sun {
+  min-width: 0;
+  height: 44px;
+  padding: 2px 4px;
+}
+body.portrait-zoom-mode .btn-quiz-main { font-size: 10.5px; }
+body.portrait-zoom-mode .btn-quiz-sub { font-size: 8.5px; }
+body.portrait-zoom-mode .stone-dock {
+  height: 44px;
+  padding: 2px 4px;
+  gap: 2px;
+}
+body.portrait-zoom-mode .stone-dock-label { display: none; }
+body.portrait-zoom-mode .stone-slots { gap: 2px; }
+body.portrait-zoom-mode .stone-slot {
+  width: 24px;
+  height: 36px;
+  border-radius: 7px;
+}
+body.portrait-zoom-mode .stone-slot-icon { font-size: 14px; }
+body.portrait-zoom-mode .stone-slot-name { display: none; }
+body.portrait-zoom-mode .btn-shovel {
+  min-width: 34px;
+  height: 44px;
+  padding: 2px 3px;
+  font-size: 9px;
+}
+body.portrait-zoom-mode .btn-shovel span:first-child { font-size: 15px; }
+body.portrait-zoom-mode .seed-cards {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+}
+body.portrait-zoom-mode .seed-card {
+  min-width: 0;
+  height: auto;
+  min-height: 58px;
+  padding: 3px 2px;
+  justify-content: center;
+  gap: 1px;
+}
+body.portrait-zoom-mode .seed-card-top {
+  flex-direction: column;
+  gap: 1px;
+}
+body.portrait-zoom-mode .seed-thumb {
+  width: 26px;
+  height: 26px;
+}
+body.portrait-zoom-mode .seed-meta { align-items: center; max-width: 100%; }
+body.portrait-zoom-mode .seed-name {
+  font-size: 9.5px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body.portrait-zoom-mode .seed-role { display: none; }
+body.portrait-zoom-mode .seed-card-bottom {
+  justify-content: center;
+  font-size: 10px;
+}
+body.portrait-zoom-mode .seed-card-bottom span:last-child { display: none; }
+
+body.portrait-zoom-mode .stage-scroll-viewport {
+  overflow-x: auto;
+  overflow-y: hidden;
+  justify-content: flex-start;
+  scrollbar-width: none;
+  touch-action: none; /* Prevent accidental canvas swipe misclicks — use pan bar! */
+}
+body.portrait-zoom-mode .stage-scroll-viewport::-webkit-scrollbar { display: none; }
+body.portrait-zoom-mode #gameCanvas {
+  flex: none;
+  margin: 0 auto;
+}
+body.portrait-zoom-mode .tutorial-coach {
+  width: 96%;
+  padding: 7px 10px;
+}
+body.portrait-zoom-mode .tut-ref-grid {
+  grid-template-columns: 1fr 1fr;
+}
+
 .quiz-opt-btn.tut-answer-glow {
   background: #ecfdf5 !important;
   border: 3px solid #16a34a !important;
