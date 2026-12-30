@@ -113,22 +113,22 @@ window.TamsuiArt = (() => {
     dutch_pot: './assets/dutch_gunner.svg',
     dutch_brute: './assets/dutch_guard.png',
     dutch_captain: './assets/dutch_captain.svg',
-    bg_mataian: './assets/bg_mataian_wetland.svg',
+    bg_mataian: './assets/bg_mataian_2x.png',
     fort_mataian: './assets/map_mataian.png',
     palakaw_raft: './assets/palakaw_raft.svg',
-    mataian_mist: './assets/wetland_egret.svg',
-    mataian_hat: './assets/wetland_snake.svg',
-    mataian_pot: './assets/wetland_crab.svg',
-    mataian_brute: './assets/wetland_boar.svg',
-    mataian_captain: './assets/wetland_heron_boss.svg',
-    bg_fox: './assets/bg_fox_vineyard.svg',
+    mataian_mist: './assets/mataian_egret.png',
+    mataian_hat: './assets/mataian_snake.png',
+    mataian_pot: './assets/mataian_crab.png',
+    mataian_brute: './assets/mataian_boar.png',
+    mataian_captain: './assets/mataian_heron_boss.png',
+    bg_fox: './assets/bg_fox_2x.png',
     fort_fox: './assets/map_fox.png',
     grape_cart: './assets/grape_cart.svg',
-    fox_mist: './assets/fox_cub.svg',
-    fox_hat: './assets/fox_crow.svg',
-    fox_pot: './assets/fox_barrel.svg',
-    fox_brute: './assets/fox_wolf_brute.svg',
-    fox_captain: './assets/fox_king_boss.svg'
+    fox_mist: './assets/fox_cub.png',
+    fox_hat: './assets/fox_crow.png',
+    fox_pot: './assets/fox_barrel.png',
+    fox_brute: './assets/fox_wolf_brute.png',
+    fox_captain: './assets/fox_king_boss.png'
   };
 
   const IMAGES = {};
@@ -180,7 +180,11 @@ window.TamsuiArt = (() => {
     // 1. 上方 2D HD 遠景天空與山水（y: 0 ~ 153）
     if (isAnping || isMataian || isFox) {
       if (harborImg && harborImg.complete && harborImg.naturalWidth > 0) {
-        ctx.drawImage(harborImg, 0, 0, 1120, 152, 0, 0, canvasW, 138);
+        if (isAnping) {
+          ctx.drawImage(harborImg, 0, 0, 1120, 152, 0, 0, canvasW, 138);
+        } else {
+          ctx.drawImage(harborImg, 0, 0, harborImg.naturalWidth, harborImg.naturalHeight, 0, 0, canvasW, 138);
+        }
       } else {
         const skyGrad = ctx.createLinearGradient(0, 0, 0, 155);
         skyGrad.addColorStop(0, isMataian ? '#0284c7' : (isFox ? '#312e81' : '#1e3a5f'));
