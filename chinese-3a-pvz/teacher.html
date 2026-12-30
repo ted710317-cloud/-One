@@ -207,6 +207,11 @@
             <button type="button" class="tab-btn" data-tab="logs">📝 逐題明細與場次紀錄</button>
           </div>
           <div class="filter-row">
+            <select id="filterLesson" class="input" style="width:auto;min-width:155px;padding:6px 10px;">
+              <option value="ALL">全部課次（第7～8課）</option>
+              <option value="lesson7">第 7 課《淡水小鎮》</option>
+              <option value="lesson8">第 8 課《安平古堡參觀記》</option>
+            </select>
             <select id="filterClass" class="input" style="width:auto;min-width:120px;padding:6px 10px;">
               <option value="ALL">全部班級</option>
             </select>
@@ -266,6 +271,7 @@
               <thead>
                 <tr>
                   <th>結算時間</th>
+                  <th>關卡 / 課別</th>
                   <th>班級</th>
                   <th>座號</th>
                   <th>結果</th>
@@ -284,6 +290,7 @@
               <thead>
                 <tr>
                   <th>作答時間</th>
+                  <th>課別</th>
                   <th>班級</th>
                   <th>座號</th>
                   <th>題型</th>
@@ -492,17 +499,32 @@
         if (Array.from(classes).includes(cur)) filterClass.value = cur;
       }
 
+      const filterLesson = document.getElementById('filterLesson');
+
+      filterLesson.addEventListener('change', renderAll);
       filterClass.addEventListener('change', renderAll);
       filterSeat.addEventListener('input', renderAll);
 
+      function inferLessonStageId(rec) {
+        if (rec.stageId) return rec.stageId;
+        if (String(rec.lessonCode || '').includes('8') || String(rec.questionId || '').startsWith('l8_')) return 'lesson8';
+        return 'lesson7';
+      }
+
+      function lessonBadgeText(stageId) {
+        return stageId === 'lesson8' ? '第8課・安平' : '第7課・淡水';
+      }
+
       function getFiltered() {
+        const lesson = filterLesson.value;
         const cls = filterClass.value;
         const seatQ = filterSeat.value.trim();
-        const match = (r) => (cls === 'ALL' || String(r.className) === cls) && (!seatQ || String(r.seat).includes(seatQ));
+        const matchPerson = (r) => (cls === 'ALL' || String(r.className) === cls) && (!seatQ || String(r.seat).includes(seatQ));
+        const matchRecord = (r) => matchPerson(r) && (lesson === 'ALL' || inferLessonStageId(r) === lesson);
         return {
-          students: rawData.students.filter(match),
-          quizLogs: rawData.quizLogs.filter(match),
-          sessions: rawData.sessions.filter(match)
+          students: rawData.students.filter(matchPerson),
+          quizLogs: rawData.quizLogs.filter(matchRecord),
+          sessions: rawData.sessions.filter(matchRecord)
         };
       }
 
@@ -530,7 +552,7 @@
         document.getElementById('kpiAnswersSub').textContent = `答對 ${totalRight} 題・全體平均正確率 ${avgAcc}%`;
         document.getElementById('kpiAvgTime').textContent = `${avgSec}s`;
         document.getElementById('kpiSessions').textContent = `${sessions.length} 場`;
-        document.getElementById('kpiSessionsSub').textContent = `成功守護紅毛城 ${winCount} 場`;
+        document.getElementById('kpiSessionsSub').textContent = `過關守護成功 ${winCount} 場`;
 
         // Tab 1: Students
         const sortedStudents = [...students].sort((a, b) => {
@@ -588,13 +610,22 @@
         });
 
         // Tab 2: Question Analytics
+        const lesson = filterLesson.value;
         const qMap = {};
-        (window.LESSON7_DATA?.questions || []).forEach((q) => {
-          qMap[q.id] = { id: q.id, category: q.category, prompt: q.prompt, total: 0, right: 0, secSum: 0, wrongChoices: {} };
-        });
+        if (lesson === 'ALL' || lesson === 'lesson7') {
+          (window.LESSON7_DATA?.questions || []).forEach((q) => {
+            qMap[q.id] = { id: q.id, stageId: 'lesson7', category: q.category, prompt: q.prompt, total: 0, right: 0, secSum: 0, wrongChoices: {} };
+          });
+        }
+        if (lesson === 'ALL' || lesson === 'lesson8') {
+          (window.LESSON8_DATA?.questions || []).forEach((q) => {
+            qMap[q.id] = { id: q.id, stageId: 'lesson8', category: q.category, prompt: q.prompt, total: 0, right: 0, secSum: 0, wrongChoices: {} };
+          });
+        }
         quizLogs.forEach((l) => {
+          const stId = inferLessonStageId(l);
           const item = qMap[l.questionId] || (qMap[l.questionId] = {
-            id: l.questionId || '?', category: l.category || '', prompt: l.prompt || '', total: 0, right: 0, secSum: 0, wrongChoices: {}
+            id: l.questionId || '?', stageId: stId, category: l.category || '', prompt: l.prompt || '', total: 0, right: 0, secSum: 0, wrongChoices: {}
           });
           item.total += 1;
           if (l.isCorrect) item.right += 1;
@@ -621,7 +652,7 @@
           : hardest.map((q, idx) => `
               <div class="hard-item">
                 <h4>Top ${idx + 1} 易錯題（答對率 ${q.acc}%｜${q.right}/${q.total}）</h4>
-                <p><b>[${escapeHtml(q.category)}]</b> ${escapeHtml(q.prompt)}</p>
+                <p><b>[${lessonBadgeText(q.stageId)}・${escapeHtml(q.category)}]</b> ${escapeHtml(q.prompt)}</p>
                 <p style="margin-top:4px;color:#9a3412;"><b>最多學生誤選：</b>${escapeHtml(q.topWrong ? `${q.topWrong[0]}（${q.topWrong[1]} 次）` : '—')}</p>
               </div>
             `).join('');
@@ -629,7 +660,7 @@
         const sortedQs = [...qStats].sort((a, b) => (a.acc === null ? 999 : a.acc) - (b.acc === null ? 999 : b.acc));
         document.getElementById('tbodyQuestions').innerHTML = sortedQs.map((q) => `
           <tr>
-            <td><b>${escapeHtml(q.id)}</b><br><span class="tag tag-warn">${escapeHtml(q.category)}</span></td>
+            <td><b>${escapeHtml(q.id)}</b><br><span class="tag">${lessonBadgeText(q.stageId)}</span> <span class="tag tag-warn">${escapeHtml(q.category)}</span></td>
             <td>${escapeHtml(q.prompt)}</td>
             <td>${q.total}</td>
             <td>${q.acc === null ? '<span style="color:#a8a29e;">尚無作答</span>' : `
@@ -647,6 +678,7 @@
         document.getElementById('tbodySessions').innerHTML = [...sessions].reverse().map((se) => `
           <tr>
             <td style="font-size:12px;">${escapeHtml(se.timestamp)}</td>
+            <td><span class="tag">${lessonBadgeText(inferLessonStageId(se))}</span></td>
             <td>${escapeHtml(se.className)}</td>
             <td>${escapeHtml(se.seat)} 號</td>
             <td>${se.victory ? '<span class="tag tag-ok">通關</span>' : '<span class="tag tag-err">失守</span>'}</td>
@@ -655,11 +687,12 @@
             <td><b>${se.accuracy}%</b></td>
             <td>${se.defeatedCount}</td>
           </tr>
-        `).join('') || '<tr><td colspan="8" style="text-align:center;color:#78716c;">尚無場次結算紀錄</td></tr>';
+        `).join('') || '<tr><td colspan="9" style="text-align:center;color:#78716c;">尚無場次結算紀錄</td></tr>';
 
         document.getElementById('tbodyLogs').innerHTML = [...quizLogs].reverse().slice(0, 200).map((l) => `
           <tr>
             <td style="font-size:12px;">${escapeHtml(l.timestamp)}</td>
+            <td><span class="tag">${lessonBadgeText(inferLessonStageId(l))}</span></td>
             <td>${escapeHtml(l.className)}</td>
             <td>${escapeHtml(l.seat)} 號</td>
             <td><span class="tag tag-warn">${escapeHtml(l.category)}</span></td>
@@ -668,7 +701,7 @@
             <td>${l.isCorrect ? '<span class="tag tag-ok">⭕ 答對</span>' : '<span class="tag tag-err">❌ 答錯</span>'}</td>
             <td>${l.timeSpentSec || 0}s</td>
           </tr>
-        `).join('') || '<tr><td colspan="8" style="text-align:center;color:#78716c;">尚無逐題作答明細</td></tr>';
+        `).join('') || '<tr><td colspan="9" style="text-align:center;color:#78716c;">尚無逐題作答明細</td></tr>';
       }
 
       function openStudentDetail(cls, seat, allFilteredLogs) {

@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="640" viewBox="0 0 1120 640">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="45%" stop-color="#bae6fd"/>
+      <stop offset="82%" stop-color="#fed7aa"/>
+      <stop offset="100%" stop-color="#fb923c"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="0.72" cy="0.18" r="0.32">
+      <stop offset="0%" stop-color="#fffbeb" stop-opacity="0.98"/>
+      <stop offset="40%" stop-color="#fde047" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#fb923c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="55%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d97757"/>
+      <stop offset="100%" stop-color="#9a3412"/>
+    </linearGradient>
+    <linearGradient id="plaza" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e2b47c"/>
+      <stop offset="100%" stop-color="#b9834c"/>
+    </linearGradient>
+  </defs>
+  <!-- Sky & Sunset -->
+  <rect width="1120" height="165" fill="url(#sky)"/>
+  <rect width="1120" height="165" fill="url(#sunGlow)"/>
+  <circle cx="806" cy="52" r="34" fill="#fffbeb" opacity="0.95"/>
+
+  <!-- Warm clouds -->
+  <g fill="#fff7ed" opacity="0.88">
+    <ellipse cx="180" cy="46" rx="76" ry="18"/>
+    <ellipse cx="220" cy="38" rx="46" ry="16"/>
+    <ellipse cx="520" cy="58" rx="90" ry="18"/>
+    <ellipse cx="565" cy="48" rx="54" ry="15"/>
+    <ellipse cx="970" cy="42" rx="64" ry="15"/>
+  </g>
+
+  <!-- Distant ocean strait & Dutch East India galleon silhouettes -->
+  <rect x="0" y="96" width="1120" height="62" fill="url(#sea)"/>
+  <path d="M 0 112 Q 280 105 560 113 T 1120 110" fill="none" stroke="#bae6fd" stroke-width="2" opacity="0.65"/>
+  <path d="M 40 128 Q 340 122 680 130 T 1120 126" fill="none" stroke="#fef08a" stroke-width="2" opacity="0.55"/>
+
+  <!-- Distant Dutch Galleon 1 -->
+  <g transform="translate(885,96)">
+    <path d="M -38 14 L 38 14 L 26 26 L -28 26 Z" fill="#5c3118"/>
+    <line x1="-8" y1="14" x2="-8" y2="-28" stroke="#3f200e" stroke-width="2.5"/>
+    <line x1="12" y1="14" x2="12" y2="-22" stroke="#3f200e" stroke-width="2.2"/>
+    <path d="M -8 -24 Q 8 -14 -8 6 Z" fill="#fef3c7" stroke="#b45309" stroke-width="1"/>
+    <path d="M 12 -18 Q 26 -10 12 6 Z" fill="#fde68a" stroke="#b45309" stroke-width="1"/>
+    <!-- Dutch tricolor flag -->
+    <rect x="-8" y="-32" width="12" height="2.5" fill="#dc2626"/>
+    <rect x="-8" y="-29.5" width="12" height="2.5" fill="#ffffff"/>
+    <rect x="-8" y="-27" width="12" height="2.5" fill="#2563eb"/>
+  </g>
+  <!-- Distant Galleon 2 -->
+  <g transform="translate(650,98) scale(0.75)">
+    <path d="M -34 14 L 34 14 L 22 24 L -24 24 Z" fill="#6b3e22"/>
+    <line x1="0" y1="14" x2="0" y2="-24" stroke="#3f200e" stroke-width="2.5"/>
+    <path d="M 0 -20 Q 16 -10 0 6 Z" fill="#fffbeb"/>
+  </g>
+
+  <!-- Coastal stone parapet along y=140..158 -->
+  <rect x="0" y="138" width="1120" height="22" fill="url(#wallGrad)"/>
+  <g fill="#b45309" stroke="#7c2d12" stroke-width="1.5">
+    <rect x="240" y="128" width="38" height="12" rx="2"/>
+    <rect x="310" y="128" width="38" height="12" rx="2"/>
+    <rect x="380" y="128" width="38" height="12" rx="2"/>
+    <rect x="450" y="128" width="38" height="12" rx="2"/>
+    <rect x="520" y="128" width="38" height="12" rx="2"/>
+    <rect x="590" y="128" width="38" height="12" rx="2"/>
+    <rect x="660" y="128" width="38" height="12" rx="2"/>
+    <rect x="730" y="128" width="38" height="12" rx="2"/>
+    <rect x="800" y="128" width="38" height="12" rx="2"/>
+    <rect x="870" y="128" width="38" height="12" rx="2"/>
+    <rect x="940" y="128" width="38" height="12" rx="2"/>
+    <rect x="1010" y="128" width="38" height="12" rx="2"/>
+  </g>
+  <!-- Horizon banyan foliage puffs -->
+  <g fill="#2e7d32" stroke="#14532d" stroke-width="2">
+    <circle cx="290" cy="134" r="20"/><circle cx="315" cy="138" r="16"/>
+    <circle cx="775" cy="136" r="18"/><circle cx="995" cy="135" r="21"/>
+  </g>
+  <!-- Coastal lanterns -->
+  <g>
+    <line x1="428" y1="138" x2="428" y2="108" stroke="#451a03" stroke-width="3"/>
+    <circle cx="428" cy="106" r="7" fill="#fef08a"/>
+    <line x1="638" y1="138" x2="638" y2="108" stroke="#451a03" stroke-width="3"/>
+    <circle cx="638" cy="106" r="7" fill="#fef08a"/>
+    <line x1="848" y1="138" x2="848" y2="108" stroke="#451a03" stroke-width="3"/>
+    <circle cx="848" cy="106" r="7" fill="#fef08a"/>
+  </g>
+
+  <!-- Lower 75% clean sandstone fort courtyard base (lawn drawn on top in art.js) -->
+  <rect x="0" y="156" width="1120" height="484" fill="url(#plaza)"/>
+  <path d="M 0 156 L 260 156 L 170 640 L 0 640 Z" fill="#9a6b42" opacity="0.5"/>
+</svg>

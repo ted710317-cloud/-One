@@ -52,7 +52,7 @@
       </div>
 
       <div class="map-footer-legend">
-        <span>✨ <b>第 1 關《淡水小鎮》已開放！</b>路線：淡水小鎮 ➔ 安平古堡參觀記 ➔ 馬太鞍的巴拉告 ➔ 狐狸的故事 ➔ 巨人的花園 ➔ 模仿貓 ➔ 📖 總複習（8～12課完成後開啟）</span>
+        <span>✨ <b>第 1～2 關（淡水小鎮、安平古堡參觀記）已開放！</b>路線：淡水小鎮 ➔ 安平古堡參觀記 ➔ 馬太鞍的巴拉告 ➔ 狐狸的故事 ➔ 巨人的花園 ➔ 模仿貓 ➔ 📖 總複習（8～12課完成後開啟）</span>
         <span id="preloadStatusText">⏳ 角色圖鑑準備中…</span>
       </div>
     </div>
@@ -64,8 +64,8 @@
       <div class="brand-group">
         <button type="button" class="btn-back" id="btnBackToMap" title="返回六關大地圖">🗺️ 回地圖</button>
         <div class="title-badge">
-          <span class="lesson-tag">第 1 關・第 7 課</span>
-          <h1 class="title-text">淡水小鎮：紅毛城保衛戰</h1>
+          <span class="lesson-tag" id="battleLessonTag">第 1 關・第 7 課</span>
+          <h1 class="title-text" id="battleTitleText">淡水小鎮：紅毛城保衛戰</h1>
         </div>
       </div>
       <div class="top-controls">
@@ -134,12 +134,12 @@
   <div class="modal-backdrop" id="introModal">
     <div class="modal-card">
       <div class="modal-header">
-        <span class="badge-pill">🏫 第 1 關・康軒國語三上第七課</span>
-        <span class="streak-pill">⏱️ 約 6～8 分鐘・15～20 題完整複習</span>
+        <span class="badge-pill" id="introBadgePill">🏫 第 1 關・康軒國語三上第七課</span>
+        <span class="streak-pill" id="introDurationPill">⏱️ 約 6～8 分鐘・15～20 題完整複習</span>
       </div>
       <div class="intro-hero">
-        <h2>🌅 《淡水小鎮》8×5 大地圖保衛戰</h2>
-        <p>擴大為 <b>5 排 × 8 欄（40 格）</b>！共有 <b>80 隻加速怪物潮</b>＋復活 Boss，集滿 <b>3 種不同元素靈石</b> 還能讓砲塔巨化升級變大！</p>
+        <h2 id="introTitle">🌅 《淡水小鎮》8×5 大地圖保衛戰</h2>
+        <p id="introDesc">擴大為 <b>5 排 × 8 欄（40 格）</b>！共有 <b>80 隻加速怪物潮</b>＋復活 Boss，集滿 <b>3 種不同元素靈石</b> 還能讓砲塔巨化升級變大！</p>
       </div>
       <div class="guide-grid">
         <div class="guide-item">
@@ -151,8 +151,8 @@
           同一砲台裝備 <b>3 種不同屬性</b> 會變大 <b>1.38 倍</b> 發出三層光芒並齊發巨型三元素攻擊（🪨石頭／💧水柱／🌪️龍捲風／⚡閃電）！
         </div>
         <div class="guide-item">
-          <strong>3. 🌟 15 題狂熱＋渡輪防線</strong>
-          答對 15 題啟動全體狂熱覺醒！每排有 1 台淡水渡輪保底，萬一被突破還有 1 次「急救復活」機會！
+          <strong id="introRescueTitle">3. 🌟 15 題狂熱＋渡輪防線</strong>
+          <span id="introRescueDesc">答對 15 題啟動全體狂熱覺醒！每排有 1 台淡水渡輪保底，萬一被突破還有 1 次「急救復活」機會！</span>
         </div>
       </div>
       <div class="modal-actions">
@@ -186,7 +186,7 @@
   <div class="modal-backdrop" id="notesModal">
     <div class="modal-card">
       <div class="modal-header">
-        <span class="badge-pill">📖 第七課《淡水小鎮》重點與合體秘笈</span>
+        <span class="badge-pill" id="notesModalTitle">📖 第七課《淡水小鎮》重點與合體秘笈</span>
         <button class="btn-secondary" id="btnCloseNotes" style="min-height:38px;padding:4px 12px;">關閉 ✕</button>
       </div>
       <div id="notesBody"></div>
@@ -280,11 +280,11 @@
     </div>
   </div>
 
-  <script src="./questions.js?v=20261230g"></script>
-  <script src="./config.js?v=20261230g"></script>
-  <script src="./backend.js?v=20261230g"></script>
-  <script src="./audio.js?v=20261230g"></script>
-  <script src="./art.js?v=20261230g"></script>
-  <script src="./game.js?v=20261230g"></script>
+  <script src="./questions.js?v=20261230h"></script>
+  <script src="./config.js?v=20261230h"></script>
+  <script src="./backend.js?v=20261230h"></script>
+  <script src="./audio.js?v=20261230h"></script>
+  <script src="./art.js?v=20261230h"></script>
+  <script src="./game.js?v=20261230h"></script>
 </body>
 </html>

@@ -23,6 +23,73 @@
     captain: { name: '渡船船長', hp: 6500, reviveHp: 5500, speed: 19, dps: 95 }
   };
 
+  const STAGE_PROFILES = {
+    lesson7: {
+      stageId: 'lesson7',
+      stageNum: 1,
+      lessonCode: '第 7 課',
+      title: '淡水小鎮',
+      subtitle: '紅毛城保衛戰',
+      fortName: '紅毛城',
+      theme: 'tamsui',
+      introBadge: '🏫 第 1 關・康軒國語三上第七課',
+      introTitle: '🌅 《淡水小鎮》8×5 大地圖保衛戰',
+      introDesc: '擴大為 <b>5 排 × 8 欄（40 格）</b>！共有 <b>80 隻加速怪物潮</b>＋復活 Boss，集滿 <b>3 種不同元素靈石</b> 還能讓砲塔巨化升級變大！',
+      introStartBtn: '🚀 開始第一關！',
+      notesBtn: '📖 先看第 7 課筆記',
+      notesTitle: '📖 第七課《淡水小鎮》重點與合體秘笈',
+      rescueIcon: '⛴️',
+      rescueName: '淡水渡輪',
+      bossIcon: '🏴‍☠️',
+      bossName: '渡船船長',
+      enemyNames: {
+        mist: '霧氣小殭屍',
+        hat: '燈塔先鋒',
+        pot: '渡船鐵桶',
+        brute: '巨力水手',
+        captain: '渡船船長'
+      },
+      loseTip: '記得把「🪨土靈石」給堅果反傷，或用「💧水＋⚡雷」感電清場喔！'
+    },
+    lesson8: {
+      stageId: 'lesson8',
+      stageNum: 2,
+      lessonCode: '第 8 課',
+      title: '安平古堡參觀記',
+      subtitle: '熱蘭遮城保衛戰',
+      fortName: '安平古堡',
+      theme: 'anping',
+      introBadge: '🏫 第 2 關・康軒國語三上第八課',
+      introTitle: '🏯 《安平古堡參觀記》8×5 大地圖保衛戰',
+      introDesc: '守衛臺南 <b>安平古堡</b>！迎戰荷蘭水手、火槍兵、重盾炮手、東印度衛兵與 <b>4 格狂暴復活「荷蘭艦隊船長」</b>！邊答閱讀理解與句型題、邊用三系靈石巨化砲塔退敵！',
+      introStartBtn: '🚀 開始第二關！',
+      notesBtn: '📖 先看第 8 課筆記',
+      notesTitle: '📖 第八課《安平古堡參觀記》重點與合體秘笈',
+      rescueIcon: '💣',
+      rescueName: '鄭成功古火炮',
+      bossIcon: '⚓',
+      bossName: '荷蘭艦隊船長',
+      enemyNames: {
+        mist: '荷蘭小水手',
+        hat: '荷蘭火槍兵',
+        pot: '荷蘭重盾炮手',
+        brute: '荷蘭東印度重甲衛兵',
+        captain: '荷蘭艦隊船長'
+      },
+      loseTip: '荷蘭軍團護甲很厚，記得多放「🪨土靈石」反傷或用「💧水＋⚡雷」感電清場，最後還有古火炮保底救援喔！'
+    }
+  };
+
+  let currentStage = window.CAMPAIGN_STAGES[0];
+  function getStageProfile() {
+    return STAGE_PROFILES[currentStage?.id] || STAGE_PROFILES.lesson7;
+  }
+  function getActiveLessonData() {
+    return (currentStage && currentStage.id === 'lesson8' && window.LESSON8_DATA)
+      ? window.LESSON8_DATA
+      : window.LESSON7_DATA;
+  }
+
   // 每波速度倍率（8 欄長跑道配合大幅提速：1.25x -> 1.62x -> 2.00x）
   const WAVE_SPEED_MULT = { 1: 1.25, 2: 1.62, 3: 2.00 };
 
@@ -315,9 +382,37 @@
     mapStatsPill.textContent = `⭐ 已收集星星：${totalStars} / 18`;
   }
 
-  function enterStage() {
+  function applyStageChrome() {
+    const prof = getStageProfile();
+    const tagEl = document.getElementById('battleLessonTag');
+    const titleEl = document.getElementById('battleTitleText');
+    const introBadge = document.getElementById('introBadgePill');
+    const introTitle = document.getElementById('introTitle');
+    const introDesc = document.getElementById('introDesc');
+    const introRescueTitle = document.getElementById('introRescueTitle');
+    const introRescueDesc = document.getElementById('introRescueDesc');
+    const introNotesBtn = document.getElementById('btnIntroNotes');
+
+    if (tagEl) tagEl.textContent = `第 ${prof.stageNum} 關・${prof.lessonCode}`;
+    if (titleEl) titleEl.textContent = `${prof.title}：${prof.subtitle}`;
+    if (introBadge) introBadge.textContent = prof.introBadge;
+    if (introTitle) introTitle.textContent = prof.introTitle;
+    if (introDesc) introDesc.innerHTML = prof.introDesc;
+    if (introRescueTitle) introRescueTitle.textContent = `3. 🌟 15 題狂熱＋${prof.rescueName}防線`;
+    if (introRescueDesc) {
+      introRescueDesc.textContent = `答對 15 題啟動全體狂熱覺醒！每排有 1 座${prof.rescueName}保底，萬一被突破還有 1 次「急救復活」機會！`;
+    }
+    if (introNotesBtn) introNotesBtn.textContent = prof.notesBtn;
+    if (btnQuizSun) btnQuizSun.title = `回答${prof.lessonCode}《${prof.title}》題目，獲得陽光與元素靈石`;
+    if (Art.isReady()) btnStartGame.textContent = prof.introStartBtn;
+    renderNotes();
+  }
+
+  function enterStage(st) {
+    currentStage = st || window.CAMPAIGN_STAGES[0];
     worldMapView.classList.add('view-hidden');
     battleView.classList.remove('view-hidden');
+    applyStageChrome();
     initState();
     resizeCanvas();
     introModal.classList.add('open');
@@ -405,7 +500,8 @@
   }
 
   function shuffleQuizPool() {
-    quizPool = [...window.LESSON7_DATA.questions];
+    const src = getActiveLessonData();
+    quizPool = [...(src?.questions || [])];
     for (let i = quizPool.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [quizPool[i], quizPool[j]] = [quizPool[j], quizPool[i]];
@@ -579,9 +675,12 @@
     }
 
     const boss = state.enemies.find((e) => e.type === 'captain');
+    const prof = getStageProfile();
     if (boss) {
       bossBarWrap.classList.add('show');
-      bossBarName.textContent = boss.revivedOnce ? '💀 渡船船長（已復活・第 2 階段）' : '🏴‍☠️ 渡船船長 Boss（第 1 階段）';
+      bossBarName.textContent = boss.revivedOnce
+        ? `💀 ${prof.bossName}（已復活・第 2 階段）`
+        : `${prof.bossIcon} ${prof.bossName} Boss（第 1 階段）`;
       bossBarFill.style.width = `${Math.max(0, (boss.hp / boss.maxHp) * 100)}%`;
     } else {
       bossBarWrap.classList.remove('show');
@@ -870,11 +969,12 @@
       ? Math.max(0.5, Math.round((Date.now() - state.currentQuestionShownAt) / 100) / 10)
       : 0;
 
+    const prof = getStageProfile();
     if (window.QuizBackend) {
       window.QuizBackend.logAnswer({
         sessionId: state.sessionId,
-        stageId: 'lesson7',
-        lessonCode: '第 7 課',
+        stageId: prof.stageId,
+        lessonCode: prof.lessonCode,
         questionId: q.id,
         category: q.category,
         prompt: q.prompt,
@@ -1004,7 +1104,8 @@
           state.stones.push('lightning');
           renderStoneSlots();
         }
-        hudHintEl.textContent = '💖 急救成功！淡水渡輪重啟並推退了防線前的小殭屍！';
+        const prof = getStageProfile();
+        hudHintEl.textContent = `💖 急救成功！${prof.rescueName}重啟並推退了防線前的敵人！`;
         state.pausedByModal = false;
       } else {
         endGame(false);
@@ -1024,8 +1125,12 @@
 
   // ===== Notes & Controls =====
   function renderNotes() {
+    const prof = getStageProfile();
+    const data = getActiveLessonData();
+    const titleEl = document.getElementById('notesModalTitle');
+    if (titleEl) titleEl.textContent = prof.notesTitle;
     const body = document.getElementById('notesBody');
-    body.innerHTML = window.LESSON7_DATA.notes.map((sec) => `
+    body.innerHTML = (data?.notes || []).map((sec) => `
       <div class="notes-section">
         <h3>${sec.title}</h3>
         <ul>${sec.items.map((it) => `<li>${it}</li>`).join('')}</ul>
@@ -1233,6 +1338,7 @@
   // ===== Battle Update Loop =====
   function spawnEnemy(item) {
     const def = ENEMY_TYPES[item.type];
+    const prof = getStageProfile();
     const isBoss = item.type === 'captain';
     // 巨型 4 格 Boss 跨越 5 排中的第 2、3 列（佔據中間 2×2 四格空間！）
     const rows = isBoss ? [2, 3] : [item.row];
@@ -1243,6 +1349,8 @@
       id: Math.random(),
       seed: Math.random() * 10,
       type: item.type,
+      theme: prof.theme,
+      name: prof.enemyNames[item.type] || def.name,
       isBoss,
       row: item.row,
       rows,
@@ -1343,8 +1451,14 @@
       state.battleTime >= WAVE_SCRIPT[state.spawnIndex].time
     ) {
       const item = WAVE_SCRIPT[state.spawnIndex];
+      const prof = getStageProfile();
       if (item.wave > state.currentWave) state.currentWave = item.wave;
-      if (item.banner) showWaveBanner(item.banner);
+      if (item.banner) {
+        const bannerMsg = item.type === 'captain'
+          ? `${prof.bossIcon} 巨型 4 格 Boss「${prof.bossName}」震撼登陸（會復活喔）！`
+          : item.banner;
+        showWaveBanner(bannerMsg);
+      }
       spawnEnemy(item);
       state.spawnIndex += 1;
       uiDirty = true;
@@ -1627,11 +1741,12 @@
       const rowLeft = Art.rowSpanAtY(e.footY).left;
       if (e.x <= rowLeft - 14) {
         const ferry = state.ferries[e.row];
+        const prof = getStageProfile();
         if (!ferry.used) {
           ferry.used = true;
           ferry.active = true;
           window.gameAudio.playFerry();
-          addFloatText(ferry.x + 28, e.footY - 40, '⛴️ 淡水渡輪出動！', '#38bdf8');
+          addFloatText(ferry.x + 28, e.footY - 40, `${prof.rescueIcon} ${prof.rescueName}出動！`, '#38bdf8');
         } else if (!ferry.active && e.x <= rowLeft - 56) {
           if (!state.rescueUsed) {
             state.rescueUsed = true;
@@ -1644,9 +1759,10 @@
       }
     }
 
-    // 8. 渡輪掃除（一般怪物直接擊退；巨型 4 格 Boss 會硬吃 650 傷害並被衝退！）
+    // 8. 渡輪／古火炮掃除（一般怪物直接擊退；巨型 4 格 Boss 會硬吃 850 傷害並被衝退！）
     state.ferries.forEach((f) => {
       if (!f.active) return;
+      const prof = getStageProfile();
       f.x += 540 * bdt;
       for (let j = state.enemies.length - 1; j >= 0; j--) {
         const e = state.enemies[j];
@@ -1659,7 +1775,7 @@
             e.hp -= 850;
             e.x += 90;
             e.hitFlash = 0.25;
-            addFloatText(e.x, e.footY - 120, '⛴️ 重創 Boss -850!', '#38bdf8');
+            addFloatText(e.x, e.footY - 120, `${prof.rescueIcon} 重創 Boss -850!`, '#38bdf8');
             if (e.hp <= 0) handleEnemyZeroHp(j);
           } else if (!e.isBoss) {
             handleEnemyZeroHp(j);
@@ -1728,8 +1844,9 @@
       window.gameAudio.playShock();
       addParticles(e.x, e.footY - 80, '#ef4444', 36);
       addParticles(e.x, e.footY - 80, '#fde047', 24);
+      const prof = getStageProfile();
       addFloatText(e.x, e.footY - 140, '🔥 狂暴復活！1.6 倍極速推進！', '#fde047');
-      showWaveBanner('🔥 渡船船長狂暴復活！進入紅光 1.6 倍速壓境狀態（半霸體全開）！');
+      showWaveBanner(`🔥 ${prof.bossName}狂暴復活！進入紅光 1.6 倍速壓境狀態（半霸體全開）！`);
       updateUI();
       return;
     }
@@ -1751,13 +1868,15 @@
     if (victory) window.gameAudio.playVictory();
     else window.gameAudio.playDefeat();
 
+    const prof = getStageProfile();
     const acc = state.quizAsked > 0 ? Math.round((state.quizCorrect / state.quizAsked) * 100) : 100;
     const stars = !victory ? 0 : (acc >= 85 && state.quizAsked >= 12 ? 3 : (acc >= 65 ? 2 : 1));
-    if (victory) saveStageProgress('lesson7', stars, acc);
+    if (victory) saveStageProgress(prof.stageId, stars, acc);
     if (window.QuizBackend) {
       window.QuizBackend.logSession({
         sessionId: state.sessionId,
-        stageId: 'lesson7',
+        stageId: prof.stageId,
+        lessonCode: prof.lessonCode,
         victory,
         stars,
         correctCount: state.quizCorrect,
@@ -1771,18 +1890,18 @@
     document.getElementById('resultBadge').textContent = victory ? '🎉 闖關成功！' : '💪 差一點點！';
     document.getElementById('resultStars').textContent = victory ? '⭐'.repeat(stars) : '繼續加油';
     document.getElementById('resultTitle').textContent = victory
-      ? '太棒了！你成功守護了紅毛城並擊退渡船船長！'
-      : '小殭屍衝進紅毛城了，再試一次一定沒問題！';
+      ? `太棒了！你成功守護了${prof.fortName}並擊退${prof.bossName}！`
+      : `敵人衝進${prof.fortName}了，再試一次一定沒問題！`;
     document.getElementById('resultDesc').textContent = victory
-      ? `本場共完成 ${state.quizAsked} 題第七課《淡水小鎮》複習！`
-      : '記得把「🪨土靈石」給堅果反傷，或用「💧水＋⚡雷」感電清場喔！';
+      ? `本場共完成 ${state.quizAsked} 題${prof.lessonCode}《${prof.title}》複習！`
+      : prof.loseTip;
     document.getElementById('statCorrect').textContent = `${state.quizCorrect} / ${state.quizAsked}`;
     document.getElementById('statAccuracy').textContent = `${acc}%`;
     document.getElementById('statDefeated').textContent = `${state.defeatedCount}`;
 
     const wrongBox = document.getElementById('wrongReviewBox');
     if (state.wrongLog.length === 0) {
-      wrongBox.innerHTML = `<div class="quiz-feedback show is-ok">🌟 本次作答完全零失誤，超強的《淡水小鎮》小專家！</div>`;
+      wrongBox.innerHTML = `<div class="quiz-feedback show is-ok">🌟 本次作答完全零失誤，超強的《${prof.title}》小專家！</div>`;
     } else {
       wrongBox.innerHTML = `
         <p style="font-weight:900;color:#7c2d12;margin-top:6px;">📝 錯題小複習（共 ${state.wrongLog.length} 題）：</p>
@@ -1805,7 +1924,8 @@
   function render() {
     if (!state || battleView.classList.contains('view-hidden')) return;
     ctx.clearRect(0, 0, W, H);
-    Art.drawBackground(ctx, W, H, state.time);
+    const sid = currentStage?.id || 'lesson7';
+    Art.drawBackground(ctx, W, H, state.time, sid);
 
     // 格子高亮預覽（含附魔／合體提示！）
     if (state.hoverCell) {
@@ -1852,7 +1972,7 @@
     for (let r = 0; r < Art.PERSP.rows; r++) {
       const f = state.ferries[r];
       if (f && (!f.used || f.active)) {
-        Art.drawFerry(ctx, f.x, f.footY, r, f.active, state.time);
+        Art.drawFerry(ctx, f.x, f.footY, r, f.active, state.time, sid);
       }
 
       const rowEntities = [];
@@ -1920,9 +2040,9 @@
       btnStartGame.textContent = `⏳ 角色圖鑑載入中 (${done}/${total})…`;
     },
     () => {
-      preloadStatusText.textContent = '✅ 角色圖鑑與 2D HD 場景已就緒！點擊第 1 關即可開戰';
+      preloadStatusText.textContent = '✅ 角色圖鑑與 2D HD 場景已就緒！點擊第 1～2 關即可開戰';
       btnStartGame.disabled = false;
-      btnStartGame.textContent = '🚀 開始第一關！';
+      btnStartGame.textContent = getStageProfile().introStartBtn;
       if (state) refreshSeedPortraits();
     }
   );
