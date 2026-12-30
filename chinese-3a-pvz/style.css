@@ -1483,8 +1483,17 @@ body.portrait-zoom-mode .map-scroll-viewport {
   overflow-y: hidden;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
 }
+body.portrait-zoom-mode .map-scroll-viewport.is-dragging { cursor: grabbing; }
 body.portrait-zoom-mode .map-scroll-viewport::-webkit-scrollbar { display: none; }
+body.portrait-zoom-mode .map-board,
+body.portrait-zoom-mode .stage-node {
+  touch-action: pan-x;
+}
 body.portrait-zoom-mode .map-board {
   flex: none;
   width: 980px;
@@ -1605,12 +1614,18 @@ body.portrait-zoom-mode .stage-scroll-viewport {
   overflow-y: hidden;
   justify-content: flex-start;
   scrollbar-width: none;
-  touch-action: none; /* Prevent accidental canvas swipe misclicks — use pan bar! */
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
 }
+body.portrait-zoom-mode .stage-scroll-viewport.is-dragging { cursor: grabbing; }
 body.portrait-zoom-mode .stage-scroll-viewport::-webkit-scrollbar { display: none; }
 body.portrait-zoom-mode #gameCanvas {
   flex: none;
   margin: 0 auto;
+  touch-action: pan-x;
 }
 body.portrait-zoom-mode .tutorial-coach {
   width: 96%;

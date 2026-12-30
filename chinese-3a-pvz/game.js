@@ -712,6 +712,49 @@
   document.getElementById('btnBattlePanMid')?.addEventListener('click', () => { window.gameAudio.playSelect(); panBattleToRatio(0.48); });
   document.getElementById('btnBattlePanRight')?.addEventListener('click', () => { window.gameAudio.playSelect(); panBattleToRatio(1); });
 
+  // 手機直式模式：支援滑鼠直接拖曳地圖橫移（觸控裝置則由原生 touch-action: pan-x 流暢慣性橫移）
+  function attachMouseDragPan(viewport) {
+    if (!viewport) return;
+    let drag = null;
+    viewport.addEventListener('pointerdown', (e) => {
+      if (!isPortraitZoomActive() || e.pointerType !== 'mouse' || e.button !== 0) return;
+      drag = { id: e.pointerId, startX: e.clientX, startScroll: viewport.scrollLeft, moved: false };
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.startX;
+      if (!drag.moved && Math.abs(dx) >= 6) {
+        drag.moved = true;
+        viewport.classList.add('is-dragging');
+      }
+      if (drag.moved) {
+        viewport.scrollLeft = drag.startScroll - dx;
+      }
+    });
+    const endDrag = (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      if (drag.moved) {
+        viewport.dataset.suppressClickUntil = String(Date.now() + 260);
+      }
+      viewport.classList.remove('is-dragging');
+      drag = null;
+    };
+    window.addEventListener('pointerup', endDrag);
+    window.addEventListener('pointercancel', endDrag);
+    viewport.addEventListener('click', (e) => {
+      const until = Number(viewport.dataset.suppressClickUntil || 0);
+      if (Date.now() < until) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    }, true);
+    viewport.addEventListener('dragstart', (e) => {
+      if (isPortraitZoomActive()) e.preventDefault();
+    });
+  }
+  attachMouseDragPan(mapScrollViewport);
+  attachMouseDragPan(stageScrollViewport);
+
   // ===== Canvas HiDPI Resize =====
   function resizeCanvas() {
     const vp = stageScrollViewport || stageFrame;
@@ -978,8 +1021,27 @@
     };
   }
 
+  let canvasTap = null;
+
+  canvas.addEventListener('pointerdown', (e) => {
+    if (e.button && e.button !== 0) return;
+    canvasTap = {
+      id: e.pointerId,
+      startX: e.clientX,
+      startY: e.clientY,
+      startScrollLeft: stageScrollViewport ? stageScrollViewport.scrollLeft : 0,
+      moved: false,
+      pointerType: e.pointerType
+    };
+  });
+
   canvas.addEventListener('pointermove', (e) => {
-    if (!state) return;
+    if (canvasTap && e.pointerId === canvasTap.id) {
+      if (Math.hypot(e.clientX - canvasTap.startX, e.clientY - canvasTap.startY) > 10) {
+        canvasTap.moved = true;
+      }
+    }
+    if (!state || (canvasTap && canvasTap.pointerType === 'touch')) return;
     const { x, y } = toCanvasCoords(e.clientX, e.clientY);
     state.hoverCell = Art.findCell(x, y);
   });
@@ -988,9 +1050,30 @@
     if (state) state.hoverCell = null;
   });
 
-  canvas.addEventListener('pointerdown', (e) => {
+  canvas.addEventListener('pointercancel', (e) => {
+    if (canvasTap && e.pointerId === canvasTap.id) canvasTap = null;
+    if (state) state.hoverCell = null;
+  });
+
+  window.addEventListener('pointerup', (e) => {
+    if (!canvasTap || e.pointerId !== canvasTap.id) return;
+    const tap = canvasTap;
+    canvasTap = null;
+    if (e.target !== canvas) return;
+    const scrollDelta = stageScrollViewport
+      ? Math.abs(stageScrollViewport.scrollLeft - tap.startScrollLeft)
+      : 0;
+    const dist = Math.hypot(e.clientX - tap.startX, e.clientY - tap.startY);
+    if (tap.moved || dist > 10 || scrollDelta > 8) {
+      if (state) state.hoverCell = null;
+      return;
+    }
+    handleCanvasTap(e.clientX, e.clientY);
+  });
+
+  function handleCanvasTap(clientX, clientY) {
     if (!state || !state.running || state.pausedByModal || state.pausedByUser || state.ended) return;
-    const { x, y } = toCanvasCoords(e.clientX, e.clientY);
+    const { x, y } = toCanvasCoords(clientX, clientY);
 
     // 1. 收集陽光球（若未持卡/靈石/鏟子則直接攔截；若正在種植/合體/附魔則順手撿起並繼續操作格子）
     for (let i = state.sunOrbs.length - 1; i >= 0; i--) {
@@ -1155,7 +1238,7 @@
       updateUI();
       checkTutorialProgress();
     }
-  });
+  }
 
   function collectSun(index) {
     const orb = state.sunOrbs.splice(index, 1)[0];
