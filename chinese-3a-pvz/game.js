@@ -61,7 +61,7 @@
       theme: 'tamsui',
       introBadge: '🏫 第 1 關・康軒國語三上第七課',
       introTitle: '🌅 《淡水小鎮》8×5 大地圖保衛戰',
-      introDesc: '擴大為 <b>5 排 × 8 欄（40 格）</b>！共有 <b>80 隻加速怪物潮</b>＋復活 Boss，集滿 <b>3 種不同元素靈石</b> 還能讓砲塔巨化升級變大！',
+      introDesc: '擴大為 <b>5 排 × 8 欄（40 格）</b>！共有 <b>100 隻加速怪物潮</b>＋<b>全地圖隨機現身</b>復活 Boss，集滿 <b>3 種不同元素靈石</b> 還能讓砲塔巨化升級變大！',
       introStartBtn: '🚀 開始第一關！',
       notesBtn: '📖 先看第 7 課筆記',
       notesTitle: '📖 第七課《淡水小鎮》重點與合體秘笈',
@@ -88,7 +88,7 @@
       theme: 'anping',
       introBadge: '🏫 第 2 關・康軒國語三上第八課',
       introTitle: '🏯 《安平古堡參觀記》8×5 大地圖保衛戰',
-      introDesc: '守衛臺南 <b>安平古堡</b>！迎戰荷蘭水手、火槍兵、重盾炮手、東印度衛兵與 <b>4 格狂暴復活「荷蘭艦隊船長」</b>！邊答閱讀理解與句型題、邊用三系靈石巨化砲塔退敵！',
+      introDesc: '守衛臺南 <b>安平古堡</b>！迎戰 <b>100 隻</b> 荷蘭水手、火槍兵、重盾炮手、東印度衛兵與 <b>全地圖隨機現身・4 格狂暴復活「荷蘭艦隊船長」</b>！邊答閱讀理解與句型題、邊用三系靈石巨化砲塔退敵！',
       introStartBtn: '🚀 開始第二關！',
       notesBtn: '📖 先看第 8 課筆記',
       notesTitle: '📖 第八課《安平古堡參觀記》重點與合體秘笈',
@@ -115,7 +115,7 @@
       theme: 'mataian',
       introBadge: '🏫 第 3 關・康軒國語三上第九課',
       introTitle: '🐟 《馬太鞍的巴拉告》8×5 濕地保衛戰',
-      introDesc: '守護花蓮 <b>馬太鞍溼地巴拉告魚屋</b>！擊退白鷺鷥、水蛇王、鐵甲螯蟹、泥澤大野豬與 <b>4 格狂暴復活「巨型蒼鷺王」</b>，每排還有「🛶 阿美族竹筏」保底救援！',
+      introDesc: '守護花蓮 <b>馬太鞍溼地巴拉告魚屋</b>！擊退 <b>100 隻</b> 白鷺鷥、水蛇王、鐵甲螯蟹、泥澤大野豬與 <b>全地圖隨機現身・4 格狂暴復活「巨型蒼鷺王」</b>，每排還有「🛶 阿美族竹筏」保底救援！',
       introStartBtn: '🚀 開始第三關！',
       notesBtn: '📖 先看第 9 課筆記',
       notesTitle: '📖 第九課《馬太鞍的巴拉告》重點與合體秘笈',
@@ -142,7 +142,7 @@
       theme: 'foxforest',
       introBadge: '🏫 第 4 關・康軒國語三上第十課',
       introTitle: '🦊 《狐狸的故事》8×5 森林保衛戰',
-      introDesc: '守衛《伊索寓言》葡萄園！迎戰頑皮小狐狸、狡猾大烏鴉、葡萄木桶狐狸、巨牙大灰狼與 <b>4 格狂暴復活「千計九尾狐大王」</b>，萬一失守還有「🍇 滾動葡萄車」衝鋒救援！',
+      introDesc: '守衛《伊索寓言》葡萄園！迎戰 <b>100 隻</b> 頑皮小狐狸、狡猾大烏鴉、葡萄木桶狐狸、巨牙大灰狼與 <b>全地圖隨機現身・4 格狂暴復活「千計九尾狐大王」</b>，萬一失守還有「🍇 滾動葡萄車」衝鋒救援！',
       introStartBtn: '🚀 開始第四關！',
       notesBtn: '📖 先看第 10 課筆記',
       notesTitle: '📖 第十課《狐狸的故事》重點與合體秘笈',
@@ -183,7 +183,7 @@
   // 每波速度倍率（8 欄長跑道配合大幅提速：1.25x -> 1.62x -> 2.00x）
   const WAVE_SPEED_MULT = { 1: 1.25, 2: 1.62, 3: 2.00 };
 
-  // 8×5 大戰場：3 波共 80 隻（第1波 16 隻單線漸進 -> 第2波 28 隻雙線齊發 -> 第3波 36 隻三線狂潮＋4格復活Boss）
+  // 8×5 大戰場：3 波共 100 隻（第1波 16 隻單線漸進 -> 第2波 28 隻雙線齊發 -> 第3波 56 隻百怪狂潮＋全地圖隨機現身 4 格復活 Boss）
   const WAVE_SCRIPT = [
     // ===== 第 1 波（4s ~ 61s，16 隻，單線漸進，速度 1.25x） =====
     { time: 4, row: 2, type: 'mist', wave: 1 },
@@ -233,16 +233,18 @@
     { time: 130, row: 3, type: 'hat', wave: 2 },
     { time: 133, row: 2, type: 'mist', wave: 2 },
 
-    // ===== 第 3 波（139s ~ 216s，36 隻，三線狂潮，速度 2.00x，7 隻巨力水手＋4 格復活 Boss 壓軸） =====
-    { time: 139, row: 0, type: 'pot', wave: 3, banner: '🔥 第 3 波三線狂潮！全面 2 倍飆速！' },
+    // ===== 第 3 波（139s ~ 237s，56 隻，五線百怪狂潮，速度 2.00x，全地圖隨機空降 4 格復活 Boss＋後期 26 隻無雙清場潮） =====
+    { time: 139, row: 0, type: 'pot', wave: 3, banner: '🔥 第 3 波百怪狂潮開閘！全面 2 倍飆速！' },
     { time: 140, row: 2, type: 'hat', wave: 3 },
     { time: 141, row: 4, type: 'pot', wave: 3 },
+    { time: 142, row: 1, type: 'mist', wave: 3 },
     { time: 144, row: 1, type: 'brute', wave: 3 },
     { time: 146, row: 3, type: 'hat', wave: 3 },
     { time: 148, row: 0, type: 'mist', wave: 3 },
     { time: 150, row: 2, type: 'pot', wave: 3 },
     { time: 152, row: 4, type: 'hat', wave: 3 },
     { time: 154, row: 3, type: 'brute', wave: 3 },
+    { time: 155, row: 0, type: 'hat', wave: 3 },
     { time: 156, row: 1, type: 'pot', wave: 3 },
     { time: 158, row: 0, type: 'hat', wave: 3 },
     { time: 160, row: 2, type: 'brute', wave: 3 },
@@ -250,6 +252,7 @@
     { time: 164, row: 1, type: 'hat', wave: 3 },
     { time: 166, row: 3, type: 'pot', wave: 3 },
     { time: 168, row: 0, type: 'brute', wave: 3 },
+    { time: 169, row: 4, type: 'pot', wave: 3 },
     { time: 170, row: 2, type: 'hat', wave: 3 },
     { time: 172, row: 4, type: 'pot', wave: 3 },
     { time: 174, row: 1, type: 'mist', wave: 3 },
@@ -257,19 +260,36 @@
     { time: 178, row: 0, type: 'pot', wave: 3 },
     { time: 180, row: 2, type: 'hat', wave: 3 },
     { time: 182, row: 4, type: 'mist', wave: 3 },
+    { time: 183, row: 2, type: 'pot', wave: 3 },
     { time: 184, row: 1, type: 'pot', wave: 3 },
     { time: 186, row: 3, type: 'hat', wave: 3 },
-    { time: 192, row: 3, type: 'captain', wave: 3, banner: '🏴‍☠️ 巨型 4 格 Boss「渡船船長」震撼登陸（會復活喔）！' },
+    { time: 192, row: 2, type: 'captain', wave: 3, banner: '🏴‍☠️ Boss 隨機空降突襲！' },
     { time: 194, row: 0, type: 'pot', wave: 3 },
+    { time: 195, row: 2, type: 'mist', wave: 3 },
     { time: 196, row: 1, type: 'brute', wave: 3 },
+    { time: 197, row: 3, type: 'hat', wave: 3 },
     { time: 198, row: 4, type: 'hat', wave: 3 },
+    { time: 200, row: 0, type: 'mist', wave: 3 },
     { time: 201, row: 2, type: 'pot', wave: 3 },
+    { time: 202, row: 3, type: 'brute', wave: 3 },
     { time: 204, row: 0, type: 'hat', wave: 3 },
+    { time: 205, row: 1, type: 'pot', wave: 3 },
     { time: 207, row: 4, type: 'brute', wave: 3 },
+    { time: 208, row: 2, type: 'hat', wave: 3 },
     { time: 210, row: 1, type: 'pot', wave: 3 },
+    { time: 211, row: 3, type: 'mist', wave: 3 },
     { time: 213, row: 3, type: 'hat', wave: 3 },
+    { time: 214, row: 0, type: 'brute', wave: 3 },
     { time: 215, row: 2, type: 'mist', wave: 3 },
-    { time: 216, row: 0, type: 'pot', wave: 3 }
+    { time: 216, row: 0, type: 'pot', wave: 3 },
+    { time: 218, row: 4, type: 'pot', wave: 3 },
+    { time: 220, row: 1, type: 'hat', wave: 3 },
+    { time: 222, row: 2, type: 'brute', wave: 3 },
+    { time: 224, row: 3, type: 'pot', wave: 3 },
+    { time: 227, row: 0, type: 'hat', wave: 3 },
+    { time: 230, row: 4, type: 'hat', wave: 3 },
+    { time: 233, row: 1, type: 'mist', wave: 3 },
+    { time: 236, row: 2, type: 'pot', wave: 3 }
   ];
 
   // 3 個自然節點 × 2 題 = 保底 6 題（加上主動補陽光與急救題，合計 15~20 題）
@@ -961,7 +981,7 @@
       const total = WAVE_SCRIPT.length;
       const progress = ((state.spawnIndex + state.defeatedCount) / (total * 2)) * 100;
       waveBarFillEl.style.width = `${Math.min(100, Math.round(progress))}%`;
-      waveLabelEl.textContent = `第 ${state.currentWave} / 3 波`;
+      waveLabelEl.textContent = `第 ${state.currentWave} / 3 波・擊退 ${state.defeatedCount}/${total} 隻`;
       reviewCounterPillEl.textContent = `📚 複習進度：${state.quizAsked} / 18 題`;
     }
 
@@ -1959,10 +1979,36 @@
     const def = ENEMY_TYPES[item.type];
     const prof = getStageProfile();
     const isBoss = item.type === 'captain';
-    // 巨型 4 格 Boss 跨越 5 排中的第 2、3 列（佔據中間 2×2 四格空間！）
-    const rows = isBoss ? [2, 3] : [item.row];
-    const fy = isBoss ? (Art.rowFootY(3) - 10) : Art.rowFootY(item.row);
-    const sp = Art.rowSpanAtY(fy);
+
+    let spawnRow = item.row;
+    let rows = [spawnRow];
+    let fy = Art.rowFootY(spawnRow);
+    let sp = Art.rowSpanAtY(fy);
+    let spawnX = sp.right + 36;
+    let bossSpotText = '';
+
+    if (isBoss) {
+      // 魔王隨機從 4 組相鄰雙排（1~2, 2~3, 3~4, 4~5 排）中擇一，並隨機降落在地圖第 3~8 欄或右側岸邊！
+      const topRow = Math.floor(Math.random() * (Art.PERSP.rows - 1)); // 0..3
+      const botRow = topRow + 1;
+      rows = [topRow, botRow];
+      spawnRow = botRow;
+      fy = Art.rowFootY(botRow) - 10;
+      sp = Art.rowSpanAtY(fy);
+
+      const possibleCols = [2, 3, 4, 5, 6, 7, 8]; // 2..7 = 地圖第3~8欄, 8 = 右側岸邊
+      const chosenCol = possibleCols[Math.floor(Math.random() * possibleCols.length)];
+      if (chosenCol >= Art.PERSP.cols) {
+        spawnX = sp.right + 68;
+        bossSpotText = `第 ${topRow + 1}～${botRow + 1} 排・右側海岸`;
+      } else {
+        const anchor = Art.cellAnchor(botRow, chosenCol);
+        const jitterX = (Math.random() - 0.5) * (anchor.cellW * 0.35);
+        spawnX = Math.max(sp.left + anchor.cellW * 1.8, Math.min(sp.right + 40, anchor.x + jitterX));
+        bossSpotText = `第 ${topRow + 1}～${botRow + 1} 排・第 ${chosenCol + 1} 欄`;
+      }
+    }
+
     const waveMult = WAVE_SPEED_MULT[item.wave] || 1;
     state.enemies.push({
       id: Math.random(),
@@ -1971,21 +2017,36 @@
       theme: prof.theme,
       name: prof.enemyNames[item.type] || def.name,
       isBoss,
-      row: item.row,
+      row: spawnRow,
       rows,
-      x: sp.right + (isBoss ? 86 : 36),
+      x: spawnX,
       footY: fy,
       hp: def.hp,
       maxHp: def.hp,
-      speed: def.speed * waveMult * (0.94 + item.row * 0.03),
+      speed: def.speed * waveMult * (0.94 + spawnRow * 0.03),
       dps: def.dps,
       revivedOnce: false,
-      reviveAnim: 0,
+      reviveAnim: isBoss ? 1.4 : 0,
+      arriveDelay: isBoss ? 1.15 : 0,
       slowTimer: 0,
       wetTimer: 0,
       stunTimer: 0,
       hitFlash: 0
     });
+
+    if (isBoss) {
+      window.gameAudio.playWave();
+      window.gameAudio.playShock();
+      addParticles(spawnX, fy - 70, '#ef4444', 32);
+      addParticles(spawnX, fy - 70, '#fde047', 22);
+      addFloatText(spawnX, fy - 135, `⚠️ 突襲！${bossSpotText}`, '#fde047');
+      if (isPortraitZoomActive() && stageScrollViewport) {
+        const ratio = Math.max(0, Math.min(1, (spawnX - 240) / 640));
+        panBattleToRatio(ratio, true);
+      }
+    }
+
+    return bossSpotText;
   }
 
   function showWaveBanner(msg) {
@@ -2077,13 +2138,13 @@
         const item = WAVE_SCRIPT[state.spawnIndex];
         const prof = getStageProfile();
         if (item.wave > state.currentWave) state.currentWave = item.wave;
+        const bossSpotText = spawnEnemy(item);
         if (item.banner) {
           const bannerMsg = item.type === 'captain'
-            ? `${prof.bossIcon} 巨型 4 格 Boss「${prof.bossName}」震撼登陸（會復活喔）！`
+            ? `${prof.bossIcon} 突襲警報！4 格 Boss「${prof.bossName}」隨機現身【${bossSpotText || '地圖隨機點'}】（會復活喔）！`
             : item.banner;
           showWaveBanner(bannerMsg);
         }
-        spawnEnemy(item);
         state.spawnIndex += 1;
         uiDirty = true;
       }
@@ -2312,6 +2373,10 @@
       if (e.reviveAnim > 0) e.reviveAnim = Math.max(0, e.reviveAnim - bdt);
       if (e.slowTimer > 0) e.slowTimer = Math.max(0, e.slowTimer - bdt);
       if (e.wetTimer > 0) e.wetTimer = Math.max(0, e.wetTimer - bdt);
+      if (e.arriveDelay > 0) {
+        e.arriveDelay = Math.max(0, e.arriveDelay - bdt);
+        continue;
+      }
       if (!e.isBoss && e.stunTimer > 0) {
         e.stunTimer = Math.max(0, e.stunTimer - bdt);
         continue;
@@ -2365,7 +2430,8 @@
 
       const rowLeft = Art.rowSpanAtY(e.footY).left;
       if (e.x <= rowLeft - 14) {
-        const ferry = state.ferries[e.row];
+        const ferryRow = (e.rows && e.rows.find((r) => state.ferries[r] && !state.ferries[r].used)) ?? e.row;
+        const ferry = state.ferries[ferryRow];
         const prof = getStageProfile();
         if (!ferry.used) {
           ferry.used = true;

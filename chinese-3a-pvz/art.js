@@ -802,7 +802,7 @@ window.TamsuiArt = (() => {
     const img = IMAGES[`${prefix}${e.type}`] || IMAGES[`enemy_${e.type}`];
     const isBoss = e.type === 'captain';
     const isBrute = e.type === 'brute';
-    const dScale = isBoss ? 0.94 : depthScale(e.row || 0);
+    const dScale = isBoss ? Math.max(0.84, depthScale(e.row || 3) + 0.04) : depthScale(e.row || 0);
     // 5 排棋盤比例：一般 90–100px（1x）➔ 巨力水手 138px（約 2 倍體積）➔ Boss 206px（約 4 倍體積）
     const heights = { mist: 90, hat: 98, pot: 100, brute: 138, captain: 206 };
     const drawH = (heights[e.type] || 94) * dScale;
