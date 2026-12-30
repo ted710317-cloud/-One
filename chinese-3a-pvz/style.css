@@ -301,21 +301,15 @@ html, body {
   transition: left 0.36s linear, top 0.36s linear;
 }
 .hero-zhen-shadow {
-  position: absolute;
-  bottom: 2px;
-  width: 54px;
-  height: 14px;
-  border-radius: 50%;
-  background: rgba(15, 10, 6, 0.45);
-  filter: blur(2px);
+  display: none;
 }
 .hero-zhen-img {
   position: relative;
-  height: clamp(72px, 8.6vw, 106px);
+  height: clamp(86px, 10.2vw, 122px);
   width: auto;
   object-fit: contain;
   transform: scaleX(var(--hero-dir, 1));
-  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.48)) drop-shadow(0 0 6px rgba(255, 255, 255, 0.5));
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.48));
   animation: zhenIdle 2.2s ease-in-out infinite;
 }
 .map-hero-zhen.is-walking .hero-zhen-img {
@@ -560,28 +554,31 @@ html, body {
   height: 64px;
   padding: 4px 6px;
   border-radius: 12px;
-  background: linear-gradient(180deg, #fffdf4 0%, #f2e1b8 100%);
-  border: 2.5px solid #c99b5e;
+  background: #ffffff;
+  border: 2.5px solid #cbd5e1;
   cursor: pointer;
   overflow: hidden;
   flex-shrink: 0;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22);
 }
 .seed-card.selected {
-  border-color: #2ecc71;
-  box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.55);
+  border-color: #16a34a;
+  background: #f0fdf4;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.6);
   transform: translateY(-2px);
 }
 .seed-card.disabled { filter: grayscale(0.55) brightness(0.76); cursor: not-allowed; }
 .seed-card-top { display: flex; align-items: center; gap: 4px; width: 100%; justify-content: center; }
 .seed-thumb { width: 38px; height: 38px; flex-shrink: 0; object-fit: contain; }
 .seed-meta { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.15; }
-.seed-name { font-size: 11.5px; font-weight: 900; color: var(--ink); white-space: nowrap; }
+.seed-name { font-size: 12px; font-weight: 900; color: #0f172a; white-space: nowrap; }
 .seed-role {
-  font-size: 10px;
-  font-weight: 800;
-  color: #365f2a;
-  background: rgba(72, 187, 120, 0.18);
-  padding: 1px 4px;
+  font-size: 10.5px;
+  font-weight: 900;
+  color: #065f46;
+  background: #d1fae5;
+  border: 1px solid #6ee7b7;
+  padding: 1px 5px;
   border-radius: 5px;
 }
 .seed-card-bottom {
@@ -589,9 +586,9 @@ html, body {
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 900;
-  color: #8a4c0b;
+  color: #9a3412;
 }
 .cooldown-mask {
   position: absolute;
@@ -1193,15 +1190,14 @@ html, body {
   top: 8px;
   left: 50%;
   transform: translateX(-50%);
-  width: min(820px, 95%);
-  background: rgba(255, 251, 235, 0.96);
-  border: 3px solid #f59e0b;
+  width: min(840px, 95%);
+  background: #ffffff;
+  border: 3.5px solid #f59e0b;
   border-radius: 18px;
-  padding: 9px 14px;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), 0 0 0 2px rgba(254, 240, 138, 0.65);
+  padding: 11px 16px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5), 0 0 0 3px rgba(253, 224, 71, 0.85);
   z-index: 15;
-  color: #2c1a0e;
-  backdrop-filter: blur(4px);
+  color: #0f172a;
 }
 .tutorial-coach.open { display: block; }
 .tutorial-coach.collapsed .tut-coach-body { display: none; }
@@ -1215,21 +1211,21 @@ html, body {
 .tut-step-pill {
   background: linear-gradient(135deg, #ea580c, #d97706);
   color: #fff;
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 900;
-  padding: 3px 10px;
+  padding: 4px 11px;
   border-radius: 999px;
   white-space: nowrap;
 }
 .tut-coach-title {
-  font-size: clamp(14px, 1.9vw, 17px);
+  font-size: clamp(15.5px, 2vw, 18.5px);
   font-weight: 900;
-  color: #7c2d12;
+  color: #9a3412;
   flex: 1;
 }
 .tut-toggle-btn {
-  background: #fef3c7;
-  border: 1.5px solid #d97706;
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
   border-radius: 8px;
   padding: 2px 8px;
   font-size: 12px;
@@ -1237,40 +1233,43 @@ html, body {
   cursor: pointer;
 }
 .tut-coach-body {
-  margin-top: 6px;
+  margin-top: 7px;
 }
 .tut-coach-desc {
-  font-size: clamp(12.5px, 1.5vw, 14px);
-  font-weight: 700;
-  line-height: 1.48;
-  color: #3f220e;
+  font-size: clamp(13.5px, 1.65vw, 15.5px);
+  font-weight: 800;
+  line-height: 1.55;
+  color: #0f172a;
 }
 .tut-ref-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-  gap: 6px;
-  margin-top: 7px;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  gap: 7px;
+  margin-top: 8px;
 }
 .tut-ref-grid:empty { display: none; }
 .tut-ref-item {
-  background: #fff;
-  border: 1.5px solid #fde68a;
-  border-radius: 10px;
-  padding: 5px 8px;
-  font-size: 11.5px;
-  line-height: 1.38;
-  color: #432818;
+  background: #ffffff;
+  border: 2px solid #cbd5e1;
+  border-radius: 11px;
+  padding: 7px 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #0f172a;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
 }
 .tut-ref-item strong {
   display: block;
-  font-size: 12px;
+  font-size: 13px;
+  font-weight: 900;
   color: #9a3412;
-  margin-bottom: 1px;
+  margin-bottom: 2px;
 }
 .tut-coach-actions {
   display: flex;
   justify-content: flex-end;
-  margin-top: 7px;
+  margin-top: 8px;
 }
 .tut-coach-actions.hidden { display: none; }
 .tut-next-btn {
@@ -1280,21 +1279,53 @@ html, body {
   border-radius: 11px;
   padding: 6px 16px;
   font-family: inherit;
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 900;
   cursor: pointer;
   box-shadow: 0 3px 0 #14532d;
 }
 .tut-next-btn:active { transform: translateY(1px); }
 
+/* Non-target buttons temporarily locked & dimmed in Tutorial Mode */
+.tut-locked {
+  opacity: 0.34 !important;
+  filter: grayscale(0.75) !important;
+  pointer-events: none !important;
+  cursor: not-allowed !important;
+}
+
 /* Spotlight pulse for target HUD card / button / stone slot */
 .tut-spotlight {
   position: relative;
   z-index: 16;
-  box-shadow: 0 0 0 4px #fde047, 0 0 20px rgba(250, 204, 21, 0.95) !important;
-  animation: tutPulse 1.05s ease-in-out infinite !important;
+  border-color: #eab308 !important;
+  box-shadow: 0 0 0 4px #fde047, 0 0 22px rgba(250, 204, 21, 0.98) !important;
+  animation: tutPulse 0.95s ease-in-out infinite !important;
 }
 @keyframes tutPulse {
   0%, 100% { transform: scale(1); box-shadow: 0 0 0 3px #fde047, 0 0 14px rgba(250, 204, 21, 0.9); }
-  50% { transform: scale(1.045); box-shadow: 0 0 0 6px #fef08a, 0 0 26px rgba(251, 191, 36, 1); }
+  50% { transform: scale(1.055); box-shadow: 0 0 0 6px #fef08a, 0 0 28px rgba(251, 191, 36, 1); }
+}
+
+/* Glowing correct option & dimmed distractors in Tutorial Quiz */
+.quiz-opt-btn.tut-answer-glow {
+  background: #ecfdf5 !important;
+  border: 3px solid #16a34a !important;
+  color: #064e3b !important;
+  box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.55), 0 0 20px rgba(34, 197, 94, 0.65) !important;
+  animation: tutPulse 1.05s ease-in-out infinite;
+}
+.quiz-opt-btn.tut-answer-dim {
+  opacity: 0.48;
+  background: #f8fafc;
+}
+.tut-ans-tag {
+  margin-left: auto;
+  background: #16a34a;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 900;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
 }

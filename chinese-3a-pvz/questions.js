@@ -15,8 +15,8 @@ window.CAMPAIGN_STAGES = [
     durationHint: '約 1～2 分鐘・互動實戰上手',
     unlocked: true,
     isTutorial: true,
-    xPct: 10,
-    yPct: 71,
+    xPct: 15.5,
+    yPct: 84.5,
     icon: '🎓'
   },
   {

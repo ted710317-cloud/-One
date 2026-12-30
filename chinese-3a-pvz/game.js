@@ -288,7 +288,7 @@
   }
 
   // ===== 2.5D World Map & Teacher Zhen Walking Hero =====
-  const HERO_START = { x: 4.5, y: 80 };
+  const HERO_START = { x: 4.5, y: 79 };
   const heroZhenEl = document.getElementById('mapHeroZhen');
   const heroZhenTagEl = document.getElementById('heroZhenTag');
   let heroState = { x: HERO_START.x, y: HERO_START.y, curIdx: -1, walkTimer: null };
@@ -500,7 +500,7 @@
       speed: 1,
       time: 0,
       battleTime: 0,
-      sun: isTut ? 350 : 200,
+      sun: isTut ? 400 : 200,
       selectedCard: null,
       selectedStoneIdx: null,
       shovelMode: false,
@@ -532,6 +532,7 @@
       wrongLog: [],
       tutorialStep: isTut ? 1 : 0,
       tutorialTargetPlantId: null,
+      tutorialCherryUsed: false,
       tutorialWaveSpawned: false,
       ended: false
     };
@@ -631,6 +632,8 @@
       stoneSlotsEl.appendChild(slot);
       if (elemId && isTutorialStage() && (state.tutorialStep === 5 || state.tutorialStep === 6) && state.selectedStoneIdx === null) {
         slot.classList.add('tut-spotlight');
+      } else if (elemId && isTutorialStage() && state.tutorialStep !== 5 && state.tutorialStep !== 6) {
+        slot.classList.add('tut-locked');
       }
     }
   }
@@ -702,23 +705,47 @@
     });
 
     if (isTutorialStage()) {
-      seedCardsEl.querySelectorAll('.seed-card').forEach((c) => c.classList.remove('tut-spotlight'));
-      if (state.tutorialStep === 2) {
-        const sunCard = seedCardsEl.querySelector('[data-id="sunflower"]');
-        if (sunCard && state.selectedCard !== 'sunflower') sunCard.classList.add('tut-spotlight');
-      } else if (state.tutorialStep === 3) {
-        const hasPea = state.plants.some((p) => p.type === 'pea');
-        const needId = hasPea ? 'egg' : 'pea';
-        const cBtn = seedCardsEl.querySelector(`[data-id="${needId}"]`);
-        if (cBtn && state.selectedCard !== needId) cBtn.classList.add('tut-spotlight');
+      const step = state.tutorialStep || 1;
+      let targetCardId = null;
+      if (step === 1) targetCardId = 'pea';
+      else if (step === 2) targetCardId = 'sunflower';
+      else if (step === 3) targetCardId = 'egg';
+      else if (step === 7) {
+        const hasIce = state.plants.some((p) => p.type === 'ice');
+        if (!hasIce) targetCardId = 'ice';
+        else if (!state.tutorialCherryUsed) targetCardId = 'orange';
       }
-      if (btnQuizSun) btnQuizSun.classList.toggle('tut-spotlight', state.tutorialStep === 4);
 
-      const stepPct = Math.round(((state.tutorialStep || 1) / 7) * 100);
+      seedCardsEl.querySelectorAll('.seed-card').forEach((c) => {
+        const cid = c.dataset.id;
+        c.classList.remove('tut-spotlight', 'tut-locked');
+        if (targetCardId) {
+          if (cid === targetCardId) {
+            if (state.selectedCard !== targetCardId) c.classList.add('tut-spotlight');
+          } else {
+            c.classList.add('tut-locked');
+          }
+        } else {
+          c.classList.add('tut-locked');
+        }
+      });
+
+      if (btnQuizSun) {
+        btnQuizSun.classList.toggle('tut-spotlight', step === 4);
+        btnQuizSun.classList.toggle('tut-locked', step !== 4);
+      }
+      if (btnShovel) {
+        btnShovel.classList.add('tut-locked');
+      }
+
+      const stepPct = Math.round((step / 7) * 100);
       waveBarFillEl.style.width = `${Math.min(100, stepPct)}%`;
-      waveLabelEl.textContent = `教學 ${state.tutorialStep || 1} / 7 步`;
+      waveLabelEl.textContent = `教學 ${step} / 7 步`;
       reviewCounterPillEl.textContent = `🎓 練習題數：${state.quizAsked} 題`;
     } else {
+      seedCardsEl.querySelectorAll('.seed-card').forEach((c) => c.classList.remove('tut-spotlight', 'tut-locked'));
+      btnQuizSun?.classList.remove('tut-spotlight', 'tut-locked');
+      btnShovel?.classList.remove('tut-locked');
       const total = WAVE_SCRIPT.length;
       const progress = ((state.spawnIndex + state.defeatedCount) / (total * 2)) * 100;
       waveBarFillEl.style.width = `${Math.min(100, Math.round(progress))}%`;
@@ -913,7 +940,7 @@
       }
 
       state.sun -= def.cost;
-      state.cooldowns[def.id] = isTutorialStage() ? 1 : def.cd;
+      state.cooldowns[def.id] = isTutorialStage() ? 0.5 : def.cd;
       const anchor = Art.cellAnchor(cell.r, cell.c);
 
       state.plants.push({
@@ -937,6 +964,10 @@
         animScaleX: 1.25,
         animScaleY: 0.78
       });
+
+      if (isTutorialStage() && def.id === 'orange') {
+        state.tutorialCherryUsed = true;
+      }
 
       window.gameAudio.playPlant();
       addParticles(anchor.x, anchor.y - 12, '#bbf7d0', 10);
@@ -1009,12 +1040,16 @@
     contBtn.style.display = 'none';
 
     const labels = ['A', 'B', 'C', 'D'];
+    const isTutQuiz = isTutorialStage();
     optsEl.innerHTML = '';
     q.options.forEach((optText, idx) => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'quiz-opt-btn';
-      btn.innerHTML = `<span class="opt-tag">${labels[idx]}</span><span>${optText}</span>`;
+      if (isTutQuiz) {
+        btn.classList.add(idx === q.answer ? 'tut-answer-glow' : 'tut-answer-dim');
+      }
+      btn.innerHTML = `<span class="opt-tag">${labels[idx]}</span><span>${optText}</span>${isTutQuiz && idx === q.answer ? '<span class="tut-ans-tag">👈 點這個答案！</span>' : ''}`;
       btn.addEventListener('click', () => handleAnswer(q, idx, reward, optsEl, fbEl, pickerBox, contBtn));
       optsEl.appendChild(btn);
     });
@@ -1023,15 +1058,23 @@
   }
 
   function handleAnswer(q, chosenIdx, reward, optsEl, fbEl, pickerBox, contBtn) {
+    const isRight = chosenIdx === q.answer;
+    if (isTutorialStage() && !isRight) {
+      window.gameAudio.playSelect();
+      fbEl.className = 'quiz-feedback show is-ok';
+      fbEl.innerHTML = '<strong>💡 教學小提醒：這是熟練規則的練習題，請點擊發綠光寫著「👈 點這個答案！」的選項喔！</strong>';
+      return;
+    }
+
     const buttons = Array.from(optsEl.querySelectorAll('.quiz-opt-btn'));
     buttons.forEach((b, i) => {
       b.disabled = true;
+      b.classList.remove('tut-answer-glow', 'tut-answer-dim');
       if (i === q.answer) b.classList.add('correct');
       else if (i === chosenIdx) b.classList.add('wrong');
     });
 
     state.quizAsked += 1;
-    const isRight = chosenIdx === q.answer;
     const timeSpentSec = state.currentQuestionShownAt
       ? Math.max(0.5, Math.round((Date.now() - state.currentQuestionShownAt) / 100) / 10)
       : 0;
@@ -1116,9 +1159,9 @@
       const ed = window.ELEMENT_DEFS[eid];
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'stone-choice-btn';
+      btn.className = `stone-choice-btn ${isTutorialStage() ? 'tut-spotlight' : ''}`;
       btn.innerHTML = `
-        <span class="stone-choice-head">${ed.icon} ${ed.name}</span>
+        <span class="stone-choice-head">${ed.icon} ${ed.name}${isTutorialStage() ? '（👇 點這顆！）' : ''}</span>
         <span class="stone-choice-desc">${ed.detail}</span>
       `;
       btn.addEventListener('click', () => {
@@ -1204,9 +1247,10 @@
   const btnTutorialNextStageEl = document.getElementById('btnTutorialNextStage');
 
   function clearTutorialSpotlights() {
-    seedCardsEl?.querySelectorAll('.tut-spotlight').forEach((el) => el.classList.remove('tut-spotlight'));
-    stoneSlotsEl?.querySelectorAll('.tut-spotlight').forEach((el) => el.classList.remove('tut-spotlight'));
-    btnQuizSun?.classList.remove('tut-spotlight');
+    seedCardsEl?.querySelectorAll('.tut-spotlight, .tut-locked').forEach((el) => el.classList.remove('tut-spotlight', 'tut-locked'));
+    stoneSlotsEl?.querySelectorAll('.tut-spotlight, .tut-locked').forEach((el) => el.classList.remove('tut-spotlight', 'tut-locked'));
+    btnQuizSun?.classList.remove('tut-spotlight', 'tut-locked');
+    btnShovel?.classList.remove('tut-locked');
   }
 
   function spawnTutorialZombie(row, type, hp = 260, speedMult = 0.55) {
@@ -1269,38 +1313,20 @@
     tutCoachActionsEl.classList.add('hidden');
 
     if (step === 1) {
-      tutCoachTitleEl.textContent = '認識 5 位植物砲塔夥伴與各自作用';
-      tutCoachDescEl.innerHTML = '每種植物都有不同分工！先認識它們，等等就換你親手把砲塔架設到 8×5 草地上（💡「太陽花＋豌豆」或「堅果＋雙星」種在同一格還能<b>合體</b>喔！）：';
-      const towerCards = [
-        ['🌻 太陽花英雄 (50☀️)', '定時掉落陽光球！是建軍必備的經濟核心。'],
-        ['🫛 豌豆砲手 (100☀️)', '單線連射主力！裝備靈石後可打出各種元素彈。'],
-        ['🥔 鐵甲堅果 (50☀️)', '高防禦盾牌！擋在前排拖住敵人、保護後排射手。'],
-        ['❄️ 寒冰射手 (150☀️)', '射出冰凍豌豆讓敵人減速，爭取更多作戰時間。'],
-        ['🍒 雙星爆爆 (150☀️)', '一放即爆的範圍炸彈！怪物擠在一起時清場超爽！']
-      ];
-      tutRefGridEl.innerHTML = towerCards.map(([t, d]) => `<div class="tut-ref-item"><strong>${t}</strong>${d}</div>`).join('');
-      btnTutNextEl.textContent = '✅ 我看懂了！去種第一座砲塔 ▶';
-      tutCoachActionsEl.classList.remove('hidden');
+      tutCoachTitleEl.textContent = '認識並架設「🫛 豌豆砲手」';
+      tutCoachDescEl.innerHTML = '請先點擊上方發亮的 <b>「🫛 豌豆砲手 (100☀️)」</b>，再點草地 <b>閃爍黃框（第 3 排第 2 格）</b> 種下它！（作用：單線連射攻擊主力，裝備靈石後可打出炫酷元素砲彈！）';
     } else if (step === 2) {
-      tutCoachTitleEl.textContent = '架設第 1 座砲塔：種下「🌻 太陽花英雄」';
-      tutCoachDescEl.innerHTML = '請先點擊上方發亮的 <b>「🌻 太陽花英雄」</b> 卡片，再點擊草地 <b>閃爍黃框格（第 3 排第 1 格）</b> 種下它來生產陽光！';
+      tutCoachTitleEl.textContent = '架設經濟來源：「🌻 太陽花英雄」';
+      tutCoachDescEl.innerHTML = '太棒了！接下來點擊上方發亮的 <b>「🌻 太陽花英雄 (50☀️)」</b>，種在豌豆砲手後方 <b>（第 3 排第 1 格）</b>！（作用：定時掉落☀️陽光球，幫你賺更多建造能量！）';
     } else if (step === 3) {
-      const hasPea = state.plants.some((p) => p.type === 'pea');
-      const hasEgg = state.plants.some((p) => p.type === 'egg');
-      tutCoachTitleEl.textContent = '架設主力攻擊手與前排盾牌';
-      if (!hasPea && !hasEgg) {
-        tutCoachDescEl.innerHTML = '太棒了！再點發亮的 <b>「🫛 豌豆砲手」</b> 種在第 3 排中間格當攻擊手，並種下 <b>「🥔 鐵甲堅果」</b> 擋在前排當盾牌！';
-      } else if (hasPea && !hasEgg) {
-        tutCoachDescEl.innerHTML = '很好，豌豆砲手就位了！再點上方發亮的 <b>「🥔 鐵甲堅果」</b> 種在它前方（右邊格子）當作盾牌！';
-      } else {
-        tutCoachDescEl.innerHTML = '堅果盾牌就位了！接下來點發亮的 <b>「🫛 豌豆砲手」</b> 種在後面負責攻擊敵人！';
-      }
+      tutCoachTitleEl.textContent = '架設前排盾牌：「🥔 鐵甲堅果」';
+      tutCoachDescEl.innerHTML = '接著點擊上方發亮的 <b>「🥔 鐵甲堅果 (50☀️)」</b>，種在前排 <b>（第 3 排第 5 格）</b>！（作用：超高血量盾牌，擋在最前面保護後方射手！）';
     } else if (step === 4) {
-      tutCoachTitleEl.textContent = '如何取得「元素靈石」？（答題賺能量＋靈石）';
-      tutCoachDescEl.innerHTML = '想讓砲塔發出炫酷的元素攻擊嗎？請點擊左上角發亮的橘色 <b>「✍️ 答題拿靈石」</b> 按鈕，答對國語題就能馬上拿到 <b>+100☀️</b> 和 <b>1 顆元素靈石</b>！';
+      tutCoachTitleEl.textContent = '如何取得「元素靈石」？（點擊發亮的答題按鈕）';
+      tutCoachDescEl.innerHTML = '除了每波自動出題，平常點擊左上角發亮的橘色 <b>「✍️ 答題拿靈石」</b>，答對國語題就能賺 <b>+100☀️</b>＋<b>1 顆靈石</b>！練習題我們已經幫你把正確答案發亮了，快點點看吧！';
     } else if (step === 5) {
-      tutCoachTitleEl.textContent = '認識 4 種靈石特殊攻擊 ＆ 幫砲塔裝上靈石！';
-      tutCoachDescEl.innerHTML = '下面 4 種靈石各有獨特絕招！現在請先點擊靈石槽裡 <b>發亮的靈石</b>，再點草地上的 <b>豌豆砲手</b> 裝上去看看效果：';
+      tutCoachTitleEl.textContent = '認識 4 種靈石特殊攻擊 ＆ 裝上第 1 顆靈石！';
+      tutCoachDescEl.innerHTML = '下面 4 種靈石各有特殊攻擊！請先點上方靈石槽 <b>發亮的靈石</b>，再點草地上藍框發亮的 <b>「🫛 豌豆砲手」</b> 裝上去看看！';
       const elemCards = [
         ['💧 水靈石', '噴出穿透水柱＋讓敵人「濕潤減速」（搭⚡雷雙倍傷害！）'],
         ['⚡ 雷靈石', '射出連鎖閃電！打中濕潤敵人<b>雙倍傷害＋麻痺定身</b>！'],
@@ -1312,10 +1338,19 @@
       const target = state.plants.find((p) => p.id === state.tutorialTargetPlantId);
       const count = target?.elements?.length || 1;
       tutCoachTitleEl.textContent = `集滿 3 種不同屬性靈石 ➔ 砲塔巨化升級變大！（目前 ${count} / 3）`;
-      tutCoachDescEl.innerHTML = '送你 <b>體驗靈石</b> 到上方靈石槽了！同一座砲塔只要裝滿 <b>3 種不同屬性靈石</b>，就會變大 <b>1.38 倍</b> 發出三層光環並齊發 3 種元素巨彈！快點靈石裝到發亮框框的同一座砲塔上吧！';
+      tutCoachDescEl.innerHTML = '再送你 <b>2 顆不同靈石</b>！同一座砲塔只要裝滿 <b>3 種不同靈石</b>，就會變大 <b>1.38 倍</b>、發出三層光環並齊發 3 種元素巨彈！快點上方發亮靈石，全部裝到 <b>藍框豌豆砲手</b> 上吧！';
     } else if (step === 7) {
-      tutCoachTitleEl.textContent = '👑 三系巨化升級成功！實戰消滅最後 4 隻訓練怪！';
-      tutCoachDescEl.innerHTML = '看你的巨化砲塔一次齊發 3 種元素攻擊吧！我們多送你 <b>+200☀️</b>，你也可以試種 <b>❄️ 寒冰射手</b> 或 <b>🍒 雙星爆爆</b> 炸掉剩下的訓練怪完成新手訓練！';
+      const hasIce = state.plants.some((p) => p.type === 'ice');
+      if (!hasIce) {
+        tutCoachTitleEl.textContent = '最後一課：試試「❄️ 寒冰射手」與「🍒 雙星爆爆」！';
+        tutCoachDescEl.innerHTML = '巨化砲塔超帥吧！贈送你 <b>+200☀️</b>，現在先點上方發亮的 <b>「❄️ 寒冰射手 (150☀️)」</b> 種在第 2 排減速敵人！（作用：讓怪物變慢更好打！）';
+      } else if (!state.tutorialCherryUsed) {
+        tutCoachTitleEl.textContent = '再試一招：「🍒 雙星爆爆」範圍炸彈！';
+        tutCoachDescEl.innerHTML = '最後再點上方發亮的 <b>「🍒 雙星爆爆 (150☀️)」</b>，直接放到敵人腳邊引爆清場！（作用：一放即爆，炸飛周圍一整群敵人！）';
+      } else {
+        tutCoachTitleEl.textContent = '👑 全部 5 種砲塔與 3 靈石升級都學會囉！';
+        tutCoachDescEl.innerHTML = '太棒了！看著你的巨化砲塔與隊友消滅最後這幾隻訓練怪，就能畢業挑戰第 7 課《淡水小鎮》啦！（💡 小秘訣：在實戰中，「太陽花＋豌豆」或「堅果＋雙星」同格還能合體喔！）';
+      }
     }
     renderStoneSlots();
     updateUI();
@@ -1328,15 +1363,15 @@
     if (nextStep === 6) ensureTutorialUpgradeStones();
     if (nextStep === 7 && !state.tutorialWaveSpawned) {
       state.tutorialWaveSpawned = true;
-      state.sun += 200;
+      state.sun = Math.max(state.sun, 340);
       const tPlant = state.plants.find((p) => p.id === state.tutorialTargetPlantId);
       const mainRow = tPlant ? tPlant.row : 2;
       const altRow = mainRow === 2 ? 1 : 2;
-      spawnTutorialZombie(mainRow, 'mist', 220, 0.58);
-      spawnTutorialZombie(mainRow, 'hat', 360, 0.52);
-      spawnTutorialZombie(mainRow, 'pot', 520, 0.48);
-      spawnTutorialZombie(altRow, 'mist', 220, 0.55);
-      showWaveBanner('👑 三系巨化完成！實戰驗收開始！');
+      spawnTutorialZombie(altRow, 'mist', 460, 0.45);
+      spawnTutorialZombie(altRow, 'hat', 720, 0.42);
+      spawnTutorialZombie(mainRow, 'pot', 950, 0.42);
+      spawnTutorialZombie(mainRow, 'mist', 420, 0.48);
+      showWaveBanner('👑 三系巨化完成！體驗寒冰與雙星！');
     }
     renderTutorialCoach();
   }
@@ -1344,7 +1379,14 @@
   function checkTutorialProgress() {
     if (!state || !isTutorialStage() || state.ended) return;
     const step = state.tutorialStep;
-    if (step === 2) {
+    if (step === 1) {
+      const pea = state.plants.find((p) => p.type === 'pea');
+      if (pea) {
+        state.tutorialTargetPlantId = pea.id;
+        window.gameAudio.playCorrect();
+        setTutorialStep(2);
+      }
+    } else if (step === 2) {
       const sf = state.plants.find((p) => p.type === 'sunflower');
       if (sf) {
         state.sunOrbs.push({
@@ -1359,14 +1401,12 @@
         setTutorialStep(3);
       }
     } else if (step === 3) {
-      const pea = state.plants.find((p) => p.type === 'pea');
       const egg = state.plants.find((p) => p.type === 'egg');
-      if (pea && egg) {
+      const pea = state.plants.find((p) => p.id === state.tutorialTargetPlantId) || state.plants.find((p) => p.type === 'pea');
+      if (egg) {
         window.gameAudio.playCorrect();
-        spawnTutorialZombie(pea.row, 'mist', 240, 0.45);
+        spawnTutorialZombie(pea ? pea.row : egg.row, 'mist', 260, 0.45);
         setTutorialStep(4);
-      } else {
-        renderTutorialCoach();
       }
     } else if (step === 4) {
       if (state.stones.length > 0 && state.quizAsked >= 1) {
@@ -1379,8 +1419,8 @@
       if (enchanted) {
         state.tutorialTargetPlantId = enchanted.id;
         window.gameAudio.playCorrect();
-        spawnTutorialZombie(enchanted.row, 'mist', 240, 0.5);
-        spawnTutorialZombie(enchanted.row, 'hat', 340, 0.46);
+        spawnTutorialZombie(enchanted.row, 'mist', 280, 0.5);
+        spawnTutorialZombie(enchanted.row, 'hat', 400, 0.45);
         setTutorialStep(6);
       }
     } else if (step === 6) {
@@ -1392,6 +1432,8 @@
         ensureTutorialUpgradeStones();
         renderTutorialCoach();
       }
+    } else if (step === 7) {
+      renderTutorialCoach();
     }
   }
 
@@ -2267,11 +2309,20 @@
     if (isTutorialStage() && state.running) {
       const pulse = 0.55 + Math.sin(state.time * 7) * 0.35;
       const guideCells = [];
-      if (state.tutorialStep === 2) {
-        guideCells.push({ r: 2, c: 0, label: '點這裡種太陽花!' });
+      if (state.tutorialStep === 1) {
+        guideCells.push({ r: 2, c: 1, label: '👇 點這格種豌豆砲手!' });
+      } else if (state.tutorialStep === 2) {
+        guideCells.push({ r: 2, c: 0, label: '👇 點這格種太陽花!' });
       } else if (state.tutorialStep === 3) {
-        if (!state.plants.some((p) => p.type === 'pea')) guideCells.push({ r: 2, c: 1, label: '種豌豆砲手!' });
-        if (!state.plants.some((p) => p.type === 'egg')) guideCells.push({ r: 2, c: 4, label: '種堅果盾牌!' });
+        guideCells.push({ r: 2, c: 4, label: '👇 點這格種堅果盾牌!' });
+      } else if (state.tutorialStep === 7) {
+        if (!state.plants.some((p) => p.type === 'ice')) {
+          guideCells.push({ r: 1, c: 1, label: '👇 點這格種寒冰射手!' });
+        } else if (!state.tutorialCherryUsed && state.enemies.length > 0) {
+          const e0 = state.enemies[0];
+          const ec = Art.findCell(e0.x, e0.footY - 12);
+          guideCells.push({ r: ec ? ec.r : 1, c: ec ? ec.c : 5, label: '💥 放這格炸飛敵人!' });
+        }
       }
       guideCells.forEach((gc) => {
         if (state.plants.some((p) => p.row === gc.r && p.col === gc.c)) return;

@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="640" viewBox="0 0 512 640">
+  <defs>
+    <radialGradient id="skin3d" cx="0.38" cy="0.3" r="0.7">
+      <stop offset="0%" stop-color="#f3b283"/>
+      <stop offset="60%" stop-color="#d88650"/>
+      <stop offset="100%" stop-color="#a8592b"/>
+    </radialGradient>
+    <radialGradient id="hair3d" cx="0.4" cy="0.25" r="0.75">
+      <stop offset="0%" stop-color="#5c3d2e"/>
+      <stop offset="55%" stop-color="#321e15"/>
+      <stop offset="100%" stop-color="#1a0e09"/>
+    </radialGradient>
+    <linearGradient id="lensGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="45%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#065f46"/>
+    </linearGradient>
+    <linearGradient id="bandGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#cbd5e1"/>
+      <stop offset="50%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+    <linearGradient id="teeGrad" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#f1f5f9"/>
+      <stop offset="55%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+    <pattern id="camoTex" width="32" height="24" patternUnits="userSpaceOnUse">
+      <rect width="32" height="24" fill="transparent"/>
+      <rect x="2" y="3" width="10" height="5" rx="2" fill="#64748b" opacity="0.45"/>
+      <rect x="16" y="1" width="9" height="4" rx="1.5" fill="#475569" opacity="0.4"/>
+      <rect x="8" y="11" width="13" height="5" rx="2" fill="#334155" opacity="0.35"/>
+      <rect x="22" y="13" width="8" height="4" rx="1.5" fill="#94a3b8" opacity="0.5"/>
+      <rect x="1" y="18" width="11" height="4" rx="1.5" fill="#475569" opacity="0.38"/>
+    </pattern>
+    <linearGradient id="shortsGrad" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="60%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="shoeBlue" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="55%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+    <linearGradient id="stylusGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="100%" stop-color="#eab308"/>
+    </linearGradient>
+    <filter id="toySoftShadow" x="-15%" y="-10%" width="130%" height="125%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+
+  <!-- Ground Contact Shadow -->
+  <ellipse cx="256" cy="614" rx="116" ry="18" fill="#0f172a" opacity="0.32"/>
+
+  <g filter="url(#toySoftShadow)">
+    <!-- ===== FULL LOWER BODY: LEGS, SOCKS & SNEAKERS ===== -->
+    <!-- Back/Right Leg (Viewer's Left) -->
+    <g>
+      <path d="M 192 462 L 184 538 Q 186 552 204 552 Q 222 552 224 538 L 228 462 Z" fill="url(#skin3d)"/>
+      <!-- Knee highlight -->
+      <ellipse cx="204" cy="496" rx="11" ry="8" fill="#f7c49f" opacity="0.45"/>
+      <!-- White sock + teal band -->
+      <path d="M 183 526 L 225 526 L 224 558 L 182 558 Z" fill="#f8fafc"/>
+      <rect x="183" y="532" width="42" height="5" rx="2" fill="#0ea5e9"/>
+      <!-- Chunky 3D Sneaker (Left foot) -->
+      <path d="M 152 586 Q 148 558 184 550 L 226 550 Q 236 568 232 598 L 154 598 Q 146 596 152 586 Z" fill="url(#shoeBlue)"/>
+      <path d="M 150 584 Q 190 580 232 586 L 234 604 Q 192 612 150 604 Z" fill="#f8fafc"/>
+      <path d="M 149 601 Q 192 609 234 601 L 232 611 Q 192 617 151 609 Z" fill="#1e293b"/>
+      <!-- Toe shine & laces -->
+      <ellipse cx="170" cy="574" rx="14" ry="7" fill="#93c5fd" opacity="0.65"/>
+      <path d="M 184 556 L 204 558 M 181 564 L 202 566" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+    </g>
+
+    <!-- Front/Left Leg (Viewer's Right) -->
+    <g>
+      <path d="M 278 462 L 284 538 Q 286 552 304 552 Q 322 552 324 538 L 318 462 Z" fill="url(#skin3d)"/>
+      <ellipse cx="303" cy="496" rx="11" ry="8" fill="#f7c49f" opacity="0.45"/>
+      <!-- White sock + teal band -->
+      <path d="M 283 526 L 325 526 L 326 558 L 284 558 Z" fill="#f8fafc"/>
+      <rect x="283" y="532" width="42" height="5" rx="2" fill="#0ea5e9"/>
+      <!-- Chunky 3D Sneaker (Right foot) -->
+      <path d="M 276 550 L 324 550 Q 358 558 358 586 Q 362 596 352 598 L 274 598 Q 270 568 276 550 Z" fill="url(#shoeBlue)"/>
+      <path d="M 274 586 Q 316 580 358 584 L 358 604 Q 316 612 274 604 Z" fill="#f8fafc"/>
+      <path d="M 274 601 Q 316 609 358 601 L 355 609 Q 316 617 276 611 Z" fill="#1e293b"/>
+      <ellipse cx="336" cy="574" rx="14" ry="7" fill="#93c5fd" opacity="0.65"/>
+      <path d="M 304 556 L 324 558 M 306 564 L 326 566" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+    </g>
+
+    <!-- Athletic Shorts (Charcoal 3D Fold Shading + Cyan Sport Stripe) -->
+    <path d="M 176 410 L 334 410 L 348 486 Q 316 496 270 486 L 256 462 L 242 486 Q 196 496 164 486 Z" fill="url(#shortsGrad)"/>
+    <path d="M 178 410 L 332 410 L 332 422 L 178 422 Z" fill="#0f172a" opacity="0.45"/>
+    <path d="M 176 418 L 168 484" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+    <path d="M 334 418 L 342 484" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+
+    <!-- ===== UPPER BODY: CAMO ATHLETIC TEE & ARMS ===== -->
+    <!-- Right Arm Raised Holding Stylus (Viewer's Left) -->
+    <g>
+      <path d="M 176 314 Q 144 334 128 360 Q 112 372 92 342 Q 78 316 94 294" fill="none" stroke="url(#skin3d)" stroke-width="34" stroke-linecap="round"/>
+      <!-- Yellow Chalk / Stylus -->
+      <rect x="44" y="232" width="16" height="62" rx="7" transform="rotate(-32 52 263)" fill="url(#stylusGrad)"/>
+      <rect x="48" y="236" width="5" height="50" rx="2.5" transform="rotate(-32 52 263)" fill="#fef9c3" opacity="0.85"/>
+      <!-- Hand -->
+      <circle cx="88" cy="296" r="24" fill="url(#skin3d)"/>
+      <ellipse cx="98" cy="284" rx="8" ry="12" transform="rotate(15 98 284)" fill="#f3b283"/>
+    </g>
+
+    <!-- Torso Camo Jersey -->
+    <path d="M 164 294 Q 190 278 256 278 Q 322 278 348 294 L 368 352 L 336 368 L 336 426 Q 256 438 176 426 L 176 368 L 142 352 Z" fill="url(#teeGrad)"/>
+    <path d="M 164 294 Q 190 278 256 278 Q 322 278 348 294 L 368 352 L 336 368 L 336 426 Q 256 438 176 426 L 176 368 L 142 352 Z" fill="url(#camoTex)"/>
+    <!-- Shirt Collar & Neck -->
+    <path d="M 220 264 L 292 264 L 284 294 Q 256 306 228 294 Z" fill="#a8592b"/>
+    <path d="M 218 280 Q 256 312 294 280" fill="none" stroke="#94a3b8" stroke-width="7" stroke-linecap="round"/>
+    <!-- Lanyard & Red Heart Patch -->
+    <path d="M 232 284 Q 256 332 280 284" fill="none" stroke="#334155" stroke-width="4"/>
+    <rect x="292" y="394" width="24" height="22" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <path d="M 304 411 C 296 405, 297 398, 304 402 C 311 398, 312 405, 304 411 Z" fill="#dc2626"/>
+
+    <!-- Left Arm Holding Tablet + Smartwatch (Viewer's Right) -->
+    <g>
+      <path d="M 342 332 Q 368 370 342 396" fill="none" stroke="url(#skin3d)" stroke-width="32" stroke-linecap="round"/>
+      <!-- Tablet -->
+      <rect x="282" y="294" width="84" height="106" rx="13" transform="rotate(10 324 347)" fill="#1e293b"/>
+      <rect x="289" y="302" width="70" height="88" rx="8" transform="rotate(10 324 347)" fill="#f8fafc"/>
+      <line x1="302" y1="316" x2="326" y2="320" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+      <line x1="300" y1="326" x2="318" y2="329" stroke="#cbd5e1" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="336" cy="348" r="11" fill="#22c55e"/>
+      <path d="M 331 348 L 335 352 L 342 344" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Hand & Yellow Smartwatch -->
+      <circle cx="318" cy="378" r="22" fill="url(#skin3d)"/>
+      <ellipse cx="338" cy="378" rx="15" ry="18" fill="#eab308"/>
+      <circle cx="338" cy="378" r="12" fill="#0f172a" stroke="#475569" stroke-width="2.5"/>
+    </g>
+
+    <!-- ===== 3D CHIBI HEAD, HEADBAND & MIRRORED SUNGLASSES ===== -->
+    <!-- Ears & White Sports Earbuds -->
+    <ellipse cx="142" cy="186" rx="22" ry="28" fill="url(#skin3d)"/>
+    <ellipse cx="370" cy="186" rx="22" ry="28" fill="url(#skin3d)"/>
+    <path d="M 134 166 Q 124 186 138 206" fill="none" stroke="#f8fafc" stroke-width="11" stroke-linecap="round"/>
+    <path d="M 378 166 Q 388 186 374 206" fill="none" stroke="#f8fafc" stroke-width="11" stroke-linecap="round"/>
+
+    <!-- Sculpted Chibi Head -->
+    <path d="M 148 168 Q 146 276 256 276 Q 366 276 364 168 Q 364 76 256 76 Q 148 76 148 168 Z" fill="url(#skin3d)"/>
+    <!-- Soft cheek highlight & nose -->
+    <ellipse cx="196" cy="216" rx="22" ry="12" fill="#fb923c" opacity="0.22"/>
+    <ellipse cx="316" cy="216" rx="22" ry="12" fill="#fb923c" opacity="0.22"/>
+    <path d="M 250 198 Q 256 206 263 198" fill="none" stroke="#9a3412" stroke-width="4" stroke-linecap="round"/>
+    <!-- Confident Warm Smile -->
+    <path d="M 218 228 Q 256 248 298 224" fill="none" stroke="#5c240c" stroke-width="5.5" stroke-linecap="round"/>
+
+    <!-- Spiky 3D Hair Crown -->
+    <path d="M 140 154 Q 134 96 164 68 L 156 44 L 194 56 L 210 22 L 244 46 L 274 18 L 296 48 L 336 32 L 336 62 Q 378 86 372 154 Q 354 114 256 112 Q 158 114 140 154 Z" fill="url(#hair3d)"/>
+    <!-- Hair Rim Gloss -->
+    <path d="M 214 34 L 240 52 M 274 28 L 294 52" stroke="#7c5a46" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+
+    <!-- Camo Sports Headband -->
+    <path d="M 143 130 Q 256 96 369 130 L 366 158 Q 256 126 146 158 Z" fill="url(#bandGrad)"/>
+    <path d="M 164 134 Q 204 120 236 126 Q 214 138 174 144 Z" fill="#94a3b8" opacity="0.6"/>
+    <path d="M 264 118 Q 312 118 348 134 Q 320 144 276 134 Z" fill="#64748b" opacity="0.45"/>
+
+    <!-- Bold Eyebrows -->
+    <path d="M 168 156 Q 202 142 234 156" fill="none" stroke="#231209" stroke-width="9" stroke-linecap="round"/>
+    <path d="M 278 156 Q 310 142 344 156" fill="none" stroke="#231209" stroke-width="9" stroke-linecap="round"/>
+
+    <!-- Glossy 2D HD Mirrored Sport Sunglasses -->
+    <path d="M 148 156 Q 256 146 364 156 L 366 172 Q 354 218 308 218 Q 272 216 262 192 Q 256 186 250 192 Q 240 216 204 218 Q 158 218 146 172 Z" fill="#99f6e4"/>
+    <path d="M 155 164 Q 256 154 357 164 L 356 174 Q 346 212 308 212 Q 276 210 264 186 Q 256 178 248 186 Q 236 210 204 212 Q 166 212 156 174 Z" fill="url(#lensGrad)"/>
+    <!-- Specular Lens Reflections -->
+    <path d="M 176 168 L 204 166 L 182 204 L 166 196 Z" fill="#ffffff" opacity="0.42"/>
+    <path d="M 284 168 L 316 166 L 292 204 L 276 196 Z" fill="#ffffff" opacity="0.38"/>
+  </g>
+</svg>
