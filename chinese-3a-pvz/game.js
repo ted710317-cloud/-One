@@ -1,76 +1,209 @@
 /**
- * 康軒國語三上 第七課《淡水小鎮》— 2D HD 37° 透視塔防教學遊戲引擎
+ * 康軒國語三上・六關冒險選關地圖 ＋ 第 1 關《淡水小鎮》（6～8 分鐘 / 15～20 題 / 元素靈石與合體版）
  */
 (() => {
   const Art = window.TamsuiArt;
   const W = Art.W;
   const H = Art.H;
+  const STORAGE_KEY = 'chinese_3a_pvz_progress_v1';
 
   const PLANT_DEFS = [
-    { id: 'sunflower', name: '太陽花英雄', cost: 50, cd: 5, role: '產陽光', hp: 125 },
-    { id: 'pea', name: '豌豆砲手', cost: 100, cd: 4, role: '單線連射', hp: 125 },
-    { id: 'egg', name: '鐵甲堅果', cost: 50, cd: 10, role: '高防盾牌', hp: 500 },
-    { id: 'ice', name: '寒冰射手', cost: 150, cd: 6, role: '冰凍減速', hp: 135 },
+    { id: 'sunflower', name: '太陽花英雄', cost: 50, cd: 5, role: '產陽光', hp: 135 },
+    { id: 'pea', name: '豌豆砲手', cost: 100, cd: 4, role: '單線連射', hp: 135 },
+    { id: 'egg', name: '鐵甲堅果', cost: 50, cd: 10, role: '高防盾牌', hp: 520 },
+    { id: 'ice', name: '寒冰射手', cost: 150, cd: 6, role: '冰凍減速', hp: 145 },
     { id: 'orange', name: '雙星爆爆', cost: 150, cd: 14, role: '範圍爆破', hp: 999 }
   ];
 
   const ENEMY_TYPES = {
-    mist: { name: '霧氣小殭屍', hp: 110, speed: 24, dps: 22 },
-    hat: { name: '燈塔先鋒', hp: 205, speed: 22, dps: 26 },
-    pot: { name: '渡船鐵桶', hp: 320, speed: 20, dps: 30 },
-    captain: { name: '渡船船長', hp: 540, speed: 18, dps: 38 }
+    mist: { name: '霧氣小殭屍', hp: 120, speed: 23, dps: 22 },
+    hat: { name: '燈塔先鋒', hp: 225, speed: 21, dps: 26 },
+    pot: { name: '渡船鐵桶', hp: 360, speed: 19, dps: 30 },
+    captain: { name: '渡船船長', hp: 920, speed: 16, dps: 42 }
   };
 
+  // 約 210 秒（3.5 分鐘戰鬥）＋ 4 個雙題轉場節點（共約 6.5～7.5 分鐘）
   const WAVE_SCRIPT = [
-    // 第一波：循序漸進（共 6 隻）
-    { time: 4, row: 1, type: 'mist', wave: 1 },
-    { time: 13, row: 0, type: 'mist', wave: 1 },
-    { time: 22, row: 2, type: 'hat', wave: 1 },
-    { time: 30, row: 1, type: 'mist', wave: 1 },
-    { time: 38, row: 0, type: 'hat', wave: 1 },
-    { time: 44, row: 2, type: 'mist', wave: 1 },
-    // 第二波：一大波來襲＋渡船船長（共 8 隻）
-    { time: 54, row: 1, type: 'mist', wave: 2, banner: true },
-    { time: 56, row: 0, type: 'hat', wave: 2 },
-    { time: 62, row: 2, type: 'pot', wave: 2 },
-    { time: 68, row: 1, type: 'hat', wave: 2 },
-    { time: 74, row: 0, type: 'pot', wave: 2 },
-    { time: 79, row: 2, type: 'mist', wave: 2 },
-    { time: 84, row: 1, type: 'captain', wave: 2 },
-    { time: 88, row: 0, type: 'hat', wave: 2 }
+    // 第 1 波（4s ~ 58s，7 隻）
+    { time: 5, row: 1, type: 'mist', wave: 1 },
+    { time: 15, row: 0, type: 'mist', wave: 1 },
+    { time: 24, row: 2, type: 'mist', wave: 1 },
+    { time: 33, row: 1, type: 'hat', wave: 1 },
+    { time: 42, row: 0, type: 'mist', wave: 1 },
+    { time: 49, row: 2, type: 'hat', wave: 1 },
+    { time: 56, row: 1, type: 'mist', wave: 1 },
+    // 第 2 波（63s ~ 122s，10 隻，含鐵桶登場）
+    { time: 65, row: 0, type: 'hat', wave: 2, banner: '⚠️ 第 2 波！渡船鐵桶重裝部隊來襲！' },
+    { time: 70, row: 2, type: 'mist', wave: 2 },
+    { time: 77, row: 1, type: 'pot', wave: 2 },
+    { time: 84, row: 0, type: 'mist', wave: 2 },
+    { time: 90, row: 2, type: 'pot', wave: 2 },
+    { time: 96, row: 1, type: 'hat', wave: 2 },
+    { time: 103, row: 0, type: 'pot', wave: 2 },
+    { time: 109, row: 2, type: 'hat', wave: 2 },
+    { time: 115, row: 1, type: 'mist', wave: 2 },
+    { time: 120, row: 0, type: 'hat', wave: 2 },
+    // 第 3 波（127s ~ 196s，12 隻，含渡船船長 Boss）
+    { time: 130, row: 1, type: 'pot', wave: 3, banner: '🔥 第 3 波！全線總攻＋準備迎戰渡船船長！' },
+    { time: 134, row: 0, type: 'hat', wave: 3 },
+    { time: 139, row: 2, type: 'pot', wave: 3 },
+    { time: 146, row: 1, type: 'mist', wave: 3 },
+    { time: 152, row: 0, type: 'pot', wave: 3 },
+    { time: 158, row: 2, type: 'hat', wave: 3 },
+    { time: 164, row: 1, type: 'hat', wave: 3 },
+    { time: 173, row: 1, type: 'captain', wave: 3, banner: '🏴‍☠️ 關卡 Boss「渡船船長」親自登陸啦！' },
+    { time: 176, row: 0, type: 'pot', wave: 3 },
+    { time: 181, row: 2, type: 'pot', wave: 3 },
+    { time: 188, row: 1, type: 'hat', wave: 3 },
+    { time: 194, row: 0, type: 'mist', wave: 3 }
   ];
 
-  // DOM
+  // 4 個自然節點 × 2 題 = 保底 8 題
+  const CHECKPOINTS = [
+    { id: 'cp1', time: 60, title: '🛡️ 第 2 波補給測驗', count: 2 },
+    { id: 'cp2', time: 124, title: '✨ 第 3 波元素共鳴測驗', count: 2 },
+    { id: 'cp3', time: 169, title: '🔥 Boss 決戰總動員測驗', count: 2 }
+  ];
+
+  // Views & DOM
+  const worldMapView = document.getElementById('worldMapView');
+  const battleView = document.getElementById('battleView');
+  const mapBoard = document.getElementById('mapBoard');
+  const mapStatsPill = document.getElementById('mapStatsPill');
+  const preloadStatusText = document.getElementById('preloadStatusText');
+
   const canvas = document.getElementById('gameCanvas');
   const ctx = canvas.getContext('2d');
   const stageFrame = document.getElementById('stageFrame');
   const sunCountEl = document.getElementById('sunCount');
   const seedCardsEl = document.getElementById('seedCards');
+  const stoneSlotsEl = document.getElementById('stoneSlots');
   const btnQuizSun = document.getElementById('btnQuizSun');
   const btnShovel = document.getElementById('btnShovel');
   const btnPause = document.getElementById('btnPause');
   const btnSpeed = document.getElementById('btnSpeed');
   const btnSound = document.getElementById('btnSound');
+  const btnMapSound = document.getElementById('btnMapSound');
   const btnNotes = document.getElementById('btnNotes');
   const btnStartGame = document.getElementById('btnStartGame');
   const hudHintEl = document.getElementById('hudHint');
   const heroTierPillEl = document.getElementById('heroTierPill');
+  const reviewCounterPillEl = document.getElementById('reviewCounterPill');
   const waveLabelEl = document.getElementById('waveLabel');
   const waveBarFillEl = document.getElementById('waveBarFill');
   const waveBannerEl = document.getElementById('waveBanner');
+  const bossBarWrap = document.getElementById('bossBarWrap');
+  const bossBarFill = document.getElementById('bossBarFill');
 
-  // Modals
   const introModal = document.getElementById('introModal');
   const quizModal = document.getElementById('quizModal');
   const notesModal = document.getElementById('notesModal');
+  const comingModal = document.getElementById('comingModal');
   const resultModal = document.getElementById('resultModal');
 
-  // Game State
   let state = null;
   let lastFrame = 0;
   let quizPool = [];
   let quizIndex = 0;
 
+  function loadProgress() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    } catch {
+      return {};
+    }
+  }
+
+  function saveStageProgress(stageId, stars, bestAcc) {
+    try {
+      const data = loadProgress();
+      const prev = data[stageId] || { stars: 0, bestAcc: 0 };
+      data[stageId] = {
+        stars: Math.max(prev.stars, stars),
+        bestAcc: Math.max(prev.bestAcc, bestAcc)
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    } catch {
+      // ignore storage errors
+    }
+  }
+
+  // ===== 6-Stage World Map =====
+  function renderWorldMap() {
+    mapBoard.querySelectorAll('.stage-node').forEach((n) => n.remove());
+    const prog = loadProgress();
+    let totalStars = 0;
+
+    window.CAMPAIGN_STAGES.forEach((st) => {
+      const stProg = prog[st.id] || { stars: 0 };
+      totalStars += stProg.stars;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `stage-node ${st.unlocked ? '' : 'locked'}`;
+      btn.style.left = `${st.xPct}%`;
+      btn.style.top = `${st.yPct}%`;
+      const starStr = st.unlocked
+        ? (stProg.stars > 0 ? '⭐'.repeat(stProg.stars) : '點擊進入')
+        : '🔒 籌備中';
+
+      btn.innerHTML = `
+        <div class="node-circle">
+          <span class="node-icon">${st.icon}</span>
+          <span class="node-num">第 ${st.stageNum} 關</span>
+        </div>
+        <div class="node-card">
+          <div class="node-card-title">${st.lessonCode}《${st.title}》</div>
+          <div class="node-card-sub">${starStr}</div>
+        </div>
+      `;
+      btn.addEventListener('click', () => {
+        window.gameAudio.playSelect();
+        if (st.unlocked) {
+          enterStage(st);
+        } else {
+          document.getElementById('comingBadge').textContent = `第 ${st.stageNum} 關・${st.lessonCode}（即將推出）`;
+          document.getElementById('comingTitle').textContent = `${st.icon} 《${st.title}》— ${st.subtitle}`;
+          document.getElementById('comingDesc').innerHTML = `本關主打機制：<b>${st.unlockElement}</b><br><br>目前老師已先開放第 1 關《淡水小鎮》完整體驗版（含 4 元素靈石與雙植物合體），歡迎先挑戰第 1 關！`;
+          comingModal.classList.add('open');
+        }
+      });
+      mapBoard.appendChild(btn);
+    });
+
+    mapStatsPill.textContent = `⭐ 已收集星星：${totalStars} / 18`;
+  }
+
+  function enterStage() {
+    worldMapView.classList.add('view-hidden');
+    battleView.classList.remove('view-hidden');
+    initState();
+    resizeCanvas();
+    introModal.classList.add('open');
+  }
+
+  function returnToWorldMap() {
+    if (state) {
+      state.running = false;
+      state.pausedByModal = true;
+    }
+    introModal.classList.remove('open');
+    quizModal.classList.remove('open');
+    notesModal.classList.remove('open');
+    resultModal.classList.remove('open');
+    battleView.classList.add('view-hidden');
+    worldMapView.classList.remove('view-hidden');
+    renderWorldMap();
+  }
+
+  document.getElementById('btnBackToMap').addEventListener('click', returnToWorldMap);
+  document.getElementById('btnResultMap').addEventListener('click', returnToWorldMap);
+  document.getElementById('btnCloseComing').addEventListener('click', () => comingModal.classList.remove('open'));
+  document.getElementById('btnComingOk').addEventListener('click', () => {
+    comingModal.classList.remove('open');
+    enterStage(window.CAMPAIGN_STAGES[0]);
+  });
+
+  // ===== Battle State Init =====
   function initState() {
     const ferries = [0, 1, 2].map((r) => {
       const fy = Art.rowFootY(r);
@@ -85,31 +218,41 @@
       speed: 1,
       time: 0,
       battleTime: 0,
-      sun: 150,
+      sun: 125,
       selectedCard: null,
+      selectedStoneIdx: null,
       shovelMode: false,
       hoverCell: null,
       cooldowns: { sunflower: 0, pea: 0, egg: 0, ice: 0, orange: 0 },
+      stones: [],
       plants: [],
       enemies: [],
       bullets: [],
+      arcs: [],
       sunOrbs: [],
       particles: [],
       floats: [],
       ferries,
       spawnIndex: 0,
-      skySunTimer: 6,
-      wave2Announced: false,
+      triggeredCheckpoints: {},
+      skySunTimer: 12,
+      currentWave: 1,
       defeatedCount: 0,
       quizAsked: 0,
       quizCorrect: 0,
       streak: 0,
       heroTier: 1,
+      feverActive: false,
+      rescueUsed: false,
+      quizQueue: [],
+      rescueMode: false,
+      rescuePassCount: 0,
       wrongLog: [],
       ended: false
     };
     shuffleQuizPool();
     renderSeedCards();
+    renderStoneSlots();
     updateUI();
   }
 
@@ -127,9 +270,10 @@
     return quizPool[quizIndex++];
   }
 
-  // ===== Canvas HiDPI 響應式調整 =====
+  // ===== Canvas HiDPI Resize =====
   function resizeCanvas() {
     const rect = stageFrame.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
     const targetRatio = W / H;
     let cw = rect.width;
     let ch = rect.width / targetRatio;
@@ -146,7 +290,7 @@
   }
   window.addEventListener('resize', resizeCanvas);
 
-  // ===== Seed Cards UI =====
+  // ===== Seed Cards & Stone Slots =====
   function renderSeedCards() {
     seedCardsEl.innerHTML = '';
     PLANT_DEFS.forEach((def) => {
@@ -180,6 +324,43 @@
     });
   }
 
+  function renderStoneSlots() {
+    stoneSlotsEl.innerHTML = '';
+    for (let i = 0; i < 4; i++) {
+      const elemId = state.stones[i];
+      const slot = document.createElement('button');
+      slot.type = 'button';
+      if (elemId) {
+        const ed = window.ELEMENT_DEFS[elemId];
+        slot.className = `stone-slot filled ${state.selectedStoneIdx === i ? 'selected' : ''}`;
+        slot.style.background = ed.bg;
+        slot.title = `${ed.name}：${ed.detail}`;
+        slot.innerHTML = `<span class="stone-slot-icon">${ed.icon}</span><span class="stone-slot-name">${ed.name.replace('靈石', '')}</span>`;
+        slot.addEventListener('click', () => selectStone(i));
+      } else {
+        slot.className = 'stone-slot';
+        slot.innerHTML = '<span style="font-size:12px;opacity:0.45;">空</span>';
+      }
+      stoneSlotsEl.appendChild(slot);
+    }
+  }
+
+  function selectStone(idx) {
+    if (!state.running || state.ended || !state.stones[idx]) return;
+    window.gameAudio.playSelect();
+    state.selectedCard = null;
+    state.shovelMode = false;
+    state.selectedStoneIdx = state.selectedStoneIdx === idx ? null : idx;
+    if (state.selectedStoneIdx !== null) {
+      const ed = window.ELEMENT_DEFS[state.stones[idx]];
+      hudHintEl.textContent = `💎 已選「${ed.name}」！請點場上任一植物進行附魔（同元素可升 ★2 強化）！`;
+    } else {
+      hudHintEl.textContent = '💡 點選靈石附魔植物；「太陽花＋豌豆」或「堅果＋雙星」可同格合體！';
+    }
+    renderStoneSlots();
+    updateUI();
+  }
+
   function selectCard(id) {
     if (!state.running || state.ended) return;
     const def = PLANT_DEFS.find((p) => p.id === id);
@@ -187,16 +368,18 @@
     if (state.cooldowns[id] > 0 || state.sun < def.cost) {
       window.gameAudio.playWrong();
       hudHintEl.textContent = state.sun < def.cost
-        ? `☀️ 陽光不夠種「${def.name}」囉！點橘色「答題補陽光」按鈕就能拿 +75☀️！`
+        ? `☀️ 陽光不夠種「${def.name}」囉！點「答題拿靈石」即可賺 +75☀️＋靈石！`
         : `⏳ 「${def.name}」還在冷卻中，稍等一下下喔！`;
       return;
     }
     window.gameAudio.playSelect();
     state.shovelMode = false;
+    state.selectedStoneIdx = null;
     state.selectedCard = state.selectedCard === id ? null : id;
     hudHintEl.textContent = state.selectedCard
-      ? `🌱 請點選草地上的空格，種下「${def.name}」！`
-      : '💡 點選上方植物卡片再點草地種植；持續答題可讓全體植物帥氣進化！';
+      ? `🌱 請點草地空格種下「${def.name}」（或點對應植物同格合體）！`
+      : '💡 點選靈石附魔植物；「太陽花＋豌豆」或「堅果＋雙星」可同格合體！';
+    renderStoneSlots();
     updateUI();
   }
 
@@ -204,10 +387,12 @@
     if (!state.running || state.ended) return;
     window.gameAudio.playSelect();
     state.selectedCard = null;
+    state.selectedStoneIdx = null;
     state.shovelMode = !state.shovelMode;
     hudHintEl.textContent = state.shovelMode
       ? '🪴 鏟除模式：點擊草地上不需要的植物即可移除'
-      : '💡 點選上方植物卡片再點草地種植；持續答題可讓全體植物帥氣進化！';
+      : '💡 點選靈石附魔植物；「太陽花＋豌豆」或「堅果＋雙星」可同格合體！';
+    renderStoneSlots();
     updateUI();
   });
 
@@ -229,20 +414,40 @@
     const total = WAVE_SCRIPT.length;
     const progress = ((state.spawnIndex + state.defeatedCount) / (total * 2)) * 100;
     waveBarFillEl.style.width = `${Math.min(100, Math.round(progress))}%`;
-    waveLabelEl.textContent = state.wave2Announced ? '第 2 波 / 共 2 波' : '第 1 波 / 共 2 波';
+    waveLabelEl.textContent = `第 ${state.currentWave} / 3 波`;
+    reviewCounterPillEl.textContent = `📚 複習進度：${state.quizAsked} / 18 題`;
 
     if (heroTierPillEl) {
-      heroTierPillEl.classList.toggle('lv3', state.heroTier >= 3);
-      if (state.heroTier === 1) {
-        const left = Math.max(1, 2 - state.quizCorrect);
-        heroTierPillEl.textContent = `⭐ Lv.1 守衛・再對 ${left} 題覺醒`;
+      heroTierPillEl.classList.toggle('lv3', state.heroTier >= 3 || state.feverActive);
+      if (state.feverActive) {
+        heroTierPillEl.textContent = '🌟 15題狂熱覺醒！全體超強進化！';
+      } else if (state.heroTier === 1) {
+        heroTierPillEl.textContent = `⭐ Lv.1 守衛・再對 ${Math.max(1, 2 - state.quizCorrect)} 題覺醒`;
       } else if (state.heroTier === 2) {
-        const left = Math.max(1, 4 - state.quizCorrect);
-        heroTierPillEl.textContent = `🔥 Lv.2 英雄覺醒・再對 ${left} 題雙發`;
+        heroTierPillEl.textContent = `🔥 Lv.2 英雄覺醒・再對 ${Math.max(1, 4 - state.quizCorrect)} 題雙發`;
       } else {
-        heroTierPillEl.textContent = '👑 Lv.3 傳說雙發型態已解鎖！';
+        heroTierPillEl.textContent = `👑 Lv.3 傳說雙發・答對 ${state.quizCorrect}/15 題開狂熱`;
       }
     }
+
+    const boss = state.enemies.find((e) => e.type === 'captain');
+    if (boss) {
+      bossBarWrap.classList.add('show');
+      bossBarFill.style.width = `${Math.max(0, (boss.hp / boss.maxHp) * 100)}%`;
+    } else {
+      bossBarWrap.classList.remove('show');
+    }
+  }
+
+  // ===== Fusion Helper =====
+  function getFusionResult(existingType, incomingType) {
+    if ((existingType === 'sunflower' && incomingType === 'pea') || (existingType === 'pea' && incomingType === 'sunflower')) {
+      return { id: 'sun_pea', name: '陽光機槍花', hp: 230 };
+    }
+    if ((existingType === 'egg' && incomingType === 'orange') || (existingType === 'orange' && incomingType === 'egg')) {
+      return { id: 'wall_bomb', name: '爆裂重甲堅果', hp: 720 };
+    }
+    return null;
   }
 
   // ===== Pointer Events on Perspective Canvas =====
@@ -255,24 +460,25 @@
   }
 
   canvas.addEventListener('pointermove', (e) => {
+    if (!state) return;
     const { x, y } = toCanvasCoords(e.clientX, e.clientY);
     state.hoverCell = Art.findCell(x, y);
   });
 
   canvas.addEventListener('pointerleave', () => {
-    state.hoverCell = null;
+    if (state) state.hoverCell = null;
   });
 
   canvas.addEventListener('pointerdown', (e) => {
-    if (!state.running || state.pausedByModal || state.pausedByUser || state.ended) return;
+    if (!state || !state.running || state.pausedByModal || state.pausedByUser || state.ended) return;
     const { x, y } = toCanvasCoords(e.clientX, e.clientY);
 
-    // 1. 優先收集陽光球
+    // 1. 收集陽光球（若未持卡/靈石/鏟子則直接攔截；若正在種植/合體/附魔則順手撿起並繼續操作格子）
     for (let i = state.sunOrbs.length - 1; i >= 0; i--) {
       const orb = state.sunOrbs[i];
-      if (Math.hypot(x - orb.x, y - orb.y) <= 40) {
+      if (Math.hypot(x - orb.x, y - orb.y) <= 42) {
         collectSun(i);
-        return;
+        if (!state.selectedCard && state.selectedStoneIdx === null && !state.shovelMode) return;
       }
     }
 
@@ -280,8 +486,38 @@
     if (!cell) return;
 
     const existingIdx = state.plants.findIndex((p) => p.row === cell.r && p.col === cell.c);
+    const existing = existingIdx !== -1 ? state.plants[existingIdx] : null;
 
-    // 2. 鏟除模式
+    // 2. 元素靈石附魔
+    if (state.selectedStoneIdx !== null) {
+      if (!existing || existing.type === 'orange') {
+        window.gameAudio.playWrong();
+        hudHintEl.textContent = '💎 請點擊草地上已經種好的植物（如太陽花、射手或堅果）進行附魔！';
+        return;
+      }
+      const elem = state.stones.splice(state.selectedStoneIdx, 1)[0];
+      state.selectedStoneIdx = null;
+      if (existing.element === elem) {
+        existing.elemLv = 2;
+        addFloatText(existing.x, existing.footY - 72, `${window.ELEMENT_DEFS[elem].icon} ★2 強化!`, window.ELEMENT_DEFS[elem].color);
+      } else {
+        existing.element = elem;
+        existing.elemLv = 1;
+        addFloatText(existing.x, existing.footY - 72, `${window.ELEMENT_DEFS[elem].icon} 附魔成功!`, window.ELEMENT_DEFS[elem].color);
+      }
+      if (elem === 'earth' && existing.type === 'egg') {
+        existing.maxHp += 180;
+        existing.hp = Math.min(existing.maxHp, existing.hp + 200);
+      }
+      window.gameAudio.playElement(elem);
+      addParticles(existing.x, existing.footY - 36, window.ELEMENT_DEFS[elem].color, 16);
+      hudHintEl.textContent = `✨ 成功為植物賦予「${window.ELEMENT_DEFS[elem].name}」！`;
+      renderStoneSlots();
+      updateUI();
+      return;
+    }
+
+    // 3. 鏟除模式
     if (state.shovelMode) {
       if (existingIdx !== -1) {
         const removed = state.plants.splice(existingIdx, 1)[0];
@@ -294,15 +530,35 @@
       return;
     }
 
-    // 3. 種植植物
+    // 4. 種植或雙植物同格合體
     if (state.selectedCard) {
-      if (existingIdx !== -1) {
-        window.gameAudio.playWrong();
-        hudHintEl.textContent = '⚠️ 這一格已經有植物囉，請選其他空格！';
-        return;
-      }
       const def = PLANT_DEFS.find((p) => p.id === state.selectedCard);
       if (!def || state.sun < def.cost || state.cooldowns[def.id] > 0) return;
+
+      if (existing) {
+        const fusion = !existing.fusion ? getFusionResult(existing.type, def.id) : null;
+        if (!fusion) {
+          window.gameAudio.playWrong();
+          hudHintEl.textContent = '⚠️ 這格已有植物！（提示：「太陽花＋豌豆」或「堅果＋雙星」才能同格合體喔）';
+          return;
+        }
+        state.sun -= def.cost;
+        state.cooldowns[def.id] = def.cd;
+        existing.fusion = fusion.id;
+        existing.type = fusion.id === 'sun_pea' ? 'pea' : 'egg';
+        existing.hp = fusion.hp;
+        existing.maxHp = fusion.hp;
+        existing.sunTimer = 7;
+        existing.animScaleX = 1.32;
+        existing.animScaleY = 0.72;
+        window.gameAudio.playFusion();
+        addParticles(existing.x, existing.footY - 40, '#f472b6', 22);
+        addFloatText(existing.x, existing.footY - 78, `✨ 合體！${fusion.name}`, '#f472b6');
+        state.selectedCard = null;
+        hudHintEl.textContent = `🌟 超帥合體成功！「${fusion.name}」正式登場！`;
+        updateUI();
+        return;
+      }
 
       state.sun -= def.cost;
       state.cooldowns[def.id] = def.cd;
@@ -311,6 +567,9 @@
       state.plants.push({
         id: Math.random(),
         type: def.id,
+        fusion: null,
+        element: null,
+        elemLv: 0,
         row: cell.r,
         col: cell.c,
         x: anchor.x,
@@ -318,6 +577,7 @@
         hp: def.hp,
         maxHp: def.hp,
         timer: def.id === 'sunflower' ? 5.5 : 0.6,
+        sunTimer: 8,
         glowTimer: 0,
         shootAnim: 0,
         fuseProgress: 0,
@@ -328,7 +588,7 @@
       window.gameAudio.playPlant();
       addParticles(anchor.x, anchor.y - 12, '#bbf7d0', 10);
       state.selectedCard = null;
-      hudHintEl.textContent = `🌟 成功種下「${def.name}」！繼續努力守護紅毛城！`;
+      hudHintEl.textContent = `🌟 成功種下「${def.name}」！記得答題拿靈石強化它喔！`;
       updateUI();
     }
   });
@@ -343,11 +603,28 @@
     updateUI();
   }
 
-  // ===== Quiz Modal System =====
-  function openQuiz() {
-    if (!state.running || state.ended) return;
+  // ===== Quiz Queue & Elemental Stone Reward System =====
+  function triggerQuizSequence(count, labelPrefix, isRescue = false) {
+    if (!state || state.ended) return;
     state.pausedByModal = true;
-    window.gameAudio.playSelect();
+    state.rescueMode = isRescue;
+    if (isRescue) state.rescuePassCount = 0;
+    state.quizQueue = [];
+    for (let i = 1; i <= count; i++) {
+      state.quizQueue.push({
+        label: count > 1 ? `${labelPrefix}（第 ${i}/${count} 題）` : labelPrefix
+      });
+    }
+    showNextQueuedQuiz();
+  }
+
+  function showNextQueuedQuiz() {
+    const item = state.quizQueue.shift();
+    if (!item) {
+      quizModal.classList.remove('open');
+      state.pausedByModal = false;
+      return;
+    }
 
     const q = nextQuestion();
     const catEl = document.getElementById('quizCategory');
@@ -355,21 +632,20 @@
     const qEl = document.getElementById('quizQuestion');
     const optsEl = document.getElementById('quizOptions');
     const fbEl = document.getElementById('quizFeedback');
+    const pickerBox = document.getElementById('stonePickerBox');
     const contBtn = document.getElementById('btnQuizContinue');
 
     const bonus = Math.min(25, state.streak * 10);
     const reward = 75 + bonus;
-    const nextHint = state.heroTier === 1
-      ? `再對 ${Math.max(1, 2 - state.quizCorrect)} 題解鎖英雄覺醒`
-      : state.heroTier === 2
-        ? `再對 ${Math.max(1, 4 - state.quizCorrect)} 題解鎖傳說雙發`
-        : '傳說雙發強化中';
-    catEl.textContent = `第七課・${q.category}`;
-    streakEl.textContent = `連對 ${state.streak} 題・+${reward}☀️（${nextHint}）`;
+    catEl.textContent = `${item.label}・${q.category}`;
+    streakEl.textContent = state.rescueMode
+      ? '💖 急救復活戰（2 題答對 1 題即復活！）'
+      : `連對 ${state.streak} 題・+${reward}☀️＋靈石`;
     qEl.textContent = q.prompt;
 
     fbEl.className = 'quiz-feedback';
     fbEl.textContent = '';
+    pickerBox.classList.remove('show');
     contBtn.style.display = 'none';
 
     const labels = ['A', 'B', 'C', 'D'];
@@ -379,14 +655,14 @@
       btn.type = 'button';
       btn.className = 'quiz-opt-btn';
       btn.innerHTML = `<span class="opt-tag">${labels[idx]}</span><span>${optText}</span>`;
-      btn.addEventListener('click', () => handleAnswer(q, idx, reward, optsEl, fbEl, contBtn));
+      btn.addEventListener('click', () => handleAnswer(q, idx, reward, optsEl, fbEl, pickerBox, contBtn));
       optsEl.appendChild(btn);
     });
 
     quizModal.classList.add('open');
   }
 
-  function handleAnswer(q, chosenIdx, reward, optsEl, fbEl, contBtn) {
+  function handleAnswer(q, chosenIdx, reward, optsEl, fbEl, pickerBox, contBtn) {
     const buttons = Array.from(optsEl.querySelectorAll('.quiz-opt-btn'));
     buttons.forEach((b, i) => {
       b.disabled = true;
@@ -395,10 +671,13 @@
     });
 
     state.quizAsked += 1;
-    if (chosenIdx === q.answer) {
+    const isRight = chosenIdx === q.answer;
+
+    if (isRight) {
       state.quizCorrect += 1;
       state.streak += 1;
       state.sun += reward;
+      if (state.rescueMode) state.rescuePassCount += 1;
 
       const prevTier = state.heroTier;
       if (state.quizCorrect >= 4) state.heroTier = 3;
@@ -408,20 +687,30 @@
       if (state.heroTier > prevTier) {
         window.gameAudio.playVictory();
         renderSeedCards();
-        state.plants.forEach((pl) => {
-          addParticles(pl.x, pl.footY - 40, '#fde047', 14);
-        });
         evoMsg = state.heroTier === 2
           ? '<br>🔥 <b>【Lv.2 英雄覺醒】解鎖！</b>全體植物換上披風戰甲，攻速與威力提升！'
-          : '<br>👑 <b>【Lv.3 傳說進化】解鎖！</b>全體植物戴上黃金皇冠，射手發射雙連發強化砲彈！';
+          : '<br>👑 <b>【Lv.3 傳說進化】解鎖！</b>全體植物戴上黃金皇冠，射手發射雙連發砲彈！';
       } else {
         window.gameAudio.playCorrect();
       }
+
+      if (!state.feverActive && state.quizCorrect >= 15) {
+        state.feverActive = true;
+        window.gameAudio.playFusion();
+        evoMsg += '<br>🌟 <b>【15 題達成！全體英雄狂熱覺醒】</b>全場植物進入黃金狂熱模式，攻速與傷害再 +20%！';
+      }
+
       fbEl.className = 'quiz-feedback show is-ok';
       fbEl.innerHTML = `<strong>🎉 答對了！獲得 +${reward}☀️ 陽光！</strong>${evoMsg}<br>${q.explanation}`;
+
+      if (state.stones.length < 4 && !state.rescueMode) {
+        showStoneChoices(pickerBox, contBtn);
+      } else {
+        contBtn.style.display = 'inline-flex';
+      }
     } else {
       state.streak = 0;
-      const consolation = 15;
+      const consolation = 20;
       state.sun += consolation;
       state.wrongLog.push({
         prompt: q.prompt,
@@ -431,20 +720,96 @@
       window.gameAudio.playWrong();
       fbEl.className = 'quiz-feedback show is-err';
       fbEl.innerHTML = `<strong>💡 差一點點！正確答案是「${q.options[q.answer]}」</strong>（送你加油陽光 +${consolation}☀️）<br>${q.explanation}`;
+      contBtn.style.display = 'inline-flex';
     }
 
     updateUI();
-    contBtn.style.display = 'inline-flex';
+  }
+
+  function showStoneChoices(pickerBox, contBtn) {
+    const allIds = Object.keys(window.ELEMENT_DEFS);
+    const shuffled = [...allIds].sort(() => Math.random() - 0.5).slice(0, 2);
+    const choicesEl = document.getElementById('stoneChoices');
+    choicesEl.innerHTML = '';
+
+    shuffled.forEach((eid) => {
+      const ed = window.ELEMENT_DEFS[eid];
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'stone-choice-btn';
+      btn.innerHTML = `
+        <span class="stone-choice-head">${ed.icon} ${ed.name}</span>
+        <span class="stone-choice-desc">${ed.detail}</span>
+      `;
+      btn.addEventListener('click', () => {
+        state.stones.push(eid);
+        window.gameAudio.playElement(eid);
+        renderStoneSlots();
+        pickerBox.classList.remove('show');
+        hudHintEl.textContent = `💎 獲得「${ed.name}」！點擊上方靈石槽再點草地植物即可附魔！`;
+        if (state.quizQueue.length > 0) {
+          showNextQueuedQuiz();
+        } else {
+          quizModal.classList.remove('open');
+          state.pausedByModal = false;
+        }
+      });
+      choicesEl.appendChild(btn);
+    });
+
+    pickerBox.classList.add('show');
+    contBtn.style.display = 'none';
   }
 
   document.getElementById('btnQuizContinue').addEventListener('click', () => {
+    if (state.quizQueue.length > 0) {
+      showNextQueuedQuiz();
+      return;
+    }
     quizModal.classList.remove('open');
+
+    if (state.rescueMode) {
+      state.rescueMode = false;
+      if (state.rescuePassCount >= 1) {
+        // 復活防線：重啟所有渡輪並擊退前方逼近的敵人
+        window.gameAudio.playFusion();
+        state.ferries.forEach((f) => {
+          const sp = Art.rowSpanAtY(f.footY);
+          f.x = sp.left - 34;
+          f.used = false;
+          f.active = false;
+        });
+        state.enemies.forEach((e) => {
+          const sp = Art.rowSpanAtY(e.footY);
+          if (e.x < sp.left + sp.width * 0.45) {
+            e.x = sp.left + sp.width * 0.55;
+            e.stunTimer = 1.6;
+          }
+        });
+        if (state.rescuePassCount >= 2 && state.stones.length < 4) {
+          state.sun += 100;
+          state.stones.push('lightning');
+          renderStoneSlots();
+        }
+        hudHintEl.textContent = '💖 急救成功！淡水渡輪重啟並推退了防線前的小殭屍！';
+        state.pausedByModal = false;
+      } else {
+        endGame(false);
+      }
+      updateUI();
+      return;
+    }
+
     state.pausedByModal = false;
   });
 
-  btnQuizSun.addEventListener('click', openQuiz);
+  btnQuizSun.addEventListener('click', () => {
+    if (!state || !state.running || state.ended) return;
+    window.gameAudio.playSelect();
+    triggerQuizSequence(1, '✍️ 主動奪靈石');
+  });
 
-  // ===== Notes Modal =====
+  // ===== Notes & Controls =====
   function renderNotes() {
     const body = document.getElementById('notesBody');
     body.innerHTML = window.LESSON7_DATA.notes.map((sec) => `
@@ -455,59 +820,56 @@
     `).join('');
   }
 
-  function openNotes() {
+  btnNotes.addEventListener('click', () => {
     state.pausedByModal = true;
     notesModal.classList.add('open');
-  }
-  btnNotes.addEventListener('click', openNotes);
-  document.getElementById('btnIntroNotes').addEventListener('click', () => {
-    notesModal.classList.add('open');
   });
+  document.getElementById('btnIntroNotes').addEventListener('click', () => notesModal.classList.add('open'));
   document.getElementById('btnCloseNotes').addEventListener('click', () => {
     notesModal.classList.remove('open');
-    if (state.running && !introModal.classList.contains('open') && !quizModal.classList.contains('open')) {
+    if (state && state.running && !introModal.classList.contains('open') && !quizModal.classList.contains('open')) {
       state.pausedByModal = false;
     }
   });
 
-  // ===== Top Controls =====
   btnSpeed.addEventListener('click', () => {
     state.speed = state.speed === 1 ? 1.5 : 1;
     btnSpeed.textContent = `⏩ ${state.speed}x`;
     btnSpeed.classList.toggle('active', state.speed > 1);
   });
 
-  btnSound.addEventListener('click', () => {
+  function toggleSound() {
     window.gameAudio.enabled = !window.gameAudio.enabled;
     btnSound.textContent = window.gameAudio.enabled ? '🔊' : '🔇';
-  });
+    btnMapSound.textContent = window.gameAudio.enabled ? '🔊 音效' : '🔇 靜音';
+  }
+  btnSound.addEventListener('click', toggleSound);
+  btnMapSound.addEventListener('click', toggleSound);
 
   btnPause.addEventListener('click', () => {
-    if (!state.running || state.ended) return;
+    if (!state || !state.running || state.ended) return;
     state.pausedByUser = !state.pausedByUser;
     btnPause.textContent = state.pausedByUser ? '▶️' : '⏸️';
     btnPause.classList.toggle('active', state.pausedByUser);
-    hudHintEl.textContent = state.pausedByUser
-      ? '⏸️ 遊戲已暫停，再按一次右上角 ▶️ 繼續！'
-      : '💡 點選上方植物卡片再點草地種植；持續答題可讓全體植物帥氣進化！';
   });
 
   btnStartGame.addEventListener('click', () => {
     if (!Art.isReady()) return;
     introModal.classList.remove('open');
     state.running = true;
-    state.pausedByModal = false;
     window.gameAudio.playSelect();
+    // 序幕備戰 2 題保底！
+    triggerQuizSequence(2, '🎒 開局備戰領軍糧');
   });
 
   document.getElementById('btnReplay').addEventListener('click', () => {
     resultModal.classList.remove('open');
     initState();
     state.running = true;
-    state.pausedByModal = false;
+    triggerQuizSequence(2, '🎒 開局備戰領軍糧');
   });
 
-  // ===== Game Update Loop =====
+  // ===== Battle Update Loop =====
   function spawnEnemy(item) {
     const def = ENEMY_TYPES[item.type];
     const fy = Art.rowFootY(item.row);
@@ -524,6 +886,8 @@
       speed: def.speed * (0.94 + item.row * 0.06),
       dps: def.dps,
       slowTimer: 0,
+      wetTimer: 0,
+      stunTimer: 0,
       hitFlash: 0
     });
   }
@@ -554,14 +918,31 @@
     state.floats.push({ x, y, text, color, life: 1.0 });
   }
 
+  function hasWindBuff(plant) {
+    return state.plants.some((other) => (
+      other.element === 'wind' &&
+      Math.abs(other.row - plant.row) + Math.abs(other.col - plant.col) <= 1
+    ));
+  }
+
   function update(dt) {
+    if (!state) return;
     state.time += dt;
     if (!state.running || state.pausedByModal || state.pausedByUser || state.ended) return;
 
     const bdt = dt * state.speed;
     state.battleTime += bdt;
 
-    // 1. 卡片冷卻
+    // 1. 檢查自然波次答題節點（確保一場 15~20 題）
+    for (const cp of CHECKPOINTS) {
+      if (!state.triggeredCheckpoints[cp.id] && state.battleTime >= cp.time) {
+        state.triggeredCheckpoints[cp.id] = true;
+        triggerQuizSequence(cp.count, cp.title);
+        return;
+      }
+    }
+
+    // 2. 卡片冷卻
     let uiDirty = false;
     for (const k of Object.keys(state.cooldowns)) {
       if (state.cooldowns[k] > 0) {
@@ -570,10 +951,10 @@
       }
     }
 
-    // 2. 天降陽光（落在透視草坪內）
+    // 3. 適度調低被動天降陽光（鼓勵主動答題拿靈石＋陽光）
     state.skySunTimer -= bdt;
     if (state.skySunTimer <= 0) {
-      state.skySunTimer = 9;
+      state.skySunTimer = 16;
       const r = Math.floor(Math.random() * Art.PERSP.rows);
       const fy = Art.rowFootY(r) - 24;
       const sp = Art.rowSpanAtY(fy);
@@ -582,27 +963,27 @@
         x: sp.left + 60 + Math.random() * (sp.width - 120),
         y: 46,
         targetY: fy,
-        val: 25,
+        val: 15,
         life: 10
       });
     }
 
-    // 3. 波次出怪
+    // 4. 波次出怪
     while (
       state.spawnIndex < WAVE_SCRIPT.length &&
       state.battleTime >= WAVE_SCRIPT[state.spawnIndex].time
     ) {
       const item = WAVE_SCRIPT[state.spawnIndex];
-      if (item.banner && !state.wave2Announced) {
-        state.wave2Announced = true;
-        showWaveBanner('⚠️ 第二波！渡船船長帶著小殭屍來襲啦！');
-      }
+      if (item.wave > state.currentWave) state.currentWave = item.wave;
+      if (item.banner) showWaveBanner(item.banner);
       spawnEnemy(item);
       state.spawnIndex += 1;
       uiDirty = true;
     }
 
-    // 4. 更新植物行為
+    // 5. 更新植物行為（含元素加速、合體雙效、鐵甲反傷）
+    const feverMult = state.feverActive ? 1.2 : 1.0;
+
     for (let i = state.plants.length - 1; i >= 0; i--) {
       const p = state.plants[i];
       p.animScaleX += (1 - p.animScaleX) * Math.min(1, dt * 10);
@@ -611,56 +992,68 @@
       if (p.glowTimer > 0) p.glowTimer = Math.max(0, p.glowTimer - bdt);
 
       const dScale = Art.depthScale(p.row);
+      const windHaste = hasWindBuff(p) ? 1.25 : 1.0;
+      const speedMult = windHaste * feverMult;
 
-      if (p.type === 'sunflower') {
-        p.timer -= bdt;
-        if (p.timer <= 0) {
-          p.timer = state.heroTier >= 2 ? 9 : 10;
+      // 太陽花或合體陽光機槍花產陽光
+      if (p.type === 'sunflower' || p.fusion === 'sun_pea') {
+        p.sunTimer = (p.sunTimer !== undefined ? p.sunTimer : p.timer) - bdt * windHaste;
+        if (p.sunTimer <= 0) {
+          p.sunTimer = state.heroTier >= 2 ? 9.5 : 10.5;
           p.glowTimer = 0.85;
+          const orbVal = p.fusion === 'sun_pea' ? 35 : (state.heroTier >= 3 ? 35 : (state.heroTier >= 2 ? 30 : 25));
           state.sunOrbs.push({
             id: Math.random(),
             x: p.x + (Math.random() * 28 - 14),
             y: p.footY - 56 * dScale,
             targetY: p.footY - 14,
-            val: state.heroTier >= 3 ? 35 : (state.heroTier >= 2 ? 30 : 25),
+            val: orbVal,
             life: 11
           });
         }
-      } else if (p.type === 'egg' && state.heroTier >= 3 && p.hp < p.maxHp) {
-        p.hp = Math.min(p.maxHp, p.hp + 6 * bdt);
-      } else if (p.type === 'pea' || p.type === 'ice') {
-        p.timer -= bdt;
+      }
+
+      // 鐵甲堅果或土元素回血
+      if (p.type === 'egg' && (state.heroTier >= 3 || p.element === 'earth' || p.fusion === 'wall_bomb') && p.hp < p.maxHp) {
+        p.hp = Math.min(p.maxHp, p.hp + (p.element === 'earth' ? 9 : 6) * bdt);
+      }
+
+      // 射手與合體陽光機槍花攻擊
+      if (p.type === 'pea' || p.type === 'ice' || p.fusion === 'sun_pea') {
+        p.timer -= bdt * speedMult;
         const hasTarget = state.enemies.some((e) => e.row === p.row && e.x > p.x - 10);
         if (hasTarget && p.timer <= 0) {
-          const baseCd = p.type === 'ice' ? 1.55 : 1.35;
+          const baseCd = p.fusion === 'sun_pea' ? 1.15 : (p.type === 'ice' ? 1.55 : 1.35);
           p.timer = state.heroTier >= 2 ? baseCd * 0.82 : baseCd;
           p.shootAnim = 1;
           p.animScaleX = 0.86;
           p.animScaleY = 1.14;
-          const dmgBoost = state.heroTier >= 2 ? 1.25 : 1.0;
+          const dmgBoost = (state.heroTier >= 2 ? 1.25 : 1.0) * feverMult * (p.elemLv >= 2 ? 1.2 : 1.0);
           const baseDmg = Math.round((p.type === 'ice' ? 24 : 26) * dmgBoost);
           const bulletY = p.footY - 48 * dScale;
-          state.bullets.push({
-            row: p.row,
-            x: p.x + 28 * dScale,
-            y: bulletY,
-            vx: 380,
-            dmg: baseDmg,
-            ice: p.type === 'ice',
-            hero: state.heroTier >= 2
-          });
-          if (state.heroTier >= 3) {
+          const pierce = p.element === 'water' ? (p.elemLv >= 2 ? 3 : 2) : 1;
+
+          const spawnBullet = (offsetX, dmgScale) => {
             state.bullets.push({
               row: p.row,
-              x: p.x + 8 * dScale,
+              x: p.x + offsetX * dScale,
               y: bulletY,
-              vx: 380,
-              dmg: Math.round(baseDmg * 0.75),
+              vx: p.element === 'wind' ? 420 : 380,
+              dmg: Math.round(baseDmg * dmgScale),
               ice: p.type === 'ice',
-              hero: true
+              elem: p.element,
+              elemLv: p.elemLv || 0,
+              pierceLeft: pierce,
+              hitSet: new Set(),
+              hero: state.heroTier >= 2
             });
+          };
+
+          spawnBullet(28, 1);
+          if (state.heroTier >= 3 || p.fusion === 'sun_pea') {
+            spawnBullet(8, 0.78);
           }
-          window.gameAudio.playShoot(p.type === 'ice');
+          window.gameAudio.playShoot(p.type === 'ice', p.element);
         }
       } else if (p.type === 'orange') {
         p.fuseProgress += bdt / 0.85;
@@ -672,11 +1065,9 @@
           for (let j = state.enemies.length - 1; j >= 0; j--) {
             const e = state.enemies[j];
             if (Math.abs(e.row - p.row) <= 1 && Math.abs(e.x - p.x) <= 200) {
-              e.hp -= 290;
+              e.hp -= 310;
               e.hitFlash = 0.2;
-              if (e.hp <= 0) {
-                defeatEnemy(j);
-              }
+              if (e.hp <= 0) defeatEnemy(j);
             }
           }
           state.plants.splice(i, 1);
@@ -685,7 +1076,7 @@
       }
     }
 
-    // 5. 更新子彈
+    // 6. 更新子彈與元素反應（💧水+⚡雷感電、🪨土破甲、🌪️風吹退）
     for (let i = state.bullets.length - 1; i >= 0; i--) {
       const b = state.bullets[i];
       b.x += b.vx * bdt;
@@ -693,47 +1084,132 @@
         state.bullets.splice(i, 1);
         continue;
       }
-      let hitIdx = -1;
-      for (let j = 0; j < state.enemies.length; j++) {
+
+      for (let j = state.enemies.length - 1; j >= 0; j--) {
         const e = state.enemies[j];
-        if (e.row === b.row && Math.abs(e.x - b.x) < 30) {
-          hitIdx = j;
-          break;
+        if (e.row !== b.row || b.hitSet.has(e.id) || Math.abs(e.x - b.x) >= 30) continue;
+
+        b.hitSet.add(e.id);
+        let finalDmg = b.dmg;
+
+        // 🪨 土元素：對路障/鐵桶/船長重甲 +65% 破甲傷害
+        if (b.elem === 'earth' && (e.type === 'hat' || e.type === 'pot' || e.type === 'captain')) {
+          finalDmg = Math.round(finalDmg * 1.65);
+          addFloatText(e.x, e.footY - 76, '🪨破甲!', '#fb923c');
         }
-      }
-      if (hitIdx !== -1) {
-        const e = state.enemies[hitIdx];
-        e.hp -= b.dmg;
+
+        // 💧 水元素：濕潤減速
+        if (b.elem === 'water') {
+          e.wetTimer = 4.8;
+        }
+        if (b.ice) {
+          e.slowTimer = 3.2;
+        }
+
+        // ⚡ 雷元素：連鎖跳電 ＋ 若目標濕潤觸發「⚡💧感電雙倍麻痺！」
+        if (b.elem === 'lightning') {
+          const isWet = e.wetTimer > 0 || e.slowTimer > 0;
+          if (isWet) {
+            finalDmg *= 2;
+            e.stunTimer = Math.max(e.stunTimer, 1.0);
+            addFloatText(e.x, e.footY - 82, '⚡💧感電!', '#fde047');
+            window.gameAudio.playShock();
+          }
+          // 跳躍最多 2 隻（Lv2 跳 3 隻）附近敵人
+          const maxChain = b.elemLv >= 2 ? 3 : 2;
+          let chained = 0;
+          for (let k = state.enemies.length - 1; k >= 0 && chained < maxChain; k--) {
+            const other = state.enemies[k];
+            if (other.id === e.id) continue;
+            if (Math.hypot(other.x - e.x, other.footY - e.footY) <= 230) {
+              chained += 1;
+              state.arcs.push({
+                x1: e.x, y1: e.footY - 45,
+                x2: other.x, y2: other.footY - 45,
+                life: 0.24,
+                color: isWet ? '#38bdf8' : '#fef08a'
+              });
+              other.hp -= Math.round(finalDmg * 0.65);
+              other.hitFlash = 0.14;
+              if (other.hp <= 0) defeatEnemy(k);
+            }
+          }
+        }
+
+        // 🌪️ 風元素：機率把敵人吹退 1 格
+        if (b.elem === 'wind' && Math.random() < (b.elemLv >= 2 ? 0.5 : 0.32)) {
+          const maxR = Art.rowSpanAtY(e.footY).right + 20;
+          e.x = Math.min(maxR, e.x + 56);
+          addFloatText(e.x, e.footY - 76, '🌪️吹退!', '#4ade80');
+        }
+
+        e.hp -= finalDmg;
         e.hitFlash = 0.12;
-        if (b.ice) e.slowTimer = 3.2;
         window.gameAudio.playHit(e.type === 'pot' && e.hp > e.maxHp * 0.4);
-        addParticles(b.x, b.y, b.ice ? '#7dd3fc' : '#86efac', 5);
-        state.bullets.splice(i, 1);
+        addParticles(b.x, b.y, b.ice || b.elem === 'water' ? '#7dd3fc' : '#86efac', 5);
+
         if (e.hp <= 0) {
-          defeatEnemy(hitIdx);
+          const curIdx = state.enemies.indexOf(e);
+          if (curIdx !== -1) defeatEnemy(curIdx);
           uiDirty = true;
+        }
+
+        b.pierceLeft -= 1;
+        if (b.pierceLeft <= 0) {
+          state.bullets.splice(i, 1);
+          break;
         }
       }
     }
 
-    // 6. 更新敵人移動與啃食
+    // 7. 更新敵人移動、啃食與防禦反傷／爆裂盾
     for (let i = state.enemies.length - 1; i >= 0; i--) {
       const e = state.enemies[i];
+      if (!e) continue;
       if (e.hitFlash > 0) e.hitFlash = Math.max(0, e.hitFlash - bdt);
       if (e.slowTimer > 0) e.slowTimer = Math.max(0, e.slowTimer - bdt);
+      if (e.wetTimer > 0) e.wetTimer = Math.max(0, e.wetTimer - bdt);
+      if (e.stunTimer > 0) {
+        e.stunTimer = Math.max(0, e.stunTimer - bdt);
+        continue; // 麻痺定身中不移動不啃食！
+      }
 
       const blocking = state.plants.find(
         (p) => p.row === e.row && p.type !== 'orange' && e.x - p.x < 46 && e.x - p.x > -14
       );
       if (blocking) {
         blocking.hp -= e.dps * bdt;
+        // 🪨 土元素反傷／爆裂盾反傷
+        if (blocking.element === 'earth' || blocking.fusion === 'wall_bomb') {
+          const reflectDps = blocking.fusion === 'wall_bomb' ? 30 : (blocking.elemLv >= 2 ? 28 : 20);
+          e.hp -= reflectDps * bdt;
+          if (e.hp <= 0) {
+            defeatEnemy(i);
+            uiDirty = true;
+            continue;
+          }
+        }
         if (blocking.hp <= 0) {
           const idx = state.plants.indexOf(blocking);
           if (idx !== -1) state.plants.splice(idx, 1);
           addParticles(blocking.x, blocking.footY - 30, '#fca5a5', 10);
+          // 💥 爆裂重甲堅果亡語大爆破！
+          if (blocking.fusion === 'wall_bomb') {
+            window.gameAudio.playBoom();
+            addParticles(blocking.x, blocking.footY - 36, '#fb923c', 28);
+            addFloatText(blocking.x, blocking.footY - 72, '💥 爆盾復仇大炸裂!', '#fb923c');
+            for (let j = state.enemies.length - 1; j >= 0; j--) {
+              const target = state.enemies[j];
+              if (Math.abs(target.row - blocking.row) <= 1 && Math.abs(target.x - blocking.x) <= 210) {
+                target.hp -= 340;
+                if (target.hp <= 0) defeatEnemy(j);
+              }
+            }
+          }
         }
       } else {
-        const spd = e.slowTimer > 0 ? e.speed * 0.52 : e.speed;
+        const slowed = e.slowTimer > 0 || e.wetTimer > 0;
+        const spd = slowed ? e.speed * 0.54 : e.speed;
         e.x -= spd * bdt;
       }
 
@@ -746,13 +1222,18 @@
           window.gameAudio.playFerry();
           addFloatText(ferry.x + 28, e.footY - 40, '⛴️ 淡水渡輪出動！', '#38bdf8');
         } else if (!ferry.active && e.x <= rowLeft - 56) {
+          if (!state.rescueUsed) {
+            state.rescueUsed = true;
+            triggerQuizSequence(2, '💖 防線急救復活戰', true);
+            return;
+          }
           endGame(false);
           return;
         }
       }
     }
 
-    // 7. 更新淡水渡輪護衛
+    // 8. 渡輪掃除
     state.ferries.forEach((f) => {
       if (!f.active) return;
       f.x += 540 * bdt;
@@ -766,18 +1247,19 @@
       if (f.x > W + 60) f.active = false;
     });
 
-    // 8. 更新陽光球
+    // 9. 陽光球、電弧與粒子
     for (let i = state.sunOrbs.length - 1; i >= 0; i--) {
       const orb = state.sunOrbs[i];
-      if (orb.y < orb.targetY) {
-        orb.y = Math.min(orb.targetY, orb.y + 72 * bdt);
-      } else {
+      if (orb.y < orb.targetY) orb.y = Math.min(orb.targetY, orb.y + 72 * bdt);
+      else {
         orb.life -= bdt;
         if (orb.life <= 0) state.sunOrbs.splice(i, 1);
       }
     }
-
-    // 9. 更新粒子與飄字
+    for (let i = state.arcs.length - 1; i >= 0; i--) {
+      state.arcs[i].life -= dt;
+      if (state.arcs[i].life <= 0) state.arcs.splice(i, 1);
+    }
     for (let i = state.particles.length - 1; i >= 0; i--) {
       const pt = state.particles[i];
       pt.x += pt.vx * dt;
@@ -817,13 +1299,17 @@
     else window.gameAudio.playDefeat();
 
     const acc = state.quizAsked > 0 ? Math.round((state.quizCorrect / state.quizAsked) * 100) : 100;
+    const stars = !victory ? 0 : (acc >= 85 && state.quizAsked >= 12 ? 3 : (acc >= 65 ? 2 : 1));
+    if (victory) saveStageProgress('lesson7', stars, acc);
+
     document.getElementById('resultBadge').textContent = victory ? '🎉 闖關成功！' : '💪 差一點點！';
+    document.getElementById('resultStars').textContent = victory ? '⭐'.repeat(stars) : '繼續加油';
     document.getElementById('resultTitle').textContent = victory
-      ? '太棒了！你成功守護了紅毛城與阿婆鐵蛋！'
+      ? '太棒了！你成功守護了紅毛城並擊退渡船船長！'
       : '小殭屍衝進紅毛城了，再試一次一定沒問題！';
     document.getElementById('resultDesc').textContent = victory
-      ? '你已經熟練運用第七課《淡水小鎮》的國語知識擊退全部小殭屍！'
-      : '建議把鐵甲堅果擺在中間擋怪，搭配「答題補陽光」讓植物覺醒進化很快就能穩住防線喔！';
+      ? `本場共完成 ${state.quizAsked} 題第七課《淡水小鎮》複習！`
+      : '記得把「🪨土靈石」給堅果反傷，或用「💧水＋⚡雷」感電清場喔！';
     document.getElementById('statCorrect').textContent = `${state.quizCorrect} / ${state.quizAsked}`;
     document.getElementById('statAccuracy').textContent = `${acc}%`;
     document.getElementById('statDefeated').textContent = `${state.defeatedCount}`;
@@ -849,30 +1335,54 @@
     resultModal.classList.add('open');
   }
 
-  // ===== Render Loop（依 37° 透視 row 由後往前排序繪製！） =====
+  // ===== Render Loop =====
   function render() {
+    if (!state || battleView.classList.contains('view-hidden')) return;
     ctx.clearRect(0, 0, W, H);
     Art.drawBackground(ctx, W, H, state.time);
 
-    // 梯形透視格子高亮預覽
-    if (state.hoverCell && (state.selectedCard || state.shovelMode)) {
-      const q = Art.cellQuad(state.hoverCell.r, state.hoverCell.c);
-      ctx.save();
-      ctx.strokeStyle = state.shovelMode ? '#fb923c' : '#fde047';
-      ctx.fillStyle = state.shovelMode ? 'rgba(251, 146, 60, 0.25)' : 'rgba(253, 224, 71, 0.28)';
-      ctx.lineWidth = 3.5;
-      ctx.beginPath();
-      ctx.moveTo(q.tl.x + 3, q.tl.y + 3);
-      ctx.lineTo(q.tr.x - 3, q.tr.y + 3);
-      ctx.lineTo(q.br.x - 3, q.br.y - 3);
-      ctx.lineTo(q.bl.x + 3, q.bl.y - 3);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-      ctx.restore();
+    // 格子高亮預覽（含附魔／合體提示！）
+    if (state.hoverCell) {
+      const { r, c } = state.hoverCell;
+      const existing = state.plants.find((p) => p.row === r && p.col === c);
+      let highlightColor = null;
+      let fillAlpha = null;
+
+      if (state.selectedStoneIdx !== null && existing && existing.type !== 'orange') {
+        const ed = window.ELEMENT_DEFS[state.stones[state.selectedStoneIdx]];
+        highlightColor = ed.color;
+        fillAlpha = 'rgba(255, 255, 255, 0.25)';
+      } else if (state.shovelMode && existing) {
+        highlightColor = '#fb923c';
+        fillAlpha = 'rgba(251, 146, 60, 0.25)';
+      } else if (state.selectedCard) {
+        if (existing && !existing.fusion && getFusionResult(existing.type, state.selectedCard)) {
+          highlightColor = '#f472b6';
+          fillAlpha = 'rgba(244, 114, 182, 0.32)';
+        } else if (!existing) {
+          highlightColor = '#fde047';
+          fillAlpha = 'rgba(253, 224, 71, 0.26)';
+        }
+      }
+
+      if (highlightColor) {
+        const q = Art.cellQuad(r, c);
+        ctx.save();
+        ctx.strokeStyle = highlightColor;
+        ctx.fillStyle = fillAlpha;
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(q.tl.x + 3, q.tl.y + 3);
+        ctx.lineTo(q.tr.x - 3, q.tr.y + 3);
+        ctx.lineTo(q.br.x - 3, q.br.y - 3);
+        ctx.lineTo(q.bl.x + 3, q.bl.y - 3);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
     }
 
-    // 逐列渲染（row 0 -> row 1 -> row 2），確保前方角色自然遮擋後方角色！
     for (let r = 0; r < Art.PERSP.rows; r++) {
       const f = state.ferries[r];
       if (f && (!f.used || f.active)) {
@@ -881,48 +1391,26 @@
 
       const rowEntities = [];
       state.plants.forEach((p) => {
-        if (p.row === r) rowEntities.push({ kind: 'plant', y: p.footY, obj: p });
+        if (p.row === r) rowEntities.push({ kind: 'plant', obj: p });
       });
       state.enemies.forEach((e) => {
-        if (e.row === r) rowEntities.push({ kind: 'enemy', y: e.footY, obj: e });
+        if (e.row === r) rowEntities.push({ kind: 'enemy', obj: e });
       });
       rowEntities.sort((a, b) => a.obj.x - b.obj.x);
 
       rowEntities.forEach((ent) => {
-        if (ent.kind === 'plant') Art.drawPlant(ctx, ent.obj, state.time, state.heroTier);
+        if (ent.kind === 'plant') Art.drawPlant(ctx, ent.obj, state.time, state.heroTier, state.feverActive);
         else Art.drawEnemy(ctx, ent.obj, state.time);
       });
 
-      // 該列子彈
       state.bullets.forEach((b) => {
-        if (b.row !== r) return;
-        const sc = Art.depthScale(r);
-        ctx.save();
-        if (b.hero) {
-          ctx.fillStyle = b.ice ? 'rgba(125, 211, 252, 0.38)' : 'rgba(250, 204, 21, 0.42)';
-          ctx.beginPath();
-          ctx.ellipse(b.x - 10 * sc, b.y, 14 * sc, 7 * sc, 0, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        ctx.fillStyle = b.ice ? '#38bdf8' : '#4ade80';
-        ctx.strokeStyle = b.hero ? '#fde047' : (b.ice ? '#075985' : '#14532d');
-        ctx.lineWidth = 2.4;
-        ctx.beginPath();
-        ctx.arc(b.x, b.y, (b.hero ? 10 : 9) * sc, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-        ctx.fillStyle = 'rgba(255,255,255,0.88)';
-        ctx.beginPath();
-        ctx.arc(b.x - 3 * sc, b.y - 3 * sc, 3.2 * sc, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
+        if (b.row === r) Art.drawBullet(ctx, b, state.time);
       });
     }
 
-    // 陽光球
+    state.arcs.forEach((arc) => Art.drawLightningArc(ctx, arc));
     state.sunOrbs.forEach((orb) => Art.drawSunOrb(ctx, orb, state.time));
 
-    // 粒子
     state.particles.forEach((pt) => {
       ctx.save();
       ctx.globalAlpha = Math.max(0, pt.life * 2);
@@ -933,7 +1421,6 @@
       ctx.restore();
     });
 
-    // 飄浮文字
     state.floats.forEach((fl) => {
       ctx.save();
       ctx.globalAlpha = Math.max(0, fl.life);
@@ -957,18 +1444,19 @@
     requestAnimationFrame(loop);
   }
 
-  // Boot & Preload 19 Sprites
+  // Boot
   renderNotes();
-  initState();
-  resizeCanvas();
+  renderWorldMap();
   Art.preloadImages(
     (done, total) => {
+      preloadStatusText.textContent = `⏳ 角色圖鑑載入中 (${done}/${total})…`;
       btnStartGame.textContent = `⏳ 角色圖鑑載入中 (${done}/${total})…`;
     },
     () => {
-      refreshSeedPortraits();
+      preloadStatusText.textContent = '✅ 角色圖鑑與 2D HD 場景已就緒！點擊第 1 關即可開戰';
       btnStartGame.disabled = false;
       btnStartGame.textContent = '🚀 開始第一關！';
+      if (state) refreshSeedPortraits();
     }
   );
   requestAnimationFrame(loop);

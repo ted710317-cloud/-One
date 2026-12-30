@@ -3,22 +3,62 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>康軒三上國語大作戰：第七課《淡水小鎮》</title>
+  <title>康軒三上國語大作戰：六關冒險選關地圖</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Top Header -->
+  <!-- ===== VIEW 1: 六關選關大地圖 ===== -->
+  <div class="map-shell" id="worldMapView">
     <header class="top-bar">
       <div class="brand-group">
         <a href="../" class="btn-back" title="返回教學工坊大廳">🏠 返回大廳</a>
         <div class="title-badge">
-          <span class="lesson-tag">3上・第7課</span>
+          <span class="lesson-tag">康軒國語 3上</span>
+          <h1 class="title-text">臺灣風情 × 閱讀冒險大地圖</h1>
+        </div>
+      </div>
+      <div class="top-controls">
+        <button class="ctrl-btn" id="btnMapSound">🔊 音效</button>
+      </div>
+    </header>
+
+    <div class="map-canvas-wrap">
+      <div class="map-banner">
+        <div class="map-hero-text">
+          <h2>🗺️ 康軒三上國語・六課總複習冒險</h2>
+          <p>每場約 6～8 分鐘、作答 15～20 題！用「元素靈石」與「植物合體」守護各地景點吧！</p>
+        </div>
+        <div class="map-stats-pill" id="mapStatsPill">⭐ 已收集星星：0 / 18</div>
+      </div>
+
+      <div class="map-board" id="mapBoard">
+        <svg class="map-path-svg" viewBox="0 0 1000 500" preserveAspectRatio="none">
+          <path d="M 160 340 Q 245 260, 330 200 T 500 330 T 660 180 T 810 320 T 910 160"
+                fill="none" stroke="rgba(255, 245, 200, 0.45)" stroke-width="10" stroke-dasharray="16 14" stroke-linecap="round"/>
+        </svg>
+        <!-- 關卡節點由 JS 動態填入 -->
+      </div>
+
+      <div class="map-footer-legend">
+        <span>✨ <b>第 1 關《淡水小鎮》已完整開放！</b>支援 💧水／⚡雷／🪨土／🌪️風四元素靈石、💧+⚡感電連鎖與雙植物合體</span>
+        <span id="preloadStatusText">⏳ 角色圖鑑準備中…</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== VIEW 2: 戰鬥舞台 ===== -->
+  <div class="app-shell view-hidden" id="battleView">
+    <header class="top-bar">
+      <div class="brand-group">
+        <button type="button" class="btn-back" id="btnBackToMap" title="返回六關大地圖">🗺️ 回地圖</button>
+        <div class="title-badge">
+          <span class="lesson-tag">第 1 關・第 7 課</span>
           <h1 class="title-text">淡水小鎮：紅毛城保衛戰</h1>
         </div>
       </div>
       <div class="top-controls">
-        <button class="ctrl-btn" id="btnNotes" title="課文與字詞小抄">📖 課文筆記</button>
+        <span class="review-counter-pill" id="reviewCounterPill">📚 複習進度：0 / 18 題</span>
+        <button class="ctrl-btn" id="btnNotes" title="課文與字詞小抄">📖 筆記</button>
         <button class="ctrl-btn" id="btnSpeed" title="切換遊戲速度">⏩ 1x</button>
         <button class="ctrl-btn" id="btnSound" title="開關音效">🔊</button>
         <button class="ctrl-btn" id="btnPause" title="暫停／繼續">⏸️</button>
@@ -26,18 +66,23 @@
     </header>
 
     <!-- Command Tray -->
-    <section class="command-tray" aria-label="植物卡槽與答題區">
+    <section class="command-tray" aria-label="植物卡槽與元素靈石槽">
       <div class="sun-meter" title="目前擁有的陽光能量">
         <div class="sun-meter-top">☀️ 陽光</div>
         <div class="sun-count" id="sunCount">150</div>
       </div>
 
-      <button class="btn-quiz-sun" id="btnQuizSun" title="回答第七課國語題目，立即獲得陽光並累積英雄覺醒（答題時戰場會暫停）">
-        <span class="btn-quiz-main">✍️ 答題補陽光</span>
-        <span class="btn-quiz-sub">暫停 +75☀️ 兼進化</span>
+      <button class="btn-quiz-sun" id="btnQuizSun" title="回答第七課國語題目，獲得陽光與元素靈石">
+        <span class="btn-quiz-main">✍️ 答題拿靈石</span>
+        <span class="btn-quiz-sub">暫停 +75☀️ ＋靈石</span>
       </button>
 
       <div class="seed-cards" id="seedCards"></div>
+
+      <div class="stone-dock" title="點擊靈石，再點草地上的植物進行元素附魔">
+        <span class="stone-dock-label">靈石</span>
+        <div class="stone-slots" id="stoneSlots"></div>
+      </div>
 
       <button class="btn-shovel" id="btnShovel" title="移除草地上的植物">
         <span>🪴</span>
@@ -45,17 +90,22 @@
       </button>
     </section>
 
-    <!-- Main 2D HD Canvas Stage -->
+    <!-- Main 37° Perspective Canvas Stage -->
     <main class="stage-frame" id="stageFrame">
       <canvas id="gameCanvas" width="1120" height="620"></canvas>
 
-      <div class="wave-banner" id="waveBanner">⚠️ 一大波搶鐵蛋小怪逼近中！</div>
+      <div class="boss-bar-wrap" id="bossBarWrap">
+        <span class="boss-bar-name">🏴‍☠️ 渡船船長 Boss</span>
+        <div class="boss-bar-track"><div class="boss-bar-fill" id="bossBarFill"></div></div>
+      </div>
+
+      <div class="wave-banner" id="waveBanner">⚠️ 一大波小殭屍逼近中！</div>
 
       <div class="stage-hud-bottom">
         <div class="hero-tier-pill" id="heroTierPill">⭐ Lv.1 守衛・再對 2 題覺醒</div>
-        <div class="hud-hint" id="hudHint">💡 點選上方植物卡片再點草地種植；持續答題可讓全體植物帥氣進化！</div>
+        <div class="hud-hint" id="hudHint">💡 點選靈石附魔植物；「太陽花＋豌豆」或「堅果＋雙星」可同格合體！</div>
         <div class="wave-progress-box">
-          <span class="wave-label" id="waveLabel">第 1 波 / 共 2 波</span>
+          <span class="wave-label" id="waveLabel">第 1 / 3 波</span>
           <div class="wave-bar"><div class="wave-bar-fill" id="waveBarFill"></div></div>
         </div>
       </div>
@@ -63,32 +113,32 @@
   </div>
 
   <!-- Intro Modal -->
-  <div class="modal-backdrop open" id="introModal">
+  <div class="modal-backdrop" id="introModal">
     <div class="modal-card">
       <div class="modal-header">
-        <span class="badge-pill">🏫 康軒國語三上・第一關試玩版</span>
-        <span class="streak-pill">第七課《淡水小鎮》</span>
+        <span class="badge-pill">🏫 第 1 關・康軒國語三上第七課</span>
+        <span class="streak-pill">⏱️ 約 6～8 分鐘・15～20 題完整複習</span>
       </div>
       <div class="intro-hero">
-        <h2>🌅 歡迎來到淡水小鎮！</h2>
-        <p>調皮的「搶鐵蛋小怪」想偷吃阿婆鐵蛋、闖進紅毛城啦！快種下植物夥伴，用國語知識守護淡水小鎮吧！</p>
+        <h2>🌅 《淡水小鎮》紅毛城保衛戰</h2>
+        <p>共 3 大波攻勢＋渡船船長 Boss！準備了<b>4 種元素靈石</b>與<b>雙植物同格合體</b>，用滿滿的國語實力守住淡水小鎮吧！</p>
       </div>
       <div class="guide-grid">
         <div class="guide-item">
-          <strong>1. ✍️ 答題賺陽光＋進化</strong>
-          按「答題補陽光」會<b>自動暫停戰場</b>！答對 2 題解鎖<b>英雄覺醒</b>、答對 4 題全體進化<b>傳說雙連發皇冠型態</b>！
+          <strong>1. ✍️ 答題賺陽光＋挑靈石</strong>
+          4 個波次轉場會自動考 2 題保底，平常也可隨時點「答題拿靈石」！答對可從 💧水／⚡雷／🪨土／🌪️風 中挑 1 顆！
         </div>
         <div class="guide-item">
-          <strong>2. 🌱 立體英雄守防線</strong>
-          前排擺「鐵甲堅果」擋小殭屍，後排種「豌豆砲手／寒冰射手」火力輸出，危急時用「雙星爆爆」！
+          <strong>2. ✨ 元素反應與同格合體</strong>
+          💧水＋⚡雷＝<b>感電雙倍麻痺</b>！把「豌豆」種在「太陽花」上（或「雙星」種在「堅果」上）還能<b>同格合體</b>！
         </div>
         <div class="guide-item">
-          <strong>3. ⛴️ 渡輪救命鎖</strong>
-          每排最左邊都有一台「淡水渡輪」，第一次被突破會自動掃清整排小殭屍喔！
+          <strong>3. 🌟 15 題狂熱＋渡輪防線</strong>
+          答對 15 題啟動全體狂熱覺醒！每排有 1 台淡水渡輪保底，萬一被突破還有 1 次「急救復活」機會！
         </div>
       </div>
       <div class="modal-actions">
-        <button class="btn-secondary" id="btnIntroNotes">📖 先看第七課重點</button>
+        <button class="btn-secondary" id="btnIntroNotes">📖 先看第七課筆記</button>
         <button class="btn-primary" id="btnStartGame" disabled>⏳ 角色圖鑑載入中…</button>
       </div>
     </div>
@@ -99,13 +149,17 @@
     <div class="modal-card">
       <div class="modal-header">
         <span class="badge-pill" id="quizCategory">課文理解</span>
-        <span class="streak-pill" id="quizStreak">連對 0 題・獎勵 +75☀️</span>
+        <span class="streak-pill" id="quizStreak">連對 0 題・+75☀️</span>
       </div>
       <div class="quiz-question" id="quizQuestion">載入題目中…</div>
       <div class="quiz-options" id="quizOptions"></div>
       <div class="quiz-feedback" id="quizFeedback"></div>
+      <div class="stone-picker-box" id="stonePickerBox">
+        <div class="stone-picker-title">💎 答對獎勵！請挑選 1 顆「元素靈石」放進背包（再點場上植物即可附魔）：</div>
+        <div class="stone-choices" id="stoneChoices"></div>
+      </div>
       <div class="modal-actions">
-        <button class="btn-primary" id="btnQuizContinue" style="display:none;">繼續戰鬥 ▶</button>
+        <button class="btn-primary" id="btnQuizContinue" style="display:none;">繼續 ▶</button>
       </div>
     </div>
   </div>
@@ -114,10 +168,27 @@
   <div class="modal-backdrop" id="notesModal">
     <div class="modal-card">
       <div class="modal-header">
-        <span class="badge-pill">📖 第七課《淡水小鎮》重點筆記</span>
+        <span class="badge-pill">📖 第七課《淡水小鎮》重點與合體秘笈</span>
         <button class="btn-secondary" id="btnCloseNotes" style="min-height:38px;padding:4px 12px;">關閉 ✕</button>
       </div>
       <div id="notesBody"></div>
+    </div>
+  </div>
+
+  <!-- Stage Preview Modal (for Lessons 8-12 on Map) -->
+  <div class="modal-backdrop" id="comingModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span class="badge-pill" id="comingBadge">籌備中關卡</span>
+        <button class="btn-secondary" id="btnCloseComing" style="min-height:38px;padding:4px 12px;">關閉 ✕</button>
+      </div>
+      <div class="intro-hero">
+        <h2 id="comingTitle">第 8 課《安平古堡參觀記》</h2>
+        <p id="comingDesc"></p>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-primary" id="btnComingOk">了解！先去挑戰第 1 關</button>
+      </div>
     </div>
   </div>
 
@@ -126,7 +197,7 @@
     <div class="modal-card">
       <div class="modal-header">
         <span class="badge-pill" id="resultBadge">🎉 闖關成功</span>
-        <span class="streak-pill" id="resultGrade">三年級國語小達人</span>
+        <span class="streak-pill" id="resultStars">⭐⭐⭐</span>
       </div>
       <div class="intro-hero">
         <h2 id="resultTitle">太棒了！成功守護紅毛城！</h2>
@@ -143,11 +214,12 @@
         </div>
         <div class="stat-box">
           <div class="stat-val" id="statDefeated">0</div>
-          <div class="stat-lbl">擊退小怪數量</div>
+          <div class="stat-lbl">擊退小殭屍數</div>
         </div>
       </div>
       <div id="wrongReviewBox"></div>
       <div class="modal-actions">
+        <button class="btn-secondary" id="btnResultMap">🗺️ 回六關大地圖</button>
         <button class="btn-primary" id="btnReplay">🔄 再玩一次</button>
       </div>
     </div>

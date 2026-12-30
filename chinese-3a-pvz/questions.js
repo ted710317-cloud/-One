@@ -1,11 +1,131 @@
 /**
- * 康軒國語三上・第七課《淡水小鎮》題庫
- * 依據 115 學年度康軒國語三上課本（P.74–83）與習作（P.54–61）編製
+ * 康軒國語三上・六關戰役總覽與第七課《淡水小鎮》完整題庫（22 題）
+ * 依據 115 學年度康軒國語三上課本與習作編製
  */
+window.CAMPAIGN_STAGES = [
+  {
+    id: 'lesson7',
+    stageNum: 1,
+    lessonCode: '第 7 課',
+    title: '淡水小鎮',
+    subtitle: '紅毛城保衛戰',
+    unlockElement: '💧 水・🪨 土・🌪️ 風・⚡ 雷（全元素試玩體驗）',
+    durationHint: '約 6～8 分鐘・15～20 題完整複習',
+    unlocked: true,
+    xPct: 16,
+    yPct: 68,
+    icon: '🌅'
+  },
+  {
+    id: 'lesson8',
+    stageNum: 2,
+    lessonCode: '第 8 課',
+    title: '安平古堡參觀記',
+    subtitle: '古砲城牆防衛戰',
+    unlockElement: '🪨 土元素・破甲重岩專場',
+    durationHint: '籌備製作中（敬請期待）',
+    unlocked: false,
+    xPct: 33,
+    yPct: 40,
+    icon: '🏯'
+  },
+  {
+    id: 'lesson9',
+    stageNum: 3,
+    lessonCode: '第 9 課',
+    title: '馬太鞍的巴拉告',
+    subtitle: '生態濕地守護戰',
+    unlockElement: '💧 水草雙生生態共鳴',
+    durationHint: '籌備製作中（敬請期待）',
+    unlocked: false,
+    xPct: 50,
+    yPct: 66,
+    icon: '🐟'
+  },
+  {
+    id: 'lesson10',
+    stageNum: 4,
+    lessonCode: '第 10 課',
+    title: '狐狸的故事',
+    subtitle: '林間疾風追逐戰',
+    unlockElement: '🌪️ 風元素・龍捲吹退',
+    durationHint: '籌備製作中（敬請期待）',
+    unlocked: false,
+    xPct: 66,
+    yPct: 36,
+    icon: '🦊'
+  },
+  {
+    id: 'lesson11',
+    stageNum: 5,
+    lessonCode: '第 11 課',
+    title: '巨人的花園',
+    subtitle: '四季雷鳴攻防戰',
+    unlockElement: '⚡ 雷元素・連鎖感電清場',
+    durationHint: '籌備製作中（敬請期待）',
+    unlocked: false,
+    xPct: 81,
+    yPct: 64,
+    icon: '🌩️'
+  },
+  {
+    id: 'lesson12',
+    stageNum: 6,
+    lessonCode: '第 12 課',
+    title: '模仿貓',
+    subtitle: '期末總複習大決戰',
+    unlockElement: '👑 四元素齊聚 × 雙植物合體終局戰',
+    durationHint: '籌備製作中（敬請期待）',
+    unlocked: false,
+    xPct: 91,
+    yPct: 32,
+    icon: '🐱'
+  }
+];
+
+window.ELEMENT_DEFS = {
+  water: {
+    id: 'water',
+    name: '水靈石',
+    icon: '💧',
+    color: '#38bdf8',
+    bg: 'linear-gradient(135deg, #bae6fd, #0284c7)',
+    shortDesc: '浪潮穿透＋濕潤減速',
+    detail: '子彈變為穿透水波彈並附帶「💧濕潤減速」（配合雷電會觸發感電麻痺！）'
+  },
+  lightning: {
+    id: 'lightning',
+    name: '雷靈石',
+    icon: '⚡',
+    color: '#facc15',
+    bg: 'linear-gradient(135deg, #d97706, #6b21a8)',
+    shortDesc: '閃電連鎖彈跳（💧濕潤雙倍）',
+    detail: '擊中敵人後劈出連鎖閃電彈跳最多 2 隻附近殭屍；打中「濕潤」敵人傷害加倍並定身！'
+  },
+  earth: {
+    id: 'earth',
+    name: '土靈石',
+    icon: '🪨',
+    color: '#fb923c',
+    bg: 'linear-gradient(135deg, #fed7aa, #c2410c)',
+    shortDesc: '破甲重岩／堅果反傷刺',
+    detail: '射手變重岩彈（對路障／鐵桶／船長傷害 +65%）；堅果獲得「🪨尖刺反傷護盾」＋回血！'
+  },
+  wind: {
+    id: 'wind',
+    name: '風靈石',
+    icon: '🌪️',
+    color: '#4ade80',
+    bg: 'linear-gradient(135deg, #bbf7d0, #15803d)',
+    shortDesc: '旋風擊退＋相鄰加速光環',
+    detail: '賦予自身與上下左右相鄰植物攻速 +25%！射手並有機率吹出旋風把殭屍擊退 1 格！'
+  }
+};
+
 window.LESSON7_DATA = {
   lessonCode: '3上・第七課',
   lessonTitle: '淡水小鎮',
-  subtitle: '守護紅毛城大作戰',
+  subtitle: '紅毛城保衛戰',
   notes: [
     {
       title: '📖 四首短詩重點',
@@ -30,6 +150,14 @@ window.LESSON7_DATA = {
         '地名由來：以前住著九戶人家，下山買東西一次買齊「九份」。',
         '地形特色：位於山坡地，老街由許多「階梯」組成，常起霧又稱「雲霧繚繞的山城」。',
         '知名點心：香甜Ｑ彈的「芋圓」與「地瓜圓」。'
+      ]
+    },
+    {
+      title: '✨ 元素靈石與雙植物合體秘笈',
+      items: [
+        '答對題目可挑 1 顆「元素靈石」，點選場上植物直接附魔（同元素再套一次升為 ★2 強化！）。',
+        '【感電連鎖】💧水靈石減速 ＋ ⚡雷靈石攻擊 ➔ 觸發雙倍感電麻痺！',
+        '【同格合體】「太陽花＋豌豆砲手」➔ 陽光機槍花；「鐵甲堅果＋雙星爆爆」➔ 爆裂重甲堅果！'
       ]
     }
   ],

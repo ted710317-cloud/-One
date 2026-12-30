@@ -1,5 +1,5 @@
 /**
- * Web Audio API 可愛合成音效引擎（零外部音檔依賴）
+ * Web Audio API 可愛合成音效引擎（含元素附魔、連鎖感電、植物合體音效）
  */
 class GameAudio {
   constructor() {
@@ -58,8 +58,14 @@ class GameAudio {
     this._tone(1046.5, 0.14, 'sine', 0.12, 0.06);
   }
 
-  playShoot(isIce = false) {
-    if (isIce) {
+  playShoot(isIce = false, elem = null) {
+    if (elem === 'lightning') {
+      this._tone(1100, 0.07, 'sawtooth', 0.045, 0, 540);
+    } else if (elem === 'earth') {
+      this._tone(220, 0.09, 'triangle', 0.08, 0, 130);
+    } else if (elem === 'wind') {
+      this._tone(680, 0.09, 'sine', 0.06, 0, 920);
+    } else if (isIce || elem === 'water') {
       this._tone(880, 0.08, 'sine', 0.06, 0, 560);
     } else {
       this._tone(520, 0.07, 'triangle', 0.06, 0, 340);
@@ -72,6 +78,32 @@ class GameAudio {
     } else {
       this._tone(220, 0.06, 'sine', 0.06, 0, 130);
     }
+  }
+
+  playShock() {
+    this._tone(1280, 0.06, 'sawtooth', 0.07, 0, 740);
+    this._tone(980, 0.09, 'square', 0.05, 0.04, 1520);
+  }
+
+  playElement(elem) {
+    if (elem === 'water') {
+      this._tone(440, 0.12, 'sine', 0.13, 0, 760);
+      this._tone(660, 0.14, 'sine', 0.11, 0.06, 980);
+    } else if (elem === 'lightning') {
+      this._tone(920, 0.08, 'sawtooth', 0.09, 0, 1480);
+      this._tone(1320, 0.14, 'triangle', 0.11, 0.05, 1760);
+    } else if (elem === 'earth') {
+      this._tone(180, 0.14, 'triangle', 0.15, 0, 110);
+      this._tone(280, 0.16, 'sine', 0.12, 0.05, 420);
+    } else {
+      this._tone(520, 0.14, 'sine', 0.12, 0, 880);
+      this._tone(780, 0.16, 'triangle', 0.10, 0.06, 1120);
+    }
+  }
+
+  playFusion() {
+    const notes = [440, 554.37, 659.25, 880, 1108.73];
+    notes.forEach((f, i) => this._tone(f, 0.15, 'triangle', 0.13, i * 0.055));
   }
 
   playBoom() {
