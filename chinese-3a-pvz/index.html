@@ -52,7 +52,7 @@
       </div>
 
       <div class="map-footer-legend">
-        <span>✨ <b>第 1～2 關（淡水小鎮、安平古堡參觀記）已開放！</b>路線：淡水小鎮 ➔ 安平古堡參觀記 ➔ 馬太鞍的巴拉告 ➔ 狐狸的故事 ➔ 巨人的花園 ➔ 模仿貓 ➔ 📖 總複習（8～12課完成後開啟）</span>
+        <span>✨ <b>建議第一次先玩「第 0 關・新手訓練營」！</b>路線：🎓 新手訓練 ➔ 第 7 課《淡水小鎮》➔ 第 8 課《安平古堡參觀記》➔ 9～12 課 ➔ 📖 總複習</span>
         <span id="preloadStatusText">⏳ 角色圖鑑準備中…</span>
       </div>
     </div>
@@ -118,6 +118,22 @@
       </div>
 
       <div class="wave-banner" id="waveBanner">⚠️ 一大波小殭屍逼近中！</div>
+
+      <!-- Interactive Step-by-Step Tutorial Coach Card -->
+      <div class="tutorial-coach" id="tutorialCoach">
+        <div class="tut-coach-head">
+          <span class="tut-step-pill" id="tutStepPill">🎓 新手引導・步驟 1 / 7</span>
+          <span class="tut-coach-title" id="tutCoachTitle">認識 5 位植物砲塔夥伴</span>
+          <button type="button" class="tut-toggle-btn" id="btnTutToggle" title="收合／展開教學提示">🔽</button>
+        </div>
+        <div class="tut-coach-body" id="tutCoachBody">
+          <p class="tut-coach-desc" id="tutCoachDesc"></p>
+          <div class="tut-ref-grid" id="tutRefGrid"></div>
+          <div class="tut-coach-actions" id="tutCoachActions">
+            <button type="button" class="tut-next-btn" id="btnTutNext">下一步 ▶</button>
+          </div>
+        </div>
+      </div>
 
       <div class="stage-hud-bottom">
         <div class="hero-tier-pill" id="heroTierPill">⭐ Lv.1 守衛・再對 2 題覺醒</div>
@@ -238,7 +254,8 @@
       </div>
       <div id="wrongReviewBox"></div>
       <div class="modal-actions">
-        <button class="btn-secondary" id="btnResultMap">🗺️ 回六關大地圖</button>
+        <button class="btn-secondary" id="btnResultMap">🗺️ 回冒險地圖</button>
+        <button class="btn-primary" id="btnTutorialNextStage" style="display:none;">🚀 立即挑戰第 1 關《淡水小鎮》！</button>
         <button class="btn-primary" id="btnReplay">🔄 再玩一次</button>
       </div>
     </div>
@@ -280,11 +297,11 @@
     </div>
   </div>
 
-  <script src="./questions.js?v=20261230i"></script>
-  <script src="./config.js?v=20261230h"></script>
-  <script src="./backend.js?v=20261230h"></script>
-  <script src="./audio.js?v=20261230h"></script>
-  <script src="./art.js?v=20261230h"></script>
-  <script src="./game.js?v=20261230h"></script>
+  <script src="./questions.js?v=20261230j"></script>
+  <script src="./config.js?v=20261230j"></script>
+  <script src="./backend.js?v=20261230j"></script>
+  <script src="./audio.js?v=20261230j"></script>
+  <script src="./art.js?v=20261230j"></script>
+  <script src="./game.js?v=20261230j"></script>
 </body>
 </html>

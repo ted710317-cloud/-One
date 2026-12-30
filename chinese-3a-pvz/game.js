@@ -24,6 +24,33 @@
   };
 
   const STAGE_PROFILES = {
+    tutorial: {
+      stageId: 'tutorial',
+      stageNum: 0,
+      lessonCode: '第 0 關',
+      title: '戰前新手訓練營',
+      subtitle: '炮塔・靈石・升級實戰教學',
+      fortName: '紅毛城訓練場',
+      theme: 'tamsui',
+      introBadge: '🎓 第 0 關・第一次玩必學新手訓練',
+      introTitle: '🎯 跟著一步一步學：架炮塔、拿靈石、三系巨化！',
+      introDesc: '只要 <b>1～2 分鐘</b>！帶你親自練習「<b>5 種砲塔作用</b>」、「<b>答題拿靈石</b>」、「<b>4 種元素特殊攻擊</b>」與「<b>3 靈石升級變大</b>」，學完就能直接挑戰第 7 課！',
+      introStartBtn: '🎓 開始新手教學！',
+      notesBtn: '📖 看砲塔與靈石圖鑑',
+      notesTitle: '📖 第 0 關《新手訓練營》砲塔與靈石圖鑑',
+      rescueIcon: '⛴️',
+      rescueName: '淡水渡輪',
+      bossIcon: '🏴‍☠️',
+      bossName: '訓練木人偶',
+      enemyNames: {
+        mist: '訓練小殭屍',
+        hat: '訓練先鋒兵',
+        pot: '訓練鐵桶怪',
+        brute: '訓練巨力兵',
+        captain: '訓練總隊長'
+      },
+      loseTip: '別擔心，訓練營可以隨時重來練習，熟悉操作再去挑戰第 7 課喔！'
+    },
     lesson7: {
       stageId: 'lesson7',
       stageNum: 1,
@@ -80,11 +107,18 @@
     }
   };
 
-  let currentStage = window.CAMPAIGN_STAGES[0];
+  function getFirstLessonStage() {
+    return window.CAMPAIGN_STAGES.find((s) => s.id === 'lesson7') || window.CAMPAIGN_STAGES[0];
+  }
+  let currentStage = getFirstLessonStage();
+  function isTutorialStage() {
+    return currentStage && currentStage.id === 'tutorial';
+  }
   function getStageProfile() {
     return STAGE_PROFILES[currentStage?.id] || STAGE_PROFILES.lesson7;
   }
   function getActiveLessonData() {
+    if (currentStage && currentStage.id === 'tutorial' && window.TUTORIAL_DATA) return window.TUTORIAL_DATA;
     return (currentStage && currentStage.id === 'lesson8' && window.LESSON8_DATA)
       ? window.LESSON8_DATA
       : window.LESSON7_DATA;
@@ -254,7 +288,7 @@
   }
 
   // ===== 2.5D World Map & Teacher Zhen Walking Hero =====
-  const HERO_START = { x: 8, y: 72 };
+  const HERO_START = { x: 4.5, y: 80 };
   const heroZhenEl = document.getElementById('mapHeroZhen');
   const heroZhenTagEl = document.getElementById('heroZhenTag');
   let heroState = { x: HERO_START.x, y: HERO_START.y, curIdx: -1, walkTimer: null };
@@ -345,18 +379,20 @@
 
     window.CAMPAIGN_STAGES.forEach((st, idx) => {
       const stProg = prog[st.id] || { stars: 0 };
-      if (!st.isGrandReview) totalStars += stProg.stars;
+      if (!st.isGrandReview && !st.isTutorial) totalStars += stProg.stars;
 
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = `stage-node ${st.unlocked ? '' : 'locked'} ${st.isGrandReview ? 'grand-book' : ''}`;
+      btn.className = `stage-node ${st.unlocked ? '' : 'locked'} ${st.isGrandReview ? 'grand-book' : ''} ${st.isTutorial ? 'tutorial-node' : ''}`;
       btn.style.left = `${st.xPct}%`;
       btn.style.top = `${st.yPct}%`;
 
       const starStr = st.unlocked
-        ? (stProg.stars > 0 ? '⭐'.repeat(stProg.stars) : '點擊開戰')
+        ? (st.isTutorial
+          ? (stProg.stars > 0 ? '✅ 已完訓' : '新手必玩')
+          : (stProg.stars > 0 ? '⭐'.repeat(stProg.stars) : '點擊開戰'))
         : (st.isGrandReview ? '8～12課後開啟' : '🔒 籌備中');
-      const stagePillText = st.isGrandReview ? '📖 總複習・無限關' : `第 ${st.stageNum} 關`;
+      const stagePillText = st.isGrandReview ? '📖 總複習・無限關' : (st.isTutorial ? '🎓 新手教學' : `第 ${st.stageNum} 關`);
 
       btn.innerHTML = `
         <div class="node-visual">
@@ -409,7 +445,7 @@
   }
 
   function enterStage(st) {
-    currentStage = st || window.CAMPAIGN_STAGES[0];
+    currentStage = st || getFirstLessonStage();
     worldMapView.classList.add('view-hidden');
     battleView.classList.remove('view-hidden');
     applyStageChrome();
@@ -427,6 +463,8 @@
       state.running = false;
       state.pausedByModal = true;
     }
+    clearTutorialSpotlights();
+    document.getElementById('tutorialCoach')?.classList.remove('open');
     introModal.classList.remove('open');
     quizModal.classList.remove('open');
     notesModal.classList.remove('open');
@@ -442,7 +480,7 @@
   document.getElementById('btnCloseComing').addEventListener('click', () => comingModal.classList.remove('open'));
   document.getElementById('btnComingOk').addEventListener('click', () => {
     comingModal.classList.remove('open');
-    enterStage(window.CAMPAIGN_STAGES[0]);
+    enterStage(getFirstLessonStage());
   });
 
   // ===== Battle State Init =====
@@ -453,6 +491,7 @@
       return { row: r, x: sp.left - 34, footY: fy, active: false, used: false };
     });
 
+    const isTut = isTutorialStage();
     state = {
       sessionId: `S_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
       running: false,
@@ -461,7 +500,7 @@
       speed: 1,
       time: 0,
       battleTime: 0,
-      sun: 200,
+      sun: isTut ? 350 : 200,
       selectedCard: null,
       selectedStoneIdx: null,
       shovelMode: false,
@@ -491,11 +530,15 @@
       rescueMode: false,
       rescuePassCount: 0,
       wrongLog: [],
+      tutorialStep: isTut ? 1 : 0,
+      tutorialTargetPlantId: null,
+      tutorialWaveSpawned: false,
       ended: false
     };
     shuffleQuizPool();
     renderSeedCards();
     renderStoneSlots();
+    renderTutorialCoach();
     updateUI();
   }
 
@@ -586,6 +629,9 @@
         slot.innerHTML = '<span style="font-size:12px;opacity:0.45;">空</span>';
       }
       stoneSlotsEl.appendChild(slot);
+      if (elemId && isTutorialStage() && (state.tutorialStep === 5 || state.tutorialStep === 6) && state.selectedStoneIdx === null) {
+        slot.classList.add('tut-spotlight');
+      }
     }
   }
 
@@ -655,11 +701,30 @@
       card.classList.toggle('selected', state.selectedCard === def.id);
     });
 
-    const total = WAVE_SCRIPT.length;
-    const progress = ((state.spawnIndex + state.defeatedCount) / (total * 2)) * 100;
-    waveBarFillEl.style.width = `${Math.min(100, Math.round(progress))}%`;
-    waveLabelEl.textContent = `第 ${state.currentWave} / 3 波`;
-    reviewCounterPillEl.textContent = `📚 複習進度：${state.quizAsked} / 18 題`;
+    if (isTutorialStage()) {
+      seedCardsEl.querySelectorAll('.seed-card').forEach((c) => c.classList.remove('tut-spotlight'));
+      if (state.tutorialStep === 2) {
+        const sunCard = seedCardsEl.querySelector('[data-id="sunflower"]');
+        if (sunCard && state.selectedCard !== 'sunflower') sunCard.classList.add('tut-spotlight');
+      } else if (state.tutorialStep === 3) {
+        const hasPea = state.plants.some((p) => p.type === 'pea');
+        const needId = hasPea ? 'egg' : 'pea';
+        const cBtn = seedCardsEl.querySelector(`[data-id="${needId}"]`);
+        if (cBtn && state.selectedCard !== needId) cBtn.classList.add('tut-spotlight');
+      }
+      if (btnQuizSun) btnQuizSun.classList.toggle('tut-spotlight', state.tutorialStep === 4);
+
+      const stepPct = Math.round(((state.tutorialStep || 1) / 7) * 100);
+      waveBarFillEl.style.width = `${Math.min(100, stepPct)}%`;
+      waveLabelEl.textContent = `教學 ${state.tutorialStep || 1} / 7 步`;
+      reviewCounterPillEl.textContent = `🎓 練習題數：${state.quizAsked} 題`;
+    } else {
+      const total = WAVE_SCRIPT.length;
+      const progress = ((state.spawnIndex + state.defeatedCount) / (total * 2)) * 100;
+      waveBarFillEl.style.width = `${Math.min(100, Math.round(progress))}%`;
+      waveLabelEl.textContent = `第 ${state.currentWave} / 3 波`;
+      reviewCounterPillEl.textContent = `📚 複習進度：${state.quizAsked} / 18 題`;
+    }
 
     if (heroTierPillEl) {
       heroTierPillEl.classList.toggle('lv3', state.heroTier >= 3 || state.feverActive);
@@ -800,6 +865,7 @@
       }
       renderStoneSlots();
       updateUI();
+      checkTutorialProgress();
       return;
     }
 
@@ -847,7 +913,7 @@
       }
 
       state.sun -= def.cost;
-      state.cooldowns[def.id] = def.cd;
+      state.cooldowns[def.id] = isTutorialStage() ? 1 : def.cd;
       const anchor = Art.cellAnchor(cell.r, cell.c);
 
       state.plants.push({
@@ -864,7 +930,7 @@
         hp: def.hp,
         maxHp: def.hp,
         timer: def.id === 'sunflower' ? 5.5 : 0.6,
-        sunTimer: 8,
+        sunTimer: isTutorialStage() ? 4 : 8,
         glowTimer: 0,
         shootAnim: 0,
         fuseProgress: 0,
@@ -877,6 +943,7 @@
       state.selectedCard = null;
       hudHintEl.textContent = `🌟 成功種下「${def.name}」！記得答題拿靈石強化它喔！`;
       updateUI();
+      checkTutorialProgress();
     }
   });
 
@@ -893,7 +960,7 @@
   // ===== Quiz Queue & Elemental Stone Reward System =====
   function triggerQuizSequence(count, labelPrefix, isRescue = false) {
     if (!state || state.ended) return;
-    if (window.QuizBackend && !window.QuizBackend.isReadyToPlay()) {
+    if (!isTutorialStage() && window.QuizBackend && !window.QuizBackend.isReadyToPlay()) {
       state.pausedByModal = true;
       requireStudentAuth(() => triggerQuizSequence(count, labelPrefix, isRescue));
       return;
@@ -970,7 +1037,7 @@
       : 0;
 
     const prof = getStageProfile();
-    if (window.QuizBackend) {
+    if (!isTutorialStage() && window.QuizBackend) {
       window.QuizBackend.logAnswer({
         sessionId: state.sessionId,
         stageId: prof.stageId,
@@ -1065,6 +1132,7 @@
         } else {
           quizModal.classList.remove('open');
           state.pausedByModal = false;
+          checkTutorialProgress();
         }
       });
       choicesEl.appendChild(btn);
@@ -1080,6 +1148,12 @@
       return;
     }
     quizModal.classList.remove('open');
+
+    if (isTutorialStage() && state.tutorialStep === 4 && state.stones.length === 0) {
+      state.stones.push('water');
+      renderStoneSlots();
+      hudHintEl.textContent = '🎁 訓練小幫手先送你 1 顆「💧水靈石」來體驗元素攻擊喔！';
+    }
 
     if (state.rescueMode) {
       state.rescueMode = false;
@@ -1115,6 +1189,228 @@
     }
 
     state.pausedByModal = false;
+    checkTutorialProgress();
+  });
+
+  // ===== Interactive 7-Step Tutorial System =====
+  const tutorialCoachEl = document.getElementById('tutorialCoach');
+  const tutStepPillEl = document.getElementById('tutStepPill');
+  const tutCoachTitleEl = document.getElementById('tutCoachTitle');
+  const tutCoachDescEl = document.getElementById('tutCoachDesc');
+  const tutRefGridEl = document.getElementById('tutRefGrid');
+  const tutCoachActionsEl = document.getElementById('tutCoachActions');
+  const btnTutNextEl = document.getElementById('btnTutNext');
+  const btnTutToggleEl = document.getElementById('btnTutToggle');
+  const btnTutorialNextStageEl = document.getElementById('btnTutorialNextStage');
+
+  function clearTutorialSpotlights() {
+    seedCardsEl?.querySelectorAll('.tut-spotlight').forEach((el) => el.classList.remove('tut-spotlight'));
+    stoneSlotsEl?.querySelectorAll('.tut-spotlight').forEach((el) => el.classList.remove('tut-spotlight'));
+    btnQuizSun?.classList.remove('tut-spotlight');
+  }
+
+  function spawnTutorialZombie(row, type, hp = 260, speedMult = 0.55) {
+    const def = ENEMY_TYPES[type] || ENEMY_TYPES.mist;
+    const fy = Art.rowFootY(row);
+    const sp = Art.rowSpanAtY(fy);
+    state.enemies.push({
+      id: Math.random(),
+      seed: Math.random() * 10,
+      type,
+      theme: 'tamsui',
+      name: STAGE_PROFILES.tutorial.enemyNames[type] || def.name,
+      isBoss: false,
+      row,
+      rows: [row],
+      x: sp.right + 30,
+      footY: fy,
+      hp,
+      maxHp: hp,
+      speed: def.speed * speedMult,
+      dps: Math.max(10, Math.round(def.dps * 0.5)),
+      revivedOnce: false,
+      reviveAnim: 0,
+      slowTimer: 0,
+      wetTimer: 0,
+      stunTimer: 0,
+      hitFlash: 0
+    });
+  }
+
+  function ensureTutorialUpgradeStones() {
+    if (!state) return;
+    let target = state.plants.find((p) => p.id === state.tutorialTargetPlantId)
+      || state.plants.find((p) => p.type === 'pea' && (p.elements?.length || 0) < 3)
+      || state.plants.find((p) => p.type !== 'orange' && (p.elements?.length || 0) < 3);
+    if (!target) return;
+    state.tutorialTargetPlantId = target.id;
+    const have = target.elements || [];
+    const needCount = Math.max(0, 3 - have.length);
+    const allElems = ['water', 'lightning', 'earth', 'wind'];
+    const candidates = allElems.filter((id) => !have.includes(id) && !state.stones.includes(id));
+    while (state.stones.length < needCount && candidates.length > 0 && state.stones.length < 6) {
+      state.stones.push(candidates.shift());
+    }
+    renderStoneSlots();
+  }
+
+  function renderTutorialCoach() {
+    if (!tutorialCoachEl) return;
+    if (!state || !isTutorialStage()) {
+      tutorialCoachEl.classList.remove('open');
+      clearTutorialSpotlights();
+      return;
+    }
+
+    tutorialCoachEl.classList.add('open');
+    const step = state.tutorialStep || 1;
+    tutStepPillEl.textContent = `🎓 新手引導・步驟 ${step} / 7`;
+    tutRefGridEl.innerHTML = '';
+    tutCoachActionsEl.classList.add('hidden');
+
+    if (step === 1) {
+      tutCoachTitleEl.textContent = '認識 5 位植物砲塔夥伴與各自作用';
+      tutCoachDescEl.innerHTML = '每種植物都有不同分工！先認識它們，等等就換你親手把砲塔架設到 8×5 草地上（💡「太陽花＋豌豆」或「堅果＋雙星」種在同一格還能<b>合體</b>喔！）：';
+      const towerCards = [
+        ['🌻 太陽花英雄 (50☀️)', '定時掉落陽光球！是建軍必備的經濟核心。'],
+        ['🫛 豌豆砲手 (100☀️)', '單線連射主力！裝備靈石後可打出各種元素彈。'],
+        ['🥔 鐵甲堅果 (50☀️)', '高防禦盾牌！擋在前排拖住敵人、保護後排射手。'],
+        ['❄️ 寒冰射手 (150☀️)', '射出冰凍豌豆讓敵人減速，爭取更多作戰時間。'],
+        ['🍒 雙星爆爆 (150☀️)', '一放即爆的範圍炸彈！怪物擠在一起時清場超爽！']
+      ];
+      tutRefGridEl.innerHTML = towerCards.map(([t, d]) => `<div class="tut-ref-item"><strong>${t}</strong>${d}</div>`).join('');
+      btnTutNextEl.textContent = '✅ 我看懂了！去種第一座砲塔 ▶';
+      tutCoachActionsEl.classList.remove('hidden');
+    } else if (step === 2) {
+      tutCoachTitleEl.textContent = '架設第 1 座砲塔：種下「🌻 太陽花英雄」';
+      tutCoachDescEl.innerHTML = '請先點擊上方發亮的 <b>「🌻 太陽花英雄」</b> 卡片，再點擊草地 <b>閃爍黃框格（第 3 排第 1 格）</b> 種下它來生產陽光！';
+    } else if (step === 3) {
+      const hasPea = state.plants.some((p) => p.type === 'pea');
+      const hasEgg = state.plants.some((p) => p.type === 'egg');
+      tutCoachTitleEl.textContent = '架設主力攻擊手與前排盾牌';
+      if (!hasPea && !hasEgg) {
+        tutCoachDescEl.innerHTML = '太棒了！再點發亮的 <b>「🫛 豌豆砲手」</b> 種在第 3 排中間格當攻擊手，並種下 <b>「🥔 鐵甲堅果」</b> 擋在前排當盾牌！';
+      } else if (hasPea && !hasEgg) {
+        tutCoachDescEl.innerHTML = '很好，豌豆砲手就位了！再點上方發亮的 <b>「🥔 鐵甲堅果」</b> 種在它前方（右邊格子）當作盾牌！';
+      } else {
+        tutCoachDescEl.innerHTML = '堅果盾牌就位了！接下來點發亮的 <b>「🫛 豌豆砲手」</b> 種在後面負責攻擊敵人！';
+      }
+    } else if (step === 4) {
+      tutCoachTitleEl.textContent = '如何取得「元素靈石」？（答題賺能量＋靈石）';
+      tutCoachDescEl.innerHTML = '想讓砲塔發出炫酷的元素攻擊嗎？請點擊左上角發亮的橘色 <b>「✍️ 答題拿靈石」</b> 按鈕，答對國語題就能馬上拿到 <b>+100☀️</b> 和 <b>1 顆元素靈石</b>！';
+    } else if (step === 5) {
+      tutCoachTitleEl.textContent = '認識 4 種靈石特殊攻擊 ＆ 幫砲塔裝上靈石！';
+      tutCoachDescEl.innerHTML = '下面 4 種靈石各有獨特絕招！現在請先點擊靈石槽裡 <b>發亮的靈石</b>，再點草地上的 <b>豌豆砲手</b> 裝上去看看效果：';
+      const elemCards = [
+        ['💧 水靈石', '噴出穿透水柱＋讓敵人「濕潤減速」（搭⚡雷雙倍傷害！）'],
+        ['⚡ 雷靈石', '射出連鎖閃電！打中濕潤敵人<b>雙倍傷害＋麻痺定身</b>！'],
+        ['🪨 土靈石', '丟出<b>破甲巨石</b>（對重甲／Boss +65%），裝堅果還會反傷！'],
+        ['🌪️ 風靈石', '射出<b>龍捲風吹退</b>敵人，並讓相鄰格植物攻速 +25%！']
+      ];
+      tutRefGridEl.innerHTML = elemCards.map(([t, d]) => `<div class="tut-ref-item"><strong>${t}</strong>${d}</div>`).join('');
+    } else if (step === 6) {
+      const target = state.plants.find((p) => p.id === state.tutorialTargetPlantId);
+      const count = target?.elements?.length || 1;
+      tutCoachTitleEl.textContent = `集滿 3 種不同屬性靈石 ➔ 砲塔巨化升級變大！（目前 ${count} / 3）`;
+      tutCoachDescEl.innerHTML = '送你 <b>體驗靈石</b> 到上方靈石槽了！同一座砲塔只要裝滿 <b>3 種不同屬性靈石</b>，就會變大 <b>1.38 倍</b> 發出三層光環並齊發 3 種元素巨彈！快點靈石裝到發亮框框的同一座砲塔上吧！';
+    } else if (step === 7) {
+      tutCoachTitleEl.textContent = '👑 三系巨化升級成功！實戰消滅最後 4 隻訓練怪！';
+      tutCoachDescEl.innerHTML = '看你的巨化砲塔一次齊發 3 種元素攻擊吧！我們多送你 <b>+200☀️</b>，你也可以試種 <b>❄️ 寒冰射手</b> 或 <b>🍒 雙星爆爆</b> 炸掉剩下的訓練怪完成新手訓練！';
+    }
+    renderStoneSlots();
+    updateUI();
+  }
+
+  function setTutorialStep(nextStep) {
+    if (!state || !isTutorialStage()) return;
+    state.tutorialStep = nextStep;
+    tutorialCoachEl?.classList.remove('collapsed');
+    if (nextStep === 6) ensureTutorialUpgradeStones();
+    if (nextStep === 7 && !state.tutorialWaveSpawned) {
+      state.tutorialWaveSpawned = true;
+      state.sun += 200;
+      const tPlant = state.plants.find((p) => p.id === state.tutorialTargetPlantId);
+      const mainRow = tPlant ? tPlant.row : 2;
+      const altRow = mainRow === 2 ? 1 : 2;
+      spawnTutorialZombie(mainRow, 'mist', 220, 0.58);
+      spawnTutorialZombie(mainRow, 'hat', 360, 0.52);
+      spawnTutorialZombie(mainRow, 'pot', 520, 0.48);
+      spawnTutorialZombie(altRow, 'mist', 220, 0.55);
+      showWaveBanner('👑 三系巨化完成！實戰驗收開始！');
+    }
+    renderTutorialCoach();
+  }
+
+  function checkTutorialProgress() {
+    if (!state || !isTutorialStage() || state.ended) return;
+    const step = state.tutorialStep;
+    if (step === 2) {
+      const sf = state.plants.find((p) => p.type === 'sunflower');
+      if (sf) {
+        state.sunOrbs.push({
+          id: Math.random(),
+          x: sf.x + 16,
+          y: sf.footY - 58,
+          targetY: sf.footY - 14,
+          val: 25,
+          life: 14
+        });
+        window.gameAudio.playCorrect();
+        setTutorialStep(3);
+      }
+    } else if (step === 3) {
+      const pea = state.plants.find((p) => p.type === 'pea');
+      const egg = state.plants.find((p) => p.type === 'egg');
+      if (pea && egg) {
+        window.gameAudio.playCorrect();
+        spawnTutorialZombie(pea.row, 'mist', 240, 0.45);
+        setTutorialStep(4);
+      } else {
+        renderTutorialCoach();
+      }
+    } else if (step === 4) {
+      if (state.stones.length > 0 && state.quizAsked >= 1) {
+        window.gameAudio.playCorrect();
+        setTutorialStep(5);
+      }
+    } else if (step === 5) {
+      const enchanted = state.plants.find((p) => (p.elements?.length || 0) >= 1 && p.type === 'pea')
+        || state.plants.find((p) => (p.elements?.length || 0) >= 1);
+      if (enchanted) {
+        state.tutorialTargetPlantId = enchanted.id;
+        window.gameAudio.playCorrect();
+        spawnTutorialZombie(enchanted.row, 'mist', 240, 0.5);
+        spawnTutorialZombie(enchanted.row, 'hat', 340, 0.46);
+        setTutorialStep(6);
+      }
+    } else if (step === 6) {
+      const giant = state.plants.find((p) => (p.elements?.length || 0) >= 3);
+      if (giant) {
+        state.tutorialTargetPlantId = giant.id;
+        setTutorialStep(7);
+      } else {
+        ensureTutorialUpgradeStones();
+        renderTutorialCoach();
+      }
+    }
+  }
+
+  btnTutNextEl?.addEventListener('click', () => {
+    if (!state || !isTutorialStage()) return;
+    window.gameAudio.playSelect();
+    if (state.tutorialStep === 1) setTutorialStep(2);
+  });
+
+  btnTutToggleEl?.addEventListener('click', () => {
+    if (!tutorialCoachEl) return;
+    const collapsed = tutorialCoachEl.classList.toggle('collapsed');
+    btnTutToggleEl.textContent = collapsed ? '🔼' : '🔽';
+  });
+
+  btnTutorialNextStageEl?.addEventListener('click', () => {
+    window.gameAudio.playSelect();
+    resultModal.classList.remove('open');
+    enterStage(getFirstLessonStage());
   });
 
   btnQuizSun.addEventListener('click', () => {
@@ -1318,6 +1614,13 @@
   btnStartGame.addEventListener('click', () => {
     if (!Art.isReady()) return;
     window.gameAudio.playSelect();
+    if (isTutorialStage()) {
+      introModal.classList.remove('open');
+      state.running = true;
+      state.pausedByModal = false;
+      renderTutorialCoach();
+      return;
+    }
     requireStudentAuth(() => {
       introModal.classList.remove('open');
       state.running = true;
@@ -1327,6 +1630,14 @@
   });
 
   document.getElementById('btnReplay').addEventListener('click', () => {
+    if (isTutorialStage()) {
+      resultModal.classList.remove('open');
+      initState();
+      state.running = true;
+      state.pausedByModal = false;
+      renderTutorialCoach();
+      return;
+    }
     requireStudentAuth(() => {
       resultModal.classList.remove('open');
       initState();
@@ -1410,12 +1721,16 @@
     const bdt = dt * state.speed;
     state.battleTime += bdt;
 
-    // 1. 檢查自然波次答題節點（確保一場 15~20 題）
-    for (const cp of CHECKPOINTS) {
-      if (!state.triggeredCheckpoints[cp.id] && state.battleTime >= cp.time) {
-        state.triggeredCheckpoints[cp.id] = true;
-        triggerQuizSequence(cp.count, cp.title);
-        return;
+    const isTut = isTutorialStage();
+
+    // 1. 檢查自然波次答題節點（確保一場 15~20 題；教學關卡由步驟手動觸發）
+    if (!isTut) {
+      for (const cp of CHECKPOINTS) {
+        if (!state.triggeredCheckpoints[cp.id] && state.battleTime >= cp.time) {
+          state.triggeredCheckpoints[cp.id] = true;
+          triggerQuizSequence(cp.count, cp.title);
+          return;
+        }
       }
     }
 
@@ -1445,23 +1760,25 @@
       });
     }
 
-    // 4. 波次出怪
-    while (
-      state.spawnIndex < WAVE_SCRIPT.length &&
-      state.battleTime >= WAVE_SCRIPT[state.spawnIndex].time
-    ) {
-      const item = WAVE_SCRIPT[state.spawnIndex];
-      const prof = getStageProfile();
-      if (item.wave > state.currentWave) state.currentWave = item.wave;
-      if (item.banner) {
-        const bannerMsg = item.type === 'captain'
-          ? `${prof.bossIcon} 巨型 4 格 Boss「${prof.bossName}」震撼登陸（會復活喔）！`
-          : item.banner;
-        showWaveBanner(bannerMsg);
+    // 4. 波次出怪（教學關卡由步驟發怪）
+    if (!isTut) {
+      while (
+        state.spawnIndex < WAVE_SCRIPT.length &&
+        state.battleTime >= WAVE_SCRIPT[state.spawnIndex].time
+      ) {
+        const item = WAVE_SCRIPT[state.spawnIndex];
+        const prof = getStageProfile();
+        if (item.wave > state.currentWave) state.currentWave = item.wave;
+        if (item.banner) {
+          const bannerMsg = item.type === 'captain'
+            ? `${prof.bossIcon} 巨型 4 格 Boss「${prof.bossName}」震撼登陸（會復活喔）！`
+            : item.banner;
+          showWaveBanner(bannerMsg);
+        }
+        spawnEnemy(item);
+        state.spawnIndex += 1;
+        uiDirty = true;
       }
-      spawnEnemy(item);
-      state.spawnIndex += 1;
-      uiDirty = true;
     }
 
     // 5. 更新植物行為（含元素加速、合體雙效、鐵甲反傷）
@@ -1818,7 +2135,12 @@
     }
 
     // 10. 勝利判定
-    if (state.spawnIndex >= WAVE_SCRIPT.length && state.enemies.length === 0) {
+    if (isTut) {
+      if (state.tutorialStep === 7 && state.tutorialWaveSpawned && state.enemies.length === 0) {
+        endGame(true);
+        return;
+      }
+    } else if (state.spawnIndex >= WAVE_SCRIPT.length && state.enemies.length === 0) {
       endGame(true);
       return;
     }
@@ -1868,11 +2190,15 @@
     if (victory) window.gameAudio.playVictory();
     else window.gameAudio.playDefeat();
 
+    clearTutorialSpotlights();
+    tutorialCoachEl?.classList.remove('open');
+
+    const isTut = isTutorialStage();
     const prof = getStageProfile();
     const acc = state.quizAsked > 0 ? Math.round((state.quizCorrect / state.quizAsked) * 100) : 100;
-    const stars = !victory ? 0 : (acc >= 85 && state.quizAsked >= 12 ? 3 : (acc >= 65 ? 2 : 1));
+    const stars = !victory ? 0 : (isTut ? 3 : (acc >= 85 && state.quizAsked >= 12 ? 3 : (acc >= 65 ? 2 : 1)));
     if (victory) saveStageProgress(prof.stageId, stars, acc);
-    if (window.QuizBackend) {
+    if (!isTut && window.QuizBackend) {
       window.QuizBackend.logSession({
         sessionId: state.sessionId,
         stageId: prof.stageId,
@@ -1887,14 +2213,24 @@
       });
     }
 
-    document.getElementById('resultBadge').textContent = victory ? '🎉 闖關成功！' : '💪 差一點點！';
+    if (btnTutorialNextStageEl) {
+      btnTutorialNextStageEl.style.display = (isTut && victory) ? 'inline-flex' : 'none';
+    }
+
+    document.getElementById('resultBadge').textContent = isTut
+      ? (victory ? '🎓 新手訓練畢業！' : '💪 再練習一下')
+      : (victory ? '🎉 闖關成功！' : '💪 差一點點！');
     document.getElementById('resultStars').textContent = victory ? '⭐'.repeat(stars) : '繼續加油';
-    document.getElementById('resultTitle').textContent = victory
-      ? `太棒了！你成功守護了${prof.fortName}並擊退${prof.bossName}！`
-      : `敵人衝進${prof.fortName}了，再試一次一定沒問題！`;
-    document.getElementById('resultDesc').textContent = victory
-      ? `本場共完成 ${state.quizAsked} 題${prof.lessonCode}《${prof.title}》複習！`
-      : prof.loseTip;
+    document.getElementById('resultTitle').textContent = isTut && victory
+      ? '太厲害了！你已經學會架設砲塔、拿靈石與三系巨化升級了！'
+      : (victory
+        ? `太棒了！你成功守護了${prof.fortName}並擊退${prof.bossName}！`
+        : `敵人衝進${prof.fortName}了，再試一次一定沒問題！`);
+    document.getElementById('resultDesc').textContent = isTut && victory
+      ? '點擊下方「🚀 立即挑戰第 1 關《淡水小鎮》！」就可以正式開始國語冒險囉！'
+      : (victory
+        ? `本場共完成 ${state.quizAsked} 題${prof.lessonCode}《${prof.title}》複習！`
+        : prof.loseTip);
     document.getElementById('statCorrect').textContent = `${state.quizCorrect} / ${state.quizAsked}`;
     document.getElementById('statAccuracy').textContent = `${acc}%`;
     document.getElementById('statDefeated').textContent = `${state.defeatedCount}`;
@@ -1926,6 +2262,64 @@
     ctx.clearRect(0, 0, W, H);
     const sid = currentStage?.id || 'lesson7';
     Art.drawBackground(ctx, W, H, state.time, sid);
+
+    // 新手訓練營畫布引導格／目標砲塔發光圈
+    if (isTutorialStage() && state.running) {
+      const pulse = 0.55 + Math.sin(state.time * 7) * 0.35;
+      const guideCells = [];
+      if (state.tutorialStep === 2) {
+        guideCells.push({ r: 2, c: 0, label: '點這裡種太陽花!' });
+      } else if (state.tutorialStep === 3) {
+        if (!state.plants.some((p) => p.type === 'pea')) guideCells.push({ r: 2, c: 1, label: '種豌豆砲手!' });
+        if (!state.plants.some((p) => p.type === 'egg')) guideCells.push({ r: 2, c: 4, label: '種堅果盾牌!' });
+      }
+      guideCells.forEach((gc) => {
+        if (state.plants.some((p) => p.row === gc.r && p.col === gc.c)) return;
+        const q = Art.cellQuad(gc.r, gc.c);
+        ctx.save();
+        ctx.strokeStyle = `rgba(253, 224, 71, ${pulse})`;
+        ctx.fillStyle = `rgba(250, 204, 21, ${pulse * 0.28})`;
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(q.tl.x + 3, q.tl.y + 3);
+        ctx.lineTo(q.tr.x - 3, q.tr.y + 3);
+        ctx.lineTo(q.br.x - 3, q.br.y - 3);
+        ctx.lineTo(q.bl.x + 3, q.bl.y - 3);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        const cx = (q.tl.x + q.tr.x + q.bl.x + q.br.x) * 0.25;
+        const cy = (q.tl.y + q.bl.y) * 0.5;
+        ctx.font = 'bold 13px "Microsoft JhengHei", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#fffbeb';
+        ctx.strokeStyle = 'rgba(0,0,0,0.85)';
+        ctx.lineWidth = 3;
+        ctx.strokeText(gc.label, cx, cy);
+        ctx.fillText(gc.label, cx, cy);
+        ctx.restore();
+      });
+
+      if (state.tutorialStep === 5 || state.tutorialStep === 6) {
+        const tp = state.plants.find((p) => p.id === state.tutorialTargetPlantId)
+          || state.plants.find((p) => p.type === 'pea')
+          || state.plants.find((p) => p.type !== 'orange');
+        if (tp) {
+          const q = Art.cellQuad(tp.row, tp.col);
+          ctx.save();
+          ctx.strokeStyle = `rgba(56, 189, 248, ${pulse})`;
+          ctx.lineWidth = 4.5;
+          ctx.beginPath();
+          ctx.moveTo(q.tl.x + 4, q.tl.y + 4);
+          ctx.lineTo(q.tr.x - 4, q.tr.y + 4);
+          ctx.lineTo(q.br.x - 4, q.br.y - 4);
+          ctx.lineTo(q.bl.x + 4, q.bl.y - 4);
+          ctx.closePath();
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+    }
 
     // 格子高亮預覽（含附魔／合體提示！）
     if (state.hoverCell) {
