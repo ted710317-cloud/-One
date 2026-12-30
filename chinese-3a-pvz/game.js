@@ -61,7 +61,7 @@
       theme: 'tamsui',
       introBadge: '🏫 第 1 關・康軒國語三上第七課',
       introTitle: '🌅 《淡水小鎮》8×5 大地圖保衛戰',
-      introDesc: '擴大為 <b>5 排 × 8 欄（40 格）</b>！共有 <b>100 隻加速怪物潮</b>＋<b>全地圖隨機現身</b>復活 Boss，集滿 <b>3 種不同元素靈石</b> 還能讓砲塔巨化升級變大！',
+      introDesc: '擴大為 <b>5 排 × 8 欄（40 格）</b>！共有 <b>100 隻加速怪物潮</b>＋<b>右側上／中／下隨機路線登陸</b>的復活 Boss，集滿 <b>3 種不同元素靈石</b> 還能讓砲塔巨化升級變大！',
       introStartBtn: '🚀 開始第一關！',
       notesBtn: '📖 先看第 7 課筆記',
       notesTitle: '📖 第七課《淡水小鎮》重點與合體秘笈',
@@ -88,7 +88,7 @@
       theme: 'anping',
       introBadge: '🏫 第 2 關・康軒國語三上第八課',
       introTitle: '🏯 《安平古堡參觀記》8×5 大地圖保衛戰',
-      introDesc: '守衛臺南 <b>安平古堡</b>！迎戰 <b>100 隻</b> 荷蘭水手、火槍兵、重盾炮手、東印度衛兵與 <b>全地圖隨機現身・4 格狂暴復活「荷蘭艦隊船長」</b>！邊答閱讀理解與句型題、邊用三系靈石巨化砲塔退敵！',
+      introDesc: '守衛臺南 <b>安平古堡</b>！迎戰 <b>100 隻</b> 荷蘭水手、火槍兵、重盾炮手、東印度衛兵與 <b>右側上／中／下隨機路線登陸・4 格狂暴復活「荷蘭艦隊船長」</b>！邊答閱讀理解與句型題、邊用三系靈石巨化砲塔退敵！',
       introStartBtn: '🚀 開始第二關！',
       notesBtn: '📖 先看第 8 課筆記',
       notesTitle: '📖 第八課《安平古堡參觀記》重點與合體秘笈',
@@ -115,7 +115,7 @@
       theme: 'mataian',
       introBadge: '🏫 第 3 關・康軒國語三上第九課',
       introTitle: '🐟 《馬太鞍的巴拉告》8×5 濕地保衛戰',
-      introDesc: '守護花蓮 <b>馬太鞍溼地巴拉告魚屋</b>！擊退 <b>100 隻</b> 白鷺鷥、水蛇王、鐵甲螯蟹、泥澤大野豬與 <b>全地圖隨機現身・4 格狂暴復活「巨型蒼鷺王」</b>，每排還有「🛶 阿美族竹筏」保底救援！',
+      introDesc: '守護花蓮 <b>馬太鞍溼地巴拉告魚屋</b>！擊退 <b>100 隻</b> 白鷺鷥、水蛇王、鐵甲螯蟹、泥澤大野豬與 <b>右側上／中／下隨機路線登陸・4 格狂暴復活「巨型蒼鷺王」</b>，每排還有「🛶 阿美族竹筏」保底救援！',
       introStartBtn: '🚀 開始第三關！',
       notesBtn: '📖 先看第 9 課筆記',
       notesTitle: '📖 第九課《馬太鞍的巴拉告》重點與合體秘笈',
@@ -142,7 +142,7 @@
       theme: 'foxforest',
       introBadge: '🏫 第 4 關・康軒國語三上第十課',
       introTitle: '🦊 《狐狸的故事》8×5 森林保衛戰',
-      introDesc: '守衛《伊索寓言》葡萄園！迎戰 <b>100 隻</b> 頑皮小狐狸、狡猾大烏鴉、葡萄木桶狐狸、巨牙大灰狼與 <b>全地圖隨機現身・4 格狂暴復活「千計九尾狐大王」</b>，萬一失守還有「🍇 滾動葡萄車」衝鋒救援！',
+      introDesc: '守衛《伊索寓言》葡萄園！迎戰 <b>100 隻</b> 頑皮小狐狸、狡猾大烏鴉、葡萄木桶狐狸、巨牙大灰狼與 <b>右側上／中／下隨機路線登陸・4 格狂暴復活「千計九尾狐大王」</b>，萬一失守還有「🍇 滾動葡萄車」衝鋒救援！',
       introStartBtn: '🚀 開始第四關！',
       notesBtn: '📖 先看第 10 課筆記',
       notesTitle: '📖 第十課《狐狸的故事》重點與合體秘笈',
@@ -1988,25 +1988,21 @@
     let bossSpotText = '';
 
     if (isBoss) {
-      // 魔王隨機從 4 組相鄰雙排（1~2, 2~3, 3~4, 4~5 排）中擇一，並隨機降落在地圖第 3~8 欄或右側岸邊！
+      // 魔王依然從地圖右側邊緣進場，隨機從上／中／下（4 組相鄰雙排：1~2, 2~3, 3~4, 4~5 排）擇一路線現身！
       const topRow = Math.floor(Math.random() * (Art.PERSP.rows - 1)); // 0..3
       const botRow = topRow + 1;
       rows = [topRow, botRow];
       spawnRow = botRow;
       fy = Art.rowFootY(botRow) - 10;
       sp = Art.rowSpanAtY(fy);
-
-      const possibleCols = [2, 3, 4, 5, 6, 7, 8]; // 2..7 = 地圖第3~8欄, 8 = 右側岸邊
-      const chosenCol = possibleCols[Math.floor(Math.random() * possibleCols.length)];
-      if (chosenCol >= Art.PERSP.cols) {
-        spawnX = sp.right + 68;
-        bossSpotText = `第 ${topRow + 1}～${botRow + 1} 排・右側海岸`;
-      } else {
-        const anchor = Art.cellAnchor(botRow, chosenCol);
-        const jitterX = (Math.random() - 0.5) * (anchor.cellW * 0.35);
-        spawnX = Math.max(sp.left + anchor.cellW * 1.8, Math.min(sp.right + 40, anchor.x + jitterX));
-        bossSpotText = `第 ${topRow + 1}～${botRow + 1} 排・第 ${chosenCol + 1} 欄`;
-      }
+      spawnX = sp.right + 86;
+      const laneLabels = [
+        '上路・第 1～2 排',
+        '中上路・第 2～3 排',
+        '中下路・第 3～4 排',
+        '下路・第 4～5 排'
+      ];
+      bossSpotText = laneLabels[topRow] || `第 ${topRow + 1}～${botRow + 1} 排`;
     }
 
     const waveMult = WAVE_SPEED_MULT[item.wave] || 1;
@@ -2027,7 +2023,7 @@
       dps: def.dps,
       revivedOnce: false,
       reviveAnim: isBoss ? 1.4 : 0,
-      arriveDelay: isBoss ? 1.15 : 0,
+      arriveDelay: 0,
       slowTimer: 0,
       wetTimer: 0,
       stunTimer: 0,
@@ -2039,11 +2035,7 @@
       window.gameAudio.playShock();
       addParticles(spawnX, fy - 70, '#ef4444', 32);
       addParticles(spawnX, fy - 70, '#fde047', 22);
-      addFloatText(spawnX, fy - 135, `⚠️ 突襲！${bossSpotText}`, '#fde047');
-      if (isPortraitZoomActive() && stageScrollViewport) {
-        const ratio = Math.max(0, Math.min(1, (spawnX - 240) / 640));
-        panBattleToRatio(ratio, true);
-      }
+      addFloatText(spawnX, fy - 135, `⚠️ 右側${bossSpotText}登場！`, '#fde047');
     }
 
     return bossSpotText;
@@ -2141,7 +2133,7 @@
         const bossSpotText = spawnEnemy(item);
         if (item.banner) {
           const bannerMsg = item.type === 'captain'
-            ? `${prof.bossIcon} 突襲警報！4 格 Boss「${prof.bossName}」隨機現身【${bossSpotText || '地圖隨機點'}】（會復活喔）！`
+            ? `${prof.bossIcon} 巨型 4 格 Boss「${prof.bossName}」從右側【${bossSpotText || '隨機路線'}】強勢登陸（會復活喔）！`
             : item.banner;
           showWaveBanner(bannerMsg);
         }
