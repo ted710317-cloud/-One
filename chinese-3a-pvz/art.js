@@ -99,6 +99,7 @@ window.TamsuiArt = (() => {
     enemy_mist: './assets/mist.png',
     enemy_hat: './assets/hat.png',
     enemy_pot: './assets/pot.png',
+    enemy_brute: './assets/brute.png',
     enemy_captain: './assets/captain.png',
     bg_harbor: './assets/bg_harbor.jpg',
     bg_fort: './assets/fort_hongmaocheng.png',
@@ -506,19 +507,20 @@ window.TamsuiArt = (() => {
     ctx.restore();
   }
 
-  // ===== 元素法陣特效（附魔在草坪底座與徽章，不遮臉！） =====
-  function drawElementRune(ctx, elem, elemLv, dScale, time) {
-    const colors = {
-      water: { ring: '#38bdf8', glow: 'rgba(56, 189, 248, 0.36)', icon: '💧' },
-      lightning: { ring: '#facc15', glow: 'rgba(250, 204, 21, 0.38)', icon: '⚡' },
-      earth: { ring: '#fb923c', glow: 'rgba(251, 146, 60, 0.36)', icon: '🪨' },
-      wind: { ring: '#4ade80', glow: 'rgba(74, 222, 128, 0.36)', icon: '🌪️' }
-    };
-    const cfg = colors[elem];
+  // ===== 元素法陣特效（支援單屬性發光／雙屬性雙層光芒！） =====
+  const ELEM_COLORS = {
+    water: { ring: '#38bdf8', glow: 'rgba(56, 189, 248, 0.42)', hex: '#38bdf8', icon: '💧' },
+    lightning: { ring: '#facc15', glow: 'rgba(250, 204, 21, 0.44)', hex: '#facc15', icon: '⚡' },
+    earth: { ring: '#fb923c', glow: 'rgba(251, 146, 60, 0.42)', hex: '#fb923c', icon: '🪨' },
+    wind: { ring: '#4ade80', glow: 'rgba(74, 222, 128, 0.42)', hex: '#4ade80', icon: '🌪️' }
+  };
+
+  function drawElementAuraLayer(ctx, elem, elemLv, dScale, time, scaleMult, reverseSpin) {
+    const cfg = ELEM_COLORS[elem];
     if (!cfg) return;
 
-    const rX = (elemLv >= 2 ? 44 : 38) * dScale;
-    const rY = (elemLv >= 2 ? 15 : 13) * dScale;
+    const rX = (elemLv >= 2 ? 44 : 38) * dScale * scaleMult;
+    const rY = (elemLv >= 2 ? 15 : 13) * dScale * scaleMult;
 
     ctx.save();
     ctx.fillStyle = cfg.glow;
@@ -527,23 +529,23 @@ window.TamsuiArt = (() => {
     ctx.fill();
 
     ctx.strokeStyle = cfg.ring;
-    ctx.lineWidth = elemLv >= 2 ? 3 : 2.2;
-    ctx.setLineDash([8, 5]);
-    ctx.lineDashOffset = -time * 24;
+    ctx.lineWidth = (reverseSpin ? 2.8 : 2.5) + (elemLv >= 2 ? 0.6 : 0);
+    ctx.setLineDash(reverseSpin ? [11, 6] : [8, 5]);
+    ctx.lineDashOffset = (reverseSpin ? 1 : -1) * time * 28;
     ctx.beginPath();
     ctx.ellipse(0, 1, rX, rY, 0, 0, Math.PI * 2);
     ctx.stroke();
     ctx.setLineDash([]);
 
-    // 岩刺盾（土系堅果專屬）
-    if (elem === 'earth') {
+    // 岩刺盾（土系專屬外觀）
+    if (elem === 'earth' && !reverseSpin) {
       ctx.fillStyle = '#d97706';
       ctx.strokeStyle = '#451a03';
       ctx.lineWidth = 1.6;
       [-28, 28].forEach((sx) => {
         ctx.beginPath();
         ctx.moveTo(sx * dScale - 6, 4);
-        ctx.lineTo(sx * dScale + (sx > 0 ? 8 : -8), -12 * dScale);
+        ctx.lineTo(sx * dScale + (sx > 0 ? 8 : -8), -14 * dScale);
         ctx.lineTo(sx * dScale + 6, 4);
         ctx.closePath();
         ctx.fill();
@@ -551,15 +553,16 @@ window.TamsuiArt = (() => {
       });
     }
 
-    // 環繞光點
-    const orbCount = elemLv >= 2 ? 3 : 2;
+    // 環繞元素光點
+    const orbCount = elemLv >= 2 ? 4 : 3;
     for (let i = 0; i < orbCount; i++) {
-      const ang = time * 3.2 + (i * Math.PI * 2) / orbCount;
-      const ox = Math.cos(ang) * rX * 0.9;
-      const oy = Math.sin(ang) * rY * 0.9 - 14 * dScale;
+      const dir = reverseSpin ? -1 : 1;
+      const ang = dir * time * 3.2 + (i * Math.PI * 2) / orbCount;
+      const ox = Math.cos(ang) * rX * 0.92;
+      const oy = Math.sin(ang) * rY * 0.92 - (reverseSpin ? 26 : 14) * dScale;
       ctx.fillStyle = cfg.ring;
       ctx.beginPath();
-      ctx.arc(ox, oy, 3.6 * dScale, 0, Math.PI * 2);
+      ctx.arc(ox, oy, (reverseSpin ? 4.2 : 3.6) * dScale, 0, Math.PI * 2);
       ctx.fill();
     }
     ctx.restore();
@@ -577,23 +580,26 @@ window.TamsuiArt = (() => {
     const shootOffset = (p.shootAnim || 0) * -5;
     const fuseScale = p.type === 'orange' ? 1 + (p.fuseProgress || 0) * 0.28 : 1;
 
+    const elems = (p.elements && p.elements.length > 0) ? p.elements : (p.element ? [p.element] : []);
+
     ctx.save();
     ctx.translate(p.x + shootOffset, p.footY);
 
-    // 狂熱光環（15題達成時全體閃耀金邊）
     if (feverActive && p.type !== 'orange') {
       ctx.fillStyle = 'rgba(253, 224, 71, 0.26)';
       ctx.beginPath();
-      ctx.ellipse(0, 1, 46 * dScale, 16 * dScale, 0, 0, Math.PI * 2);
+      ctx.ellipse(0, 1, 52 * dScale, 19 * dScale, 0, 0, Math.PI * 2);
       ctx.fill();
     }
 
-    // 元素靈石法陣（先畫在地面下方）
-    if (p.element) {
-      drawElementRune(ctx, p.element, p.elemLv || 1, dScale, time);
+    // 雙層發光光環（先畫外層第 2 屬性，再畫內層第 1 屬性！）
+    if (elems.length >= 2) {
+      drawElementAuraLayer(ctx, elems[1], p.elemLv || 1, dScale, time, 1.34, true);
+    }
+    if (elems.length >= 1) {
+      drawElementAuraLayer(ctx, elems[0], p.elemLv || 1, dScale, time, 1.0, false);
     }
 
-    // 地面投影
     const shGrad = ctx.createRadialGradient(0, 2, 4, 0, 2, 34 * dScale);
     shGrad.addColorStop(0, 'rgba(10, 24, 8, 0.45)');
     shGrad.addColorStop(1, 'rgba(10, 24, 8, 0)');
@@ -605,8 +611,17 @@ window.TamsuiArt = (() => {
     ctx.save();
     ctx.scale(sx * fuseScale, sy * fuseScale);
 
+    // 砲台本體發光變色效果（1 種屬性單層光暈、2 種屬性雙層光芒！）
+    if (elems.length >= 2) {
+      const c1 = ELEM_COLORS[elems[0]].hex;
+      const c2 = ELEM_COLORS[elems[1]].hex;
+      ctx.filter = `drop-shadow(0 0 7px ${c1}) drop-shadow(0 0 15px ${c2}) brightness(1.12)`;
+    } else if (elems.length === 1) {
+      const c1 = ELEM_COLORS[elems[0]].hex;
+      ctx.filter = `drop-shadow(0 0 11px ${c1}) brightness(1.08)`;
+    }
+
     if (p.fusion === 'sun_pea') {
-      // 合體 1：陽光機槍花（主體 peashooter_lv3 + 旁側太陽花夥伴）
       const sunImg = IMAGES.sunflower_2;
       const peaImg = IMAGES.pea_3;
       const pad = drawH * (24 / 512);
@@ -617,7 +632,6 @@ window.TamsuiArt = (() => {
         ctx.drawImage(peaImg, -drawW * 0.36, -drawH + pad + bob, drawW, drawH);
       }
     } else if (p.fusion === 'wall_bomb') {
-      // 合體 2：爆裂重甲堅果（主體 walnut_lv3 + 雙星爆爆徽章）
       const wallImg = IMAGES.egg_3;
       const cherryImg = IMAGES.orange_2;
       const pad = drawH * (24 / 512);
@@ -635,26 +649,27 @@ window.TamsuiArt = (() => {
         ctx.drawImage(img, -drawW / 2, -drawH + bottomPad + bob, drawW, drawH);
       }
     }
+    ctx.filter = 'none';
     ctx.restore();
 
-    // 元素徽章 / 合體徽章（右下角清晰標記）
-    if (p.element || p.fusion) {
-      const icons = { water: '💧', lightning: '⚡', earth: '🪨', wind: '🌪️' };
+    // 元素徽章 / 雙屬性徽章 / 合體徽章
+    if (elems.length > 0 || p.fusion) {
+      const iconStr = elems.map((id) => ELEM_COLORS[id]?.icon || '').join('');
       const label = p.fusion
-        ? (p.fusion === 'sun_pea' ? '✨合體' : '💥爆盾')
-        : `${icons[p.element]}${p.elemLv >= 2 ? '★2' : ''}`;
-      ctx.fillStyle = 'rgba(28, 16, 10, 0.85)';
-      ctx.strokeStyle = p.fusion ? '#f472b6' : '#fde047';
-      ctx.lineWidth = 1.6;
-      const bw = label.length > 3 ? 48 : 34;
-      roundRect(ctx, 14 * dScale, -22 * dScale, bw, 20, 8);
+        ? (p.fusion === 'sun_pea' ? `✨合體${iconStr}` : `💥爆盾${iconStr}`)
+        : `${iconStr}${p.elemLv >= 2 ? '★2' : ''}`;
+      ctx.fillStyle = 'rgba(24, 14, 10, 0.88)';
+      ctx.strokeStyle = p.fusion ? '#f472b6' : (elems.length >= 2 ? '#38bdf8' : '#fde047');
+      ctx.lineWidth = 1.8;
+      const bw = Math.max(36, 16 + label.length * 10);
+      roundRect(ctx, 10 * dScale, -22 * dScale, bw, 20, 8);
       ctx.fill();
       ctx.stroke();
       ctx.fillStyle = '#fff9eb';
       ctx.font = 'bold 11px "Microsoft JhengHei", sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(label, 14 * dScale + bw / 2, -12 * dScale);
+      ctx.fillText(label, 10 * dScale + bw / 2, -12 * dScale);
     }
 
     // 受傷血條
@@ -676,33 +691,44 @@ window.TamsuiArt = (() => {
   function drawEnemy(ctx, e, time) {
     const img = IMAGES[`enemy_${e.type}`];
     const isBoss = e.type === 'captain';
+    const isBrute = e.type === 'brute';
     const dScale = isBoss ? 1.05 : depthScale(e.row || 0);
-    const heights = { mist: 114, hat: 124, pot: 126, captain: 248 };
+    // 體型梯度：一般 114–126px（1x）➔ 中間精英 brute 176px（約 2 倍面積）➔ Boss 248px（4 倍面積）
+    const heights = { mist: 114, hat: 124, pot: 126, brute: 176, captain: 248 };
     const drawH = (heights[e.type] || 118) * dScale;
     const drawW = drawH;
 
     const frozen = e.stunTimer > 0;
     const spdFactor = frozen ? 0 : (e.slowTimer > 0 || e.wetTimer > 0 ? 4 : 8);
-    const walkBob = frozen ? 0 : Math.abs(Math.sin(time * spdFactor + e.seed)) * (isBoss ? 5 : 3.5);
+    const walkBob = frozen ? 0 : Math.abs(Math.sin(time * spdFactor + e.seed)) * (isBoss ? 5 : (isBrute ? 4 : 3.5));
     const tilt = frozen ? (Math.sin(time * 38) * 0.05) : Math.sin(time * 4.5 + e.seed) * (isBoss ? 0.025 : 0.035);
 
     ctx.save();
     ctx.translate(e.x, e.footY);
 
-    // 巨型 Boss 佔據 4 格（2×2）紅色警示威壓光圈
+    // 巨型 Boss 佔據 4 格（2×2）紅色警示威壓光圈（復活第2階段更亮更狂暴！）
     if (isBoss) {
-      const pulse = 0.28 + Math.sin(time * 4) * 0.08;
-      ctx.fillStyle = `rgba(220, 38, 38, ${pulse})`;
+      const pulse = (e.revivedOnce ? 0.42 : 0.26) + Math.sin(time * (e.revivedOnce ? 7 : 4)) * 0.09;
+      ctx.fillStyle = e.revivedOnce ? `rgba(185, 28, 28, ${pulse})` : `rgba(220, 38, 38, ${pulse})`;
       ctx.beginPath();
       ctx.ellipse(0, -14, 122, 42, 0, 0, Math.PI * 2);
       ctx.fill();
-      ctx.strokeStyle = 'rgba(254, 202, 202, 0.78)';
-      ctx.lineWidth = 3;
+      ctx.strokeStyle = e.revivedOnce ? '#fde047' : 'rgba(254, 202, 202, 0.78)';
+      ctx.lineWidth = e.revivedOnce ? 4 : 3;
       ctx.setLineDash([10, 6]);
       ctx.beginPath();
       ctx.ellipse(0, -14, 122, 42, 0, 0, Math.PI * 2);
       ctx.stroke();
       ctx.setLineDash([]);
+
+      if (e.reviveAnim > 0) {
+        const ringR = (1.4 - e.reviveAnim) * 180;
+        ctx.strokeStyle = `rgba(250, 204, 21, ${Math.max(0, e.reviveAnim / 1.4)})`;
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.ellipse(0, -80, ringR, ringR * 0.45, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
     }
 
     // 濕潤 / 感電地面水環
@@ -710,16 +736,16 @@ window.TamsuiArt = (() => {
       ctx.strokeStyle = 'rgba(56, 189, 248, 0.72)';
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.ellipse(0, 2, (isBoss ? 96 : 30) * dScale, (isBoss ? 26 : 10) * dScale, 0, 0, Math.PI * 2);
+      ctx.ellipse(0, 2, (isBoss ? 96 : (isBrute ? 54 : 30)) * dScale, (isBoss ? 26 : (isBrute ? 16 : 10)) * dScale, 0, 0, Math.PI * 2);
       ctx.stroke();
     }
 
-    const shGrad = ctx.createRadialGradient(0, 2, 4, 0, 2, (isBoss ? 110 : 34) * dScale);
+    const shGrad = ctx.createRadialGradient(0, 2, 4, 0, 2, (isBoss ? 110 : (isBrute ? 56 : 34)) * dScale);
     shGrad.addColorStop(0, 'rgba(10, 14, 24, 0.52)');
     shGrad.addColorStop(1, 'rgba(10, 14, 24, 0)');
     ctx.fillStyle = shGrad;
     ctx.beginPath();
-    ctx.ellipse(0, 2, (isBoss ? 110 : 34) * dScale, (isBoss ? 32 : 11) * dScale, 0, 0, Math.PI * 2);
+    ctx.ellipse(0, 2, (isBoss ? 110 : (isBrute ? 56 : 34)) * dScale, (isBoss ? 32 : (isBrute ? 18 : 11)) * dScale, 0, 0, Math.PI * 2);
     ctx.fill();
 
     ctx.save();
@@ -734,6 +760,8 @@ window.TamsuiArt = (() => {
         ctx.filter = 'brightness(1.4) saturate(1.8) drop-shadow(0 0 8px #fde047)';
       } else if (e.slowTimer > 0 || e.wetTimer > 0) {
         ctx.filter = 'hue-rotate(140deg) saturate(1.35) brightness(1.12)';
+      } else if (isBoss && e.revivedOnce) {
+        ctx.filter = 'drop-shadow(0 0 14px #ef4444) saturate(1.25)';
       }
       ctx.drawImage(img, -drawW / 2, -drawH + bottomPad, drawW, drawH);
       ctx.filter = 'none';
@@ -742,90 +770,127 @@ window.TamsuiArt = (() => {
 
     // 狀態圖示（💧濕潤 / ⚡麻痺）
     if (e.stunTimer > 0 || e.wetTimer > 0) {
-      ctx.font = `bold ${isBoss ? 26 : 16}px sans-serif`;
+      ctx.font = `bold ${isBoss ? 26 : (isBrute ? 20 : 16)}px sans-serif`;
       ctx.textAlign = 'center';
-      ctx.fillText(e.stunTimer > 0 ? '⚡' : '💧', (isBoss ? 56 : 22) * dScale, -drawH * 0.74);
+      ctx.fillText(e.stunTimer > 0 ? '⚡' : '💧', (isBoss ? 56 : (isBrute ? 34 : 22)) * dScale, -drawH * 0.74);
     }
 
     // 頭頂血條
-    const bw = (isBoss ? 136 : 48) * dScale;
+    const bw = (isBoss ? 136 : (isBrute ? 74 : 48)) * dScale;
     const hpY = -drawH + 2;
     const ratio = Math.max(0, e.hp / e.maxHp);
     ctx.fillStyle = 'rgba(0, 0, 0, 0.72)';
     roundRect(ctx, -bw / 2, hpY, bw, isBoss ? 10 : 7, 4);
     ctx.fill();
-    ctx.fillStyle = e.stunTimer > 0 ? '#fde047' : ((e.slowTimer > 0 || e.wetTimer > 0) ? '#38bdf8' : '#ef4444');
+    ctx.fillStyle = e.stunTimer > 0 ? '#fde047' : ((e.slowTimer > 0 || e.wetTimer > 0) ? '#38bdf8' : (isBoss && e.revivedOnce ? '#f97316' : '#ef4444'));
     roundRect(ctx, -bw / 2 + 1, hpY + 1, (bw - 2) * ratio, isBoss ? 8 : 5, 3);
     ctx.fill();
 
     ctx.restore();
   }
 
-  // ===== 元素子彈與連鎖閃電繪製 =====
+  // ===== 4 種專屬元素攻擊視覺：噴水柱、射閃電、丟石頭、射龍捲風！ =====
   function drawBullet(ctx, b, time) {
     const sc = depthScale(b.row);
     ctx.save();
     if (b.elem === 'water') {
-      // 💧 急流穿透水波彈
-      ctx.fillStyle = 'rgba(56, 189, 248, 0.42)';
-      ctx.beginPath();
-      ctx.ellipse(b.x - 10 * sc, b.y, 16 * sc, 9 * sc, 0, 0, Math.PI * 2);
+      // 💧 高壓噴射水柱（長條急流水柱＋白沫噴濺！）
+      const jetLen = 68 * sc;
+      const jetGrad = ctx.createLinearGradient(b.x - jetLen, b.y, b.x + 16 * sc, b.y);
+      jetGrad.addColorStop(0, 'rgba(56, 189, 248, 0.05)');
+      jetGrad.addColorStop(0.45, 'rgba(56, 189, 248, 0.78)');
+      jetGrad.addColorStop(0.85, '#e0f2fe');
+      jetGrad.addColorStop(1, '#ffffff');
+      ctx.fillStyle = jetGrad;
+      roundRect(ctx, b.x - jetLen, b.y - 9 * sc, jetLen + 14 * sc, 18 * sc, 9 * sc);
       ctx.fill();
-      ctx.fillStyle = '#38bdf8';
-      ctx.strokeStyle = '#e0f2fe';
-      ctx.lineWidth = 2.2;
+
+      // 水柱內部急流紋路與噴濺水花
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2.2 * sc;
       ctx.beginPath();
-      ctx.arc(b.x, b.y, 10.5 * sc, -Math.PI * 0.65, Math.PI * 0.65);
-      ctx.lineTo(b.x - 12 * sc, b.y);
-      ctx.closePath();
-      ctx.fill();
+      ctx.moveTo(b.x - jetLen * 0.7, b.y - 3 * sc);
+      ctx.lineTo(b.x + 6 * sc, b.y - 2 * sc);
+      ctx.moveTo(b.x - jetLen * 0.5, b.y + 4 * sc);
+      ctx.lineTo(b.x + 4 * sc, b.y + 3 * sc);
       ctx.stroke();
-    } else if (b.elem === 'lightning') {
-      // ⚡ 閃電光球
-      const glow = ctx.createRadialGradient(b.x, b.y, 2, b.x, b.y, 18 * sc);
-      glow.addColorStop(0, '#ffffff');
-      glow.addColorStop(0.5, '#fde047');
-      glow.addColorStop(1, 'rgba(168, 85, 247, 0)');
-      ctx.fillStyle = glow;
+
+      ctx.fillStyle = '#bae6fd';
       ctx.beginPath();
-      ctx.arc(b.x, b.y, 18 * sc, 0, Math.PI * 2);
+      ctx.arc(b.x + 12 * sc, b.y - 8 * sc, 4 * sc, 0, Math.PI * 2);
+      ctx.arc(b.x + 10 * sc, b.y + 9 * sc, 3.5 * sc, 0, Math.PI * 2);
       ctx.fill();
-      ctx.strokeStyle = '#fef08a';
-      ctx.lineWidth = 2.4;
+    } else if (b.elem === 'lightning') {
+      // ⚡ 射出尖銳閃電光束（鋸齒電矛＋電暈！）
+      ctx.shadowColor = '#facc15';
+      ctx.shadowBlur = 14;
+      ctx.strokeStyle = '#a855f7';
+      ctx.lineWidth = 7 * sc;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
       ctx.beginPath();
-      ctx.moveTo(b.x - 10 * sc, b.y - 3 * sc);
-      ctx.lineTo(b.x, b.y + 4 * sc);
-      ctx.lineTo(b.x + 10 * sc, b.y - 4 * sc);
+      ctx.moveTo(b.x - 32 * sc, b.y);
+      ctx.lineTo(b.x - 16 * sc, b.y - 8 * sc);
+      ctx.lineTo(b.x - 4 * sc, b.y + 7 * sc);
+      ctx.lineTo(b.x + 10 * sc, b.y - 6 * sc);
+      ctx.lineTo(b.x + 24 * sc, b.y + 1 * sc);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#fef9c3';
+      ctx.lineWidth = 3.2 * sc;
       ctx.stroke();
     } else if (b.elem === 'earth') {
-      // 🪨 破甲重岩塊
+      // 🪨 丟出厚重石頭（立體切削岩塊＋滾動高光！）
       ctx.translate(b.x, b.y);
-      ctx.rotate(time * 12);
-      ctx.fillStyle = '#b45309';
-      ctx.strokeStyle = '#fef3c7';
-      ctx.lineWidth = 2;
+      ctx.rotate(time * 10);
+      const rockGrad = ctx.createRadialGradient(-4 * sc, -5 * sc, 2, 0, 0, 16 * sc);
+      rockGrad.addColorStop(0, '#d6d3d1');
+      rockGrad.addColorStop(0.55, '#92400e');
+      rockGrad.addColorStop(1, '#451a03');
+      ctx.fillStyle = rockGrad;
+      ctx.strokeStyle = '#291509';
+      ctx.lineWidth = 2.4;
       ctx.beginPath();
-      for (let i = 0; i < 6; i++) {
-        const a = (i * Math.PI) / 3;
-        const rr = (i % 2 === 0 ? 12 : 9) * sc;
-        if (i === 0) ctx.moveTo(Math.cos(a) * rr, Math.sin(a) * rr);
-        else ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr);
-      }
+      ctx.moveTo(-14 * sc, -5 * sc);
+      ctx.lineTo(-4 * sc, -15 * sc);
+      ctx.lineTo(11 * sc, -11 * sc);
+      ctx.lineTo(16 * sc, 3 * sc);
+      ctx.lineTo(5 * sc, 15 * sc);
+      ctx.lineTo(-11 * sc, 11 * sc);
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
-    } else if (b.elem === 'wind') {
-      // 🌪️ 翠綠疾風旋渦彈
-      ctx.translate(b.x, b.y);
-      ctx.rotate(time * 18);
-      ctx.strokeStyle = '#bbf7d0';
-      ctx.fillStyle = 'rgba(74, 222, 128, 0.72)';
-      ctx.lineWidth = 2.4;
+
+      // 石塊裂紋高光
+      ctx.strokeStyle = 'rgba(255, 240, 210, 0.55)';
+      ctx.lineWidth = 1.6;
       ctx.beginPath();
-      ctx.arc(0, 0, 11 * sc, 0, Math.PI * 1.5);
+      ctx.moveTo(-6 * sc, -7 * sc);
+      ctx.lineTo(4 * sc, -3 * sc);
+      ctx.lineTo(8 * sc, 5 * sc);
       ctx.stroke();
+    } else if (b.elem === 'wind') {
+      // 🌪️ 射出旋轉龍捲風（多層漏斗氣旋＋飛舞葉片！）
+      ctx.translate(b.x, b.y);
+      const sway = Math.sin(time * 24) * 3 * sc;
+      // 由下往上的漏斗氣旋圈
+      const rings = [
+        { y: 14 * sc, rx: 6 * sc, c: 'rgba(134, 239, 172, 0.85)' },
+        { y: 5 * sc, rx: 11 * sc, c: 'rgba(74, 222, 128, 0.82)' },
+        { y: -5 * sc, rx: 16 * sc, c: 'rgba(187, 247, 208, 0.88)' },
+        { y: -15 * sc, rx: 21 * sc, c: 'rgba(240, 253, 244, 0.92)' }
+      ];
+      rings.forEach((rg, idx) => {
+        ctx.strokeStyle = rg.c;
+        ctx.lineWidth = 3.2 * sc;
+        ctx.beginPath();
+        ctx.ellipse(sway * (idx - 1) * 0.4, rg.y, rg.rx, 4.5 * sc, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      });
+      // 小綠葉旋轉
+      ctx.fillStyle = '#22c55e';
       ctx.beginPath();
-      ctx.arc(0, 0, 7 * sc, 0, Math.PI * 2);
+      ctx.ellipse(Math.cos(time * 16) * 16 * sc, -8 * sc, 5 * sc, 2.5 * sc, time * 12, 0, Math.PI * 2);
       ctx.fill();
     } else {
       if (b.hero) {

@@ -95,7 +95,7 @@
       <canvas id="gameCanvas" width="1120" height="620"></canvas>
 
       <div class="boss-bar-wrap" id="bossBarWrap">
-        <span class="boss-bar-name">🏴‍☠️ 渡船船長 Boss</span>
+        <span class="boss-bar-name" id="bossBarName">🏴‍☠️ 渡船船長 Boss</span>
         <div class="boss-bar-track"><div class="boss-bar-fill" id="bossBarFill"></div></div>
       </div>
 
@@ -129,8 +129,8 @@
           4 個波次轉場會自動考 2 題保底，平常也可隨時點「答題拿靈石」！答對可從 💧水／⚡雷／🪨土／🌪️風 中挑 1 顆！
         </div>
         <div class="guide-item">
-          <strong>2. ✨ 元素反應與同格合體</strong>
-          💧水＋⚡雷＝<b>感電雙倍麻痺</b>！把「豌豆」種在「太陽花」上（或「雙星」種在「堅果」上）還能<b>同格合體</b>！
+          <strong>2. ✨ 雙屬性發光＋雙植物合體</strong>
+          同一砲台可裝備 <b>2 種元素</b>發出雙層光芒！🪨丟石頭、💧噴水柱、🌪️射龍捲風、⚡射閃電！
         </div>
         <div class="guide-item">
           <strong>3. 🌟 15 題狂熱＋渡輪防線</strong>
@@ -155,7 +155,7 @@
       <div class="quiz-options" id="quizOptions"></div>
       <div class="quiz-feedback" id="quizFeedback"></div>
       <div class="stone-picker-box" id="stonePickerBox">
-        <div class="stone-picker-title">💎 答對獎勵！請挑選 1 顆「元素靈石」放進背包（再點場上植物即可附魔）：</div>
+        <div class="stone-picker-title">💎 答對獎勵！請挑選 1 顆「元素靈石」（同一砲台最多可裝 2 種不同屬性發雙層光芒）：</div>
         <div class="stone-choices" id="stoneChoices"></div>
       </div>
       <div class="modal-actions">

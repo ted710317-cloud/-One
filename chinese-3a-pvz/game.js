@@ -16,10 +16,11 @@
   ];
 
   const ENEMY_TYPES = {
-    mist: { name: '霧氣小殭屍', hp: 115, speed: 30, dps: 22 },
-    hat: { name: '燈塔先鋒', hp: 215, speed: 27, dps: 26 },
-    pot: { name: '渡船鐵桶', hp: 340, speed: 24, dps: 30 },
-    captain: { name: '渡船船長', hp: 1850, speed: 15, dps: 46 }
+    mist: { name: '霧氣小殭屍', hp: 220, speed: 30, dps: 22 },
+    hat: { name: '燈塔先鋒', hp: 420, speed: 27, dps: 26 },
+    pot: { name: '渡船鐵桶', hp: 700, speed: 24, dps: 30 },
+    brute: { name: '巨力水手', hp: 1150, speed: 20, dps: 35 },
+    captain: { name: '渡船船長', hp: 3200, reviveHp: 2600, speed: 15, dps: 46 }
   };
 
   // 每波速度倍率（循序漸進明顯加快：1.15x -> 1.48x -> 1.82x）
@@ -38,37 +39,37 @@
     { time: 49, row: 0, type: 'hat', wave: 1 },
     { time: 54, row: 2, type: 'mist', wave: 1 },
 
-    // 第 2 波（64s ~ 121s，共 14 隻，速度 1.48x，雙路齊發！）
-    { time: 64, row: 0, type: 'hat', wave: 2, banner: '⚠️ 第 2 波！怪物加速 1.5 倍＋數量增加！' },
+    // 第 2 波（64s ~ 121s，共 14 隻，速度 1.48x，鐵桶＋2 倍巨力水手登場！）
+    { time: 64, row: 0, type: 'hat', wave: 2, banner: '⚠️ 第 2 波！怪物加速、血量變厚＋2 倍體型「巨力水手」登場！' },
     { time: 66, row: 2, type: 'mist', wave: 2 },
     { time: 71, row: 1, type: 'pot', wave: 2 },
     { time: 76, row: 0, type: 'mist', wave: 2 },
     { time: 80, row: 2, type: 'pot', wave: 2 },
-    { time: 85, row: 1, type: 'hat', wave: 2 },
-    { time: 89, row: 0, type: 'pot', wave: 2 },
-    { time: 93, row: 2, type: 'hat', wave: 2 },
-    { time: 97, row: 1, type: 'mist', wave: 2 },
-    { time: 101, row: 0, type: 'hat', wave: 2 },
-    { time: 105, row: 2, type: 'pot', wave: 2 },
-    { time: 109, row: 1, type: 'hat', wave: 2 },
-    { time: 114, row: 0, type: 'mist', wave: 2 },
-    { time: 118, row: 2, type: 'mist', wave: 2 },
+    { time: 86, row: 1, type: 'brute', wave: 2 },
+    { time: 90, row: 0, type: 'pot', wave: 2 },
+    { time: 94, row: 2, type: 'hat', wave: 2 },
+    { time: 98, row: 1, type: 'mist', wave: 2 },
+    { time: 102, row: 0, type: 'hat', wave: 2 },
+    { time: 107, row: 2, type: 'brute', wave: 2 },
+    { time: 111, row: 1, type: 'hat', wave: 2 },
+    { time: 115, row: 0, type: 'mist', wave: 2 },
+    { time: 119, row: 2, type: 'mist', wave: 2 },
 
-    // 第 3 波（127s ~ 192s，共 19 隻，速度 1.82x，巨型 4 格 Boss 壓軸！）
+    // 第 3 波（127s ~ 192s，共 19 隻，速度 1.82x，巨力水手群＋4 格復活 Boss！）
     { time: 127, row: 1, type: 'pot', wave: 3, banner: '🔥 第 3 波狂潮！移動速度再飆升！' },
     { time: 129, row: 0, type: 'hat', wave: 3 },
     { time: 132, row: 2, type: 'pot', wave: 3 },
     { time: 136, row: 1, type: 'mist', wave: 3 },
-    { time: 140, row: 0, type: 'pot', wave: 3 },
+    { time: 140, row: 0, type: 'brute', wave: 3 },
     { time: 144, row: 2, type: 'hat', wave: 3 },
     { time: 148, row: 1, type: 'hat', wave: 3 },
     { time: 152, row: 0, type: 'mist', wave: 3 },
-    { time: 156, row: 2, type: 'pot', wave: 3 },
+    { time: 156, row: 2, type: 'brute', wave: 3 },
     { time: 160, row: 1, type: 'pot', wave: 3 },
     { time: 163, row: 0, type: 'hat', wave: 3 },
     { time: 166, row: 2, type: 'mist', wave: 3 },
-    { time: 172, row: 2, type: 'captain', wave: 3, banner: '🏴‍☠️ 巨型 4 格 Boss「渡船船長」震撼登陸！' },
-    { time: 174, row: 0, type: 'pot', wave: 3 },
+    { time: 172, row: 2, type: 'captain', wave: 3, banner: '🏴‍☠️ 巨型 4 格 Boss「渡船船長」震撼登陸（會復活喔）！' },
+    { time: 174, row: 0, type: 'brute', wave: 3 },
     { time: 178, row: 1, type: 'hat', wave: 3 },
     { time: 181, row: 2, type: 'mist', wave: 3 },
     { time: 185, row: 0, type: 'pot', wave: 3 },
@@ -111,6 +112,7 @@
   const waveBarFillEl = document.getElementById('waveBarFill');
   const waveBannerEl = document.getElementById('waveBanner');
   const bossBarWrap = document.getElementById('bossBarWrap');
+  const bossBarName = document.getElementById('bossBarName');
   const bossBarFill = document.getElementById('bossBarFill');
 
   const introModal = document.getElementById('introModal');
@@ -371,7 +373,7 @@
     state.selectedStoneIdx = state.selectedStoneIdx === idx ? null : idx;
     if (state.selectedStoneIdx !== null) {
       const ed = window.ELEMENT_DEFS[state.stones[idx]];
-      hudHintEl.textContent = `💎 已選「${ed.name}」！請點場上任一植物進行附魔（同元素可升 ★2 強化）！`;
+      hudHintEl.textContent = `💎 已選「${ed.name}」！點場上植物可裝上（最多裝 2 種屬性發雙層光！）`;
     } else {
       hudHintEl.textContent = '💡 點選靈石附魔植物；「太陽花＋豌豆」或「堅果＋雙星」可同格合體！';
     }
@@ -451,6 +453,7 @@
     const boss = state.enemies.find((e) => e.type === 'captain');
     if (boss) {
       bossBarWrap.classList.add('show');
+      bossBarName.textContent = boss.revivedOnce ? '💀 渡船船長（已復活・第 2 階段）' : '🏴‍☠️ 渡船船長 Boss（第 1 階段）';
       bossBarFill.style.width = `${Math.max(0, (boss.hp / boss.maxHp) * 100)}%`;
     } else {
       bossBarWrap.classList.remove('show');
@@ -506,7 +509,7 @@
     const existingIdx = state.plants.findIndex((p) => p.row === cell.r && p.col === cell.c);
     const existing = existingIdx !== -1 ? state.plants[existingIdx] : null;
 
-    // 2. 元素靈石附魔
+    // 2. 元素靈石附魔（支援同砲台疊加「2 種不同屬性」發雙層光芒！）
     if (state.selectedStoneIdx !== null) {
       if (!existing || existing.type === 'orange') {
         window.gameAudio.playWrong();
@@ -515,21 +518,36 @@
       }
       const elem = state.stones.splice(state.selectedStoneIdx, 1)[0];
       state.selectedStoneIdx = null;
-      if (existing.element === elem) {
+      if (!existing.elements) existing.elements = [];
+
+      if (existing.elements.includes(elem)) {
         existing.elemLv = 2;
         addFloatText(existing.x, existing.footY - 72, `${window.ELEMENT_DEFS[elem].icon} ★2 強化!`, window.ELEMENT_DEFS[elem].color);
+      } else if (existing.elements.length < 2) {
+        existing.elements.push(elem);
+        if (existing.elements.length === 1) {
+          existing.elemLv = 1;
+          addFloatText(existing.x, existing.footY - 72, `${window.ELEMENT_DEFS[elem].icon} 附魔發光!`, window.ELEMENT_DEFS[elem].color);
+        } else {
+          const icons = existing.elements.map((id) => window.ELEMENT_DEFS[id].icon).join('+');
+          addFloatText(existing.x, existing.footY - 78, `✨ 雙屬性發光! ${icons}`, '#38bdf8');
+        }
       } else {
-        existing.element = elem;
-        existing.elemLv = 1;
-        addFloatText(existing.x, existing.footY - 72, `${window.ELEMENT_DEFS[elem].icon} 附魔成功!`, window.ELEMENT_DEFS[elem].color);
+        existing.elements = [existing.elements[1], elem];
+        const icons = existing.elements.map((id) => window.ELEMENT_DEFS[id].icon).join('+');
+        addFloatText(existing.x, existing.footY - 78, `✨ 切換雙屬性! ${icons}`, '#38bdf8');
       }
+      existing.element = existing.elements[0] || null;
+
       if (elem === 'earth' && existing.type === 'egg') {
-        existing.maxHp += 180;
-        existing.hp = Math.min(existing.maxHp, existing.hp + 200);
+        existing.maxHp += 220;
+        existing.hp = Math.min(existing.maxHp, existing.hp + 240);
       }
       window.gameAudio.playElement(elem);
-      addParticles(existing.x, existing.footY - 36, window.ELEMENT_DEFS[elem].color, 16);
-      hudHintEl.textContent = `✨ 成功為植物賦予「${window.ELEMENT_DEFS[elem].name}」！`;
+      addParticles(existing.x, existing.footY - 36, window.ELEMENT_DEFS[elem].color, 18);
+      hudHintEl.textContent = existing.elements.length >= 2
+        ? `🌟 砲台啟動「雙屬性雙層光芒」並同時發射雙元素攻擊！`
+        : `✨ 成功為植物賦予「${window.ELEMENT_DEFS[elem].name}」！可再疊加第 2 種屬性喔！`;
       renderStoneSlots();
       updateUI();
       return;
@@ -587,6 +605,7 @@
         type: def.id,
         fusion: null,
         element: null,
+        elements: [],
         elemLv: 0,
         row: cell.r,
         col: cell.c,
@@ -909,6 +928,8 @@
       maxHp: def.hp,
       speed: def.speed * waveMult * (0.94 + item.row * 0.05),
       dps: def.dps,
+      revivedOnce: false,
+      reviveAnim: 0,
       slowTimer: 0,
       wetTimer: 0,
       stunTimer: 0,
@@ -944,7 +965,7 @@
 
   function hasWindBuff(plant) {
     return state.plants.some((other) => (
-      other.element === 'wind' &&
+      (other.elements?.includes('wind') || other.element === 'wind') &&
       Math.abs(other.row - plant.row) + Math.abs(other.col - plant.col) <= 1
     ));
   }
@@ -1037,12 +1058,14 @@
         }
       }
 
+      const hasEarth = p.elements?.includes('earth') || p.element === 'earth';
+
       // 鐵甲堅果或土元素回血
-      if (p.type === 'egg' && (state.heroTier >= 3 || p.element === 'earth' || p.fusion === 'wall_bomb') && p.hp < p.maxHp) {
-        p.hp = Math.min(p.maxHp, p.hp + (p.element === 'earth' ? 9 : 6) * bdt);
+      if (p.type === 'egg' && (state.heroTier >= 3 || hasEarth || p.fusion === 'wall_bomb') && p.hp < p.maxHp) {
+        p.hp = Math.min(p.maxHp, p.hp + (hasEarth ? 10 : 6) * bdt);
       }
 
-      // 射手與合體陽光機槍花攻擊
+      // 射手與合體陽光機槍花攻擊（支援單屬性＋雙屬性雙發！）
       if (p.type === 'pea' || p.type === 'ice' || p.fusion === 'sun_pea') {
         p.timer -= bdt * speedMult;
         const hasTarget = state.enemies.some((e) => (e.rows ? e.rows.includes(p.row) : e.row === p.row) && e.x > p.x - (e.isBoss ? 70 : 10));
@@ -1053,19 +1076,22 @@
           p.animScaleX = 0.86;
           p.animScaleY = 1.14;
           const dmgBoost = (state.heroTier >= 2 ? 1.25 : 1.0) * feverMult * (p.elemLv >= 2 ? 1.2 : 1.0);
-          const baseDmg = Math.round((p.type === 'ice' ? 24 : 26) * dmgBoost);
+          const baseDmg = Math.round((p.type === 'ice' ? 26 : 28) * dmgBoost);
           const bulletY = p.footY - 48 * dScale;
-          const pierce = p.element === 'water' ? (p.elemLv >= 2 ? 3 : 2) : 1;
+          const elems = p.elements && p.elements.length ? p.elements : (p.element ? [p.element] : []);
+          const e1 = elems[0] || null;
+          const e2 = elems[1] || null;
 
-          const spawnBullet = (offsetX, dmgScale) => {
+          const spawnBullet = (offsetX, dmgScale, elemId) => {
+            const pierce = elemId === 'water' ? (p.elemLv >= 2 ? 4 : 3) : 1;
             state.bullets.push({
               row: p.row,
               x: p.x + offsetX * dScale,
               y: bulletY,
-              vx: p.element === 'wind' ? 420 : 380,
+              vx: elemId === 'wind' ? 420 : (elemId === 'water' ? 440 : 380),
               dmg: Math.round(baseDmg * dmgScale),
               ice: p.type === 'ice',
-              elem: p.element,
+              elem: elemId,
               elemLv: p.elemLv || 0,
               pierceLeft: pierce,
               hitSet: new Set(),
@@ -1073,11 +1099,16 @@
             });
           };
 
-          spawnBullet(28, 1);
-          if (state.heroTier >= 3 || p.fusion === 'sun_pea') {
-            spawnBullet(8, 0.78);
+          spawnBullet(28, 1, e1);
+          if (e2) {
+            spawnBullet(6, 0.92, e2);
+            if (state.heroTier >= 3 || p.fusion === 'sun_pea') {
+              spawnBullet(-10, 0.72, e1);
+            }
+          } else if (state.heroTier >= 3 || p.fusion === 'sun_pea') {
+            spawnBullet(8, 0.78, e1);
           }
-          window.gameAudio.playShoot(p.type === 'ice', p.element);
+          window.gameAudio.playShoot(p.type === 'ice', e1);
         }
       } else if (p.type === 'orange') {
         p.fuseProgress += bdt / 0.85;
@@ -1090,9 +1121,9 @@
             const e = state.enemies[j];
             const inRow = e.rows ? e.rows.some((er) => Math.abs(er - p.row) <= 1) : Math.abs(e.row - p.row) <= 1;
             if (inRow && Math.abs(e.x - p.x) <= (e.isBoss ? 250 : 200)) {
-              e.hp -= 340;
+              e.hp -= 440;
               e.hitFlash = 0.2;
-              if (e.hp <= 0) defeatEnemy(j);
+              if (e.hp <= 0) handleEnemyZeroHp(j);
             }
           }
           state.plants.splice(i, 1);
@@ -1119,10 +1150,10 @@
         b.hitSet.add(e.id);
         let finalDmg = b.dmg;
 
-        // 🪨 土元素：對路障/鐵桶/船長重甲 +65% 破甲傷害
-        if (b.elem === 'earth' && (e.type === 'hat' || e.type === 'pot' || e.type === 'captain')) {
+        // 🪨 土元素：丟石頭對路障/鐵桶/巨力水手/船長重甲 +65% 破甲傷害
+        if (b.elem === 'earth' && (e.type === 'hat' || e.type === 'pot' || e.type === 'brute' || e.type === 'captain')) {
           finalDmg = Math.round(finalDmg * 1.65);
-          addFloatText(e.x, e.footY - 76, '🪨破甲!', '#fb923c');
+          addFloatText(e.x, e.footY - 76, '🪨石塊破甲!', '#fb923c');
         }
 
         // 💧 水元素：濕潤減速
@@ -1158,26 +1189,26 @@
               });
               other.hp -= Math.round(finalDmg * 0.65);
               other.hitFlash = 0.14;
-              if (other.hp <= 0) defeatEnemy(k);
+              if (other.hp <= 0) handleEnemyZeroHp(k);
             }
           }
         }
 
-        // 🌪️ 風元素：機率把敵人吹退 1 格
-        if (b.elem === 'wind' && Math.random() < (b.elemLv >= 2 ? 0.5 : 0.32)) {
+        // 🌪️ 風元素：龍捲風機率把敵人吹退 1 格
+        if (b.elem === 'wind' && Math.random() < (b.elemLv >= 2 ? 0.55 : 0.36)) {
           const maxR = Art.rowSpanAtY(e.footY).right + 20;
-          e.x = Math.min(maxR, e.x + 56);
-          addFloatText(e.x, e.footY - 76, '🌪️吹退!', '#4ade80');
+          e.x = Math.min(maxR, e.x + (e.isBoss ? 26 : 58));
+          addFloatText(e.x, e.footY - 76, '🌪️龍捲吹退!', '#4ade80');
         }
 
         e.hp -= finalDmg;
         e.hitFlash = 0.12;
         window.gameAudio.playHit(e.type === 'pot' && e.hp > e.maxHp * 0.4);
-        addParticles(b.x, b.y, b.ice || b.elem === 'water' ? '#7dd3fc' : '#86efac', 5);
+        addParticles(b.x, b.y, b.ice || b.elem === 'water' ? '#7dd3fc' : (b.elem === 'earth' ? '#d97706' : '#86efac'), 6);
 
         if (e.hp <= 0) {
           const curIdx = state.enemies.indexOf(e);
-          if (curIdx !== -1) defeatEnemy(curIdx);
+          if (curIdx !== -1) handleEnemyZeroHp(curIdx);
           uiDirty = true;
         }
 
@@ -1194,27 +1225,29 @@
       const e = state.enemies[i];
       if (!e) continue;
       if (e.hitFlash > 0) e.hitFlash = Math.max(0, e.hitFlash - bdt);
+      if (e.reviveAnim > 0) e.reviveAnim = Math.max(0, e.reviveAnim - bdt);
       if (e.slowTimer > 0) e.slowTimer = Math.max(0, e.slowTimer - bdt);
       if (e.wetTimer > 0) e.wetTimer = Math.max(0, e.wetTimer - bdt);
       if (e.stunTimer > 0) {
         e.stunTimer = Math.max(0, e.stunTimer - bdt);
-        continue; // 麻痺定身中不移動不啃食！
+        continue;
       }
 
       const blocking = state.plants.find((p) => {
         const sameRow = e.rows ? e.rows.includes(p.row) : p.row === e.row;
-        const frontDist = e.isBoss ? 92 : 46;
+        const frontDist = e.isBoss ? 92 : (e.type === 'brute' ? 62 : 46);
         const backDist = e.isBoss ? -60 : -14;
         return sameRow && p.type !== 'orange' && e.x - p.x < frontDist && e.x - p.x > backDist;
       });
       if (blocking) {
         blocking.hp -= e.dps * bdt;
         // 🪨 土元素反傷／爆裂盾反傷
-        if (blocking.element === 'earth' || blocking.fusion === 'wall_bomb') {
-          const reflectDps = blocking.fusion === 'wall_bomb' ? 30 : (blocking.elemLv >= 2 ? 28 : 20);
+        const bHasEarth = blocking.elements?.includes('earth') || blocking.element === 'earth';
+        if (bHasEarth || blocking.fusion === 'wall_bomb') {
+          const reflectDps = blocking.fusion === 'wall_bomb' ? 35 : (blocking.elemLv >= 2 ? 32 : 24);
           e.hp -= reflectDps * bdt;
           if (e.hp <= 0) {
-            defeatEnemy(i);
+            handleEnemyZeroHp(i);
             uiDirty = true;
             continue;
           }
@@ -1230,9 +1263,10 @@
             addFloatText(blocking.x, blocking.footY - 72, '💥 爆盾復仇大炸裂!', '#fb923c');
             for (let j = state.enemies.length - 1; j >= 0; j--) {
               const target = state.enemies[j];
-              if (Math.abs(target.row - blocking.row) <= 1 && Math.abs(target.x - blocking.x) <= 210) {
-                target.hp -= 340;
-                if (target.hp <= 0) defeatEnemy(j);
+              const hitRow = target.rows ? target.rows.some((tr) => Math.abs(tr - blocking.row) <= 1) : Math.abs(target.row - blocking.row) <= 1;
+              if (hitRow && Math.abs(target.x - blocking.x) <= 220) {
+                target.hp -= 440;
+                if (target.hp <= 0) handleEnemyZeroHp(j);
               }
             }
           }
@@ -1275,13 +1309,13 @@
           if (e.isBoss && !f.bossHitIds?.has(e.id)) {
             if (!f.bossHitIds) f.bossHitIds = new Set();
             f.bossHitIds.add(e.id);
-            e.hp -= 650;
+            e.hp -= 850;
             e.x += 150;
             e.hitFlash = 0.25;
-            addFloatText(e.x, e.footY - 120, '⛴️ 重創 Boss -650!', '#38bdf8');
-            if (e.hp <= 0) defeatEnemy(j);
+            addFloatText(e.x, e.footY - 120, '⛴️ 重創 Boss -850!', '#38bdf8');
+            if (e.hp <= 0) handleEnemyZeroHp(j);
           } else if (!e.isBoss) {
-            defeatEnemy(j);
+            handleEnemyZeroHp(j);
           }
           uiDirty = true;
         }
@@ -1329,8 +1363,33 @@
     if (uiDirty) updateUI();
   }
 
+  function handleEnemyZeroHp(idx) {
+    const e = state.enemies[idx];
+    if (!e) return;
+    if (e.isBoss && !e.revivedOnce) {
+      e.revivedOnce = true;
+      e.hp = ENEMY_TYPES.captain.reviveHp;
+      e.maxHp = ENEMY_TYPES.captain.reviveHp;
+      e.reviveAnim = 1.4;
+      e.speed *= 1.25;
+      e.stunTimer = 0;
+      const maxR = Art.rowSpanAtY(e.footY).right + 40;
+      e.x = Math.min(maxR, e.x + 70);
+      window.gameAudio.playWave();
+      window.gameAudio.playShock();
+      addParticles(e.x, e.footY - 80, '#ef4444', 32);
+      addParticles(e.x, e.footY - 80, '#fde047', 22);
+      addFloatText(e.x, e.footY - 140, '💀 不屈復活！狂暴二階段！', '#fde047');
+      showWaveBanner('💀 渡船船長不甘心失敗，怒氣復活（第 2 階段）！');
+      updateUI();
+      return;
+    }
+    defeatEnemy(idx);
+  }
+
   function defeatEnemy(idx) {
     const e = state.enemies.splice(idx, 1)[0];
+    if (!e) return;
     state.defeatedCount += 1;
     addParticles(e.x, e.footY - 40, '#c4b5fd', 12);
     addFloatText(e.x, e.footY - 68, '擊退!', '#fef08a');
