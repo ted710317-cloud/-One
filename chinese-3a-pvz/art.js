@@ -675,34 +675,51 @@ window.TamsuiArt = (() => {
 
   function drawEnemy(ctx, e, time) {
     const img = IMAGES[`enemy_${e.type}`];
-    const dScale = depthScale(e.row || 0);
-    const heights = { mist: 114, hat: 124, pot: 126, captain: 142 };
+    const isBoss = e.type === 'captain';
+    const dScale = isBoss ? 1.05 : depthScale(e.row || 0);
+    const heights = { mist: 114, hat: 124, pot: 126, captain: 248 };
     const drawH = (heights[e.type] || 118) * dScale;
     const drawW = drawH;
 
     const frozen = e.stunTimer > 0;
     const spdFactor = frozen ? 0 : (e.slowTimer > 0 || e.wetTimer > 0 ? 4 : 8);
-    const walkBob = frozen ? 0 : Math.abs(Math.sin(time * spdFactor + e.seed)) * 3.5;
-    const tilt = frozen ? (Math.sin(time * 38) * 0.05) : Math.sin(time * 4.5 + e.seed) * 0.035;
+    const walkBob = frozen ? 0 : Math.abs(Math.sin(time * spdFactor + e.seed)) * (isBoss ? 5 : 3.5);
+    const tilt = frozen ? (Math.sin(time * 38) * 0.05) : Math.sin(time * 4.5 + e.seed) * (isBoss ? 0.025 : 0.035);
 
     ctx.save();
     ctx.translate(e.x, e.footY);
+
+    // 巨型 Boss 佔據 4 格（2×2）紅色警示威壓光圈
+    if (isBoss) {
+      const pulse = 0.28 + Math.sin(time * 4) * 0.08;
+      ctx.fillStyle = `rgba(220, 38, 38, ${pulse})`;
+      ctx.beginPath();
+      ctx.ellipse(0, -14, 122, 42, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(254, 202, 202, 0.78)';
+      ctx.lineWidth = 3;
+      ctx.setLineDash([10, 6]);
+      ctx.beginPath();
+      ctx.ellipse(0, -14, 122, 42, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
 
     // 濕潤 / 感電地面水環
     if (e.wetTimer > 0) {
       ctx.strokeStyle = 'rgba(56, 189, 248, 0.72)';
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.ellipse(0, 2, 30 * dScale, 10 * dScale, 0, 0, Math.PI * 2);
+      ctx.ellipse(0, 2, (isBoss ? 96 : 30) * dScale, (isBoss ? 26 : 10) * dScale, 0, 0, Math.PI * 2);
       ctx.stroke();
     }
 
-    const shGrad = ctx.createRadialGradient(0, 2, 4, 0, 2, 34 * dScale);
-    shGrad.addColorStop(0, 'rgba(10, 14, 24, 0.48)');
+    const shGrad = ctx.createRadialGradient(0, 2, 4, 0, 2, (isBoss ? 110 : 34) * dScale);
+    shGrad.addColorStop(0, 'rgba(10, 14, 24, 0.52)');
     shGrad.addColorStop(1, 'rgba(10, 14, 24, 0)');
     ctx.fillStyle = shGrad;
     ctx.beginPath();
-    ctx.ellipse(0, 2, 34 * dScale, 11 * dScale, 0, 0, Math.PI * 2);
+    ctx.ellipse(0, 2, (isBoss ? 110 : 34) * dScale, (isBoss ? 32 : 11) * dScale, 0, 0, Math.PI * 2);
     ctx.fill();
 
     ctx.save();
@@ -725,20 +742,20 @@ window.TamsuiArt = (() => {
 
     // 狀態圖示（💧濕潤 / ⚡麻痺）
     if (e.stunTimer > 0 || e.wetTimer > 0) {
-      ctx.font = 'bold 16px sans-serif';
+      ctx.font = `bold ${isBoss ? 26 : 16}px sans-serif`;
       ctx.textAlign = 'center';
-      ctx.fillText(e.stunTimer > 0 ? '⚡' : '💧', 22 * dScale, -drawH * 0.72);
+      ctx.fillText(e.stunTimer > 0 ? '⚡' : '💧', (isBoss ? 56 : 22) * dScale, -drawH * 0.74);
     }
 
     // 頭頂血條
-    const bw = (e.type === 'captain' ? 62 : 48) * dScale;
+    const bw = (isBoss ? 136 : 48) * dScale;
     const hpY = -drawH + 2;
     const ratio = Math.max(0, e.hp / e.maxHp);
-    ctx.fillStyle = 'rgba(0, 0, 0, 0.68)';
-    roundRect(ctx, -bw / 2, hpY, bw, 7, 3);
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.72)';
+    roundRect(ctx, -bw / 2, hpY, bw, isBoss ? 10 : 7, 4);
     ctx.fill();
     ctx.fillStyle = e.stunTimer > 0 ? '#fde047' : ((e.slowTimer > 0 || e.wetTimer > 0) ? '#38bdf8' : '#ef4444');
-    roundRect(ctx, -bw / 2 + 1, hpY + 1, (bw - 2) * ratio, 5, 2);
+    roundRect(ctx, -bw / 2 + 1, hpY + 1, (bw - 2) * ratio, isBoss ? 8 : 5, 3);
     ctx.fill();
 
     ctx.restore();

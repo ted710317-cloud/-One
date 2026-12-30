@@ -16,46 +16,64 @@
   ];
 
   const ENEMY_TYPES = {
-    mist: { name: '霧氣小殭屍', hp: 120, speed: 23, dps: 22 },
-    hat: { name: '燈塔先鋒', hp: 225, speed: 21, dps: 26 },
-    pot: { name: '渡船鐵桶', hp: 360, speed: 19, dps: 30 },
-    captain: { name: '渡船船長', hp: 920, speed: 16, dps: 42 }
+    mist: { name: '霧氣小殭屍', hp: 115, speed: 30, dps: 22 },
+    hat: { name: '燈塔先鋒', hp: 215, speed: 27, dps: 26 },
+    pot: { name: '渡船鐵桶', hp: 340, speed: 24, dps: 30 },
+    captain: { name: '渡船船長', hp: 1850, speed: 15, dps: 46 }
   };
 
-  // 約 210 秒（3.5 分鐘戰鬥）＋ 4 個雙題轉場節點（共約 6.5～7.5 分鐘）
+  // 每波速度倍率（循序漸進明顯加快：1.15x -> 1.48x -> 1.82x）
+  const WAVE_SPEED_MULT = { 1: 1.15, 2: 1.48, 3: 1.82 };
+
+  // 約 195 秒戰鬥＋4 個轉場考題＝總時長 6～8 分鐘；數量逐波明顯遞增（9 -> 14 -> 19 = 42 隻）
   const WAVE_SCRIPT = [
-    // 第 1 波（4s ~ 58s，7 隻）
-    { time: 5, row: 1, type: 'mist', wave: 1 },
-    { time: 15, row: 0, type: 'mist', wave: 1 },
-    { time: 24, row: 2, type: 'mist', wave: 1 },
-    { time: 33, row: 1, type: 'hat', wave: 1 },
-    { time: 42, row: 0, type: 'mist', wave: 1 },
-    { time: 49, row: 2, type: 'hat', wave: 1 },
-    { time: 56, row: 1, type: 'mist', wave: 1 },
-    // 第 2 波（63s ~ 122s，10 隻，含鐵桶登場）
-    { time: 65, row: 0, type: 'hat', wave: 2, banner: '⚠️ 第 2 波！渡船鐵桶重裝部隊來襲！' },
-    { time: 70, row: 2, type: 'mist', wave: 2 },
-    { time: 77, row: 1, type: 'pot', wave: 2 },
-    { time: 84, row: 0, type: 'mist', wave: 2 },
-    { time: 90, row: 2, type: 'pot', wave: 2 },
-    { time: 96, row: 1, type: 'hat', wave: 2 },
-    { time: 103, row: 0, type: 'pot', wave: 2 },
-    { time: 109, row: 2, type: 'hat', wave: 2 },
-    { time: 115, row: 1, type: 'mist', wave: 2 },
-    { time: 120, row: 0, type: 'hat', wave: 2 },
-    // 第 3 波（127s ~ 196s，12 隻，含渡船船長 Boss）
-    { time: 130, row: 1, type: 'pot', wave: 3, banner: '🔥 第 3 波！全線總攻＋準備迎戰渡船船長！' },
-    { time: 134, row: 0, type: 'hat', wave: 3 },
-    { time: 139, row: 2, type: 'pot', wave: 3 },
-    { time: 146, row: 1, type: 'mist', wave: 3 },
-    { time: 152, row: 0, type: 'pot', wave: 3 },
-    { time: 158, row: 2, type: 'hat', wave: 3 },
-    { time: 164, row: 1, type: 'hat', wave: 3 },
-    { time: 173, row: 1, type: 'captain', wave: 3, banner: '🏴‍☠️ 關卡 Boss「渡船船長」親自登陸啦！' },
-    { time: 176, row: 0, type: 'pot', wave: 3 },
-    { time: 181, row: 2, type: 'pot', wave: 3 },
+    // 第 1 波（4s ~ 57s，共 9 隻，速度 1.15x）
+    { time: 4, row: 1, type: 'mist', wave: 1 },
+    { time: 11, row: 0, type: 'mist', wave: 1 },
+    { time: 18, row: 2, type: 'mist', wave: 1 },
+    { time: 25, row: 1, type: 'hat', wave: 1 },
+    { time: 31, row: 0, type: 'mist', wave: 1 },
+    { time: 37, row: 2, type: 'hat', wave: 1 },
+    { time: 43, row: 1, type: 'mist', wave: 1 },
+    { time: 49, row: 0, type: 'hat', wave: 1 },
+    { time: 54, row: 2, type: 'mist', wave: 1 },
+
+    // 第 2 波（64s ~ 121s，共 14 隻，速度 1.48x，雙路齊發！）
+    { time: 64, row: 0, type: 'hat', wave: 2, banner: '⚠️ 第 2 波！怪物加速 1.5 倍＋數量增加！' },
+    { time: 66, row: 2, type: 'mist', wave: 2 },
+    { time: 71, row: 1, type: 'pot', wave: 2 },
+    { time: 76, row: 0, type: 'mist', wave: 2 },
+    { time: 80, row: 2, type: 'pot', wave: 2 },
+    { time: 85, row: 1, type: 'hat', wave: 2 },
+    { time: 89, row: 0, type: 'pot', wave: 2 },
+    { time: 93, row: 2, type: 'hat', wave: 2 },
+    { time: 97, row: 1, type: 'mist', wave: 2 },
+    { time: 101, row: 0, type: 'hat', wave: 2 },
+    { time: 105, row: 2, type: 'pot', wave: 2 },
+    { time: 109, row: 1, type: 'hat', wave: 2 },
+    { time: 114, row: 0, type: 'mist', wave: 2 },
+    { time: 118, row: 2, type: 'mist', wave: 2 },
+
+    // 第 3 波（127s ~ 192s，共 19 隻，速度 1.82x，巨型 4 格 Boss 壓軸！）
+    { time: 127, row: 1, type: 'pot', wave: 3, banner: '🔥 第 3 波狂潮！移動速度再飆升！' },
+    { time: 129, row: 0, type: 'hat', wave: 3 },
+    { time: 132, row: 2, type: 'pot', wave: 3 },
+    { time: 136, row: 1, type: 'mist', wave: 3 },
+    { time: 140, row: 0, type: 'pot', wave: 3 },
+    { time: 144, row: 2, type: 'hat', wave: 3 },
+    { time: 148, row: 1, type: 'hat', wave: 3 },
+    { time: 152, row: 0, type: 'mist', wave: 3 },
+    { time: 156, row: 2, type: 'pot', wave: 3 },
+    { time: 160, row: 1, type: 'pot', wave: 3 },
+    { time: 163, row: 0, type: 'hat', wave: 3 },
+    { time: 166, row: 2, type: 'mist', wave: 3 },
+    { time: 172, row: 2, type: 'captain', wave: 3, banner: '🏴‍☠️ 巨型 4 格 Boss「渡船船長」震撼登陸！' },
+    { time: 174, row: 0, type: 'pot', wave: 3 },
+    { time: 178, row: 1, type: 'hat', wave: 3 },
+    { time: 181, row: 2, type: 'mist', wave: 3 },
+    { time: 185, row: 0, type: 'pot', wave: 3 },
     { time: 188, row: 1, type: 'hat', wave: 3 },
-    { time: 194, row: 0, type: 'mist', wave: 3 }
+    { time: 192, row: 2, type: 'mist', wave: 3 }
   ];
 
   // 4 個自然節點 × 2 題 = 保底 8 題
@@ -872,18 +890,24 @@
   // ===== Battle Update Loop =====
   function spawnEnemy(item) {
     const def = ENEMY_TYPES[item.type];
-    const fy = Art.rowFootY(item.row);
+    const isBoss = item.type === 'captain';
+    // 巨型 4 格 Boss 跨越第 1、2 列（佔據 2×2 四格空間！）
+    const rows = isBoss ? [1, 2] : [item.row];
+    const fy = isBoss ? (Art.rowFootY(2) - 18) : Art.rowFootY(item.row);
     const sp = Art.rowSpanAtY(fy);
+    const waveMult = WAVE_SPEED_MULT[item.wave] || 1;
     state.enemies.push({
       id: Math.random(),
       seed: Math.random() * 10,
       type: item.type,
+      isBoss,
       row: item.row,
-      x: sp.right + 36,
+      rows,
+      x: sp.right + (isBoss ? 92 : 36),
       footY: fy,
       hp: def.hp,
       maxHp: def.hp,
-      speed: def.speed * (0.94 + item.row * 0.06),
+      speed: def.speed * waveMult * (0.94 + item.row * 0.05),
       dps: def.dps,
       slowTimer: 0,
       wetTimer: 0,
@@ -1021,9 +1045,9 @@
       // 射手與合體陽光機槍花攻擊
       if (p.type === 'pea' || p.type === 'ice' || p.fusion === 'sun_pea') {
         p.timer -= bdt * speedMult;
-        const hasTarget = state.enemies.some((e) => e.row === p.row && e.x > p.x - 10);
+        const hasTarget = state.enemies.some((e) => (e.rows ? e.rows.includes(p.row) : e.row === p.row) && e.x > p.x - (e.isBoss ? 70 : 10));
         if (hasTarget && p.timer <= 0) {
-          const baseCd = p.fusion === 'sun_pea' ? 1.15 : (p.type === 'ice' ? 1.55 : 1.35);
+          const baseCd = p.fusion === 'sun_pea' ? 0.95 : (p.type === 'ice' ? 1.32 : 1.12);
           p.timer = state.heroTier >= 2 ? baseCd * 0.82 : baseCd;
           p.shootAnim = 1;
           p.animScaleX = 0.86;
@@ -1064,8 +1088,9 @@
           addFloatText(p.x, p.footY - 65, '夕陽大爆發!', '#fde047');
           for (let j = state.enemies.length - 1; j >= 0; j--) {
             const e = state.enemies[j];
-            if (Math.abs(e.row - p.row) <= 1 && Math.abs(e.x - p.x) <= 200) {
-              e.hp -= 310;
+            const inRow = e.rows ? e.rows.some((er) => Math.abs(er - p.row) <= 1) : Math.abs(e.row - p.row) <= 1;
+            if (inRow && Math.abs(e.x - p.x) <= (e.isBoss ? 250 : 200)) {
+              e.hp -= 340;
               e.hitFlash = 0.2;
               if (e.hp <= 0) defeatEnemy(j);
             }
@@ -1087,7 +1112,9 @@
 
       for (let j = state.enemies.length - 1; j >= 0; j--) {
         const e = state.enemies[j];
-        if (e.row !== b.row || b.hitSet.has(e.id) || Math.abs(e.x - b.x) >= 30) continue;
+        const hitRow = e.rows ? e.rows.includes(b.row) : e.row === b.row;
+        const hitW = e.isBoss ? 86 : 30;
+        if (!hitRow || b.hitSet.has(e.id) || Math.abs(e.x - b.x) >= hitW) continue;
 
         b.hitSet.add(e.id);
         let finalDmg = b.dmg;
@@ -1174,9 +1201,12 @@
         continue; // 麻痺定身中不移動不啃食！
       }
 
-      const blocking = state.plants.find(
-        (p) => p.row === e.row && p.type !== 'orange' && e.x - p.x < 46 && e.x - p.x > -14
-      );
+      const blocking = state.plants.find((p) => {
+        const sameRow = e.rows ? e.rows.includes(p.row) : p.row === e.row;
+        const frontDist = e.isBoss ? 92 : 46;
+        const backDist = e.isBoss ? -60 : -14;
+        return sameRow && p.type !== 'orange' && e.x - p.x < frontDist && e.x - p.x > backDist;
+      });
       if (blocking) {
         blocking.hp -= e.dps * bdt;
         // 🪨 土元素反傷／爆裂盾反傷
@@ -1233,18 +1263,33 @@
       }
     }
 
-    // 8. 渡輪掃除
+    // 8. 渡輪掃除（一般怪物直接擊退；巨型 4 格 Boss 會硬吃 650 傷害並被衝退！）
     state.ferries.forEach((f) => {
       if (!f.active) return;
       f.x += 540 * bdt;
       for (let j = state.enemies.length - 1; j >= 0; j--) {
         const e = state.enemies[j];
-        if (e.row === f.row && Math.abs(e.x - f.x) < 46) {
-          defeatEnemy(j);
+        const hitRow = e.rows ? e.rows.includes(f.row) : e.row === f.row;
+        const hitW = e.isBoss ? 90 : 46;
+        if (hitRow && Math.abs(e.x - f.x) < hitW) {
+          if (e.isBoss && !f.bossHitIds?.has(e.id)) {
+            if (!f.bossHitIds) f.bossHitIds = new Set();
+            f.bossHitIds.add(e.id);
+            e.hp -= 650;
+            e.x += 150;
+            e.hitFlash = 0.25;
+            addFloatText(e.x, e.footY - 120, '⛴️ 重創 Boss -650!', '#38bdf8');
+            if (e.hp <= 0) defeatEnemy(j);
+          } else if (!e.isBoss) {
+            defeatEnemy(j);
+          }
           uiDirty = true;
         }
       }
-      if (f.x > W + 60) f.active = false;
+      if (f.x > W + 60) {
+        f.active = false;
+        f.bossHitIds = null;
+      }
     });
 
     // 9. 陽光球、電弧與粒子
