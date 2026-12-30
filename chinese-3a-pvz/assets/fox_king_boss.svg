@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="kingFox" cx="0.38" cy="0.3" r="0.72">
+      <stop offset="0%" stop-color="#fdba74"/>
+      <stop offset="55%" stop-color="#ea580c"/>
+      <stop offset="100%" stop-color="#9a3412"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="256" cy="472" rx="156" ry="26" fill="#7f1d1d" opacity="0.4"/>
+  <!-- Multiple Giant Golden-Tipped Fox Tails on Right -->
+  <g stroke="#7c2d12" stroke-width="6">
+    <path d="M 304 352 Q 466 286 486 154 Q 406 168 342 274 Z" fill="url(#kingFox)"/>
+    <path d="M 314 382 Q 486 356 492 248 Q 418 242 350 326 Z" fill="url(#kingFox)"/>
+    <path d="M 432 168 Q 482 148 486 154 Q 478 214 434 218 Z" fill="#fef08a"/>
+    <path d="M 442 254 Q 488 242 492 248 Q 482 302 440 306 Z" fill="#fef08a"/>
+  </g>
+  <!-- Tall Stance & Red Scarf -->
+  <path d="M 206 392 L 182 462 M 298 392 L 320 462" stroke="#1e293b" stroke-width="30" stroke-linecap="round"/>
+  <ellipse cx="254" cy="322" rx="96" ry="96" fill="#1e1b4b" stroke="#0f172a" stroke-width="7"/>
+  <!-- Crimson Scarf & Golden Belt -->
+  <path d="M 164 250 Q 254 274 344 250 L 368 294 L 254 304 L 154 282 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="5"/>
+  <!-- Fox King Head Facing Left -->
+  <polygon points="154,132 172,56 226,118" fill="url(#kingFox)" stroke="#7c2d12" stroke-width="6"/>
+  <polygon points="256,118 292,50 326,134" fill="url(#kingFox)" stroke="#7c2d12" stroke-width="6"/>
+  <ellipse cx="234" cy="186" rx="98" ry="82" fill="url(#kingFox)" stroke="#7c2d12" stroke-width="6"/>
+  <!-- Golden Crown -->
+  <polygon points="184,96 202,42 232,82 262,38 282,96" fill="#facc15" stroke="#9a3412" stroke-width="5"/>
+  <!-- Snout & Glowing Gold-Red Boss Eyes -->
+  <path d="M 78 198 Q 134 170 212 204 Q 214 252 138 252 Q 86 236 78 198 Z" fill="#fffbeb"/>
+  <circle cx="76" cy="198" r="14" fill="#0f172a"/>
+  <circle cx="174" cy="164" r="15" fill="#fde047" stroke="#0f172a" stroke-width="4"/>
+  <circle cx="169" cy="164" r="7" fill="#dc2626"/>
+</svg>

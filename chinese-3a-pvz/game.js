@@ -104,6 +104,60 @@
         captain: '荷蘭艦隊船長'
       },
       loseTip: '荷蘭軍團護甲很厚，記得多放「🪨土靈石」反傷或用「💧水＋⚡雷」感電清場，最後還有古火炮保底救援喔！'
+    },
+    lesson9: {
+      stageId: 'lesson9',
+      stageNum: 3,
+      lessonCode: '第 9 課',
+      title: '馬太鞍的巴拉告',
+      subtitle: '濕地魚屋生態戰',
+      fortName: '馬太鞍巴拉告魚屋',
+      theme: 'mataian',
+      introBadge: '🏫 第 3 關・康軒國語三上第九課',
+      introTitle: '🐟 《馬太鞍的巴拉告》8×5 濕地保衛戰',
+      introDesc: '守護花蓮 <b>馬太鞍溼地巴拉告魚屋</b>！擊退白鷺鷥、水蛇王、鐵甲螯蟹、泥澤大野豬與 <b>4 格狂暴復活「巨型蒼鷺王」</b>，每排還有「🛶 阿美族竹筏」保底救援！',
+      introStartBtn: '🚀 開始第三關！',
+      notesBtn: '📖 先看第 9 課筆記',
+      notesTitle: '📖 第九課《馬太鞍的巴拉告》重點與合體秘笈',
+      rescueIcon: '🛶',
+      rescueName: '阿美族竹筏',
+      bossIcon: '🦅',
+      bossName: '巨型蒼鷺王',
+      enemyNames: {
+        mist: '貪吃白鷺鷥',
+        hat: '濕地水蛇王',
+        pot: '鐵甲大螯蟹',
+        brute: '泥澤大野豬',
+        captain: '巨型蒼鷺王'
+      },
+      loseTip: '濕地螯蟹與蒼鷺王很耐打！記得用「💧水＋⚡雷」感電麻痺，並給射手疊滿 3 系靈石變大清場喔！'
+    },
+    lesson10: {
+      stageId: 'lesson10',
+      stageNum: 4,
+      lessonCode: '第 10 課',
+      title: '狐狸的故事',
+      subtitle: '寓言森林智謀戰',
+      fortName: '寓言葡萄森林',
+      theme: 'foxforest',
+      introBadge: '🏫 第 4 關・康軒國語三上第十課',
+      introTitle: '🦊 《狐狸的故事》8×5 森林保衛戰',
+      introDesc: '守衛《伊索寓言》葡萄園！迎戰頑皮小狐狸、狡猾大烏鴉、葡萄木桶狐狸、巨牙大灰狼與 <b>4 格狂暴復活「千計九尾狐大王」</b>，萬一失守還有「🍇 滾動葡萄車」衝鋒救援！',
+      introStartBtn: '🚀 開始第四關！',
+      notesBtn: '📖 先看第 10 課筆記',
+      notesTitle: '📖 第十課《狐狸的故事》重點與合體秘笈',
+      rescueIcon: '🍇',
+      rescueName: '滾動葡萄車',
+      bossIcon: '🦊',
+      bossName: '千計九尾狐大王',
+      enemyNames: {
+        mist: '頑皮小狐狸',
+        hat: '狡猾大烏鴉',
+        pot: '葡萄桶狐狸兄',
+        brute: '巨牙大灰狼',
+        captain: '千計九尾狐大王'
+      },
+      loseTip: '狐狸軍團速度很快！記得種「❄️ 寒冰射手」＋「🌪️ 風靈石」吹退減速，還有「🪨 土靈石」對付大灰狼與九尾狐喔！'
     }
   };
 
@@ -119,6 +173,8 @@
   }
   function getActiveLessonData() {
     if (currentStage && currentStage.id === 'tutorial' && window.TUTORIAL_DATA) return window.TUTORIAL_DATA;
+    if (currentStage && currentStage.id === 'lesson10' && window.LESSON10_DATA) return window.LESSON10_DATA;
+    if (currentStage && currentStage.id === 'lesson9' && window.LESSON9_DATA) return window.LESSON9_DATA;
     return (currentStage && currentStage.id === 'lesson8' && window.LESSON8_DATA)
       ? window.LESSON8_DATA
       : window.LESSON7_DATA;
@@ -367,7 +423,7 @@
       document.getElementById('comingDesc').innerHTML =
         `地標圖示：<b>${st.landmarkName}</b><br>` +
         `本關主打機制：<b>${st.unlockElement}</b><br><br>` +
-        `目前老師已先開放第 1 關《淡水小鎮・紅毛城》（含 80 隻加速怪物潮、三系巨化升級與雙植物合體），歡迎先挑戰第 1 關！`;
+        `目前老師已開放第 0 關新手訓練營，以及 <b>第 1～4 關（第 7～10 課）</b>，歡迎立即前往挑戰！`;
     }
     comingModal.classList.add('open');
   }

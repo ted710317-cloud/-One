@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="oakCart" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#78350f"/>
+    </linearGradient>
+    <radialGradient id="grapeGlow" cx="0.35" cy="0.35" r="0.65">
+      <stop offset="0%" stop-color="#d8b4fe"/>
+      <stop offset="60%" stop-color="#9333ea"/>
+      <stop offset="100%" stop-color="#581c87"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="256" cy="446" rx="175" ry="28" fill="#0f172a" opacity="0.35"/>
+  <!-- Giant Grape Pile Inside Cart -->
+  <g stroke="#3b0764" stroke-width="5">
+    <circle cx="176" cy="212" r="40" fill="url(#grapeGlow)"/>
+    <circle cx="236" cy="186" r="44" fill="url(#grapeGlow)"/>
+    <circle cx="302" cy="198" r="42" fill="url(#grapeGlow)"/>
+    <circle cx="348" cy="236" r="38" fill="url(#grapeGlow)"/>
+    <circle cx="204" cy="244" r="38" fill="url(#grapeGlow)"/>
+    <circle cx="268" cy="238" r="42" fill="url(#grapeGlow)"/>
+  </g>
+  <!-- Vineyard Leaf Garnish -->
+  <path d="M 218 148 Q 256 106 296 144 Q 256 168 218 148 Z" fill="#22c55e" stroke="#14532d" stroke-width="5"/>
+  <!-- Wooden Barrel Cart Body -->
+  <path d="M 96 248 L 412 248 L 382 372 L 124 372 Z" fill="url(#oakCart)" stroke="#451a03" stroke-width="8"/>
+  <rect x="108" y="294" width="292" height="16" fill="#475569" stroke="#1e293b" stroke-width="4"/>
+  <!-- Push Handle Left -->
+  <path d="M 102 256 L 44 218" stroke="#78350f" stroke-width="18" stroke-linecap="round"/>
+  <!-- Front Wooden Wheels -->
+  <g stroke="#451a03" stroke-width="8">
+    <circle cx="164" cy="392" r="56" fill="#b45309"/>
+    <circle cx="164" cy="392" r="22" fill="#475569"/>
+    <circle cx="346" cy="392" r="56" fill="#b45309"/>
+    <circle cx="346" cy="392" r="22" fill="#475569"/>
+  </g>
+</svg>

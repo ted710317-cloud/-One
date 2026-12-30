@@ -207,10 +207,12 @@
             <button type="button" class="tab-btn" data-tab="logs">📝 逐題明細與場次紀錄</button>
           </div>
           <div class="filter-row">
-            <select id="filterLesson" class="input" style="width:auto;min-width:155px;padding:6px 10px;">
-              <option value="ALL">全部課次（第7～8課）</option>
+            <select id="filterLesson" class="input" style="width:auto;min-width:170px;padding:6px 10px;">
+              <option value="ALL">全部課次（第7～10課）</option>
               <option value="lesson7">第 7 課《淡水小鎮》</option>
               <option value="lesson8">第 8 課《安平古堡參觀記》</option>
+              <option value="lesson9">第 9 課《馬太鞍的巴拉告》</option>
+              <option value="lesson10">第 10 課《狐狸的故事》</option>
             </select>
             <select id="filterClass" class="input" style="width:auto;min-width:120px;padding:6px 10px;">
               <option value="ALL">全部班級</option>
@@ -335,9 +337,9 @@
     </div>
   </div>
 
-  <script src="./questions.js?v=20261230i"></script>
-  <script src="./config.js?v=20261230i"></script>
-  <script src="./backend.js?v=20261230i"></script>
+  <script src="./questions.js?v=20261230o"></script>
+  <script src="./config.js?v=20261230o"></script>
+  <script src="./backend.js?v=20261230o"></script>
   <script>
     (() => {
       const modeBadge = document.getElementById('modeBadge');
@@ -507,11 +509,17 @@
 
       function inferLessonStageId(rec) {
         if (rec.stageId) return rec.stageId;
-        if (String(rec.lessonCode || '').includes('8') || String(rec.questionId || '').startsWith('l8_')) return 'lesson8';
+        const code = String(rec.lessonCode || '');
+        const qid = String(rec.questionId || '');
+        if (code.includes('10') || qid.startsWith('l10_')) return 'lesson10';
+        if (code.includes('9') || qid.startsWith('l9_')) return 'lesson9';
+        if (code.includes('8') || qid.startsWith('l8_')) return 'lesson8';
         return 'lesson7';
       }
 
       function lessonBadgeText(stageId) {
+        if (stageId === 'lesson10') return '第10課・狐狸';
+        if (stageId === 'lesson9') return '第9課・馬太鞍';
         return stageId === 'lesson8' ? '第8課・安平' : '第7課・淡水';
       }
 
@@ -620,6 +628,16 @@
         if (lesson === 'ALL' || lesson === 'lesson8') {
           (window.LESSON8_DATA?.questions || []).forEach((q) => {
             qMap[q.id] = { id: q.id, stageId: 'lesson8', category: q.category, prompt: q.prompt, total: 0, right: 0, secSum: 0, wrongChoices: {} };
+          });
+        }
+        if (lesson === 'ALL' || lesson === 'lesson9') {
+          (window.LESSON9_DATA?.questions || []).forEach((q) => {
+            qMap[q.id] = { id: q.id, stageId: 'lesson9', category: q.category, prompt: q.prompt, total: 0, right: 0, secSum: 0, wrongChoices: {} };
+          });
+        }
+        if (lesson === 'ALL' || lesson === 'lesson10') {
+          (window.LESSON10_DATA?.questions || []).forEach((q) => {
+            qMap[q.id] = { id: q.id, stageId: 'lesson10', category: q.category, prompt: q.prompt, total: 0, right: 0, secSum: 0, wrongChoices: {} };
           });
         }
         quizLogs.forEach((l) => {

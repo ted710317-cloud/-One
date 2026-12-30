@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="boarFur" cx="0.38" cy="0.35" r="0.7">
+      <stop offset="0%" stop-color="#78350f"/>
+      <stop offset="65%" stop-color="#451a03"/>
+      <stop offset="100%" stop-color="#1c0d04"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="256" cy="464" rx="158" ry="26" fill="#0f172a" opacity="0.34"/>
+  <!-- Charging Hooves -->
+  <path d="M 164 384 L 146 456 M 214 392 L 204 460 M 322 390 L 336 458 M 368 380 L 398 446" stroke="#291205" stroke-width="32" stroke-linecap="round"/>
+  <!-- Bulky Wild Boar Torso Facing Left -->
+  <ellipse cx="272" cy="296" rx="154" ry="116" fill="url(#boarFur)" stroke="#1c0d04" stroke-width="7"/>
+  <!-- Mud Armor Splash & Dorsal Mane -->
+  <path d="M 150 200 L 182 146 L 222 178 L 258 136 L 298 172 L 342 148 L 368 202 Z" fill="#291205"/>
+  <ellipse cx="286" cy="336" rx="92" ry="44" fill="#92400e" opacity="0.65"/>
+  <!-- Snout & Curved Ivory Tusks Facing Left -->
+  <ellipse cx="116" cy="294" rx="54" ry="42" fill="#9a3412" stroke="#1c0d04" stroke-width="6"/>
+  <ellipse cx="82" cy="296" rx="22" ry="28" fill="#fb7185" stroke="#451a03" stroke-width="5"/>
+  <path d="M 118 324 Q 68 318 60 256 Q 86 286 126 306 Z" fill="#fffbeb" stroke="#78350f" stroke-width="5"/>
+  <!-- Fierce Red Eye -->
+  <circle cx="148" cy="242" r="14" fill="#ef4444" stroke="#0f172a" stroke-width="4"/>
+  <circle cx="144" cy="242" r="5" fill="#fef08a"/>
+</svg>

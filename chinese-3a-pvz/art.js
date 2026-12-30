@@ -112,7 +112,23 @@ window.TamsuiArt = (() => {
     dutch_hat: './assets/dutch_musketeer.svg',
     dutch_pot: './assets/dutch_gunner.svg',
     dutch_brute: './assets/dutch_guard.png',
-    dutch_captain: './assets/dutch_captain.svg'
+    dutch_captain: './assets/dutch_captain.svg',
+    bg_mataian: './assets/bg_mataian_wetland.svg',
+    fort_mataian: './assets/map_mataian.png',
+    palakaw_raft: './assets/palakaw_raft.svg',
+    mataian_mist: './assets/wetland_egret.svg',
+    mataian_hat: './assets/wetland_snake.svg',
+    mataian_pot: './assets/wetland_crab.svg',
+    mataian_brute: './assets/wetland_boar.svg',
+    mataian_captain: './assets/wetland_heron_boss.svg',
+    bg_fox: './assets/bg_fox_vineyard.svg',
+    fort_fox: './assets/map_fox.png',
+    grape_cart: './assets/grape_cart.svg',
+    fox_mist: './assets/fox_cub.svg',
+    fox_hat: './assets/fox_crow.svg',
+    fox_pot: './assets/fox_barrel.svg',
+    fox_brute: './assets/fox_wolf_brute.svg',
+    fox_captain: './assets/fox_king_boss.svg'
   };
 
   const IMAGES = {};
@@ -151,37 +167,42 @@ window.TamsuiArt = (() => {
     ctx.roundRect(x, y, w, h, r);
   }
 
-  // ===== 2D HD 37° 立體戰場場景（依關卡切換淡水紅毛城 / 臺南安平古堡） =====
+  // ===== 2D HD 37° 立體戰場場景（依關卡切換淡水 / 安平古堡 / 馬太鞍溼地 / 狐狸森林） =====
   function drawBackground(ctx, canvasW, canvasH, time, stageId = 'lesson7') {
     const isAnping = stageId === 'lesson8';
-    const harborImg = isAnping ? IMAGES.bg_anping : IMAGES.bg_harbor;
+    const isMataian = stageId === 'lesson9';
+    const isFox = stageId === 'lesson10';
+    const harborImg = isAnping
+      ? IMAGES.bg_anping
+      : (isMataian ? IMAGES.bg_mataian : (isFox ? IMAGES.bg_fox : IMAGES.bg_harbor));
     const junkImg = IMAGES.bg_junk;
 
-    // 1. 上方 2D HD 遠景天空與海港（y: 0 ~ 153）
-    if (isAnping) {
+    // 1. 上方 2D HD 遠景天空與山水（y: 0 ~ 153）
+    if (isAnping || isMataian || isFox) {
       if (harborImg && harborImg.complete && harborImg.naturalWidth > 0) {
         ctx.drawImage(harborImg, 0, 0, 1120, 152, 0, 0, canvasW, 138);
       } else {
         const skyGrad = ctx.createLinearGradient(0, 0, 0, 155);
-        skyGrad.addColorStop(0, '#1e3a5f');
-        skyGrad.addColorStop(0.55, '#f59e0b');
-        skyGrad.addColorStop(1, '#3b82a6');
+        skyGrad.addColorStop(0, isMataian ? '#0284c7' : (isFox ? '#312e81' : '#1e3a5f'));
+        skyGrad.addColorStop(0.55, isMataian ? '#7dd3fc' : (isFox ? '#f97316' : '#f59e0b'));
+        skyGrad.addColorStop(1, isMataian ? '#06b6d4' : (isFox ? '#fde047' : '#3b82a6'));
         ctx.fillStyle = skyGrad;
         ctx.fillRect(0, 0, canvasW, 155);
       }
-      // 遠海閃爍夕陽波光
-      ctx.save();
-      ctx.strokeStyle = 'rgba(254, 240, 138, 0.45)';
-      ctx.lineWidth = 2;
-      for (let wi = 0; wi < 6; wi++) {
-        const wx = 340 + wi * 115 + Math.sin(time * 2 + wi) * 8;
-        const wy = 114 + (wi % 2) * 7;
-        ctx.beginPath();
-        ctx.moveTo(wx, wy);
-        ctx.lineTo(wx + 28, wy);
-        ctx.stroke();
+      if (isAnping || isMataian) {
+        ctx.save();
+        ctx.strokeStyle = isMataian ? 'rgba(186, 230, 253, 0.58)' : 'rgba(254, 240, 138, 0.45)';
+        ctx.lineWidth = 2;
+        for (let wi = 0; wi < 6; wi++) {
+          const wx = 340 + wi * 115 + Math.sin(time * 2 + wi) * 8;
+          const wy = 114 + (wi % 2) * 7;
+          ctx.beginPath();
+          ctx.moveTo(wx, wy);
+          ctx.lineTo(wx + 28, wy);
+          ctx.stroke();
+        }
+        ctx.restore();
       }
-      ctx.restore();
     } else {
       if (harborImg && harborImg.complete && harborImg.naturalWidth > 0) {
         ctx.drawImage(harborImg, 0, 105, 1280, 330, 0, 0, canvasW, 134);
@@ -217,14 +238,14 @@ window.TamsuiArt = (() => {
       }
     }
 
-    // 3. 上方石磚／紅磚護城河堤步道（y: 135 ~ 153）
-    ctx.fillStyle = isAnping ? '#d97757' : '#c4966c';
+    // 3. 上方石磚／紅磚／竹籬／林木河堤步道（y: 135 ~ 153）
+    ctx.fillStyle = isAnping ? '#d97757' : (isMataian ? '#eab308' : (isFox ? '#b45309' : '#c4966c'));
     ctx.fillRect(0, 135, canvasW, 9);
-    ctx.fillStyle = isAnping ? '#8b3722' : '#73482d';
+    ctx.fillStyle = isAnping ? '#8b3722' : (isMataian ? '#713f12' : (isFox ? '#78350f' : '#73482d'));
     ctx.fillRect(0, 144, canvasW, 9);
     ctx.fillStyle = 'rgba(0,0,0,0.22)';
     ctx.fillRect(0, 151, canvasW, 4);
-    ctx.fillStyle = isAnping ? '#b4533a' : '#a3754f';
+    ctx.fillStyle = isAnping ? '#b4533a' : (isMataian ? '#ca8a04' : (isFox ? '#92400e' : '#a3754f'));
     for (let bx = 0; bx < canvasW; bx += 48) {
       ctx.fillRect(bx + 2, 136, 42, 6);
     }
@@ -234,8 +255,8 @@ window.TamsuiArt = (() => {
 
     // 4. 周圍基礎綠地背景
     const outerBg = ctx.createLinearGradient(0, 152, 0, canvasH);
-    outerBg.addColorStop(0, isAnping ? '#4d7c32' : '#447e36');
-    outerBg.addColorStop(1, isAnping ? '#284719' : '#264d1f');
+    outerBg.addColorStop(0, isAnping ? '#4d7c32' : (isMataian ? '#15803d' : (isFox ? '#4d7c0f' : '#447e36')));
+    outerBg.addColorStop(1, isAnping ? '#284719' : (isMataian ? '#064e3b' : (isFox ? '#365314' : '#264d1f')));
     ctx.fillStyle = outerBg;
     ctx.fillRect(0, 152, canvasW, canvasH - 152);
 
@@ -243,7 +264,7 @@ window.TamsuiArt = (() => {
     const topSpan = rowSpanAtY(PERSP.rowYs[0]);
     const botSpan = rowSpanAtY(PERSP.rowYs[PERSP.rows]);
 
-    ctx.fillStyle = isAnping ? '#7c3422' : '#6b4228';
+    ctx.fillStyle = isAnping ? '#7c3422' : (isMataian ? '#0f766e' : (isFox ? '#854d0e' : '#6b4228'));
     ctx.beginPath();
     ctx.moveTo(topSpan.left - 12, PERSP.rowYs[0] - 2);
     ctx.lineTo(topSpan.right + 12, PERSP.rowYs[0] - 2);
@@ -258,13 +279,13 @@ window.TamsuiArt = (() => {
         const isEven = (r + c) % 2 === 0;
         const g = ctx.createLinearGradient(0, q.tl.y, 0, q.bl.y);
         if (isEven) {
-          g.addColorStop(0, isAnping ? '#95d959' : '#86d65e');
-          g.addColorStop(0.7, isAnping ? '#72ba41' : '#67bb45');
-          g.addColorStop(1, isAnping ? '#5da132' : '#55a337');
+          g.addColorStop(0, isAnping ? '#95d959' : (isMataian ? '#5eead4' : (isFox ? '#a3e635' : '#86d65e')));
+          g.addColorStop(0.7, isAnping ? '#72ba41' : (isMataian ? '#2dd4bf' : (isFox ? '#84cc16' : '#67bb45')));
+          g.addColorStop(1, isAnping ? '#5da132' : (isMataian ? '#14b8a6' : (isFox ? '#65a30d' : '#55a337')));
         } else {
-          g.addColorStop(0, isAnping ? '#7fc44b' : '#72c24f');
-          g.addColorStop(0.7, isAnping ? '#5ea634' : '#54a637');
-          g.addColorStop(1, isAnping ? '#4c8b26' : '#448d2b');
+          g.addColorStop(0, isAnping ? '#7fc44b' : (isMataian ? '#4ade80' : (isFox ? '#84cc16' : '#72c24f')));
+          g.addColorStop(0.7, isAnping ? '#5ea634' : (isMataian ? '#22c55e' : (isFox ? '#65a30d' : '#54a637')));
+          g.addColorStop(1, isAnping ? '#4c8b26' : (isMataian ? '#16a34a' : (isFox ? '#4d7c0f' : '#448d2b')));
         }
         ctx.fillStyle = g;
         ctx.beginPath();
@@ -296,16 +317,16 @@ window.TamsuiArt = (() => {
       }
     }
 
-    // 6. 底部 3D 砌石／安平紅磚擋土牆
+    // 6. 底部 3D 砌石／安平紅磚／濕地竹堤／林木擋土牆
     const cliffY = PERSP.rowYs[PERSP.rows];
     const cliffGrad = ctx.createLinearGradient(0, cliffY, 0, canvasH);
-    cliffGrad.addColorStop(0, isAnping ? '#a84730' : '#8d5b3a');
-    cliffGrad.addColorStop(0.22, isAnping ? '#81311f' : '#6d4128');
-    cliffGrad.addColorStop(1, isAnping ? '#47180d' : '#3d2214');
+    cliffGrad.addColorStop(0, isAnping ? '#a84730' : (isMataian ? '#b45309' : (isFox ? '#9a3412' : '#8d5b3a')));
+    cliffGrad.addColorStop(0.22, isAnping ? '#81311f' : (isMataian ? '#78350f' : (isFox ? '#7c2d12' : '#6d4128')));
+    cliffGrad.addColorStop(1, isAnping ? '#47180d' : (isMataian ? '#451a03' : (isFox ? '#431407' : '#3d2214')));
     ctx.fillStyle = cliffGrad;
     ctx.fillRect(0, cliffY, canvasW, canvasH - cliffY);
 
-    ctx.fillStyle = isAnping ? '#5ca338' : '#488d2f';
+    ctx.fillStyle = isAnping ? '#5ca338' : (isMataian ? '#22c55e' : (isFox ? '#84cc16' : '#488d2f'));
     for (let gx = 0; gx < canvasW; gx += 34) {
       ctx.beginPath();
       ctx.ellipse(gx + 17, cliffY + 2, 18, 7, 0, 0, Math.PI);
@@ -413,6 +434,8 @@ window.TamsuiArt = (() => {
 
   function drawFort3D(ctx, time, stageId = 'lesson7') {
     const isAnping = stageId === 'lesson8';
+    const isMataian = stageId === 'lesson9';
+    const isFox = stageId === 'lesson10';
     const topL = PERSP.leftTop - 16;
     const botL = PERSP.leftBot - 16;
 
@@ -429,6 +452,12 @@ window.TamsuiArt = (() => {
     if (isAnping) {
       baseGrad.addColorStop(0, '#b95c41');
       baseGrad.addColorStop(1, '#7c3422');
+    } else if (isMataian) {
+      baseGrad.addColorStop(0, '#ca8a04');
+      baseGrad.addColorStop(1, '#713f12');
+    } else if (isFox) {
+      baseGrad.addColorStop(0, '#a16207');
+      baseGrad.addColorStop(1, '#451a03');
     } else {
       baseGrad.addColorStop(0, '#9a8c7e');
       baseGrad.addColorStop(1, '#5c5147');
@@ -465,14 +494,16 @@ window.TamsuiArt = (() => {
       }
     }
 
-    const fortImg = isAnping ? IMAGES.fort_anping : IMAGES.bg_fort;
+    const fortImg = isAnping
+      ? IMAGES.fort_anping
+      : (isMataian ? IMAGES.fort_mataian : (isFox ? IMAGES.fort_fox : IMAGES.bg_fort));
     if (fortImg && fortImg.complete && fortImg.naturalWidth > 0) {
       ctx.save();
       ctx.shadowColor = 'rgba(20, 12, 8, 0.45)';
       ctx.shadowBlur = 14;
       ctx.shadowOffsetY = 6;
-      if (isAnping) {
-        ctx.drawImage(fortImg, 2, 12, 218, 205);
+      if (isAnping || isMataian || isFox) {
+        ctx.drawImage(fortImg, 2, 12, 216, 202);
       } else {
         ctx.drawImage(fortImg, -10, 38, 256, 176);
       }
@@ -482,12 +513,14 @@ window.TamsuiArt = (() => {
 
   function drawPier3D(ctx, canvasW, stageId = 'lesson7') {
     const isAnping = stageId === 'lesson8';
+    const isMataian = stageId === 'lesson9';
+    const isFox = stageId === 'lesson10';
     const topR = PERSP.rightTop + 12;
     const botR = PERSP.rightBot + 16;
 
     const deckGrad = ctx.createLinearGradient(topR, PERSP.rowYs[0], canvasW, PERSP.rowYs[PERSP.rows]);
-    deckGrad.addColorStop(0, isAnping ? '#a87d52' : '#9c6641');
-    deckGrad.addColorStop(1, isAnping ? '#754e2e' : '#6f4225');
+    deckGrad.addColorStop(0, isAnping ? '#a87d52' : (isMataian ? '#b45309' : (isFox ? '#854d0e' : '#9c6641')));
+    deckGrad.addColorStop(1, isAnping ? '#754e2e' : (isMataian ? '#713f12' : (isFox ? '#422006' : '#6f4225')));
     ctx.fillStyle = deckGrad;
     ctx.strokeStyle = '#3d2211';
     ctx.lineWidth = 2.2;
@@ -522,16 +555,21 @@ window.TamsuiArt = (() => {
     ctx.fillStyle = '#92400e';
     ctx.font = 'bold 13px "Microsoft JhengHei", sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText(isAnping ? '荷蘭海灘' : '殭屍碼頭', 1061, 180);
+    const signTitle = isAnping ? '荷蘭海灘' : (isMataian ? '水鳥溼地' : (isFox ? '寓言林道' : '殭屍碼頭'));
+    ctx.fillText(signTitle, 1061, 180);
     ctx.fillText('⬅ 來襲', 1061, 196);
   }
 
   function drawFerry(ctx, x, footY, row, active, time, stageId = 'lesson7') {
     const isAnping = stageId === 'lesson8';
-    const unitImg = isAnping ? IMAGES.cannon : IMAGES.bg_junk;
+    const isMataian = stageId === 'lesson9';
+    const isFox = stageId === 'lesson10';
+    const unitImg = isAnping
+      ? IMAGES.cannon
+      : (isMataian ? IMAGES.palakaw_raft : (isFox ? IMAGES.grape_cart : IMAGES.bg_junk));
     ctx.save();
     const sc = depthScale(row) * 0.94;
-    const bob = isAnping
+    const bob = (isAnping || isFox)
       ? (active ? Math.sin(time * 28) * 1.5 : 0)
       : (active ? Math.sin(time * 24) * 2.5 : Math.sin(time * 3) * 1.5);
     ctx.translate(x, footY - 4 + bob);
@@ -543,25 +581,18 @@ window.TamsuiArt = (() => {
     ctx.fill();
 
     if (active) {
-      if (isAnping) {
-        ctx.fillStyle = 'rgba(251, 146, 60, 0.88)';
-        for (let i = 0; i < 4; i++) {
-          ctx.beginPath();
-          ctx.arc(-28 - i * 10, -14 + (i % 2) * 5, 7 - i, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      } else {
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
-        for (let i = 0; i < 4; i++) {
-          ctx.beginPath();
-          ctx.arc(-32 - i * 9, 2 + (i % 2) * 5, 6 - i, 0, Math.PI * 2);
-          ctx.fill();
-        }
+      ctx.fillStyle = isAnping
+        ? 'rgba(251, 146, 60, 0.88)'
+        : (isMataian ? 'rgba(56, 189, 248, 0.88)' : (isFox ? 'rgba(192, 132, 252, 0.88)' : 'rgba(255, 255, 255, 0.85)'));
+      for (let i = 0; i < 4; i++) {
+        ctx.beginPath();
+        ctx.arc(-30 - i * 10, (isAnping || isFox ? -10 : 2) + (i % 2) * 5, 7 - i, 0, Math.PI * 2);
+        ctx.fill();
       }
     }
 
     if (unitImg && unitImg.complete && unitImg.naturalWidth > 0) {
-      if (isAnping) {
+      if (isAnping || isMataian || isFox) {
         ctx.drawImage(unitImg, -33, -62, 68, 68);
       } else {
         ctx.drawImage(unitImg, -31, -59, 62, 65);
@@ -762,7 +793,12 @@ window.TamsuiArt = (() => {
   }
 
   function drawEnemy(ctx, e, time) {
-    const prefix = e.theme === 'anping' ? 'dutch_' : 'enemy_';
+    const prefixMap = {
+      anping: 'dutch_',
+      mataian: 'mataian_',
+      foxforest: 'fox_'
+    };
+    const prefix = prefixMap[e.theme] || 'enemy_';
     const img = IMAGES[`${prefix}${e.type}`] || IMAGES[`enemy_${e.type}`];
     const isBoss = e.type === 'captain';
     const isBrute = e.type === 'brute';

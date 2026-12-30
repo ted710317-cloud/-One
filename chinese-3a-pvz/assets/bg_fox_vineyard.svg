@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="640" viewBox="0 0 1120 640">
+  <defs>
+    <linearGradient id="fSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#312e81"/>
+      <stop offset="48%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#fde047"/>
+    </linearGradient>
+    <linearGradient id="fHill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#65a30d"/>
+      <stop offset="100%" stop-color="#365314"/>
+    </linearGradient>
+  </defs>
+  <!-- Golden Storybook Sunset Sky -->
+  <rect width="1120" height="165" fill="url(#fSky)"/>
+  <circle cx="820" cy="56" r="32" fill="#fffbeb" opacity="0.9"/>
+  <!-- Soft Rolling Forest Hills -->
+  <path d="M 0 124 Q 200 66 420 112 T 860 100 Q 1000 72 1120 112 L 1120 156 L 0 156 Z" fill="url(#fHill)"/>
+  <!-- Wooden Grapevine Trellis & Hanging Purple Grapes (Sour Grapes!) -->
+  <rect x="240" y="16" width="820" height="12" rx="4" fill="#78350f"/>
+  <g fill="#15803d">
+    <ellipse cx="320" cy="24" rx="52" ry="18"/>
+    <ellipse cx="520" cy="22" rx="64" ry="18"/>
+    <ellipse cx="740" cy="24" rx="58" ry="18"/>
+    <ellipse cx="960" cy="22" rx="62" ry="18"/>
+  </g>
+  <!-- Hanging Purple Grape Clusters -->
+  <g fill="#9333ea" stroke="#581c87" stroke-width="2">
+    <circle cx="340" cy="44" r="7"/><circle cx="352" cy="44" r="7"/><circle cx="346" cy="55" r="7"/>
+    <circle cx="560" cy="42" r="7"/><circle cx="572" cy="42" r="7"/><circle cx="566" cy="53" r="7"/>
+    <circle cx="780" cy="44" r="7"/><circle cx="792" cy="44" r="7"/><circle cx="786" cy="55" r="7"/>
+    <circle cx="990" cy="42" r="7"/><circle cx="1002" cy="42" r="7"/><circle cx="996" cy="53" r="7"/>
+  </g>
+  <!-- Autumn Woodland Trees & Cottage Fence -->
+  <g fill="#ea580c" opacity="0.88">
+    <circle cx="445" cy="96" r="24"/><circle cx="670" cy="92" r="26"/><circle cx="905" cy="95" r="25"/>
+  </g>
+  <rect x="0" y="138" width="1120" height="22" fill="#9a3412"/>
+  <rect x="0" y="156" width="1120" height="484" fill="#3f6212"/>
+</svg>
