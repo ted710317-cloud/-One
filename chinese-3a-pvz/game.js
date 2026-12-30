@@ -288,7 +288,7 @@
   }
 
   // ===== 2.5D World Map & Teacher Zhen Walking Hero =====
-  const HERO_START = { x: 4.5, y: 79 };
+  const HERO_START = { x: 11, y: 74 };
   const heroZhenEl = document.getElementById('mapHeroZhen');
   const heroZhenTagEl = document.getElementById('heroZhenTag');
   let heroState = { x: HERO_START.x, y: HERO_START.y, curIdx: -1, walkTimer: null };
@@ -1602,10 +1602,10 @@
     if (window.QuizBackend && window.QuizBackend.isTestMode()) {
       window.QuizBackend.setTestMode(false);
       updateStudentBadges();
-      preloadStatusText.textContent = '✅ 已退出測試模式，開戰前需輸入班級座號密碼（可隨時再點測試模式）';
+      if (preloadStatusText) preloadStatusText.textContent = '✅ 已退出測試模式，開戰前需輸入班級座號密碼（可隨時再點測試模式）';
     } else {
       activateTestMode(false);
-      preloadStatusText.textContent = '🧪 已開啟「測試模式」：可直接試玩遊戲，答題與勝負不會寫入後臺紀錄！';
+      if (preloadStatusText) preloadStatusText.textContent = '🧪 已開啟「測試模式」：可直接試玩遊戲，答題與勝負不會寫入後臺紀錄！';
     }
   });
 
@@ -2481,11 +2481,11 @@
   renderWorldMap();
   Art.preloadImages(
     (done, total) => {
-      preloadStatusText.textContent = `⏳ 角色圖鑑載入中 (${done}/${total})…`;
+      if (preloadStatusText) preloadStatusText.textContent = `⏳ 角色圖鑑載入中 (${done}/${total})…`;
       btnStartGame.textContent = `⏳ 角色圖鑑載入中 (${done}/${total})…`;
     },
     () => {
-      preloadStatusText.textContent = '✅ 角色圖鑑與 2D HD 場景已就緒！點擊第 1～2 關即可開戰';
+      if (preloadStatusText) preloadStatusText.textContent = '✅ 角色圖鑑與 2D HD 場景已就緒！點擊第 1～2 關即可開戰';
       btnStartGame.disabled = false;
       btnStartGame.textContent = getStageProfile().introStartBtn;
       if (state) refreshSeedPortraits();
