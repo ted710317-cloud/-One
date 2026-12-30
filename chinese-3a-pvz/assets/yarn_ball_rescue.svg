@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="yarnGrad" cx="0.35" cy="0.32" r="0.68">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="45%" stop-color="#fb923c"/>
+      <stop offset="85%" stop-color="#e11d48"/>
+      <stop offset="100%" stop-color="#881337"/>
+    </radialGradient>
+    <linearGradient id="catCartWood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#1e40af"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="256" cy="448" rx="174" ry="26" fill="#0f172a" opacity="0.35"/>
+  <!-- Trailing Yarn Tail -->
+  <path d="M 110 218 Q 52 248 64 294 Q 78 332 34 342" fill="none" stroke="#f43f5e" stroke-width="14" stroke-linecap="round"/>
+  <!-- Giant Rainbow Yarn Ball -->
+  <circle cx="258" cy="210" r="118" fill="url(#yarnGrad)" stroke="#4c0519" stroke-width="8"/>
+  <g fill="none" stroke-width="9" stroke-linecap="round" opacity="0.88">
+    <path d="M 164 156 Q 258 190 358 158" stroke="#fef08a"/>
+    <path d="M 150 202 Q 260 250 370 198" stroke="#fde047"/>
+    <path d="M 184 114 Q 230 220 202 314" stroke="#38bdf8"/>
+    <path d="M 278 102 Q 308 212 276 318" stroke="#a855f7"/>
+  </g>
+  <!-- Rolling Cozy Cart -->
+  <path d="M 102 276 L 410 276 L 382 374 L 130 374 Z" fill="url(#catCartWood)" stroke="#1e3a8a" stroke-width="8"/>
+  <path d="M 106 282 L 46 244" stroke="#1d4ed8" stroke-width="16" stroke-linecap="round"/>
+  <g stroke="#1e3a8a" stroke-width="8">
+    <circle cx="170" cy="392" r="52" fill="#fde047"/>
+    <circle cx="170" cy="392" r="20" fill="#fb7185"/>
+    <circle cx="342" cy="392" r="52" fill="#fde047"/>
+    <circle cx="342" cy="392" r="20" fill="#fb7185"/>
+  </g>
+</svg>

@@ -158,6 +158,60 @@
         captain: '千計九尾狐大王'
       },
       loseTip: '狐狸軍團速度很快！記得種「❄️ 寒冰射手」＋「🌪️ 風靈石」吹退減速，還有「🪨 土靈石」對付大灰狼與九尾狐喔！'
+    },
+    lesson11: {
+      stageId: 'lesson11',
+      stageNum: 5,
+      lessonCode: '第 11 課',
+      title: '巨人的花園',
+      subtitle: '四季雷鳴攻防戰',
+      fortName: '巨人的花園',
+      theme: 'giantforest',
+      introBadge: '🏫 第 5 關・康軒國語三上第十一課',
+      introTitle: '🌳 《巨人的花園》8×5 四季庭園保衛戰',
+      introDesc: '守護<b>巨人的春天花園</b>！擊退 <b>100 隻</b> 冰霜雪球怪、寒風冰錐精靈、高牆石磚守衛、冰封枯樹巨人與 <b>右側上／中／下隨機路線登陸・4 格狂暴復活「嚴冬冰雹魔王」</b>，各排還有「🌸 春風花球車」救援退敵！',
+      introStartBtn: '🚀 開始第五關！',
+      notesBtn: '📖 先看第 11 課筆記',
+      notesTitle: '📖 第十一課《巨人的花園》重點與合體秘笈',
+      rescueIcon: '🌸',
+      rescueName: '春風花球車',
+      bossIcon: '❄️',
+      bossName: '嚴冬冰雹魔王',
+      enemyNames: {
+        mist: '冰霜雪球怪',
+        hat: '寒風冰錐精靈',
+        pot: '高牆石磚守衛',
+        brute: '冰封枯樹巨人',
+        captain: '嚴冬冰雹魔王'
+      },
+      loseTip: '石磚守衛與冰雹魔王護甲超厚！用「🪨 土靈石」丟破甲巨石並配「💧水＋⚡雷」感電麻痺吧！'
+    },
+    lesson12: {
+      stageId: 'lesson12',
+      stageNum: 6,
+      lessonCode: '第 12 課',
+      title: '模仿貓',
+      subtitle: '巧計模仿大對決',
+      fortName: '晨曦動物農場',
+      theme: 'catfarm',
+      introBadge: '🏫 第 6 關・康軒國語三上第十二課',
+      introTitle: '🐱 《模仿貓》8×5 動物才藝農場戰',
+      introDesc: '守衛熱鬧的<b>晨曦動物農場</b>！迎戰 <b>100 隻</b> 學步小鴨、紅冠大公雞、池塘大白鵝、巨牙啃果松鼠王與 <b>右側上／中／下隨機路線登陸・4 格狂暴復活「百變幻影模仿貓大王」</b>，失守時還有「🧶 彩虹毛線球車」衝鋒救援！',
+      introStartBtn: '🚀 開始第六關！',
+      notesBtn: '📖 先看第 12 課筆記',
+      notesTitle: '📖 第十二課《模仿貓》重點與合體秘笈',
+      rescueIcon: '🧶',
+      rescueName: '彩虹毛線球車',
+      bossIcon: '🎭',
+      bossName: '百變模仿貓大王',
+      enemyNames: {
+        mist: '學步小鴨模仿者',
+        hat: '紅冠大公雞',
+        pot: '池塘大白鵝隊長',
+        brute: '巨牙啃果松鼠王',
+        captain: '百變模仿貓大王'
+      },
+      loseTip: '大公雞跑得很快，記得前排種「❄️ 寒冰射手」或配「🌪️ 風靈石」吹退，並湊齊 3 系靈石巨化清場喔！'
     }
   };
 
@@ -173,6 +227,8 @@
   }
   function getActiveLessonData() {
     if (currentStage && currentStage.id === 'tutorial' && window.TUTORIAL_DATA) return window.TUTORIAL_DATA;
+    if (currentStage && currentStage.id === 'lesson12' && window.LESSON12_DATA) return window.LESSON12_DATA;
+    if (currentStage && currentStage.id === 'lesson11' && window.LESSON11_DATA) return window.LESSON11_DATA;
     if (currentStage && currentStage.id === 'lesson10' && window.LESSON10_DATA) return window.LESSON10_DATA;
     if (currentStage && currentStage.id === 'lesson9' && window.LESSON9_DATA) return window.LESSON9_DATA;
     return (currentStage && currentStage.id === 'lesson8' && window.LESSON8_DATA)
@@ -478,7 +534,7 @@
       document.getElementById('comingDesc').innerHTML =
         `地標圖示：<b>${st.landmarkName}</b><br>` +
         `本關主打機制：<b>${st.unlockElement}</b><br><br>` +
-        `目前老師已開放第 0 關新手訓練營，以及 <b>第 1～4 關（第 7～10 課）</b>，歡迎立即前往挑戰！`;
+        `目前老師已開放第 0 關新手訓練營，以及 <b>第 1～6 關（第 7～12 課）</b>，歡迎立即前往挑戰！`;
     }
     comingModal.classList.add('open');
   }

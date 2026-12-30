@@ -128,7 +128,23 @@ window.TamsuiArt = (() => {
     fox_hat: './assets/fox_crow.png',
     fox_pot: './assets/fox_barrel.png',
     fox_brute: './assets/fox_wolf_brute.png',
-    fox_captain: './assets/fox_king_boss.png'
+    fox_captain: './assets/fox_king_boss.png',
+    bg_giant: './assets/bg_giant_2x.png',
+    fort_giant: './assets/map_giant.png',
+    spring_cart: './assets/spring_flower_cart.svg',
+    giant_mist: './assets/giant_snowball.png',
+    giant_hat: './assets/giant_frost_sprite.png',
+    giant_pot: './assets/giant_brick_wall.png',
+    giant_brute: './assets/giant_winter_tree.png',
+    giant_captain: './assets/giant_frost_king.png',
+    bg_cat: './assets/bg_cat_2x.png',
+    fort_cat: './assets/map_cat.png',
+    yarn_cart: './assets/yarn_ball_rescue.svg',
+    cat_mist: './assets/cat_duckling.png',
+    cat_hat: './assets/cat_rooster.png',
+    cat_pot: './assets/cat_goose.png',
+    cat_brute: './assets/cat_squirrel.png',
+    cat_captain: './assets/cat_mirror_boss.png'
   };
 
   const IMAGES = {};
@@ -167,35 +183,92 @@ window.TamsuiArt = (() => {
     ctx.roundRect(x, y, w, h, r);
   }
 
-  // ===== 2D HD 37° 立體戰場場景（依關卡切換淡水 / 安平古堡 / 馬太鞍溼地 / 狐狸森林） =====
+  // ===== 2D HD 37° 立體戰場場景（依關卡切換淡水 / 安平古堡 / 馬太鞍溼地 / 狐狸森林 / 巨人的花園 / 模仿貓） =====
+  function getStageVisualTheme(stageId) {
+    const map = {
+      lesson8: {
+        bgKey: 'bg_anping', fortKey: 'fort_anping', unitKey: 'cannon',
+        cropTopSky: true, ripples: true, rippleColor: 'rgba(254, 240, 138, 0.45)',
+        skyTop: '#1e3a5f', skyMid: '#f59e0b', skyBot: '#3b82a6',
+        railTop: '#d97757', railBot: '#8b3722', railBrick: '#b4533a',
+        outerTop: '#4d7c32', outerBot: '#284719', borderFill: '#7c3422',
+        even: ['#95d959', '#72ba41', '#5da132'], odd: ['#7fc44b', '#5ea634', '#4c8b26'],
+        cliff: ['#a84730', '#81311f', '#47180d'], cliffGrass: '#5ca338', cliffBrick: 'rgba(255, 200, 175, 0.16)',
+        fortGrad: ['#b95c41', '#7c3422'], fortStroke: '#4a1b10', brickGrid: true, brickStroke: 'rgba(65, 22, 12, 0.36)',
+        pierGrad: ['#a87d52', '#754e2e'], signTitle: '荷蘭海灘', trailColor: 'rgba(251, 146, 60, 0.88)', flatBob: true
+      },
+      lesson9: {
+        bgKey: 'bg_mataian', fortKey: 'fort_mataian', unitKey: 'palakaw_raft',
+        cropTopSky: false, ripples: true, rippleColor: 'rgba(186, 230, 253, 0.58)',
+        skyTop: '#0284c7', skyMid: '#7dd3fc', skyBot: '#06b6d4',
+        railTop: '#eab308', railBot: '#713f12', railBrick: '#ca8a04',
+        outerTop: '#15803d', outerBot: '#064e3b', borderFill: '#0f766e',
+        even: ['#5eead4', '#2dd4bf', '#14b8a6'], odd: ['#4ade80', '#22c55e', '#16a34a'],
+        cliff: ['#b45309', '#78350f', '#451a03'], cliffGrass: '#22c55e', cliffBrick: 'rgba(255, 224, 180, 0.12)',
+        fortGrad: ['#ca8a04', '#713f12'], fortStroke: '#3b2e26', brickGrid: false, brickStroke: 'rgba(42, 34, 28, 0.32)',
+        pierGrad: ['#b45309', '#713f12'], signTitle: '水鳥溼地', trailColor: 'rgba(56, 189, 248, 0.88)', flatBob: false
+      },
+      lesson10: {
+        bgKey: 'bg_fox', fortKey: 'fort_fox', unitKey: 'grape_cart',
+        cropTopSky: false, ripples: false, rippleColor: '',
+        skyTop: '#312e81', skyMid: '#f97316', skyBot: '#fde047',
+        railTop: '#b45309', railBot: '#78350f', railBrick: '#92400e',
+        outerTop: '#4d7c0f', outerBot: '#365314', borderFill: '#854d0e',
+        even: ['#a3e635', '#84cc16', '#65a30d'], odd: ['#84cc16', '#65a30d', '#4d7c0f'],
+        cliff: ['#9a3412', '#7c2d12', '#431407'], cliffGrass: '#84cc16', cliffBrick: 'rgba(255, 224, 180, 0.12)',
+        fortGrad: ['#a16207', '#451a03'], fortStroke: '#3b2e26', brickGrid: false, brickStroke: 'rgba(42, 34, 28, 0.32)',
+        pierGrad: ['#854d0e', '#422006'], signTitle: '寓言林道', trailColor: 'rgba(192, 132, 252, 0.88)', flatBob: true
+      },
+      lesson11: {
+        bgKey: 'bg_giant', fortKey: 'fort_giant', unitKey: 'spring_cart',
+        cropTopSky: false, ripples: false, rippleColor: '',
+        skyTop: '#1e3a8a', skyMid: '#93c5fd', skyBot: '#fbcfe8',
+        railTop: '#cbd5e1', railBot: '#475569', railBrick: '#94a3b8',
+        outerTop: '#15803d', outerBot: '#064e3b', borderFill: '#475569',
+        even: ['#86efac', '#4ade80', '#22c55e'], odd: ['#6ee7b7', '#34d399', '#10b981'],
+        cliff: ['#64748b', '#475569', '#1e293b'], cliffGrass: '#4ade80', cliffBrick: 'rgba(226, 232, 240, 0.18)',
+        fortGrad: ['#64748b', '#334155'], fortStroke: '#1e293b', brickGrid: true, brickStroke: 'rgba(30, 41, 59, 0.35)',
+        pierGrad: ['#64748b', '#334155'], signTitle: '冰雪高牆', trailColor: 'rgba(244, 114, 182, 0.88)', flatBob: true
+      },
+      lesson12: {
+        bgKey: 'bg_cat', fortKey: 'fort_cat', unitKey: 'yarn_cart',
+        cropTopSky: false, ripples: true, rippleColor: 'rgba(224, 242, 254, 0.55)',
+        skyTop: '#0369a1', skyMid: '#7dd3fc', skyBot: '#fde047',
+        railTop: '#d97706', railBot: '#78350f', railBrick: '#b45309',
+        outerTop: '#4d7c0f', outerBot: '#365314', borderFill: '#713f12',
+        even: ['#bef264', '#84cc16', '#65a30d'], odd: ['#a3e635', '#65a30d', '#4d7c0f'],
+        cliff: ['#b45309', '#78350f', '#451a03'], cliffGrass: '#84cc16', cliffBrick: 'rgba(254, 240, 138, 0.14)',
+        fortGrad: ['#b45309', '#78350f'], fortStroke: '#3b2e26', brickGrid: false, brickStroke: 'rgba(42, 34, 28, 0.32)',
+        pierGrad: ['#a16207', '#713f12'], signTitle: '動物農場', trailColor: 'rgba(251, 113, 133, 0.88)', flatBob: true
+      }
+    };
+    return map[stageId] || null;
+  }
+
   function drawBackground(ctx, canvasW, canvasH, time, stageId = 'lesson7') {
-    const isAnping = stageId === 'lesson8';
-    const isMataian = stageId === 'lesson9';
-    const isFox = stageId === 'lesson10';
-    const harborImg = isAnping
-      ? IMAGES.bg_anping
-      : (isMataian ? IMAGES.bg_mataian : (isFox ? IMAGES.bg_fox : IMAGES.bg_harbor));
+    const th = getStageVisualTheme(stageId);
+    const harborImg = th ? IMAGES[th.bgKey] : IMAGES.bg_harbor;
     const junkImg = IMAGES.bg_junk;
 
     // 1. 上方 2D HD 遠景天空與山水（y: 0 ~ 153）
-    if (isAnping || isMataian || isFox) {
+    if (th) {
       if (harborImg && harborImg.complete && harborImg.naturalWidth > 0) {
-        if (isAnping) {
+        if (th.cropTopSky) {
           ctx.drawImage(harborImg, 0, 0, 1120, 152, 0, 0, canvasW, 138);
         } else {
           ctx.drawImage(harborImg, 0, 0, harborImg.naturalWidth, harborImg.naturalHeight, 0, 0, canvasW, 138);
         }
       } else {
         const skyGrad = ctx.createLinearGradient(0, 0, 0, 155);
-        skyGrad.addColorStop(0, isMataian ? '#0284c7' : (isFox ? '#312e81' : '#1e3a5f'));
-        skyGrad.addColorStop(0.55, isMataian ? '#7dd3fc' : (isFox ? '#f97316' : '#f59e0b'));
-        skyGrad.addColorStop(1, isMataian ? '#06b6d4' : (isFox ? '#fde047' : '#3b82a6'));
+        skyGrad.addColorStop(0, th.skyTop);
+        skyGrad.addColorStop(0.55, th.skyMid);
+        skyGrad.addColorStop(1, th.skyBot);
         ctx.fillStyle = skyGrad;
         ctx.fillRect(0, 0, canvasW, 155);
       }
-      if (isAnping || isMataian) {
+      if (th.ripples) {
         ctx.save();
-        ctx.strokeStyle = isMataian ? 'rgba(186, 230, 253, 0.58)' : 'rgba(254, 240, 138, 0.45)';
+        ctx.strokeStyle = th.rippleColor;
         ctx.lineWidth = 2;
         for (let wi = 0; wi < 6; wi++) {
           const wx = 340 + wi * 115 + Math.sin(time * 2 + wi) * 8;
@@ -242,14 +315,14 @@ window.TamsuiArt = (() => {
       }
     }
 
-    // 3. 上方石磚／紅磚／竹籬／林木河堤步道（y: 135 ~ 153）
-    ctx.fillStyle = isAnping ? '#d97757' : (isMataian ? '#eab308' : (isFox ? '#b45309' : '#c4966c'));
+    // 3. 上方石磚／紅磚／竹籬／花牆河堤步道（y: 135 ~ 153）
+    ctx.fillStyle = th ? th.railTop : '#c4966c';
     ctx.fillRect(0, 135, canvasW, 9);
-    ctx.fillStyle = isAnping ? '#8b3722' : (isMataian ? '#713f12' : (isFox ? '#78350f' : '#73482d'));
+    ctx.fillStyle = th ? th.railBot : '#73482d';
     ctx.fillRect(0, 144, canvasW, 9);
     ctx.fillStyle = 'rgba(0,0,0,0.22)';
     ctx.fillRect(0, 151, canvasW, 4);
-    ctx.fillStyle = isAnping ? '#b4533a' : (isMataian ? '#ca8a04' : (isFox ? '#92400e' : '#a3754f'));
+    ctx.fillStyle = th ? th.railBrick : '#a3754f';
     for (let bx = 0; bx < canvasW; bx += 48) {
       ctx.fillRect(bx + 2, 136, 42, 6);
     }
@@ -259,8 +332,8 @@ window.TamsuiArt = (() => {
 
     // 4. 周圍基礎綠地背景
     const outerBg = ctx.createLinearGradient(0, 152, 0, canvasH);
-    outerBg.addColorStop(0, isAnping ? '#4d7c32' : (isMataian ? '#15803d' : (isFox ? '#4d7c0f' : '#447e36')));
-    outerBg.addColorStop(1, isAnping ? '#284719' : (isMataian ? '#064e3b' : (isFox ? '#365314' : '#264d1f')));
+    outerBg.addColorStop(0, th ? th.outerTop : '#447e36');
+    outerBg.addColorStop(1, th ? th.outerBot : '#264d1f');
     ctx.fillStyle = outerBg;
     ctx.fillRect(0, 152, canvasW, canvasH - 152);
 
@@ -268,7 +341,7 @@ window.TamsuiArt = (() => {
     const topSpan = rowSpanAtY(PERSP.rowYs[0]);
     const botSpan = rowSpanAtY(PERSP.rowYs[PERSP.rows]);
 
-    ctx.fillStyle = isAnping ? '#7c3422' : (isMataian ? '#0f766e' : (isFox ? '#854d0e' : '#6b4228'));
+    ctx.fillStyle = th ? th.borderFill : '#6b4228';
     ctx.beginPath();
     ctx.moveTo(topSpan.left - 12, PERSP.rowYs[0] - 2);
     ctx.lineTo(topSpan.right + 12, PERSP.rowYs[0] - 2);
@@ -282,15 +355,10 @@ window.TamsuiArt = (() => {
         const q = cellQuad(r, c);
         const isEven = (r + c) % 2 === 0;
         const g = ctx.createLinearGradient(0, q.tl.y, 0, q.bl.y);
-        if (isEven) {
-          g.addColorStop(0, isAnping ? '#95d959' : (isMataian ? '#5eead4' : (isFox ? '#a3e635' : '#86d65e')));
-          g.addColorStop(0.7, isAnping ? '#72ba41' : (isMataian ? '#2dd4bf' : (isFox ? '#84cc16' : '#67bb45')));
-          g.addColorStop(1, isAnping ? '#5da132' : (isMataian ? '#14b8a6' : (isFox ? '#65a30d' : '#55a337')));
-        } else {
-          g.addColorStop(0, isAnping ? '#7fc44b' : (isMataian ? '#4ade80' : (isFox ? '#84cc16' : '#72c24f')));
-          g.addColorStop(0.7, isAnping ? '#5ea634' : (isMataian ? '#22c55e' : (isFox ? '#65a30d' : '#54a637')));
-          g.addColorStop(1, isAnping ? '#4c8b26' : (isMataian ? '#16a34a' : (isFox ? '#4d7c0f' : '#448d2b')));
-        }
+        const stops = th ? (isEven ? th.even : th.odd) : (isEven ? ['#86d65e', '#67bb45', '#55a337'] : ['#72c24f', '#54a637', '#448d2b']);
+        g.addColorStop(0, stops[0]);
+        g.addColorStop(0.7, stops[1]);
+        g.addColorStop(1, stops[2]);
         ctx.fillStyle = g;
         ctx.beginPath();
         ctx.moveTo(q.tl.x + 2, q.tl.y + 2);
@@ -321,22 +389,23 @@ window.TamsuiArt = (() => {
       }
     }
 
-    // 6. 底部 3D 砌石／安平紅磚／濕地竹堤／林木擋土牆
+    // 6. 底部 3D 擋土牆
     const cliffY = PERSP.rowYs[PERSP.rows];
+    const cliffStops = th ? th.cliff : ['#8d5b3a', '#6d4128', '#3d2214'];
     const cliffGrad = ctx.createLinearGradient(0, cliffY, 0, canvasH);
-    cliffGrad.addColorStop(0, isAnping ? '#a84730' : (isMataian ? '#b45309' : (isFox ? '#9a3412' : '#8d5b3a')));
-    cliffGrad.addColorStop(0.22, isAnping ? '#81311f' : (isMataian ? '#78350f' : (isFox ? '#7c2d12' : '#6d4128')));
-    cliffGrad.addColorStop(1, isAnping ? '#47180d' : (isMataian ? '#451a03' : (isFox ? '#431407' : '#3d2214')));
+    cliffGrad.addColorStop(0, cliffStops[0]);
+    cliffGrad.addColorStop(0.22, cliffStops[1]);
+    cliffGrad.addColorStop(1, cliffStops[2]);
     ctx.fillStyle = cliffGrad;
     ctx.fillRect(0, cliffY, canvasW, canvasH - cliffY);
 
-    ctx.fillStyle = isAnping ? '#5ca338' : (isMataian ? '#22c55e' : (isFox ? '#84cc16' : '#488d2f'));
+    ctx.fillStyle = th ? th.cliffGrass : '#488d2f';
     for (let gx = 0; gx < canvasW; gx += 34) {
       ctx.beginPath();
       ctx.ellipse(gx + 17, cliffY + 2, 18, 7, 0, 0, Math.PI);
       ctx.fill();
     }
-    ctx.fillStyle = isAnping ? 'rgba(255, 200, 175, 0.16)' : 'rgba(255, 224, 180, 0.12)';
+    ctx.fillStyle = th ? th.cliffBrick : 'rgba(255, 224, 180, 0.12)';
     for (let bx = 10; bx < canvasW; bx += 68) {
       roundRect(ctx, bx, cliffY + 14, 56, 16, 5);
       ctx.fill();
@@ -437,9 +506,7 @@ window.TamsuiArt = (() => {
   }
 
   function drawFort3D(ctx, time, stageId = 'lesson7') {
-    const isAnping = stageId === 'lesson8';
-    const isMataian = stageId === 'lesson9';
-    const isFox = stageId === 'lesson10';
+    const th = getStageVisualTheme(stageId);
     const topL = PERSP.leftTop - 16;
     const botL = PERSP.leftBot - 16;
 
@@ -452,22 +519,12 @@ window.TamsuiArt = (() => {
     ctx.closePath();
     ctx.fill();
 
+    const fGrad = th ? th.fortGrad : ['#9a8c7e', '#5c5147'];
     const baseGrad = ctx.createLinearGradient(0, 210, 0, 602);
-    if (isAnping) {
-      baseGrad.addColorStop(0, '#b95c41');
-      baseGrad.addColorStop(1, '#7c3422');
-    } else if (isMataian) {
-      baseGrad.addColorStop(0, '#ca8a04');
-      baseGrad.addColorStop(1, '#713f12');
-    } else if (isFox) {
-      baseGrad.addColorStop(0, '#a16207');
-      baseGrad.addColorStop(1, '#451a03');
-    } else {
-      baseGrad.addColorStop(0, '#9a8c7e');
-      baseGrad.addColorStop(1, '#5c5147');
-    }
+    baseGrad.addColorStop(0, fGrad[0]);
+    baseGrad.addColorStop(1, fGrad[1]);
     ctx.fillStyle = baseGrad;
-    ctx.strokeStyle = isAnping ? '#4a1b10' : '#3b2e26';
+    ctx.strokeStyle = th ? th.fortStroke : '#3b2e26';
     ctx.lineWidth = 2.4;
     ctx.beginPath();
     ctx.moveTo(8, 210);
@@ -478,13 +535,13 @@ window.TamsuiArt = (() => {
     ctx.fill();
     ctx.stroke();
 
-    ctx.strokeStyle = isAnping ? 'rgba(65, 22, 12, 0.36)' : 'rgba(42, 34, 28, 0.32)';
+    ctx.strokeStyle = th ? th.brickStroke : 'rgba(42, 34, 28, 0.32)';
     ctx.lineWidth = 1.4;
     for (let y = 230; y < 592; y += 26) {
       const sp = rowSpanAtY(y);
       const maxX = sp.left - 24;
       for (let x = 20; x < maxX; x += 26) {
-        if (isAnping) {
+        if (th && th.brickGrid) {
           ctx.strokeRect(x - 10, y - 6, 20, 12);
         } else {
           ctx.beginPath();
@@ -498,15 +555,13 @@ window.TamsuiArt = (() => {
       }
     }
 
-    const fortImg = isAnping
-      ? IMAGES.fort_anping
-      : (isMataian ? IMAGES.fort_mataian : (isFox ? IMAGES.fort_fox : IMAGES.bg_fort));
+    const fortImg = th ? IMAGES[th.fortKey] : IMAGES.bg_fort;
     if (fortImg && fortImg.complete && fortImg.naturalWidth > 0) {
       ctx.save();
       ctx.shadowColor = 'rgba(20, 12, 8, 0.45)';
       ctx.shadowBlur = 14;
       ctx.shadowOffsetY = 6;
-      if (isAnping || isMataian || isFox) {
+      if (th) {
         ctx.drawImage(fortImg, 2, 12, 216, 202);
       } else {
         ctx.drawImage(fortImg, -10, 38, 256, 176);
@@ -516,15 +571,14 @@ window.TamsuiArt = (() => {
   }
 
   function drawPier3D(ctx, canvasW, stageId = 'lesson7') {
-    const isAnping = stageId === 'lesson8';
-    const isMataian = stageId === 'lesson9';
-    const isFox = stageId === 'lesson10';
+    const th = getStageVisualTheme(stageId);
     const topR = PERSP.rightTop + 12;
     const botR = PERSP.rightBot + 16;
 
+    const pGrad = th ? th.pierGrad : ['#9c6641', '#6f4225'];
     const deckGrad = ctx.createLinearGradient(topR, PERSP.rowYs[0], canvasW, PERSP.rowYs[PERSP.rows]);
-    deckGrad.addColorStop(0, isAnping ? '#a87d52' : (isMataian ? '#b45309' : (isFox ? '#854d0e' : '#9c6641')));
-    deckGrad.addColorStop(1, isAnping ? '#754e2e' : (isMataian ? '#713f12' : (isFox ? '#422006' : '#6f4225')));
+    deckGrad.addColorStop(0, pGrad[0]);
+    deckGrad.addColorStop(1, pGrad[1]);
     ctx.fillStyle = deckGrad;
     ctx.strokeStyle = '#3d2211';
     ctx.lineWidth = 2.2;
@@ -559,21 +613,17 @@ window.TamsuiArt = (() => {
     ctx.fillStyle = '#92400e';
     ctx.font = 'bold 13px "Microsoft JhengHei", sans-serif';
     ctx.textAlign = 'center';
-    const signTitle = isAnping ? '荷蘭海灘' : (isMataian ? '水鳥溼地' : (isFox ? '寓言林道' : '殭屍碼頭'));
+    const signTitle = th ? th.signTitle : '殭屍碼頭';
     ctx.fillText(signTitle, 1061, 180);
     ctx.fillText('⬅ 來襲', 1061, 196);
   }
 
   function drawFerry(ctx, x, footY, row, active, time, stageId = 'lesson7') {
-    const isAnping = stageId === 'lesson8';
-    const isMataian = stageId === 'lesson9';
-    const isFox = stageId === 'lesson10';
-    const unitImg = isAnping
-      ? IMAGES.cannon
-      : (isMataian ? IMAGES.palakaw_raft : (isFox ? IMAGES.grape_cart : IMAGES.bg_junk));
+    const th = getStageVisualTheme(stageId);
+    const unitImg = th ? IMAGES[th.unitKey] : IMAGES.bg_junk;
     ctx.save();
     const sc = depthScale(row) * 0.94;
-    const bob = (isAnping || isFox)
+    const bob = (th && th.flatBob)
       ? (active ? Math.sin(time * 28) * 1.5 : 0)
       : (active ? Math.sin(time * 24) * 2.5 : Math.sin(time * 3) * 1.5);
     ctx.translate(x, footY - 4 + bob);
@@ -585,18 +635,16 @@ window.TamsuiArt = (() => {
     ctx.fill();
 
     if (active) {
-      ctx.fillStyle = isAnping
-        ? 'rgba(251, 146, 60, 0.88)'
-        : (isMataian ? 'rgba(56, 189, 248, 0.88)' : (isFox ? 'rgba(192, 132, 252, 0.88)' : 'rgba(255, 255, 255, 0.85)'));
+      ctx.fillStyle = th ? th.trailColor : 'rgba(255, 255, 255, 0.85)';
       for (let i = 0; i < 4; i++) {
         ctx.beginPath();
-        ctx.arc(-30 - i * 10, (isAnping || isFox ? -10 : 2) + (i % 2) * 5, 7 - i, 0, Math.PI * 2);
+        ctx.arc(-30 - i * 10, ((th && th.flatBob) ? -10 : 2) + (i % 2) * 5, 7 - i, 0, Math.PI * 2);
         ctx.fill();
       }
     }
 
     if (unitImg && unitImg.complete && unitImg.naturalWidth > 0) {
-      if (isAnping || isMataian || isFox) {
+      if (th) {
         ctx.drawImage(unitImg, -33, -62, 68, 68);
       } else {
         ctx.drawImage(unitImg, -31, -59, 62, 65);
@@ -800,7 +848,9 @@ window.TamsuiArt = (() => {
     const prefixMap = {
       anping: 'dutch_',
       mataian: 'mataian_',
-      foxforest: 'fox_'
+      foxforest: 'fox_',
+      giantforest: 'giant_',
+      catfarm: 'cat_'
     };
     const prefix = prefixMap[e.theme] || 'enemy_';
     const img = IMAGES[`${prefix}${e.type}`] || IMAGES[`enemy_${e.type}`];
