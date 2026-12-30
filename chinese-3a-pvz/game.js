@@ -14,18 +14,18 @@
   };
 
   const PLANT_DEFS = [
-    { id: 'sunflower', name: '向日葵', emoji: '🌻', cost: 50, cd: 5, role: '產陽光', hp: 120 },
-    { id: 'pea', name: '綠豆射手', emoji: '🌱', cost: 100, cd: 4, role: '單線攻擊', hp: 120 },
-    { id: 'egg', name: '阿婆鐵蛋', emoji: '🥚', cost: 50, cd: 10, role: '高防盾牌', hp: 480 },
-    { id: 'ice', name: '寒冰浪花', emoji: '❄️', cost: 150, cd: 6, role: '減速攻擊', hp: 130 },
-    { id: 'orange', name: '爆爆橘', emoji: '🍊', cost: 150, cd: 14, role: '範圍炸彈', hp: 999 }
+    { id: 'sunflower', name: '太陽花英雄', cost: 50, cd: 5, role: '產陽光', hp: 125 },
+    { id: 'pea', name: '豌豆砲手', cost: 100, cd: 4, role: '單線連射', hp: 125 },
+    { id: 'egg', name: '鐵甲堅果', cost: 50, cd: 10, role: '高防盾牌', hp: 500 },
+    { id: 'ice', name: '寒冰射手', cost: 150, cd: 6, role: '冰凍減速', hp: 135 },
+    { id: 'orange', name: '雙星爆爆', cost: 150, cd: 14, role: '範圍爆破', hp: 999 }
   ];
 
   const ENEMY_TYPES = {
-    mist: { name: '迷霧小淘氣', hp: 110, speed: 24, dps: 22 },
-    hat: { name: '草帽大胃王', hp: 200, speed: 22, dps: 26 },
-    pot: { name: '鐵鍋衝鋒怪', hp: 310, speed: 20, dps: 30 },
-    captain: { name: '波浪船長', hp: 520, speed: 18, dps: 38 }
+    mist: { name: '經典小殭屍', hp: 110, speed: 24, dps: 22 },
+    hat: { name: '路障先鋒殭屍', hp: 205, speed: 22, dps: 26 },
+    pot: { name: '鐵桶重裝殭屍', hp: 320, speed: 20, dps: 30 },
+    captain: { name: '海盜船長王', hp: 540, speed: 18, dps: 38 }
   };
 
   const WAVE_SCRIPT = [
@@ -60,6 +60,7 @@
   const btnSound = document.getElementById('btnSound');
   const btnNotes = document.getElementById('btnNotes');
   const hudHintEl = document.getElementById('hudHint');
+  const heroTierPillEl = document.getElementById('heroTierPill');
   const waveLabelEl = document.getElementById('waveLabel');
   const waveBarFillEl = document.getElementById('waveBarFill');
   const waveBannerEl = document.getElementById('waveBanner');
@@ -107,6 +108,7 @@
       quizAsked: 0,
       quizCorrect: 0,
       streak: 0,
+      heroTier: 1,
       wrongLog: [],
       ended: false
     };
@@ -158,17 +160,27 @@
       card.dataset.id = def.id;
       card.innerHTML = `
         <div class="seed-card-top">
-          <span class="seed-emoji">${def.emoji}</span>
-          <span class="seed-name">${def.name}</span>
+          <canvas class="seed-thumb" width="76" height="76" data-thumb="${def.id}"></canvas>
+          <div class="seed-meta">
+            <span class="seed-name">${def.name}</span>
+            <span class="seed-role">${def.role}</span>
+          </div>
         </div>
         <div class="seed-card-bottom">
           <span>☀️${def.cost}</span>
-          <span class="seed-role">${def.role}</span>
+          <span>${state.heroTier >= 3 ? '👑傳說' : state.heroTier >= 2 ? '🔥覺醒' : '⭐守衛'}</span>
         </div>
         <div class="cooldown-mask" id="cd-${def.id}"></div>
       `;
       card.addEventListener('click', () => selectCard(def.id));
       seedCardsEl.appendChild(card);
+    });
+    refreshSeedPortraits();
+  }
+
+  function refreshSeedPortraits() {
+    seedCardsEl.querySelectorAll('canvas[data-thumb]').forEach((cv) => {
+      window.TamsuiArt.drawSeedPortrait(cv, cv.dataset.thumb, state.heroTier);
     });
   }
 
@@ -222,6 +234,19 @@
     const progress = ((state.spawnIndex + state.defeatedCount) / (total * 2)) * 100;
     waveBarFillEl.style.width = `${Math.min(100, Math.round(progress))}%`;
     waveLabelEl.textContent = state.wave2Announced ? '第 2 波 / 共 2 波' : '第 1 波 / 共 2 波';
+
+    if (heroTierPillEl) {
+      heroTierPillEl.classList.toggle('lv3', state.heroTier >= 3);
+      if (state.heroTier === 1) {
+        const left = Math.max(1, 2 - state.quizCorrect);
+        heroTierPillEl.textContent = `⭐ Lv.1 守衛・再對 ${left} 題覺醒`;
+      } else if (state.heroTier === 2) {
+        const left = Math.max(1, 4 - state.quizCorrect);
+        heroTierPillEl.textContent = `🔥 Lv.2 英雄覺醒・再對 ${left} 題雙發`;
+      } else {
+        heroTierPillEl.textContent = '👑 Lv.3 傳說雙發型態已解鎖！';
+      }
+    }
   }
 
   // ===== Pointer Events on Canvas =====
@@ -324,9 +349,10 @@
 
   function collectSun(index) {
     const orb = state.sunOrbs.splice(index, 1)[0];
-    state.sun += 25;
+    const sunVal = orb.val || 25;
+    state.sun += sunVal;
     window.gameAudio.playSun();
-    addFloatText(orb.x, orb.y - 10, '+25☀️', '#fde047');
+    addFloatText(orb.x, orb.y - 10, `+${sunVal}☀️`, '#fde047');
     addParticles(orb.x, orb.y, '#fef08a', 8);
     updateUI();
   }
@@ -347,8 +373,13 @@
 
     const bonus = Math.min(25, state.streak * 10);
     const reward = 75 + bonus;
+    const nextHint = state.heroTier === 1
+      ? `再對 ${Math.max(1, 2 - state.quizCorrect)} 題解鎖英雄覺醒`
+      : state.heroTier === 2
+        ? `再對 ${Math.max(1, 4 - state.quizCorrect)} 題解鎖傳說雙發`
+        : '傳說雙發強化中';
     catEl.textContent = `第七課・${q.category}`;
-    streakEl.textContent = `連對 ${state.streak} 題・答對獎 +${reward}☀️`;
+    streakEl.textContent = `連對 ${state.streak} 題・+${reward}☀️（${nextHint}）`;
     qEl.textContent = q.prompt;
 
     fbEl.className = 'quiz-feedback';
@@ -382,9 +413,26 @@
       state.quizCorrect += 1;
       state.streak += 1;
       state.sun += reward;
-      window.gameAudio.playCorrect();
+
+      const prevTier = state.heroTier;
+      if (state.quizCorrect >= 4) state.heroTier = 3;
+      else if (state.quizCorrect >= 2) state.heroTier = 2;
+
+      let evoMsg = '';
+      if (state.heroTier > prevTier) {
+        window.gameAudio.playVictory();
+        renderSeedCards();
+        state.plants.forEach((pl) => {
+          addParticles(pl.x, pl.y, '#fde047', 14);
+        });
+        evoMsg = state.heroTier === 2
+          ? '<br>🔥 <b>【Lv.2 英雄覺醒】解鎖！</b>全體植物換上帥氣頭帶／護目鏡，攻速與威力提升！'
+          : '<br>👑 <b>【Lv.3 傳說進化】解鎖！</b>全體植物戴上黃金皇冠，射手發射雙連發強化砲彈！';
+      } else {
+        window.gameAudio.playCorrect();
+      }
       fbEl.className = 'quiz-feedback show is-ok';
-      fbEl.innerHTML = `<strong>🎉 答對了！獲得 +${reward}☀️ 陽光！</strong><br>${q.explanation}`;
+      fbEl.innerHTML = `<strong>🎉 答對了！獲得 +${reward}☀️ 陽光！</strong>${evoMsg}<br>${q.explanation}`;
     } else {
       state.streak = 0;
       const consolation = 15;
@@ -573,32 +621,50 @@
       if (p.type === 'sunflower') {
         p.timer -= bdt;
         if (p.timer <= 0) {
-          p.timer = 10;
-          p.glowTimer = 0.8;
+          p.timer = state.heroTier >= 2 ? 9 : 10;
+          p.glowTimer = 0.85;
           state.sunOrbs.push({
             id: Math.random(),
             x: p.x + (Math.random() * 26 - 13),
             y: p.y - 12,
             targetY: p.y + 18,
+            val: state.heroTier >= 3 ? 35 : (state.heroTier >= 2 ? 30 : 25),
             life: 11
           });
         }
+      } else if (p.type === 'egg' && state.heroTier >= 3 && p.hp < p.maxHp) {
+        p.hp = Math.min(p.maxHp, p.hp + 6 * bdt);
       } else if (p.type === 'pea' || p.type === 'ice') {
         p.timer -= bdt;
         const hasTarget = state.enemies.some((e) => e.row === p.row && e.x > p.x - 10);
         if (hasTarget && p.timer <= 0) {
-          p.timer = p.type === 'ice' ? 1.55 : 1.35;
+          const baseCd = p.type === 'ice' ? 1.55 : 1.35;
+          p.timer = state.heroTier >= 2 ? baseCd * 0.82 : baseCd;
           p.shootAnim = 1;
-          p.animScaleX = 0.88;
-          p.animScaleY = 1.12;
+          p.animScaleX = 0.86;
+          p.animScaleY = 1.14;
+          const dmgBoost = state.heroTier >= 2 ? 1.25 : 1.0;
+          const baseDmg = Math.round((p.type === 'ice' ? 24 : 26) * dmgBoost);
           state.bullets.push({
             row: p.row,
-            x: p.x + 26,
+            x: p.x + 28,
             y: p.y - 10,
-            vx: 360,
-            dmg: p.type === 'ice' ? 24 : 26,
-            ice: p.type === 'ice'
+            vx: 380,
+            dmg: baseDmg,
+            ice: p.type === 'ice',
+            hero: state.heroTier >= 2
           });
+          if (state.heroTier >= 3) {
+            state.bullets.push({
+              row: p.row,
+              x: p.x + 8,
+              y: p.y - 10,
+              vx: 380,
+              dmg: Math.round(baseDmg * 0.75),
+              ice: p.type === 'ice',
+              hero: true
+            });
+          }
           window.gameAudio.playShoot(p.type === 'ice');
         }
       } else if (p.type === 'orange') {
@@ -817,21 +883,27 @@
     });
 
     // 植物
-    state.plants.forEach((p) => window.TamsuiArt.drawPlant(ctx, p, state.time));
+    state.plants.forEach((p) => window.TamsuiArt.drawPlant(ctx, p, state.time, state.heroTier));
 
-    // 子彈
+    // 子彈（覺醒後帶金色光暈尾跡）
     state.bullets.forEach((b) => {
       ctx.save();
+      if (b.hero) {
+        ctx.fillStyle = b.ice ? 'rgba(125, 211, 252, 0.35)' : 'rgba(250, 204, 21, 0.4)';
+        ctx.beginPath();
+        ctx.ellipse(b.x - 10, b.y, 14, 7, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
       ctx.fillStyle = b.ice ? '#38bdf8' : '#4ade80';
-      ctx.strokeStyle = b.ice ? '#075985' : '#14532d';
-      ctx.lineWidth = 2;
+      ctx.strokeStyle = b.hero ? '#fde047' : (b.ice ? '#075985' : '#14532d');
+      ctx.lineWidth = 2.4;
       ctx.beginPath();
-      ctx.arc(b.x, b.y, 9, 0, Math.PI * 2);
+      ctx.arc(b.x, b.y, b.hero ? 10 : 9, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
-      ctx.fillStyle = 'rgba(255,255,255,0.75)';
+      ctx.fillStyle = 'rgba(255,255,255,0.85)';
       ctx.beginPath();
-      ctx.arc(b.x - 3, b.y - 3, 3, 0, Math.PI * 2);
+      ctx.arc(b.x - 3, b.y - 3, 3.2, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
     });
