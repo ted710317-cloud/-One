@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>康軒三上國語大作戰：2.5D 冒險大地圖</title>
-  <link rel="stylesheet" href="./style.css?v=20261230d">
+  <link rel="stylesheet" href="./style.css?v=20261230f">
 </head>
 <body>
   <!-- ===== VIEW 1: 六關選關大地圖 ===== -->
@@ -18,6 +18,10 @@
         </div>
       </div>
       <div class="top-controls">
+        <span class="student-badge-pill" id="mapStudentBadge">👤 尚未登入</span>
+        <button class="ctrl-btn" id="btnStudentLoginOpen">🔑 學生登入</button>
+        <button class="ctrl-btn" id="btnTestModeOpen" title="免輸入班級座號密碼直接試玩，答題不會寫入後臺紀錄">🧪 測試模式</button>
+        <a class="ctrl-btn btn-teacher-link" href="./teacher.html" title="開啟教師管理與答題分析後臺">👨‍🏫 教師後臺</a>
         <button class="ctrl-btn" id="btnMapSound">🔊 音效</button>
       </div>
     </header>
@@ -48,7 +52,7 @@
       </div>
 
       <div class="map-footer-legend">
-        <span>✨ <b>第 1 關《淡水小鎮・紅毛城》已開放！</b>2.5D 立體地標一覽：紅毛城 ➔ 安平古堡 ➔ 馬太鞍 ➔ 狐狸 ➔ 巨人 ➔ 貓 ➔ 📖大立體書（8～12課完成後開啟）</span>
+        <span>✨ <b>第 1 關《淡水小鎮》已開放！</b>路線：淡水小鎮 ➔ 安平古堡參觀記 ➔ 馬太鞍的巴拉告 ➔ 狐狸的故事 ➔ 巨人的花園 ➔ 模仿貓 ➔ 📖 總複習（8～12課完成後開啟）</span>
         <span id="preloadStatusText">⏳ 角色圖鑑準備中…</span>
       </div>
     </div>
@@ -65,6 +69,7 @@
         </div>
       </div>
       <div class="top-controls">
+        <span class="student-badge-pill" id="battleStudentBadge">👤 未登入</span>
         <span class="review-counter-pill" id="reviewCounterPill">📚 複習進度：0 / 18 題</span>
         <button class="ctrl-btn" id="btnNotes" title="課文與字詞小抄">📖 筆記</button>
         <button class="ctrl-btn" id="btnSpeed" title="切換遊戲速度">⏩ 1x</button>
@@ -239,9 +244,47 @@
     </div>
   </div>
 
-  <script src="./questions.js?v=20261230d"></script>
-  <script src="./audio.js?v=20261230d"></script>
-  <script src="./art.js?v=20261230d"></script>
-  <script src="./game.js?v=20261230d"></script>
+  <!-- Student Login Modal (班級・座號・密碼) -->
+  <div class="modal-backdrop" id="studentLoginModal">
+    <div class="modal-card" style="max-width:480px;">
+      <div class="modal-header">
+        <span class="badge-pill">🎓 學生答題身分登入</span>
+        <button class="btn-secondary" id="btnCloseLogin" style="min-height:36px;padding:4px 12px;">取消 ✕</button>
+      </div>
+      <div class="intro-hero" style="margin-bottom:10px;">
+        <h2>✍️ 填寫班級、座號與密碼</h2>
+        <p>登入後，您本場每題的作答結果與正確率都會安全記錄給老師查看喔！</p>
+      </div>
+      <form id="studentLoginForm" class="login-form-grid">
+        <div class="login-field">
+          <label for="loginClass">班級（例：301 或 三甲）</label>
+          <input type="text" id="loginClass" required maxlength="16" placeholder="例如：301" autocomplete="off">
+        </div>
+        <div class="login-field">
+          <label for="loginSeat">座號（1～45）</label>
+          <input type="number" id="loginSeat" required min="1" max="60" placeholder="例如：5">
+        </div>
+        <div class="login-field login-field-full">
+          <label for="loginPwd">個人密碼（首次登入可直接自訂並自動綁定！）</label>
+          <input type="password" id="loginPwd" required minlength="2" maxlength="32" placeholder="輸入您的個人密碼">
+        </div>
+        <div class="login-tip-box login-field-full">
+          💡 <b>密碼小提醒：</b>第一次輸入該「班級＋座號」的密碼時，系統會為您<b>記住這組專屬密碼</b>；之後答題須輸入相同密碼（忘記密碼可請老師在教師後臺重設）。
+        </div>
+        <div class="login-feedback login-field-full" id="loginFeedback"></div>
+        <div class="modal-actions login-field-full" style="margin-top:4px;flex-direction:column;gap:8px;">
+          <button type="submit" class="btn-primary" id="btnLoginSubmit" style="width:100%;">✅ 登入並開始答題</button>
+          <button type="button" class="btn-secondary" id="btnEnterTestMode" style="width:100%;">🧪 測試模式（不記錄成績・直接試玩）</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="./questions.js?v=20261230f"></script>
+  <script src="./config.js?v=20261230f"></script>
+  <script src="./backend.js?v=20261230f"></script>
+  <script src="./audio.js?v=20261230f"></script>
+  <script src="./art.js?v=20261230f"></script>
+  <script src="./game.js?v=20261230f"></script>
 </body>
 </html>

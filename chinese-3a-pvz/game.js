@@ -299,7 +299,7 @@
           <img class="node-landmark" src="${st.landmarkImg}" alt="${st.landmarkName}">
         </div>
         <div class="node-card">
-          <div class="node-card-title">${st.lessonCode}・${st.landmarkName}</div>
+          <div class="node-card-title">${st.lessonCode}《${st.title}》</div>
           <div class="node-card-sub">${starStr}</div>
         </div>
       `;
@@ -359,6 +359,7 @@
     });
 
     state = {
+      sessionId: `S_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
       running: false,
       pausedByUser: false,
       pausedByModal: true,
@@ -793,6 +794,11 @@
   // ===== Quiz Queue & Elemental Stone Reward System =====
   function triggerQuizSequence(count, labelPrefix, isRescue = false) {
     if (!state || state.ended) return;
+    if (window.QuizBackend && !window.QuizBackend.isReadyToPlay()) {
+      state.pausedByModal = true;
+      requireStudentAuth(() => triggerQuizSequence(count, labelPrefix, isRescue));
+      return;
+    }
     state.pausedByModal = true;
     state.rescueMode = isRescue;
     if (isRescue) state.rescuePassCount = 0;
@@ -814,6 +820,7 @@
     }
 
     const q = nextQuestion();
+    state.currentQuestionShownAt = Date.now();
     const catEl = document.getElementById('quizCategory');
     const streakEl = document.getElementById('quizStreak');
     const qEl = document.getElementById('quizQuestion');
@@ -859,6 +866,25 @@
 
     state.quizAsked += 1;
     const isRight = chosenIdx === q.answer;
+    const timeSpentSec = state.currentQuestionShownAt
+      ? Math.max(0.5, Math.round((Date.now() - state.currentQuestionShownAt) / 100) / 10)
+      : 0;
+
+    if (window.QuizBackend) {
+      window.QuizBackend.logAnswer({
+        sessionId: state.sessionId,
+        stageId: 'lesson7',
+        lessonCode: '第 7 課',
+        questionId: q.id,
+        category: q.category,
+        prompt: q.prompt,
+        chosenIndex: chosenIdx,
+        chosenText: q.options[chosenIdx] || '',
+        correctText: q.options[q.answer] || '',
+        isCorrect: isRight,
+        timeSpentSec
+      });
+    }
 
     if (isRight) {
       state.quizCorrect += 1;
@@ -1044,20 +1070,164 @@
     btnPause.classList.toggle('active', state.pausedByUser);
   });
 
+  // ===== 學生班級・座號・密碼登入驗證 =====
+  const studentLoginModal = document.getElementById('studentLoginModal');
+  const studentLoginForm = document.getElementById('studentLoginForm');
+  const loginClassEl = document.getElementById('loginClass');
+  const loginSeatEl = document.getElementById('loginSeat');
+  const loginPwdEl = document.getElementById('loginPwd');
+  const loginFeedbackEl = document.getElementById('loginFeedback');
+  const btnLoginSubmit = document.getElementById('btnLoginSubmit');
+  const mapStudentBadgeEl = document.getElementById('mapStudentBadge');
+  const battleStudentBadgeEl = document.getElementById('battleStudentBadge');
+  const btnStudentLoginOpen = document.getElementById('btnStudentLoginOpen');
+  const btnTestModeOpen = document.getElementById('btnTestModeOpen');
+  const btnEnterTestMode = document.getElementById('btnEnterTestMode');
+  let pendingLoginCallback = null;
+
+  function updateStudentBadges() {
+    const isTest = window.QuizBackend ? window.QuizBackend.isTestMode() : false;
+    const st = window.QuizBackend ? window.QuizBackend.getCurrentStudent() : null;
+    const label = isTest
+      ? '🧪 測試模式（不記錄）'
+      : (st ? `🎓 ${st.className}班 ${st.seat}號` : '👤 尚未登入');
+
+    [mapStudentBadgeEl, battleStudentBadgeEl].forEach((el) => {
+      if (!el) return;
+      el.textContent = label;
+      el.classList.toggle('logged-in', !!st && !isTest);
+      el.classList.toggle('test-mode', isTest);
+    });
+    if (btnStudentLoginOpen) {
+      btnStudentLoginOpen.textContent = st ? '🔄 切換學生' : '🔑 學生登入';
+    }
+    if (btnTestModeOpen) {
+      btnTestModeOpen.classList.toggle('active', isTest);
+      btnTestModeOpen.textContent = isTest ? '🧪 測試模式中' : '🧪 測試模式';
+    }
+  }
+
+  function openStudentLoginModal(onSuccess = null) {
+    pendingLoginCallback = onSuccess;
+    const cur = window.QuizBackend ? window.QuizBackend.getCurrentStudent() : null;
+    if (cur) {
+      loginClassEl.value = cur.className;
+      loginSeatEl.value = cur.seat;
+    } else if (window.QuizBackend) {
+      const lastCls = window.QuizBackend.getLastClassName();
+      if (lastCls && !loginClassEl.value) loginClassEl.value = lastCls;
+    }
+    loginPwdEl.value = '';
+    loginFeedbackEl.className = 'login-feedback';
+    loginFeedbackEl.textContent = '';
+    studentLoginModal.classList.add('open');
+    setTimeout(() => (loginClassEl.value ? loginSeatEl : loginClassEl).focus(), 60);
+  }
+
+  function requireStudentAuth(onSuccess) {
+    if (window.QuizBackend && window.QuizBackend.isReadyToPlay()) {
+      onSuccess();
+      return;
+    }
+    openStudentLoginModal(onSuccess);
+  }
+
+  document.getElementById('btnCloseLogin')?.addEventListener('click', () => {
+    studentLoginModal.classList.remove('open');
+    pendingLoginCallback = null;
+  });
+
+  btnStudentLoginOpen?.addEventListener('click', () => {
+    window.gameAudio.playSelect();
+    openStudentLoginModal(null);
+  });
+
+  function activateTestMode(runPendingCallback = false) {
+    if (!window.QuizBackend) return;
+    window.QuizBackend.setTestMode(true);
+    updateStudentBadges();
+    studentLoginModal.classList.remove('open');
+    if (runPendingCallback) {
+      const cb = pendingLoginCallback;
+      pendingLoginCallback = null;
+      if (cb) cb();
+    }
+  }
+
+  btnTestModeOpen?.addEventListener('click', () => {
+    window.gameAudio.playSelect();
+    if (window.QuizBackend && window.QuizBackend.isTestMode()) {
+      window.QuizBackend.setTestMode(false);
+      updateStudentBadges();
+      preloadStatusText.textContent = '✅ 已退出測試模式，開戰前需輸入班級座號密碼（可隨時再點測試模式）';
+    } else {
+      activateTestMode(false);
+      preloadStatusText.textContent = '🧪 已開啟「測試模式」：可直接試玩遊戲，答題與勝負不會寫入後臺紀錄！';
+    }
+  });
+
+  btnEnterTestMode?.addEventListener('click', () => {
+    window.gameAudio.playSelect();
+    activateTestMode(true);
+  });
+
+  studentLoginForm?.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    if (!window.QuizBackend) return;
+    const cls = loginClassEl.value.trim();
+    const seat = loginSeatEl.value.trim();
+    const pwd = loginPwdEl.value;
+
+    btnLoginSubmit.disabled = true;
+    btnLoginSubmit.textContent = '⏳ 驗證身分中…';
+    loginFeedbackEl.className = 'login-feedback';
+
+    try {
+      const res = await window.QuizBackend.authenticateStudent(cls, seat, pwd);
+      if (res && res.status === 'success') {
+        window.gameAudio.playCorrect();
+        updateStudentBadges();
+        loginFeedbackEl.className = 'login-feedback show is-ok';
+        loginFeedbackEl.textContent = `✅ ${res.message || '登入成功！'}`;
+        setTimeout(() => {
+          studentLoginModal.classList.remove('open');
+          const cb = pendingLoginCallback;
+          pendingLoginCallback = null;
+          if (cb) cb();
+        }, 380);
+      } else {
+        window.gameAudio.playWrong();
+        loginFeedbackEl.className = 'login-feedback show is-err';
+        loginFeedbackEl.textContent = `❌ ${(res && res.message) || '登入失敗，請檢查輸入內容！'}`;
+      }
+    } catch (err) {
+      window.gameAudio.playWrong();
+      loginFeedbackEl.className = 'login-feedback show is-err';
+      loginFeedbackEl.textContent = `⚠️ 雲端連線失敗：${err.message || err}`;
+    } finally {
+      btnLoginSubmit.disabled = false;
+      btnLoginSubmit.textContent = '✅ 登入並開始答題';
+    }
+  });
+
   btnStartGame.addEventListener('click', () => {
     if (!Art.isReady()) return;
-    introModal.classList.remove('open');
-    state.running = true;
     window.gameAudio.playSelect();
-    // 序幕備戰 2 題保底！
-    triggerQuizSequence(2, '🎒 開局備戰領軍糧');
+    requireStudentAuth(() => {
+      introModal.classList.remove('open');
+      state.running = true;
+      // 序幕備戰 2 題保底！
+      triggerQuizSequence(2, '🎒 開局備戰領軍糧');
+    });
   });
 
   document.getElementById('btnReplay').addEventListener('click', () => {
-    resultModal.classList.remove('open');
-    initState();
-    state.running = true;
-    triggerQuizSequence(2, '🎒 開局備戰領軍糧');
+    requireStudentAuth(() => {
+      resultModal.classList.remove('open');
+      initState();
+      state.running = true;
+      triggerQuizSequence(2, '🎒 開局備戰領軍糧');
+    });
   });
 
   // ===== Battle Update Loop =====
@@ -1571,6 +1741,19 @@
     const acc = state.quizAsked > 0 ? Math.round((state.quizCorrect / state.quizAsked) * 100) : 100;
     const stars = !victory ? 0 : (acc >= 85 && state.quizAsked >= 12 ? 3 : (acc >= 65 ? 2 : 1));
     if (victory) saveStageProgress('lesson7', stars, acc);
+    if (window.QuizBackend) {
+      window.QuizBackend.logSession({
+        sessionId: state.sessionId,
+        stageId: 'lesson7',
+        victory,
+        stars,
+        correctCount: state.quizCorrect,
+        totalQuestions: state.quizAsked,
+        accuracy: acc,
+        defeatedCount: state.defeatedCount,
+        durationSec: Math.round(state.battleTime || 0)
+      });
+    }
 
     document.getElementById('resultBadge').textContent = victory ? '🎉 闖關成功！' : '💪 差一點點！';
     document.getElementById('resultStars').textContent = victory ? '⭐'.repeat(stars) : '繼續加油';
@@ -1715,6 +1898,7 @@
   }
 
   // Boot
+  updateStudentBadges();
   renderNotes();
   renderWorldMap();
   Art.preloadImages(

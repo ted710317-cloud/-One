@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>教師管理與答題分析後臺 — 康軒三上國語大作戰</title>
+  <style>
+    :root {
+      --bg: #f6f0e4;
+      --card: #fffdf8;
+      --wood-dark: #4d2c19;
+      --wood-mid: #744428;
+      --border: #e5d2b3;
+      --ink: #2c1e16;
+      --ink-soft: #6b5344;
+      --accent: #ea580c;
+      --ok: #059669;
+      --err: #dc2626;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif;
+      background: linear-gradient(180deg, #271a38 0%, #3b2632 30%, var(--bg) 30.2%, var(--bg) 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 14px 16px 40px;
+    }
+    .shell { max-width: 1260px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      background: linear-gradient(180deg, rgba(77,44,25,0.97), rgba(53,29,16,0.98));
+      border: 2.5px solid #d79c5b; border-radius: 16px; padding: 10px 14px;
+      color: #fff; box-shadow: 0 8px 20px rgba(0,0,0,0.28);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 7px 13px; border-radius: 10px; border: 2px solid #b68a58;
+      background: #fff; color: var(--wood-dark); font-family: inherit;
+      font-size: 13.5px; font-weight: 800; cursor: pointer; text-decoration: none;
+    }
+    .btn:hover { filter: brightness(0.97); }
+    .btn-primary {
+      background: linear-gradient(180deg, #ff9f1c, #ea580c); color: #fff;
+      border-color: #9a3412; box-shadow: 0 3px 0 #9a3412;
+    }
+    .btn-dark { background: rgba(255,255,255,0.14); color: #fef3c7; border-color: rgba(255,224,158,0.45); }
+    .btn-sm { padding: 4px 9px; font-size: 12px; border-radius: 8px; }
+    .btn-danger { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+    .mode-pill {
+      padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 900;
+      background: rgba(15, 23, 42, 0.85); border: 1.5px solid #fde047; color: #fef08a;
+    }
+    .mode-pill.cloud { background: #065f46; border-color: #34d399; color: #d1fae5; }
+
+    .card {
+      background: var(--card); border: 2px solid var(--border); border-radius: 18px;
+      padding: 16px 18px; box-shadow: 0 8px 20px rgba(44, 30, 22, 0.08);
+    }
+    .gate-box { max-width: 480px; margin: 40px auto; text-align: center; }
+    .gate-box h2 { font-size: 22px; font-weight: 900; color: var(--wood-dark); margin-bottom: 6px; }
+    .gate-box p { font-size: 13.5px; color: var(--ink-soft); line-height: 1.55; margin-bottom: 14px; }
+    .input {
+      width: 100%; padding: 10px 12px; border-radius: 12px; border: 2px solid #d7be98;
+      font-family: inherit; font-size: 14.5px; font-weight: 700; color: var(--ink); background: #fff;
+    }
+    .input:focus { outline: none; border-color: var(--accent); }
+    .notice {
+      padding: 9px 12px; border-radius: 12px; font-size: 13px; font-weight: 800; line-height: 1.5; margin-top: 10px;
+      text-align: left;
+    }
+    .notice-info { background: #fffbeb; border: 1.5px solid #fbbf24; color: #78350f; }
+    .notice-ok { background: #ecfdf5; border: 1.5px solid #34d399; color: #065f46; }
+    .notice-err { background: #fef2f2; border: 1.5px solid #f87171; color: #991b1b; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .kpi-card {
+      background: var(--card); border: 2px solid var(--border); border-radius: 16px;
+      padding: 14px 16px; display: flex; flex-direction: column; gap: 4px;
+    }
+    .kpi-lbl { font-size: 12.5px; font-weight: 800; color: var(--ink-soft); }
+    .kpi-val { font-size: 28px; font-weight: 900; color: var(--wood-dark); }
+    .kpi-sub { font-size: 12px; font-weight: 700; color: #b45309; }
+
+    .toolbar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    }
+    .filter-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 8px 14px; border-radius: 12px; border: 2px solid var(--border);
+      background: #fff; color: var(--ink-soft); font-family: inherit;
+      font-size: 14px; font-weight: 900; cursor: pointer;
+    }
+    .tab-btn.active {
+      background: linear-gradient(180deg, #ff9f1c, #ea580c); color: #fff; border-color: #9a3412;
+    }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13.5px; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid #efe3ce; text-align: left; vertical-align: middle; }
+    th { background: #fdf6e7; font-weight: 900; color: var(--wood-dark); position: sticky; top: 0; }
+    tr:hover td { background: #fffaf0; }
+    .table-wrap { overflow-x: auto; max-height: 520px; }
+
+    .acc-bar-wrap { display: flex; align-items: center; gap: 8px; min-width: 120px; }
+    .acc-track { flex: 1; height: 9px; background: #eee3d0; border-radius: 999px; overflow: hidden; }
+    .acc-fill { height: 100%; border-radius: 999px; }
+    .tag {
+      display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 900;
+    }
+    .tag-ok { background: #d1fae5; color: #065f46; }
+    .tag-err { background: #fee2e2; color: #991b1b; }
+    .tag-warn { background: #fef3c7; color: #92400e; }
+
+    .hardest-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; margin-top: 10px; }
+    .hard-item {
+      background: #fff7ed; border: 2px solid #fdba74; border-radius: 14px; padding: 11px 13px;
+    }
+    .hard-item h4 { font-size: 13.5px; color: #9a3412; margin-bottom: 4px; }
+    .hard-item p { font-size: 12.5px; color: #431407; line-height: 1.45; }
+
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(18, 12, 8, 0.7); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      width: min(860px, 100%); max-height: 88vh; overflow-y: auto;
+      background: #fffdf8; border: 3px solid #d79c5b; border-radius: 20px; padding: 18px 20px;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <a href="./index.html" class="btn">🗺️ 返回冒險地圖</a>
+        <div>
+          <div style="font-size:18px;font-weight:900;color:#fef3c7;">👨‍🏫 教師管理與答題分析後臺</div>
+          <div style="font-size:12px;color:#fcd34d;">康軒國語三上・學生個人作答歷程、班級統計與錯題診斷</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="mode-pill" id="modeBadge">💾 本機紀錄模式</span>
+        <button type="button" class="btn btn-dark" id="btnToggleCloud">⚙️ 雲端試算表設定</button>
+        <button type="button" class="btn btn-dark hidden" id="btnRefresh">🔄 重新整理</button>
+        <button type="button" class="btn btn-dark hidden" id="btnLogout">🚪 登出</button>
+      </div>
+    </header>
+
+    <!-- Cloud Setup Panel -->
+    <section class="card hidden" id="cloudSetupPanel">
+      <h3 style="font-size:17px;font-weight:900;color:#4d2c19;margin-bottom:6px;">☁️ Google 試算表 (Apps Script) 雲端後臺連線設定</h3>
+      <p style="font-size:13px;color:#5c4334;line-height:1.6;margin-bottom:10px;">
+        貼入您依 <a href="./SETUP_BACKEND.md" target="_blank">SETUP_BACKEND.md</a> 部署完成後的 Google Apps Script 網頁應用程式網址（結尾為 <code>/exec</code>），即可將全班平板的答題紀錄同步集中到同一份 Google 試算表。若留空則維持「本機瀏覽器資料庫模式」。
+      </p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <input type="url" class="input" id="cloudUrlInput" style="flex:1;min-width:260px;" placeholder="https://script.google.com/macros/s/...../exec">
+        <button type="button" class="btn btn-primary" id="btnSavePingCloud">🔌 儲存並測試連線</button>
+        <button type="button" class="btn" id="btnClearCloud">改回本機模式</button>
+      </div>
+      <div id="cloudTestMsg" class="notice notice-info hidden"></div>
+    </section>
+
+    <!-- Teacher Password Gate -->
+    <section class="card gate-box" id="teacherGate">
+      <h2 id="gateTitle">🔐 教師後臺登入</h2>
+      <p id="gateDesc">請輸入教師管理密碼，檢視全班作答統計、常錯題目分析與重設學生密碼。</p>
+      <form id="teacherLoginForm" style="display:flex;flex-direction:column;gap:10px;">
+        <input type="password" class="input" id="teacherPwdInput" required minlength="4" placeholder="請輸入教師管理密碼">
+        <button type="submit" class="btn btn-primary" id="btnGateSubmit" style="width:100%;">進入教師分析後臺</button>
+      </form>
+      <div id="gateFeedback" class="notice notice-err hidden"></div>
+    </section>
+
+    <!-- Main Dashboard -->
+    <main id="dashboardMain" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-lbl">已登入學生人數</span>
+          <span class="kpi-val" id="kpiStudents">0</span>
+          <span class="kpi-sub" id="kpiStudentsSub">含首次綁定密碼帳號</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-lbl">累積答題總題數</span>
+          <span class="kpi-val" id="kpiAnswers">0</span>
+          <span class="kpi-sub" id="kpiAnswersSub">全體平均正確率 0%</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-lbl">平均單題耗時</span>
+          <span class="kpi-val" id="kpiAvgTime">0s</span>
+          <span class="kpi-sub">從出題到作答秒數</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-lbl">闖關結算場次</span>
+          <span class="kpi-val" id="kpiSessions">0</span>
+          <span class="kpi-sub" id="kpiSessionsSub">過關 0 場</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="toolbar">
+          <div class="tabs">
+            <button type="button" class="tab-btn active" data-tab="students">👨‍🎓 學生作答總表與密碼</button>
+            <button type="button" class="tab-btn" data-tab="questions">🎯 題目答對率與迷思分析</button>
+            <button type="button" class="tab-btn" data-tab="logs">📝 逐題明細與場次紀錄</button>
+          </div>
+          <div class="filter-row">
+            <select id="filterClass" class="input" style="width:auto;min-width:120px;padding:6px 10px;">
+              <option value="ALL">全部班級</option>
+            </select>
+            <input type="text" id="filterSeat" class="input" style="width:120px;padding:6px 10px;" placeholder="篩選座號…">
+            <button type="button" class="btn" id="btnExportCsv">📥 匯出逐題 CSV</button>
+          </div>
+        </div>
+
+        <!-- Tab 1: Students -->
+        <div id="tabStudents" class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>班級</th>
+                <th>座號</th>
+                <th>作答題數</th>
+                <th>答對數</th>
+                <th>正確率</th>
+                <th>最高星數</th>
+                <th>密碼狀態</th>
+                <th>最後作答時間</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyStudents"></tbody>
+          </table>
+        </div>
+
+        <!-- Tab 2: Question Analytics -->
+        <div id="tabQuestions" class="hidden">
+          <div style="margin-top:12px;">
+            <h3 style="font-size:15px;font-weight:900;color:#9a3412;">🔥 最容易答錯題目排行（教學補強重點）</h3>
+            <div class="hardest-grid" id="hardestGrid"></div>
+          </div>
+          <div class="table-wrap" style="margin-top:12px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>題號 / 分類</th>
+                  <th>題目內容</th>
+                  <th>作答次數</th>
+                  <th>答對率</th>
+                  <th>平均耗時</th>
+                  <th>最常誤選選項（迷思）</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyQuestions"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 3: Logs & Sessions -->
+        <div id="tabLogs" class="hidden">
+          <h3 style="font-size:14.5px;font-weight:900;color:#4d2c19;margin-top:12px;">🏆 場次結算紀錄</h3>
+          <div class="table-wrap" style="max-height:240px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>結算時間</th>
+                  <th>班級</th>
+                  <th>座號</th>
+                  <th>結果</th>
+                  <th>星數</th>
+                  <th>答對 / 總題</th>
+                  <th>正確率</th>
+                  <th>擊退怪數</th>
+                </tr>
+              </thead>
+              <tbody id="tbodySessions"></tbody>
+            </table>
+          </div>
+          <h3 style="font-size:14.5px;font-weight:900;color:#4d2c19;margin-top:14px;">📝 最新逐題明細（最多顯示前 200 筆）</h3>
+          <div class="table-wrap" style="max-height:360px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>作答時間</th>
+                  <th>班級</th>
+                  <th>座號</th>
+                  <th>題型</th>
+                  <th>題目</th>
+                  <th>學生選擇</th>
+                  <th>結果</th>
+                  <th>耗時</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyLogs"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Student Detail Modal -->
+  <div class="modal-bg" id="detailModal">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 id="detailTitle" style="font-size:19px;font-weight:900;color:#4d2c19;">學生作答明細</h3>
+        <button type="button" class="btn" id="btnCloseDetail">關閉 ✕</button>
+      </div>
+      <div id="detailSummary" style="margin-bottom:10px;font-size:13.5px;color:#5c4334;font-weight:700;"></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>作答時間</th>
+              <th>題型</th>
+              <th>題目</th>
+              <th>學生答案</th>
+              <th>正確答案</th>
+              <th>對錯</th>
+              <th>耗時</th>
+            </tr>
+          </thead>
+          <tbody id="detailBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="./questions.js?v=20261230e"></script>
+  <script src="./config.js?v=20261230e"></script>
+  <script src="./backend.js?v=20261230e"></script>
+  <script>
+    (() => {
+      const modeBadge = document.getElementById('modeBadge');
+      const cloudSetupPanel = document.getElementById('cloudSetupPanel');
+      const cloudUrlInput = document.getElementById('cloudUrlInput');
+      const cloudTestMsg = document.getElementById('cloudTestMsg');
+      const teacherGate = document.getElementById('teacherGate');
+      const gateTitle = document.getElementById('gateTitle');
+      const gateDesc = document.getElementById('gateDesc');
+      const teacherPwdInput = document.getElementById('teacherPwdInput');
+      const gateFeedback = document.getElementById('gateFeedback');
+      const dashboardMain = document.getElementById('dashboardMain');
+      const btnRefresh = document.getElementById('btnRefresh');
+      const btnLogout = document.getElementById('btnLogout');
+      const filterClass = document.getElementById('filterClass');
+      const filterSeat = document.getElementById('filterSeat');
+
+      let currentTeacherPwd = '';
+      let rawData = { students: [], quizLogs: [], sessions: [] };
+
+      function refreshModeUI() {
+        const isCloud = window.QuizBackend.isCloudEnabled();
+        modeBadge.textContent = isCloud ? '☁️ 雲端 Google 試算表模式' : '💾 本機瀏覽器紀錄模式';
+        modeBadge.classList.toggle('cloud', isCloud);
+        cloudUrlInput.value = window.QuizBackend.getCloudUrl();
+
+        if (!isCloud && !window.QuizBackend.hasLocalTeacherPwd()) {
+          gateTitle.textContent = '🔐 首次使用：設定教師管理密碼';
+          gateDesc.textContent = '目前為「本機紀錄模式」（尚未連結 Google 試算表），請設定一組 4 碼以上的教師密碼即可開啟分析後臺。';
+          document.getElementById('btnGateSubmit').textContent = '設定並進入後臺';
+        } else {
+          gateTitle.textContent = '🔐 教師後臺登入';
+          gateDesc.textContent = isCloud
+            ? '請輸入 Google Apps Script 設定的教師管理密碼（TEACHER_PWD）。'
+            : '請輸入您設定的教師管理密碼，檢視作答結果與分析。';
+          document.getElementById('btnGateSubmit').textContent = '進入教師分析後臺';
+        }
+      }
+
+      document.getElementById('btnToggleCloud').addEventListener('click', () => {
+        cloudSetupPanel.classList.toggle('hidden');
+      });
+
+      document.getElementById('btnSavePingCloud').addEventListener('click', async () => {
+        const url = cloudUrlInput.value.trim();
+        if (!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec/i.test(url)) {
+          cloudTestMsg.className = 'notice notice-err';
+          cloudTestMsg.textContent = '⚠️ 請輸入正確的 Google Apps Script 網頁應用程式網址（必須以 https://script.google.com/macros/s/ 開頭、/exec 結尾）。';
+          cloudTestMsg.classList.remove('hidden');
+          return;
+        }
+        cloudTestMsg.className = 'notice notice-info';
+        cloudTestMsg.textContent = '⏳ 正在連線測試 Google 試算表…';
+        cloudTestMsg.classList.remove('hidden');
+        try {
+          const res = await window.QuizBackend.pingCloud(url);
+          if (res && res.status === 'success') {
+            window.QuizBackend.setCustomCloudUrl(url);
+            cloudTestMsg.className = 'notice notice-ok';
+            cloudTestMsg.textContent = `✅ 連線成功！試算表：「${res.sheetName}」（教師密碼狀態：${res.pwdConfigured ? '已設定 TEACHER_PWD' : '⚠️ 尚未設定 TEACHER_PWD'}）`;
+            refreshModeUI();
+          } else {
+            throw new Error(res.message || '連線失敗');
+          }
+        } catch (err) {
+          cloudTestMsg.className = 'notice notice-err';
+          cloudTestMsg.textContent = `❌ 連線失敗：${err.message || err}`;
+        }
+      });
+
+      document.getElementById('btnClearCloud').addEventListener('click', () => {
+        window.QuizBackend.setCustomCloudUrl('');
+        cloudUrlInput.value = '';
+        cloudTestMsg.className = 'notice notice-info';
+        cloudTestMsg.textContent = '💾 已切回本機瀏覽器紀錄模式。';
+        cloudTestMsg.classList.remove('hidden');
+        refreshModeUI();
+      });
+
+      async function loadDashboard() {
+        const res = await window.QuizBackend.verifyAndFetchAnalytics(currentTeacherPwd);
+        if (!res || res.status !== 'success') {
+          throw new Error((res && res.message) || '驗證失敗');
+        }
+        rawData = {
+          students: res.students || [],
+          quizLogs: res.quizLogs || [],
+          sessions: res.sessions || []
+        };
+        populateClassFilter();
+        renderAll();
+      }
+
+      document.getElementById('teacherLoginForm').addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        const pwd = teacherPwdInput.value.trim();
+        gateFeedback.classList.add('hidden');
+
+        if (!window.QuizBackend.isCloudEnabled() && !window.QuizBackend.hasLocalTeacherPwd()) {
+          window.QuizBackend.setLocalTeacherPwd(pwd);
+        }
+
+        currentTeacherPwd = pwd;
+        try {
+          await loadDashboard();
+          teacherGate.classList.add('hidden');
+          dashboardMain.classList.remove('hidden');
+          btnRefresh.classList.remove('hidden');
+          btnLogout.classList.remove('hidden');
+        } catch (err) {
+          currentTeacherPwd = '';
+          gateFeedback.textContent = `❌ ${err.message || err}`;
+          gateFeedback.classList.remove('hidden');
+        }
+      });
+
+      btnRefresh.addEventListener('click', async () => {
+        btnRefresh.textContent = '⏳ 載入中…';
+        try {
+          await loadDashboard();
+        } finally {
+          btnRefresh.textContent = '🔄 重新整理';
+        }
+      });
+
+      btnLogout.addEventListener('click', () => {
+        currentTeacherPwd = '';
+        teacherPwdInput.value = '';
+        dashboardMain.classList.add('hidden');
+        btnRefresh.classList.add('hidden');
+        btnLogout.classList.add('hidden');
+        teacherGate.classList.remove('hidden');
+        refreshModeUI();
+      });
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const t = btn.dataset.tab;
+          document.getElementById('tabStudents').classList.toggle('hidden', t !== 'students');
+          document.getElementById('tabQuestions').classList.toggle('hidden', t !== 'questions');
+          document.getElementById('tabLogs').classList.toggle('hidden', t !== 'logs');
+        });
+      });
+
+      function populateClassFilter() {
+        const classes = new Set();
+        rawData.students.forEach((s) => classes.add(s.className));
+        rawData.quizLogs.forEach((l) => classes.add(l.className));
+        const cur = filterClass.value;
+        filterClass.innerHTML = '<option value="ALL">全部班級</option>';
+        Array.from(classes).sort().forEach((c) => {
+          const opt = document.createElement('option');
+          opt.value = c;
+          opt.textContent = `${c} 班`;
+          filterClass.appendChild(opt);
+        });
+        if (Array.from(classes).includes(cur)) filterClass.value = cur;
+      }
+
+      filterClass.addEventListener('change', renderAll);
+      filterSeat.addEventListener('input', renderAll);
+
+      function getFiltered() {
+        const cls = filterClass.value;
+        const seatQ = filterSeat.value.trim();
+        const match = (r) => (cls === 'ALL' || String(r.className) === cls) && (!seatQ || String(r.seat).includes(seatQ));
+        return {
+          students: rawData.students.filter(match),
+          quizLogs: rawData.quizLogs.filter(match),
+          sessions: rawData.sessions.filter(match)
+        };
+      }
+
+      function accColor(acc) {
+        return acc >= 80 ? '#059669' : (acc >= 60 ? '#d97706' : '#dc2626');
+      }
+
+      function escapeHtml(s) {
+        return String(s || '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+      }
+
+      function renderAll() {
+        const { students, quizLogs, sessions } = getFiltered();
+
+        // KPIs
+        const totalAns = quizLogs.length;
+        const totalRight = quizLogs.filter((l) => l.isCorrect).length;
+        const avgAcc = totalAns > 0 ? Math.round((totalRight / totalAns) * 100) : 0;
+        const totalSec = quizLogs.reduce((acc, l) => acc + (Number(l.timeSpentSec) || 0), 0);
+        const avgSec = totalAns > 0 ? (totalSec / totalAns).toFixed(1) : '0';
+        const winCount = sessions.filter((s) => s.victory).length;
+
+        document.getElementById('kpiStudents').textContent = `${students.length} 位`;
+        document.getElementById('kpiAnswers').textContent = `${totalAns} 題`;
+        document.getElementById('kpiAnswersSub').textContent = `答對 ${totalRight} 題・全體平均正確率 ${avgAcc}%`;
+        document.getElementById('kpiAvgTime').textContent = `${avgSec}s`;
+        document.getElementById('kpiSessions').textContent = `${sessions.length} 場`;
+        document.getElementById('kpiSessionsSub').textContent = `成功守護紅毛城 ${winCount} 場`;
+
+        // Tab 1: Students
+        const sortedStudents = [...students].sort((a, b) => {
+          if (a.className !== b.className) return String(a.className).localeCompare(String(b.className), 'zh-Hant');
+          return (Number(a.seat) || 0) - (Number(b.seat) || 0);
+        });
+        const tbSt = document.getElementById('tbodyStudents');
+        tbSt.innerHTML = sortedStudents.length === 0
+          ? '<tr><td colspan="9" style="text-align:center;color:#78716c;padding:20px;">尚無學生作答資料，讓學生從遊戲首頁「開始闖關／登入」並作答後即會顯示於此。</td></tr>'
+          : sortedStudents.map((s) => {
+              const sLogs = quizLogs.filter((l) => l.className === s.className && l.seat === s.seat);
+              const ansCount = sLogs.length > 0 ? sLogs.length : (s.totalAnswered || 0);
+              const corCount = sLogs.length > 0 ? sLogs.filter((l) => l.isCorrect).length : (s.totalCorrect || 0);
+              const acc = ansCount > 0 ? Math.round((corCount / ansCount) * 100) : 0;
+              const bestStars = sessions
+                .filter((se) => se.className === s.className && se.seat === s.seat)
+                .reduce((mx, se) => Math.max(mx, se.stars || 0), 0);
+              return `
+                <tr>
+                  <td><b>${escapeHtml(s.className)}</b></td>
+                  <td><b>${escapeHtml(s.seat)} 號</b></td>
+                  <td>${ansCount}</td>
+                  <td>${corCount}</td>
+                  <td>
+                    <div class="acc-bar-wrap">
+                      <div class="acc-track"><div class="acc-fill" style="width:${acc}%;background:${accColor(acc)};"></div></div>
+                      <b>${acc}%</b>
+                    </div>
+                  </td>
+                  <td>${bestStars > 0 ? '⭐'.repeat(bestStars) : '—'}</td>
+                  <td>${s.hasPassword ? '<span class="tag tag-ok">已綁定密碼</span>' : '<span class="tag tag-warn">待學生重設</span>'}</td>
+                  <td style="font-size:12px;color:#57534e;">${escapeHtml(s.lastLoginAt || s.createdAt)}</td>
+                  <td style="display:flex;gap:5px;flex-wrap:wrap;">
+                    <button type="button" class="btn btn-sm" data-detail="${escapeHtml(s.className)}||${escapeHtml(s.seat)}">📋 明細</button>
+                    <button type="button" class="btn btn-sm btn-danger" data-reset="${escapeHtml(s.className)}||${escapeHtml(s.seat)}">🔑 重設密碼</button>
+                  </td>
+                </tr>
+              `;
+            }).join('');
+
+        tbSt.querySelectorAll('[data-detail]').forEach((b) => {
+          b.addEventListener('click', () => {
+            const [cls, seat] = b.dataset.detail.split('||');
+            openStudentDetail(cls, seat, quizLogs);
+          });
+        });
+        tbSt.querySelectorAll('[data-reset]').forEach((b) => {
+          b.addEventListener('click', async () => {
+            const [cls, seat] = b.dataset.reset.split('||');
+            if (!confirm(`確定要重設「${cls} 班 ${seat} 號」的密碼嗎？\n重設後該生下次登入時可自行設定一組新密碼。`)) return;
+            const res = await window.QuizBackend.resetStudentPassword(currentTeacherPwd, cls, seat);
+            alert(res.message || '已完成重設');
+            await loadDashboard();
+          });
+        });
+
+        // Tab 2: Question Analytics
+        const qMap = {};
+        (window.LESSON7_DATA?.questions || []).forEach((q) => {
+          qMap[q.id] = { id: q.id, category: q.category, prompt: q.prompt, total: 0, right: 0, secSum: 0, wrongChoices: {} };
+        });
+        quizLogs.forEach((l) => {
+          const item = qMap[l.questionId] || (qMap[l.questionId] = {
+            id: l.questionId || '?', category: l.category || '', prompt: l.prompt || '', total: 0, right: 0, secSum: 0, wrongChoices: {}
+          });
+          item.total += 1;
+          if (l.isCorrect) item.right += 1;
+          else {
+            const wt = l.chosenText || `選項${l.chosenIndex}`;
+            item.wrongChoices[wt] = (item.wrongChoices[wt] || 0) + 1;
+          }
+          item.secSum += Number(l.timeSpentSec) || 0;
+        });
+
+        const qStats = Object.values(qMap).map((q) => {
+          const acc = q.total > 0 ? Math.round((q.right / q.total) * 100) : null;
+          const topWrong = Object.entries(q.wrongChoices).sort((a, b) => b[1] - a[1])[0];
+          return { ...q, acc, topWrong };
+        });
+
+        const hardest = qStats
+          .filter((q) => q.total > 0 && q.right < q.total)
+          .sort((a, b) => a.acc - b.acc || b.total - a.total)
+          .slice(0, 5);
+
+        document.getElementById('hardestGrid').innerHTML = hardest.length === 0
+          ? '<div class="notice notice-ok" style="grid-column:1/-1;">🌟 目前篩選範圍內尚無錯題記錄，全班表現超棒！</div>'
+          : hardest.map((q, idx) => `
+              <div class="hard-item">
+                <h4>Top ${idx + 1} 易錯題（答對率 ${q.acc}%｜${q.right}/${q.total}）</h4>
+                <p><b>[${escapeHtml(q.category)}]</b> ${escapeHtml(q.prompt)}</p>
+                <p style="margin-top:4px;color:#9a3412;"><b>最多學生誤選：</b>${escapeHtml(q.topWrong ? `${q.topWrong[0]}（${q.topWrong[1]} 次）` : '—')}</p>
+              </div>
+            `).join('');
+
+        const sortedQs = [...qStats].sort((a, b) => (a.acc === null ? 999 : a.acc) - (b.acc === null ? 999 : b.acc));
+        document.getElementById('tbodyQuestions').innerHTML = sortedQs.map((q) => `
+          <tr>
+            <td><b>${escapeHtml(q.id)}</b><br><span class="tag tag-warn">${escapeHtml(q.category)}</span></td>
+            <td>${escapeHtml(q.prompt)}</td>
+            <td>${q.total}</td>
+            <td>${q.acc === null ? '<span style="color:#a8a29e;">尚無作答</span>' : `
+              <div class="acc-bar-wrap">
+                <div class="acc-track"><div class="acc-fill" style="width:${q.acc}%;background:${accColor(q.acc)};"></div></div>
+                <b>${q.acc}%</b>
+              </div>
+            `}</td>
+            <td>${q.total > 0 ? `${(q.secSum / q.total).toFixed(1)}s` : '—'}</td>
+            <td style="font-size:12.5px;color:#991b1b;">${q.topWrong ? `${escapeHtml(q.topWrong[0])}（${q.topWrong[1]}次）` : '—'}</td>
+          </tr>
+        `).join('');
+
+        // Tab 3: Sessions & Logs
+        document.getElementById('tbodySessions').innerHTML = [...sessions].reverse().map((se) => `
+          <tr>
+            <td style="font-size:12px;">${escapeHtml(se.timestamp)}</td>
+            <td>${escapeHtml(se.className)}</td>
+            <td>${escapeHtml(se.seat)} 號</td>
+            <td>${se.victory ? '<span class="tag tag-ok">通關</span>' : '<span class="tag tag-err">失守</span>'}</td>
+            <td>${se.stars ? '⭐'.repeat(se.stars) : '—'}</td>
+            <td>${se.correctCount} / ${se.totalQuestions}</td>
+            <td><b>${se.accuracy}%</b></td>
+            <td>${se.defeatedCount}</td>
+          </tr>
+        `).join('') || '<tr><td colspan="8" style="text-align:center;color:#78716c;">尚無場次結算紀錄</td></tr>';
+
+        document.getElementById('tbodyLogs').innerHTML = [...quizLogs].reverse().slice(0, 200).map((l) => `
+          <tr>
+            <td style="font-size:12px;">${escapeHtml(l.timestamp)}</td>
+            <td>${escapeHtml(l.className)}</td>
+            <td>${escapeHtml(l.seat)} 號</td>
+            <td><span class="tag tag-warn">${escapeHtml(l.category)}</span></td>
+            <td style="max-width:340px;">${escapeHtml(l.prompt)}</td>
+            <td>${escapeHtml(l.chosenText)}</td>
+            <td>${l.isCorrect ? '<span class="tag tag-ok">⭕ 答對</span>' : '<span class="tag tag-err">❌ 答錯</span>'}</td>
+            <td>${l.timeSpentSec || 0}s</td>
+          </tr>
+        `).join('') || '<tr><td colspan="8" style="text-align:center;color:#78716c;">尚無逐題作答明細</td></tr>';
+      }
+
+      function openStudentDetail(cls, seat, allFilteredLogs) {
+        const logs = allFilteredLogs.filter((l) => l.className === cls && l.seat === seat);
+        const cor = logs.filter((l) => l.isCorrect).length;
+        const acc = logs.length > 0 ? Math.round((cor / logs.length) * 100) : 0;
+        document.getElementById('detailTitle').textContent = `📋 ${cls} 班 ${seat} 號 — 逐題作答分析`;
+        document.getElementById('detailSummary').textContent = `共作答 ${logs.length} 題，答對 ${cor} 題，正確率 ${acc}%`;
+        document.getElementById('detailBody').innerHTML = [...logs].reverse().map((l) => `
+          <tr>
+            <td style="font-size:12px;">${escapeHtml(l.timestamp)}</td>
+            <td><span class="tag tag-warn">${escapeHtml(l.category)}</span></td>
+            <td>${escapeHtml(l.prompt)}</td>
+            <td>${escapeHtml(l.chosenText)}</td>
+            <td>${escapeHtml(l.correctText)}</td>
+            <td>${l.isCorrect ? '<span class="tag tag-ok">⭕</span>' : '<span class="tag tag-err">❌</span>'}</td>
+            <td>${l.timeSpentSec || 0}s</td>
+          </tr>
+        `).join('') || '<tr><td colspan="7" style="text-align:center;color:#78716c;">尚無逐題作答紀錄</td></tr>';
+        document.getElementById('detailModal').classList.add('open');
+      }
+
+      document.getElementById('btnCloseDetail').addEventListener('click', () => {
+        document.getElementById('detailModal').classList.remove('open');
+      });
+
+      document.getElementById('btnExportCsv').addEventListener('click', () => {
+        const { quizLogs } = getFiltered();
+        const header = ['作答時間', '場次ID', '班級', '座號', '課別', '題號', '題型', '題目', '學生選擇', '正確答案', '結果', '耗時秒數'];
+        const rows = quizLogs.map((l) => [
+          l.timestamp, l.sessionId, l.className, l.seat, l.lessonCode, l.questionId,
+          l.category, l.prompt, l.chosenText, l.correctText, l.isCorrect ? 'O' : 'X', l.timeSpentSec
+        ]);
+        const csv = '\uFEFF' + [header, ...rows].map((r) => r.map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `康軒三上國語大作戰_答題分析_${new Date().toISOString().slice(0, 10)}.csv`;
+        a.click();
+      });
+
+      refreshModeUI();
+    })();
+  </script>
+</body>
+</html>

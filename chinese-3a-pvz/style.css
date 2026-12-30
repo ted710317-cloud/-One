@@ -1087,3 +1087,92 @@ html, body {
   .node-card-sub, .hero-zhen-tag { display: none; }
   .hero-zhen-img { height: 54px; }
 }
+
+/* ===== STUDENT AUTH BAR & LOGIN MODAL ===== */
+.student-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1.5px solid #38bdf8;
+  color: #e0f2fe;
+  font-size: 12.5px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+.student-badge-pill.logged-in {
+  background: rgba(6, 78, 59, 0.85);
+  border-color: #34d399;
+  color: #d1fae5;
+}
+.student-badge-pill.test-mode {
+  background: rgba(91, 33, 182, 0.86);
+  border-color: #c4b5fd;
+  color: #f3e8ff;
+}
+.btn-teacher-link {
+  text-decoration: none;
+  background: linear-gradient(180deg, #fef08a, #f59e0b) !important;
+  color: #3b1c06 !important;
+  border-color: #b45309 !important;
+}
+
+.login-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.login-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.login-field-full {
+  grid-column: 1 / -1;
+}
+.login-field label {
+  font-size: 13px;
+  font-weight: 900;
+  color: #5c2a0c;
+}
+.login-field input {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 2px solid #d6b88d;
+  background: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  color: #2c1e16;
+  outline: none;
+}
+.login-field input:focus {
+  border-color: #ea580c;
+  box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.16);
+}
+.login-tip-box {
+  background: #fffbeb;
+  border: 1.5px solid #fbbf24;
+  border-radius: 12px;
+  padding: 9px 11px;
+  font-size: 12.5px;
+  color: #78350f;
+  line-height: 1.5;
+}
+.login-feedback {
+  display: none;
+  padding: 9px 11px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.45;
+}
+.login-feedback.show { display: block; }
+.login-feedback.is-err { background: #fef2f2; border: 1.5px solid #f87171; color: #991b1b; }
+.login-feedback.is-ok { background: #ecfdf5; border: 1.5px solid #34d399; color: #065f46; }
+
+@media (max-width: 760px) {
+  .student-badge-pill { display: none; }
+}
