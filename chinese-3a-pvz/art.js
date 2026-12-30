@@ -704,28 +704,36 @@ window.TamsuiArt = (() => {
     const drawH = (heights[e.type] || 94) * dScale;
     const drawW = drawH;
 
-    const frozen = e.stunTimer > 0;
-    const spdFactor = frozen ? 0 : (e.slowTimer > 0 || e.wetTimer > 0 ? 4 : 8);
+    const frozen = !isBoss && e.stunTimer > 0;
+    const isEnraged = isBoss && (e.revivedOnce || e.enraged);
+    const spdFactor = frozen ? 0 : (isEnraged ? 12 : ((e.slowTimer > 0 || e.wetTimer > 0) ? 5 : 8));
     const walkBob = frozen ? 0 : Math.abs(Math.sin(time * spdFactor + e.seed)) * (isBoss ? 5 : (isBrute ? 4 : 3.5));
     const tilt = frozen ? (Math.sin(time * 38) * 0.05) : Math.sin(time * 4.5 + e.seed) * (isBoss ? 0.025 : 0.035);
 
     ctx.save();
     ctx.translate(e.x, e.footY);
 
-    // 巨型 Boss 佔據 4 格（2×2）紅色警示威壓光圈（復活第2階段更亮更狂暴！）
+    // 巨型 Boss 佔據 4 格（2×2）紅色警示威壓光圈（復活第2階段進入雙層紅金狂暴特效！）
     if (isBoss) {
-      const pulse = (e.revivedOnce ? 0.42 : 0.26) + Math.sin(time * (e.revivedOnce ? 7 : 4)) * 0.09;
-      ctx.fillStyle = e.revivedOnce ? `rgba(185, 28, 28, ${pulse})` : `rgba(220, 38, 38, ${pulse})`;
+      const pulse = (isEnraged ? 0.50 : 0.26) + Math.sin(time * (isEnraged ? 9 : 4)) * 0.1;
+      ctx.fillStyle = isEnraged ? `rgba(220, 38, 38, ${pulse})` : `rgba(220, 38, 38, ${pulse})`;
       ctx.beginPath();
-      ctx.ellipse(0, -14, 122, 42, 0, 0, Math.PI * 2);
+      ctx.ellipse(0, -14, isEnraged ? 134 : 122, isEnraged ? 46 : 42, 0, 0, Math.PI * 2);
       ctx.fill();
-      ctx.strokeStyle = e.revivedOnce ? '#fde047' : 'rgba(254, 202, 202, 0.78)';
-      ctx.lineWidth = e.revivedOnce ? 4 : 3;
+      ctx.strokeStyle = isEnraged ? '#fde047' : 'rgba(254, 202, 202, 0.78)';
+      ctx.lineWidth = isEnraged ? 4.5 : 3;
       ctx.setLineDash([10, 6]);
       ctx.beginPath();
-      ctx.ellipse(0, -14, 122, 42, 0, 0, Math.PI * 2);
+      ctx.ellipse(0, -14, isEnraged ? 134 : 122, isEnraged ? 46 : 42, 0, 0, Math.PI * 2);
       ctx.stroke();
       ctx.setLineDash([]);
+      if (isEnraged) {
+        ctx.strokeStyle = 'rgba(239, 68, 68, 0.9)';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.ellipse(0, -14, 144 + Math.sin(time * 8) * 5, 50, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
 
       if (e.reviveAnim > 0) {
         const ringR = (1.4 - e.reviveAnim) * 180;
@@ -762,12 +770,16 @@ window.TamsuiArt = (() => {
       const bottomPad = drawH * (24 / 512);
       if (e.hitFlash > 0) {
         ctx.filter = 'brightness(1.9) contrast(1.15)';
-      } else if (e.stunTimer > 0) {
+      } else if (isEnraged) {
+        ctx.filter = 'drop-shadow(0 0 18px #ef4444) drop-shadow(0 0 8px #f97316) saturate(1.45)';
+      } else if (!isBoss && e.stunTimer > 0) {
         ctx.filter = 'brightness(1.4) saturate(1.8) drop-shadow(0 0 8px #fde047)';
       } else if (e.slowTimer > 0 || e.wetTimer > 0) {
-        ctx.filter = 'hue-rotate(140deg) saturate(1.35) brightness(1.12)';
-      } else if (isBoss && e.revivedOnce) {
-        ctx.filter = 'drop-shadow(0 0 14px #ef4444) saturate(1.25)';
+        ctx.filter = isBoss
+          ? 'drop-shadow(0 0 10px #38bdf8) saturate(1.18)'
+          : 'hue-rotate(140deg) saturate(1.35) brightness(1.12)';
+      } else if (isBoss) {
+        ctx.filter = 'drop-shadow(0 0 10px rgba(239, 68, 68, 0.7))';
       }
       ctx.drawImage(img, -drawW / 2, -drawH + bottomPad, drawW, drawH);
       ctx.filter = 'none';
@@ -788,9 +800,20 @@ window.TamsuiArt = (() => {
     ctx.fillStyle = 'rgba(0, 0, 0, 0.72)';
     roundRect(ctx, -bw / 2, hpY, bw, isBoss ? 10 : 7, 4);
     ctx.fill();
-    ctx.fillStyle = e.stunTimer > 0 ? '#fde047' : ((e.slowTimer > 0 || e.wetTimer > 0) ? '#38bdf8' : (isBoss && e.revivedOnce ? '#f97316' : '#ef4444'));
+    ctx.fillStyle = isEnraged ? '#f97316' : ((!isBoss && e.stunTimer > 0) ? '#fde047' : ((e.slowTimer > 0 || e.wetTimer > 0) ? '#38bdf8' : '#ef4444'));
     roundRect(ctx, -bw / 2 + 1, hpY + 1, (bw - 2) * ratio, isBoss ? 8 : 5, 3);
     ctx.fill();
+
+    if (isBoss) {
+      ctx.font = 'bold 12.5px "Microsoft JhengHei", sans-serif';
+      ctx.textAlign = 'center';
+      const tagText = isEnraged ? '🔥 狂暴×1.6・半霸體' : '🛡️ 半霸體・抗擊退抗暈';
+      ctx.strokeStyle = 'rgba(0,0,0,0.85)';
+      ctx.lineWidth = 3.5;
+      ctx.strokeText(tagText, 0, hpY - 6);
+      ctx.fillStyle = isEnraged ? '#fde047' : '#fecaca';
+      ctx.fillText(tagText, 0, hpY - 6);
+    }
 
     ctx.restore();
   }

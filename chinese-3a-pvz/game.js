@@ -20,7 +20,7 @@
     hat: { name: '燈塔先鋒', hp: 420, speed: 30, dps: 26 },
     pot: { name: '渡船鐵桶', hp: 700, speed: 26, dps: 30 },
     brute: { name: '巨力水手', hp: 1150, speed: 22, dps: 35 },
-    captain: { name: '渡船船長', hp: 3400, reviveHp: 2800, speed: 16, dps: 46 }
+    captain: { name: '渡船船長', hp: 6500, reviveHp: 5500, speed: 19, dps: 95 }
   };
 
   // 每波速度倍率（8 欄長跑道配合大幅提速：1.25x -> 1.62x -> 2.00x）
@@ -1499,13 +1499,17 @@
           e.slowTimer = 3.2;
         }
 
-        // ⚡ 雷元素：連鎖跳電 ＋ 若目標濕潤觸發「⚡💧感電雙倍麻痺！」
+        // ⚡ 雷元素：連鎖跳電 ＋ 若目標濕潤觸發「⚡💧感電」（Boss 半霸體免疫定身但吃雙倍傷害！）
         if (b.elem === 'lightning') {
           const isWet = e.wetTimer > 0 || e.slowTimer > 0;
           if (isWet) {
             finalDmg *= 2;
-            e.stunTimer = Math.max(e.stunTimer, 1.0);
-            addFloatText(e.x, e.footY - 82, '⚡💧感電!', '#fde047');
+            if (!e.isBoss) {
+              e.stunTimer = Math.max(e.stunTimer, 1.0);
+              addFloatText(e.x, e.footY - 82, '⚡💧感電!', '#fde047');
+            } else {
+              addFloatText(e.x, e.footY - 126, '🛡️霸體抗暈 ⚡×2!', '#fde047');
+            }
             window.gameAudio.playShock();
           }
           // 跳躍最多 2 隻（Lv2 跳 3 隻，三系巨化跳 4 隻）附近敵人
@@ -1529,11 +1533,17 @@
           }
         }
 
-        // 🌪️ 風元素：龍捲風機率把敵人吹退 1 格
+        // 🌪️ 風元素：龍捲風機率把一般敵人吹退 1 格（Boss 半霸體完全免疫擊退！）
         if (b.elem === 'wind' && Math.random() < (b.giant ? 0.65 : (b.elemLv >= 2 ? 0.55 : 0.36))) {
-          const maxR = Art.rowSpanAtY(e.footY).right + 20;
-          e.x = Math.min(maxR, e.x + (e.isBoss ? 26 : 58));
-          addFloatText(e.x, e.footY - 76, '🌪️龍捲吹退!', '#4ade80');
+          if (e.isBoss) {
+            if (Math.random() < 0.25) {
+              addFloatText(e.x, e.footY - 116, '🛡️半霸體免疫擊退!', '#fca5a5');
+            }
+          } else {
+            const maxR = Art.rowSpanAtY(e.footY).right + 20;
+            e.x = Math.min(maxR, e.x + 58);
+            addFloatText(e.x, e.footY - 76, '🌪️龍捲吹退!', '#4ade80');
+          }
         }
 
         e.hp -= finalDmg;
@@ -1563,7 +1573,7 @@
       if (e.reviveAnim > 0) e.reviveAnim = Math.max(0, e.reviveAnim - bdt);
       if (e.slowTimer > 0) e.slowTimer = Math.max(0, e.slowTimer - bdt);
       if (e.wetTimer > 0) e.wetTimer = Math.max(0, e.wetTimer - bdt);
-      if (e.stunTimer > 0) {
+      if (!e.isBoss && e.stunTimer > 0) {
         e.stunTimer = Math.max(0, e.stunTimer - bdt);
         continue;
       }
@@ -1609,7 +1619,8 @@
         }
       } else {
         const slowed = e.slowTimer > 0 || e.wetTimer > 0;
-        const spd = slowed ? e.speed * 0.54 : e.speed;
+        const slowMult = e.isBoss ? 0.80 : 0.54;
+        const spd = slowed ? e.speed * slowMult : e.speed;
         e.x -= spd * bdt;
       }
 
@@ -1646,7 +1657,7 @@
             if (!f.bossHitIds) f.bossHitIds = new Set();
             f.bossHitIds.add(e.id);
             e.hp -= 850;
-            e.x += 150;
+            e.x += 90;
             e.hitFlash = 0.25;
             addFloatText(e.x, e.footY - 120, '⛴️ 重創 Boss -850!', '#38bdf8');
             if (e.hp <= 0) handleEnemyZeroHp(j);
@@ -1704,19 +1715,21 @@
     if (!e) return;
     if (e.isBoss && !e.revivedOnce) {
       e.revivedOnce = true;
+      e.enraged = true;
       e.hp = ENEMY_TYPES.captain.reviveHp;
       e.maxHp = ENEMY_TYPES.captain.reviveHp;
       e.reviveAnim = 1.4;
-      e.speed *= 1.25;
+      e.speed *= 1.6;
+      e.dps = Math.round(e.dps * 1.6);
       e.stunTimer = 0;
       const maxR = Art.rowSpanAtY(e.footY).right + 40;
-      e.x = Math.min(maxR, e.x + 70);
+      e.x = Math.min(maxR, e.x + 28);
       window.gameAudio.playWave();
       window.gameAudio.playShock();
-      addParticles(e.x, e.footY - 80, '#ef4444', 32);
-      addParticles(e.x, e.footY - 80, '#fde047', 22);
-      addFloatText(e.x, e.footY - 140, '💀 不屈復活！狂暴二階段！', '#fde047');
-      showWaveBanner('💀 渡船船長不甘心失敗，怒氣復活（第 2 階段）！');
+      addParticles(e.x, e.footY - 80, '#ef4444', 36);
+      addParticles(e.x, e.footY - 80, '#fde047', 24);
+      addFloatText(e.x, e.footY - 140, '🔥 狂暴復活！1.6 倍極速推進！', '#fde047');
+      showWaveBanner('🔥 渡船船長狂暴復活！進入紅光 1.6 倍速壓境狀態（半霸體全開）！');
       updateUI();
       return;
     }
