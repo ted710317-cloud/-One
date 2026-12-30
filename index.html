@@ -1,378 +1,1593 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>朕的教學工坊 - 偉朕老師的數位互動教具與智慧教學工具</title>
-  <meta name="description" content="朕的教學工坊 - 偉朕老師專為國小教學現場打造的智慧雲端樞紐：包含「數學遊戲吧」與「教學工具」兩大核心大廳！">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>朕的教學工坊｜教學工具 ✕ 數學教學 ✕ 教學相關遊戲</title>
+  <meta name="description" content="國小現場偉朕老師數位教學工坊：統整 6 大智慧班級經營教學工具、4 座數學概念探究實驗室，與 8 款國語、社會、數學跨科互動教學遊戲。" />
+  <link rel="icon" type="image/jpeg" href="./assets/hub/avatar-icon.jpg" />
+  <link rel="apple-touch-icon" href="./assets/hub/teacher-avatar.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    try {
+      var savedTheme = localStorage.getItem('imperial_workshop_theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = savedTheme;
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      }
+    } catch (_) {}
+  </script>
   <style>
-    :root {
-      --bg-dark: #070b18;
-      --card-bg: rgba(13, 22, 45, 0.92);
-      --gold: #ffe600;
-      --gold-glow: rgba(255, 230, 0, 0.45);
-      --royal-gold: #ffc400;
-      --cyan: #00f3ff;
-      --pink: #ff007f;
-      --indigo: #6366f1;
-      --emerald: #10b981;
-      --amber: #f59e0b;
-      --text: #f1f5f9;
-      --text-muted: #94a3b8;
+    @font-face {
+      font-family: "BakudaiBrush";
+      src: url("https://cdn.jsdelivr.net/gh/max32002/bakudaifont@1.49/webfont/Bakudai-Medium.woff2") format("woff2");
+      font-weight: 400 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "BakudaiBrush";
+      src: url("https://cdn.jsdelivr.net/gh/max32002/bakudaifont@1.49/webfont/Bakudai-Bold.woff2") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    :root {
+      --bg: #FAF5E8;
+      --surface: #FFFDF9;
+      --surface-alt: #F3EBD8;
+      --text: #2A211C;
+      --text-secondary: #4D3F36;
+      --text-muted: #706055;
+      --border: #E2D5BA;
+      --primary: #0F6E66;
+      --primary-hover: #0B554F;
+      --primary-soft: #E5F3F0;
+      --primary-border: rgba(15, 110, 102, 0.28);
+      --accent: #B83B28;
+      --accent-seal: #A82419;
+      --accent-soft: #FCECE8;
+      --accent-border: rgba(184, 59, 40, 0.28);
+      --gold: #B7791F;
+      --gold-bright: #D4A64A;
+      --gold-soft: #FDF3DC;
+      --gold-border: rgba(183, 121, 31, 0.34);
+      --info: #2C5E8A;
+      --info-soft: #E9F1F8;
+      --info-border: rgba(44, 94, 138, 0.28);
+      --plum: #6B4C8C;
+      --plum-soft: #F3EEF8;
+      --plum-border: rgba(107, 76, 140, 0.28);
+      --shadow-sm: 0 2px 6px rgba(42, 33, 28, 0.06);
+      --shadow-md: 0 10px 26px rgba(42, 33, 28, 0.10);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
+      --topbar-h: 68px;
     }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #151412;
+        --surface: #1F1D1A;
+        --surface-alt: #2A2622;
+        --text: #F2ECE1;
+        --text-secondary: #D7CEC0;
+        --text-muted: #A69A89;
+        --border: #3F3830;
+        --primary: #34D3BE;
+        --primary-hover: #28B9A6;
+        --primary-soft: rgba(52, 211, 190, 0.14);
+        --primary-border: rgba(52, 211, 190, 0.34);
+        --accent: #EE7A66;
+        --accent-seal: #C93B2B;
+        --accent-soft: rgba(238, 122, 102, 0.16);
+        --accent-border: rgba(238, 122, 102, 0.34);
+        --gold: #F2BA49;
+        --gold-bright: #E5B95C;
+        --gold-soft: rgba(242, 186, 73, 0.14);
+        --gold-border: rgba(242, 186, 73, 0.34);
+        --info: #78AEE0;
+        --info-soft: rgba(120, 174, 224, 0.16);
+        --info-border: rgba(120, 174, 224, 0.34);
+        --plum: #B89CE0;
+        --plum-soft: rgba(184, 156, 224, 0.16);
+        --plum-border: rgba(184, 156, 224, 0.34);
+        --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+        --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #151412;
+      --surface: #1F1D1A;
+      --surface-alt: #2A2622;
+      --text: #F2ECE1;
+      --text-secondary: #D7CEC0;
+      --text-muted: #A69A89;
+      --border: #3F3830;
+      --primary: #34D3BE;
+      --primary-hover: #28B9A6;
+      --primary-soft: rgba(52, 211, 190, 0.14);
+      --primary-border: rgba(52, 211, 190, 0.34);
+      --accent: #EE7A66;
+      --accent-seal: #C93B2B;
+      --accent-soft: rgba(238, 122, 102, 0.16);
+      --accent-border: rgba(238, 122, 102, 0.34);
+      --gold: #F2BA49;
+      --gold-bright: #E5B95C;
+      --gold-soft: rgba(242, 186, 73, 0.14);
+      --gold-border: rgba(242, 186, 73, 0.34);
+      --info: #78AEE0;
+      --info-soft: rgba(120, 174, 224, 0.16);
+      --info-border: rgba(120, 174, 224, 0.34);
+      --plum: #B89CE0;
+      --plum-soft: rgba(184, 156, 224, 0.16);
+      --plum-border: rgba(184, 156, 224, 0.34);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, 'PingFang TC', 'Microsoft JhengHei', sans-serif;
-      background: radial-gradient(circle at 50% 12%, #1a2752 0%, var(--bg-dark) 85%);
+      font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(15, 110, 102, 0.06), transparent 36%),
+        radial-gradient(circle at 90% 8%, rgba(183, 121, 31, 0.08), transparent 34%);
       color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 30px 20px 50px;
-      overflow-x: hidden;
-      position: relative;
-    }
-
-    /* Ambient animated lighting */
-    body::before {
-      content: '';
-      position: absolute;
-      top: -15%;
-      left: 10%;
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(circle, rgba(255, 215, 0, 0.12) 0%, transparent 70%);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    body::after {
-      content: '';
-      position: absolute;
-      bottom: -15%;
-      right: 10%;
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(circle, rgba(99, 102, 241, 0.12) 0%, transparent 70%);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .container {
-      max-width: 1000px;
-      width: 100%;
-      z-index: 1;
-      text-align: center;
-      margin: auto 0;
-    }
-
-    /* Grand Header */
-    .header {
-      margin-bottom: 46px;
-      position: relative;
-    }
-
-    .crown-icon {
-      font-size: clamp(46px, 7vw, 64px);
-      display: inline-block;
-      margin-bottom: 8px;
-      filter: drop-shadow(0 0 22px rgba(255, 230, 0, 0.75));
-      animation: crownBob 2.5s ease-in-out infinite alternate;
-    }
-
-    @keyframes crownBob {
-      0% { transform: translateY(0) rotate(-3deg); }
-      100% { transform: translateY(-8px) rotate(3deg); }
-    }
-
-    .hall-sub {
-      font-size: 13.5px;
-      font-weight: 800;
-      color: var(--gold);
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      margin-bottom: 12px;
-    }
-
-    .hall-title {
-      font-size: clamp(36px, 7vw, 60px);
-      font-weight: 900;
-      letter-spacing: 3px;
-      background: linear-gradient(135deg, #ffffff 10%, #ffe600 55%, #ff9100 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 14px;
-      text-shadow: 0 0 45px rgba(255, 230, 0, 0.45);
-    }
-
-    .hall-desc {
-      font-size: 16px;
-      color: var(--text-muted);
-      max-width: 700px;
-      margin: 0 auto;
       line-height: 1.65;
+      min-height: 100vh;
     }
 
-    /* ==========================================================================
-       Two Grand Entrance Cards (雙核心旗艦傳送門)
-       ========================================================================== */
-    .gateways-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 30px;
-      margin-bottom: 46px;
-      text-align: left;
-    }
+    a { color: inherit; }
 
-    .gateway-card {
-      background: var(--card-bg);
-      border: 2px solid rgba(255, 255, 255, 0.15);
-      border-radius: 26px;
-      padding: 38px 32px;
-      position: relative;
-      overflow: hidden;
-      backdrop-filter: blur(18px);
-      transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .gateway-card::before {
-      content: '';
-      position: absolute;
+    /* ===== Topbar (Antigravity 手冊一致頂部導覽列) ===== */
+    .topbar {
+      position: sticky;
       top: 0;
-      left: 0;
-      right: 0;
-      height: 6px;
-      transition: all 0.3s;
-    }
-
-    /* Gateway 1: 數學遊戲吧 */
-    .gateway-math::before {
-      background: linear-gradient(90deg, #ffe600, #00f3ff, #0066ff);
-    }
-    .gateway-math:hover {
-      transform: translateY(-10px);
-      border-color: rgba(255, 230, 0, 0.75);
-      box-shadow: 0 24px 60px rgba(255, 230, 0, 0.32);
-    }
-
-    /* Gateway 2: 教學工具 (班級經營工具) */
-    .gateway-class::before {
-      background: linear-gradient(90deg, #f59e0b, #ec4899, #6366f1);
-    }
-    .gateway-class:hover {
-      transform: translateY(-10px);
-      border-color: rgba(99, 102, 241, 0.75);
-      box-shadow: 0 24px 60px rgba(99, 102, 241, 0.32);
-    }
-
-    .gateway-header {
+      z-index: 40;
+      height: var(--topbar-h);
+      padding: 0 22px;
+      background: rgba(250, 245, 232, 0.90);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
       display: flex;
       align-items: center;
-      gap: 16px;
-      margin-bottom: 14px;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    :root[data-theme="dark"] .topbar {
+      background: rgba(21, 20, 18, 0.90);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .topbar {
+        background: rgba(21, 20, 18, 0.90);
+      }
     }
 
-    .gateway-icon {
-      font-size: 44px;
-      filter: drop-shadow(0 0 14px rgba(255, 230, 0, 0.5));
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      text-decoration: none;
     }
-
-    .gateway-title {
-      font-size: clamp(22px, 3.8vw, 32px);
+    .brand-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1.5px solid var(--gold-bright);
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+    }
+    .brand-text h1 {
+      font-size: 18px;
       font-weight: 900;
-      color: #ffffff;
-      letter-spacing: 1px;
+      letter-spacing: 0.03em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
       white-space: nowrap;
     }
-
-    .gateway-tagline {
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      margin-bottom: 16px;
-    }
-
-    .tag-math { color: var(--gold); }
-    .tag-class { color: #fbbf24; }
-
-    .gateway-desc {
-      font-size: 15px;
-      color: #cbd5e1;
-      line-height: 1.65;
-      margin-bottom: 22px;
-    }
-
-    .gateway-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 30px;
-    }
-
-    .g-badge {
-      font-size: 12.5px;
-      font-weight: 800;
-      padding: 6px 14px;
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      color: #e2e8f0;
-    }
-
-    .btn-gateway {
+    .brand-seal-mini {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      width: 100%;
-      padding: 16px 24px;
-      border-radius: 16px;
-      font-size: 17px;
-      font-weight: 900;
-      text-decoration: none;
-      transition: all 0.25s;
-      cursor: pointer;
-      border: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 4px;
+      background: var(--accent-seal);
+      color: #FAF0D4;
+      font-family: "BakudaiBrush", "DFKai-SB", "標楷體", serif;
+      font-size: 14px;
+      font-weight: 700;
+      transform: rotate(-4deg);
+      box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.28);
+      flex-shrink: 0;
     }
-
-    .btn-gateway-math {
-      background: linear-gradient(135deg, #ffe600 0%, #ff9100 100%);
-      color: #050b1a;
-      box-shadow: 0 6px 24px rgba(255, 230, 0, 0.45);
-    }
-    .btn-gateway-math:hover {
-      box-shadow: 0 10px 35px rgba(255, 230, 0, 0.7);
-      filter: brightness(1.1);
-      transform: scale(1.02);
-    }
-
-    .btn-gateway-class {
-      background: linear-gradient(135deg, #f59e0b 0%, #d946ef 50%, #6366f1 100%);
-      color: #ffffff;
-      box-shadow: 0 6px 24px rgba(99, 102, 241, 0.45);
-    }
-    .btn-gateway-class:hover {
-      box-shadow: 0 10px 35px rgba(99, 102, 241, 0.7);
-      filter: brightness(1.1);
-      transform: scale(1.02);
-    }
-
-    .footer-note {
-      font-size: 13.5px;
+    .brand-subtitle {
+      display: block;
+      font-size: 12px;
       color: var(--text-muted);
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px dashed rgba(255, 230, 0, 0.35);
-      border-radius: 14px;
-      padding: 16px 24px;
-      display: inline-block;
-      max-width: 760px;
-      line-height: 1.65;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .footer-note strong {
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      color: var(--text-muted);
+      font-size: 14px;
+      pointer-events: none;
+    }
+    .search-box input {
+      width: 260px;
+      padding: 8px 12px 8px 32px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .search-box input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s, border-color 0.18s, transform 0.15s;
+    }
+    .btn:hover {
+      background: var(--surface-alt);
+      border-color: var(--gold-border);
+      transform: translateY(-1px);
+    }
+
+    /* ===== Main Container ===== */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 26px 22px 56px;
+    }
+
+    /* ===== Hero (復刻 Antigravity 教師實戰推廣手冊深青綠金邊封面) ===== */
+    .hero {
+      background: linear-gradient(135deg, #132D32 0%, #0F6E66 62%, #185753 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      border: 1.5px solid var(--gold-bright);
+      padding: 26px 28px;
+      box-shadow: 0 18px 40px rgba(19, 45, 50, 0.22);
+      margin-bottom: 26px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      right: -80px;
+      bottom: -80px;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212, 166, 74, 0.18), transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(253, 230, 138, 0.35);
+      color: #FEF3C7;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .hero-updated {
+      font-size: 12.5px;
+      color: rgba(229, 243, 240, 0.85);
+      font-weight: 600;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+      gap: 24px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-copy h2 {
+      font-size: clamp(26px, 3.6vw, 36px);
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 10px;
+      letter-spacing: 0.02em;
+    }
+    .hero-copy p {
+      font-size: 15.5px;
+      line-height: 1.72;
+      color: rgba(255, 255, 255, 0.94);
+      margin-bottom: 16px;
+    }
+    .hero-copy p strong { color: #FDE68A; }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .hero-stat {
+      padding: 5px 11px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #FFFDF9;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn-hero-gold {
+      background: #FFFDF9;
+      color: #132D32;
+      border: 1.5px solid var(--gold-bright);
+      padding: 9px 16px;
+      border-radius: 11px;
+      font-size: 13.5px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: transform 0.16s, background 0.16s;
+    }
+    .btn-hero-gold:hover { background: #FDF3DC; transform: translateY(-2px); }
+    .btn-hero-ghost {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      padding: 9px 14px;
+      border-radius: 11px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.16s, transform 0.16s;
+    }
+    .btn-hero-ghost:hover { background: rgba(255, 255, 255, 0.22); transform: translateY(-2px); }
+
+    /* Hero Visual Pair: Q版朕老師 + 奏摺語錄 ＋ 硃砂朕印 */
+    .hero-visual-pair {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+    }
+    .hero-avatar-showcase {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    .hero-avatar-frame {
+      width: 118px;
+      height: 118px;
+      border-radius: 18px;
+      padding: 3px;
+      border: 2px solid var(--gold-bright);
+      background: rgba(212, 166, 74, 0.18);
+      box-shadow: 0 12px 26px rgba(10, 20, 22, 0.32);
+    }
+    .hero-avatar-frame img {
+      width: 100%;
+      height: 100%;
+      border-radius: 14px;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-avatar-caption {
+      font-size: 12px;
+      font-weight: 800;
+      color: #FDE68A;
+      background: rgba(15, 30, 34, 0.6);
+      border: 1px solid rgba(212, 166, 74, 0.45);
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .memorial-scroll {
+      position: relative;
+      flex: 1;
+      max-width: 310px;
+      border-radius: 10px;
+      border-top: 4px solid #8C2318;
+      border-bottom: 4px solid #8C2318;
+      border-left: 1.5px solid var(--gold-bright);
+      border-right: 1.5px solid var(--gold-bright);
+      background: linear-gradient(180deg, #F5E6BE 0%, #EAD092 100%);
+      padding: 16px 20px 22px;
+      box-shadow: 0 12px 26px rgba(10, 20, 22, 0.3), inset 0 0 12px rgba(140, 35, 24, 0.10);
+      font-family: "BakudaiBrush", "DFKai-SB", "BiauKai", "標楷體", serif;
+      color: #A82419;
+      text-align: center;
+    }
+    .memorial-heading {
+      font-size: 12.5px;
+      letter-spacing: 0.2em;
+      color: #7A2B20;
+      opacity: 0.85;
+      margin-bottom: 6px;
+      font-family: "Noto Sans TC", sans-serif;
+      font-weight: 800;
+    }
+    .memorial-body {
+      font-size: 22px;
+      line-height: 1.48;
+      font-weight: 700;
+      padding-right: 26px;
+    }
+    .memorial-seal {
+      position: absolute;
+      right: 14px;
+      bottom: 12px;
+      width: 48px;
+      height: 48px;
+      border-radius: 5px;
+      background: #A82419;
+      border: 1.5px solid #8C2318;
+      color: #FAF0D4;
+      font-size: 31px;
+      line-height: 1;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transform: rotate(-3deg);
+      box-shadow: inset 0 0 5px rgba(80, 10, 10, 0.32), 0 2px 6px rgba(0, 0, 0, 0.22);
+    }
+
+    /* ===== Filter & Quick Jump Strip ===== */
+    .filter-strip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .chip:hover { border-color: var(--primary); color: var(--primary); }
+    .chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px var(--primary-border);
+    }
+    .chip-seal {
+      font-family: "BakudaiBrush", "DFKai-SB", "標楷體", serif;
+      font-size: 12px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--accent-seal);
+      color: #FAF0D4;
+      font-weight: 700;
+    }
+    .chip.active .chip-seal {
+      background: #FAF0D4;
+      color: #A82419;
+    }
+    .filter-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    /* ===== Category Section + Dedicated Mascot + Cinnabar Stamp ===== */
+    .hall-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px 24px 26px;
+      margin-bottom: 26px;
+      box-shadow: var(--shadow-sm);
+    }
+    .hall-section.is-hidden { display: none; }
+
+    .hall-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 18px;
+      margin-bottom: 20px;
+      border-bottom: 1.5px dashed var(--border);
+    }
+    .hall-header-main {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+    .hall-seal {
+      width: 56px;
+      height: 56px;
+      border-radius: 8px;
+      background: var(--accent-seal);
+      border: 2px solid #7E1911;
+      color: #FAF0D4;
+      font-family: "BakudaiBrush", "DFKai-SB", "BiauKai", "標楷體", serif;
+      font-size: 21px;
+      line-height: 1.05;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transform: rotate(-3deg);
+      box-shadow: inset 0 0 6px rgba(60, 5, 5, 0.35), 0 4px 10px rgba(168, 36, 25, 0.22);
+      flex-shrink: 0;
+      letter-spacing: 0.05em;
+    }
+    .hall-title-wrap { min-width: 0; }
+    .hall-kicker {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+    .hall-section[data-cat="math"] .hall-kicker { color: var(--info); }
+    .hall-section[data-cat="games"] .hall-kicker { color: var(--accent); }
+
+    .hall-title-wrap h3 {
+      font-size: clamp(21px, 2.6vw, 26px);
+      font-weight: 900;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .hall-count-pill {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+    .hall-lead {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    /* Dedicated Mascot per Category */
+    .hall-mascot {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 12px;
+      flex-shrink: 0;
+    }
+    .hall-mascot-frame {
+      width: 68px;
+      height: 68px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid var(--gold-bright);
+      background: #FFFDF9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .hall-mascot-frame.fantasy-frame {
+      background: radial-gradient(circle at 50% 65%, #e8f5e9 0%, #c8e6c9 100%);
+      border-color: var(--accent-seal);
+      box-shadow: 0 4px 12px rgba(168, 36, 25, 0.18);
+    }
+    .hall-mascot-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hall-mascot-frame.fantasy-frame img {
+      object-fit: contain;
+      padding: 2px;
+    }
+    .hall-mascot-note {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--text-secondary);
+      max-width: 170px;
+    }
+    .hall-mascot-note strong {
+      display: block;
+      color: var(--text);
+      font-size: 13px;
+      margin-bottom: 2px;
+    }
+
+    /* ===== Tool / Lab / Game Cards Grid ===== */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 18px;
+    }
+
+    .item-card {
+      position: relative;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 18px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+    .item-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+    .item-card.is-hidden { display: none; }
+
+    .item-card[data-cat="tools"] { border-top-color: var(--primary); }
+    .item-card[data-cat="math"] { border-top-color: var(--info); }
+    .item-card[data-cat="games"] { border-top-color: var(--accent); }
+    .item-card.is-featured {
+      border-color: var(--gold-border);
+      border-top: 4px solid var(--accent-seal);
+      background: linear-gradient(180deg, var(--gold-soft) 0%, var(--bg) 52%);
+    }
+
+    .card-top-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .card-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+    .item-card[data-cat="math"] .card-badge {
+      background: var(--info-soft);
+      color: var(--info);
+      border-color: var(--info-border);
+    }
+    .item-card[data-cat="games"] .card-badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+    .item-card.is-featured .card-badge {
+      background: var(--gold-soft);
       color: var(--gold);
+      border-color: var(--gold-border);
+    }
+
+    /* Mini Cinnabar Stamp Badge on Card Corner */
+    .card-stamp {
+      font-family: "BakudaiBrush", "DFKai-SB", "標楷體", serif;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      border: 1.5px solid var(--accent-seal);
+      color: var(--accent-seal);
+      background: rgba(168, 36, 25, 0.06);
+      transform: rotate(3deg);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .card-stamp.solid {
+      background: var(--accent-seal);
+      color: #FAF0D4;
+      transform: rotate(-3deg);
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1.35;
+      margin-bottom: 6px;
+    }
+    .card-desc {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.62;
+      margin-bottom: 10px;
+    }
+    .card-points {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .card-points li {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .btn-primary-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 800;
+      text-decoration: none;
+      color: #ffffff;
+      background: var(--primary);
+      border: none;
+      transition: filter 0.16s, transform 0.15s;
+    }
+    .item-card[data-cat="math"] .btn-primary-link { background: var(--info); }
+    .item-card[data-cat="games"] .btn-primary-link { background: var(--accent-seal); }
+    .btn-primary-link:hover { filter: brightness(1.09); transform: translateY(-1px); }
+
+    .sub-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .sub-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: border-color 0.16s, background 0.16s;
+    }
+    .sub-link:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-lg);
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+    .empty-state.show { display: block; }
+
+    /* ===== Legacy Links & Footer ===== */
+    .hub-footer {
+      margin-top: 12px;
+      padding: 18px 22px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px dashed var(--gold-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    .hub-footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .signature {
+      text-align: center;
+      margin-top: 22px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-visual-pair { order: -1; justify-content: flex-start; flex-wrap: wrap; }
+      .hall-header { flex-direction: column; align-items: flex-start; }
+      .search-box input { width: 170px; }
+    }
+    @media (max-width: 600px) {
+      .topbar { padding: 0 12px; height: auto; min-height: 62px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
+      .topbar-actions { width: 100%; justify-content: space-between; }
+      .search-box { flex: 1; }
+      .search-box input { width: 100%; }
+      .container { padding: 16px 12px 40px; }
+      .hero { padding: 18px 16px; }
+      .hero-tag { font-size: 11.5px; padding: 4px 10px; }
+      .hero-visual-pair { gap: 10px; flex-wrap: nowrap; }
+      .hero-avatar-frame { width: 88px; height: 88px; border-radius: 14px; }
+      .hero-avatar-caption { font-size: 10.5px; padding: 2px 8px; }
+      .memorial-scroll { padding: 12px 12px 14px; }
+      .memorial-heading { font-size: 11px; margin-bottom: 4px; }
+      .memorial-body { font-size: 15.5px; line-height: 1.5; padding-right: 38px; text-align: left; }
+      .memorial-seal { width: 34px; height: 34px; font-size: 21px; right: 8px; bottom: 8px; }
+      .hall-section { padding: 16px 14px; }
+      .cards-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    
-    <!-- Grand Header -->
-    <header class="header">
-      <div class="crown-icon">👑</div>
-      <div class="hall-sub">Imperial Teaching Workshop · 偉朕老師數位教學工坊</div>
-      <h1 class="hall-title">朕的教學工坊</h1>
-      <p class="hall-desc">
-        歡迎蒞臨「朕的教學工坊」！請選擇欲進入的御用教學殿堂：精選國小 8 大互動數學教具的「數學遊戲吧」，或是輔助班級經營管理與作文評閱的「教學工具」庫。
-      </p>
-    </header>
 
-    <!-- ========================================================================
-         Two Grand Master Gateways (僅呈現兩大核心入口)
-         ======================================================================== -->
-    <section class="gateways-grid">
+  <!-- Topbar -->
+  <header class="topbar">
+    <a href="./index.html" class="brand">
+      <img class="brand-avatar" src="./assets/hub/avatar-icon.jpg" alt="朕老師 Q版頭像" />
+      <div class="brand-text">
+        <h1>
+          <span>朕的教學工坊</span>
+          <span class="brand-seal-mini" aria-hidden="true">朕</span>
+        </h1>
+        <span class="brand-subtitle">教學工具 ✕ 數學教學 ✕ 教學相關遊戲（偉朕老師現場開發）</span>
+      </div>
+    </a>
+    <div class="topbar-actions">
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input type="search" id="searchInput" placeholder="搜尋教具或遊戲..." aria-label="搜尋教具或遊戲" />
+      </div>
+      <button type="button" class="btn" id="themeToggle" aria-label="切換淺色或護眼深色主題">
+        <span id="themeIcon">🌙</span>
+        <span id="themeText">護眼深色</span>
+      </button>
+    </div>
+  </header>
 
-      <!-- Gateway 1: 數學遊戲吧 -->
-      <div class="gateway-card gateway-math">
-        <div>
-          <div class="gateway-header">
-            <span class="gateway-icon">👑</span>
-            <div>
-              <h2 class="gateway-title">朕的數學遊戲吧</h2>
-              <div class="gateway-tagline tag-math">Imperial Math Game Arcade</div>
-            </div>
-          </div>
-          <p class="gateway-desc">
-            收錄國小低、中、高年級 8 款精選互動數學教具遊戲：因數保衛戰（支援連線對戰反彈）、貪吃因數龍、九九乘法表保衛戰、糖果雨消消樂、圓周率密碼、圓面積推導（經典版）、圓面積大師探究（Canva 旗艦版）與認識速率實驗室。
-          </p>
-          <div class="gateway-badges">
-            <span class="g-badge">🎯 8 大國小數學教具</span>
-            <span class="g-badge">⚔️ 質因數即時連線對戰</span>
-            <span class="g-badge">✨ Canva 旗艦版素養闖關</span>
-            <span class="g-badge">☁️ 全班即時雲端榜</span>
-          </div>
-        </div>
-        <a href="./math.html" class="btn-gateway btn-gateway-math">
-          <span>🚀 進入《數學遊戲吧》</span>
-          <span>➔</span>
-        </a>
+  <main class="container">
+
+    <!-- Imperial Cover Hero（復刻 Antigravity 教師手冊深青綠宣紙金框視覺＋朕老師奏摺印章） -->
+    <section class="hero" aria-label="工坊導覽封面">
+      <div class="hero-top-row">
+        <div class="hero-tag">🏫 國小現場教學樞紐｜Antigravity 實戰推廣同款版型</div>
+        <div class="hero-updated">✨ 教學工具 6 ＋ 數學探究 4 ＋ 互動遊戲 8</div>
       </div>
 
-      <!-- Gateway 2: 教學工具 -->
-      <div class="gateway-card gateway-class">
-        <div>
-          <div class="gateway-header">
-            <span class="gateway-icon">🏫</span>
-            <div>
-              <h2 class="gateway-title">朕的教學工具</h2>
-              <div class="gateway-tagline tag-class">Teaching & Classroom Tools</div>
-            </div>
-          </div>
-          <p class="gateway-desc">
-            現代化智慧課堂與班級經營實用工具庫：Google Antigravity 教師實戰推廣使用手冊（13 套技能庫＋蜂群提示詞）、《田園詩勇者傳》2D 雙關探索 RPG、羚藝汽泡水電子存摺（含教師一鍵建置精靈）、點歌坊（下課大螢幕廣播）、作業佈告欄（講台作業收繳清點），以及國中會考六級分作文 AI 深度診斷室。
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h2>把繁瑣備課交給智慧工具，把課堂驚喜與思考留給孩子</h2>
+          <p>
+            歡迎來到 <strong>偉朕老師「朕的教學工坊」</strong>！全站依教學現場需求清晰劃分為<strong>「教學工具」</strong>、<strong>「數學教學」</strong>與<strong>「教學相關遊戲」</strong>三大專區，可直接將專屬連結分發給全班或大螢幕投影立即使用。
           </p>
-          <div class="gateway-badges">
-            <span class="g-badge">📖 Antigravity 教師推廣手冊</span>
-            <span class="g-badge">⚔️ 田園詩勇者傳 RPG</span>
-            <span class="g-badge">🎰 課堂抽籤 ✕ 討論倒數</span>
-            <span class="g-badge">💰 班級存摺與幹部發薪</span>
-            <span class="g-badge">⚙️ 存摺一鍵建立精靈</span>
-            <span class="g-badge">🎵 教室點歌大螢幕 ✕ 學生掃碼</span>
-            <span class="g-badge">📋 作業收繳清點 ✕ 設定精靈</span>
-            <span class="g-badge">✍️ 會考作文四向度 AI 診斷</span>
+          <div class="hero-stats">
+            <span class="hero-stat">🧰 6 項課堂管理與 AI 工具</span>
+            <span class="hero-stat">📐 4 座幾何與速率探究實驗室</span>
+            <span class="hero-stat">🎮 8 款國語／社會／數學互動遊戲</span>
+          </div>
+          <div class="hero-cta-row">
+            <button type="button" class="btn-hero-gold" data-jump-cat="games">🌻 搶先體驗《康軒三上國語大作戰》</button>
+            <button type="button" class="btn-hero-ghost" data-jump-cat="tools">🧰 教學工具專區</button>
+            <button type="button" class="btn-hero-ghost" data-jump-cat="math">📐 數學教學專區</button>
           </div>
         </div>
-        <a href="./classroom.html" class="btn-gateway btn-gateway-class">
-          <span>🏫 進入《教學工具》</span>
-          <span>➔</span>
-        </a>
-      </div>
 
+        <div class="hero-visual-pair">
+          <div class="hero-avatar-showcase">
+            <div class="hero-avatar-frame">
+              <img src="./assets/hub/ch09_full_imperial.jpg" alt="朕老師 Q版全身教學圖" />
+            </div>
+            <span class="hero-avatar-caption">🖌️ 國小教師・朕 老師</span>
+          </div>
+          <aside class="memorial-scroll" aria-label="御筆前言奏摺">
+            <div class="memorial-heading">奏 ｜ 工坊總序</div>
+            <p class="memorial-body">善用巧具立課綱，<br>寓教於樂啟童心。</p>
+            <div class="memorial-seal" aria-hidden="true">朕</div>
+          </aside>
+        </div>
+      </div>
     </section>
 
-    <!-- Footer Note -->
-    <div class="footer-note">
-      👑 <strong>教師課堂指引提示</strong>：點選上方任一殿堂即可進入完整教具清單；老師亦可將各教具或工具專屬網址直接分發給學生使用。
+    <!-- Category Filter Strip -->
+    <div class="filter-strip" role="region" aria-label="分類篩選與搜尋計數">
+      <div class="filter-tabs" role="tablist" aria-label="三大類別切換">
+        <button type="button" class="chip active" data-filter="all" role="tab" aria-selected="true">
+          <span class="chip-seal">全</span> 全部典藏 (18)
+        </button>
+        <button type="button" class="chip" data-filter="tools" role="tab" aria-selected="false">
+          <span class="chip-seal">具</span> 🏫 教學工具 (6)
+        </button>
+        <button type="button" class="chip" data-filter="math" role="tab" aria-selected="false">
+          <span class="chip-seal">數</span> 📐 數學教學 (4)
+        </button>
+        <button type="button" class="chip" data-filter="games" role="tab" aria-selected="false">
+          <span class="chip-seal">遊</span> 🎮 教學相關遊戲 (8)
+        </button>
+      </div>
+      <div class="filter-meta" id="resultCount">顯示全部 18 項教具與遊戲</div>
     </div>
 
-    <!-- Creator Signature -->
-    <footer style="text-align: center; padding: 28px 0 16px; color: rgba(255, 255, 255, 0.45); font-size: 13px; font-weight: 500; letter-spacing: 0.5px;">
-      ✨ 偉朕老師以 Antigravity 製作
-    </footer>
+    <div class="empty-state" id="emptyState">
+      找不到符合關鍵字的教具或遊戲，請清除搜尋文字或切換分類試試！
+    </div>
 
-  </div>
+    <!-- =========================================================
+         一、教學工具（Q版黑板粉筆公仔 ＋ 硃砂「教具」印）
+         ========================================================= -->
+    <section class="hall-section" id="section-tools" data-cat="tools">
+      <div class="hall-header">
+        <div class="hall-header-main">
+          <div class="hall-seal" aria-hidden="true">教<br>具</div>
+          <div class="hall-title-wrap">
+            <span class="hall-kicker">CLASSROOM TOOLS · 智慧教室經營</span>
+            <h3>🏫 教學工具 <span class="hall-count-pill">共 6 項</span></h3>
+            <p class="hall-lead">整合 AI 備課與推廣手冊、作業清點、電子存摺、下課點歌、抽籤計時與作文診斷，讓導師現場管理省力又精準。</p>
+          </div>
+        </div>
+        <div class="hall-mascot">
+          <div class="hall-mascot-frame">
+            <img src="./assets/hub/ch01_blackboard_chalk.jpg" alt="黑板拿粉筆與平板的 Q 版朕老師" />
+          </div>
+          <div class="hall-mascot-note">
+            <strong>課堂實戰助教</strong>
+            「粉筆＋AI 工具就位，班級大小事一鍵搞定！」
+          </div>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <article class="item-card" data-cat="tools" data-keywords="Antigravity 手冊 使用說明書 技能 提示詞 推廣 PDF">
+          <div>
+            <div class="card-top-row">
+              <span class="card-badge">📖 教師培訓手冊 · 13 套技能庫</span>
+              <span class="card-stamp solid">典藏</span>
+            </div>
+            <h4 class="card-title">📖 Google Antigravity 教師實戰推廣手冊</h4>
+            <p class="card-desc">完整收錄從 5 分鐘零基礎安裝、Padlet／Chrome 外掛連線到 13 套備課批改技能包與蜂群做網站提示詞，老師可直接複製套用。</p>
+            <ul class="card-points">
+              <li>✅ 白話指令＋進階原理雙層卡片</li>
+              <li>📦 13 套教學技能一鍵打包下載 (.zip)</li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <a href="https://ted710317-cloud.github.io/antigravity-teacher-guide/" target="_blank" rel="noopener" class="btn-primary-link">開啟《Antigravity 實戰推廣手冊》 ↗</a>
+            <div class="sub-links">
+              <a href="https://ted710317-cloud.github.io/antigravity-teacher-guide/#ch1" target="_blank" rel="noopener" class="sub-link">🚀 5分鐘入門</a>
+              <a href="https://ted710317-cloud.github.io/antigravity-teacher-guide/#ch9" target="_blank" rel="noopener" class="sub-link">🐝 蜂群做網站</a>
+              <a href="https://ted710317-cloud.github.io/antigravity-teacher-guide/Antigravity%E6%95%99%E5%B8%AB%E5%AF%A6%E6%88%B0%E6%8E%A8%E5%BB%A3%E6%89%8B%E5%86%8A_%E6%9C%95%E8%80%81%E5%B8%AB.pdf" target="_blank" rel="noopener" class="sub-link">📄 下載 PDF</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="item-card" data-cat="tools" data-keywords="抽籤 計時 倒數 小組 提問 鈴聲">
+          <div>
+            <div class="card-top-row">
+              <span class="card-badge">🎰 課堂互動 · 雙段拉霸＋倒數</span>
+              <span class="card-stamp">教具</span>
+            </div>
+            <h4 class="card-title">🎰 課堂超級抽籤機 × 討論倒數燈箱</h4>
+            <p class="card-desc">支援 1～26 號個人與第 1～6 組兩段式懸念抽籤（先鎖組別、3 秒後開獎座號），右側搭配 3/5 分鐘討論倒數與全螢幕提醒鈴聲。</p>
+            <ul class="card-points">
+              <li>✅ 不重複抽籤 ✕ 請假跳號設定</li>
+              <li>⏱️ 臨時加時 1 分鐘＋結束全螢幕震動鈴聲</li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <a href="./class-picker/" class="btn-primary-link">開啟《課堂超級抽籤機 × 倒數》</a>
+          </div>
+        </article>
+
+        <article class="item-card" data-cat="tools" data-keywords="電子存摺 班級貨幣 點數 發薪 試算表 精靈 汽泡水">
+          <div>
+            <div class="card-top-row">
+              <span class="card-badge">💰 班級經濟 · 試算表雲端同步</span>
+              <span class="card-stamp">教具</span>
+            </div>
+            <h4 class="card-title">💳 羚藝汽泡水電子存摺（含一鍵建置精靈）</h4>
+            <p class="card-desc">全班虛擬貨幣即時獎懲、消費扣款與幹部週／月自動發薪，透過 Google 試算表免架伺服器即開即用；附 3 分鐘開戶建置精靈。</p>
+            <ul class="card-points">
+              <li>✅ 幹部津貼一鍵撥薪 ✕ 即時明細</li>
+              <li>⚙️ 3 分鐘產出專屬網址與投影 QR Code</li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <a href="./sparkling-passbook/" class="btn-primary-link">開啟《羚藝汽泡水電子存摺》</a>
+            <div class="sub-links">
+              <a href="./sparkling-passbook/setup.html" class="sub-link">⚙️ 一鍵建置精靈</a>
+              <a href="./sparkling-passbook/README.md" target="_blank" rel="noopener" class="sub-link">📖 部署指引</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="item-card" data-cat="tools" data-keywords="作業佈告欄 收繳 組長 Padlet 聯絡簿 LINE 催繳 精靈">
+          <div>
+            <div class="card-top-row">
+              <span class="card-badge">📋 講台看板 · 組長 3 秒點選</span>
+              <span class="card-stamp">教具</span>
+            </div>
+            <h4 class="card-title">🫧 羚藝汽泡水作業佈告欄（含設定精靈）</h4>
+            <p class="card-desc">連動 Padlet 聯絡簿項目，預設全交只需點 1～2 位未交（反向點選），大螢幕清晰顯示缺交座號並支援一鍵複製 LINE 催繳訊息。</p>
+            <ul class="card-points">
+              <li>✅ 100% 繳齊觸發全班煙火彩帶動畫</li>
+              <li>🧙‍♂️ 附 30 秒班級看板設定精靈（可綁免費 Firebase）</li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <a href="https://ted710317-cloud.github.io/607-homework-board/" target="_blank" rel="noopener" class="btn-primary-link">開啟《羚藝汽泡水作業佈告欄》 ↗</a>
+            <div class="sub-links">
+              <a href="https://ted710317-cloud.github.io/607-homework-board/wizard.html" target="_blank" rel="noopener" class="sub-link">🧙‍♂️ 30秒設定精靈</a>
+              <a href="./homework-board/" class="sub-link">📂 本機版</a>
+              <a href="https://ted710317-cloud.github.io/607-homework-board/board.html" target="_blank" rel="noopener" class="sub-link">👀 空白示範</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="item-card" data-cat="tools" data-keywords="點歌坊 音樂 廣播 QR Code 大螢幕 下課 打掃">
+          <div>
+            <div class="card-top-row">
+              <span class="card-badge">🎵 雲端廣播 · 學生掃碼點歌</span>
+              <span class="card-stamp">教具</span>
+            </div>
+            <h4 class="card-title">📻 羚藝汽泡水的點歌坊</h4>
+            <p class="card-desc">下課與掃除時段讓學生免登入掃碼點歌並寫下點播寄語，教室投影機自動輪播，內建片長過濾、配額控管與教師手機遙控後臺。</p>
+            <ul class="card-points">
+              <li>✅ 動態 QR Code ＋ 大螢幕音波動畫</li>
+              <li>🛡️ 防洗版時長過濾 ✕ 按讚插播排行</li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <a href="https://ted710317-cloud.github.io/607sing/" target="_blank" rel="noopener" class="btn-primary-link">進入《羚藝汽泡水的點歌坊》 ↗</a>
+            <div class="sub-links">
+              <a href="https://ted710317-cloud.github.io/607sing/player.html?room=607" target="_blank" rel="noopener" class="sub-link">🖥️ 大螢幕播放</a>
+              <a href="https://ted710317-cloud.github.io/607sing/request.html?room=607" target="_blank" rel="noopener" class="sub-link">📱 學生點歌</a>
+              <a href="https://ted710317-cloud.github.io/607sing/admin.html?room=607" target="_blank" rel="noopener" class="sub-link">🔐 教師遙控</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="item-card" data-cat="tools" data-keywords="作文 批改 六級分 會考 AI OCR 診斷">
+          <div>
+            <div class="card-top-row">
+              <span class="card-badge">📝 語文寫作 · 會考六級分診斷</span>
+              <span class="card-stamp">教具</span>
+            </div>
+            <h4 class="card-title">✍️ 朕的會考六級分作文 AI 診斷室</h4>
+            <p class="card-desc">依臺灣國中教育會考六級分規準量化評閱，提供立意、結構、文詞與錯別字四向度診斷，支援手寫原稿拍照 OCR 與 A4 報告書輸出。</p>
+            <ul class="card-points">
+              <li>✅ 手寫作文相片 OCR ＋ 錯字診療</li>
+              <li>📄 原創六級分範文參考 ✕ A4 PDF 匯出</li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <a href="./composition-grader/dist/" class="btn-primary-link">進入《作文 AI 診斷室》</a>
+            <div class="sub-links">
+              <a href="./composition-grader/README.md" target="_blank" rel="noopener" class="sub-link">📖 系統規準說明</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         二、數學教學（Q版思考三角板公仔 ＋ 硃砂「算學」印｜4 大實驗室）
+         ========================================================= -->
+    <section class="hall-section" id="section-math" data-cat="math">
+      <div class="hall-header">
+        <div class="hall-header-main">
+          <div class="hall-seal" aria-hidden="true">算<br>學</div>
+          <div class="hall-title-wrap">
+            <span class="hall-kicker">MATH INQUIRY LABS · 概念推導與實作實驗室</span>
+            <h3>📐 數學教學 <span class="hall-count-pill">共 4 項</span></h3>
+            <p class="hall-lead">聚焦高年級幾何推導與速率概念建構，透過動態操作把抽象公式視覺化，適合大螢幕講解與平板分組探究。</p>
+          </div>
+        </div>
+        <div class="hall-mascot">
+          <div class="hall-mascot-frame">
+            <img src="./assets/hub/ch06_math_think.jpg" alt="手持平板思考三角板的 Q 版朕老師" />
+          </div>
+          <div class="hall-mascot-note">
+            <strong>數學概念探究站</strong>
+            「先動手發現規律，再推導公式才記得久！」
+          </div>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <article class="item-card" data-cat="math" data-keywords="數學 圓周率 直徑 圓周長 3.14 實驗室 六年級">
+          <div>
+            <div class="card-top-row">
+              <span class="card-badge">🌟 國小高年級 · 概念探究實驗</span>
+              <span class="card-stamp">算學</span>
+            </div>
+            <h4 class="card-title">⭕ 圓周率密碼實驗室</h4>
+            <p class="card-desc">六組生活實物動手探究！使用教科書標準「雙擋板夾圓」量直徑、滾動展開圓周長，排列直徑尺親眼發現「3 倍多一點（3.14）」。</p>
+            <ul class="card-points">
+              <li>✅ 雙擋板實物量測 ✕ 圓周滾輪攤平</li>
+              <li>🏆 六組分組實驗數據看板彙整</li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <a href="./pi-discovery/" class="btn-primary-link">進入《圓周率密碼實驗室》</a>
+          </div>
+        </article>
+
+        <article class="item-card" data-cat="math" data-keywords="數學 圓面積 扇形 公式推導 長方形 三角形 六年級">
+          <div>
+            <div class="card-top-row">
+              <span class="card-badge">🌟 國小高年級 · 經典公式推導</span>
+              <span class="card-stamp">算學</span>
+            </div>
+            <h4 class="card-title">📐 圓面積公式推導實驗室（經典版）</h4>
+            <p class="card-desc">將圓等分切割成細小扇形，分別重組為長方形或展開成等腰三角形，透過極限化曲為直與約分消去證明「半徑 × 半徑 × 3.14」。</p>
+            <ul class="card-points">
+              <li>✅ 長方形法（半周長 × 半徑）✕ 三角形約分對照</li>
+              <li>⚖️ 自訂半徑算術驗證沙盒</li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <a href="./circle-area/" class="btn-primary-link">進入《圓面積公式推導（經典版）》</a>
+          </div>
+        </article>
+
+        <article class="item-card" data-cat="math" data-keywords="數學 圓面積 探究 披薩 灑水器 素養 實驗室">
+          <div>
+            <div class="card-top-row">
+              <span class="card-badge">✨ 旗艦版 · 雙法對照 × 素養題</span>
+              <span class="card-stamp solid">進階</span>
+            </div>
+            <h4 class="card-title">🎯 圓面積大師探究實驗室</h4>
+            <p class="card-desc">結合長方形法與金字塔向量堆疊雙法深入對照，內建 12 吋披薩大對決、旋轉灑水器與環形步道模擬，附 4 關階梯素養演練。</p>
+            <ul class="card-points">
+              <li>✅ 生活情境：披薩 ✕ 灑水器 ✕ 環形步道</li>
+              <li>🧑‍🏫 內建教師板書詳解與思考提示</li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <a href="./circle-area-lab/" class="btn-primary-link">進入《圓面積大師探究實驗室》</a>
+          </div>
+        </article>
+
+        <article class="item-card" data-cat="math" data-keywords="數學 速率 時間 距離 康軒 六上 單位換算">
+          <div>
+            <div class="card-top-row">
+              <span class="card-badge">🌟 康軒六上第 8 單元專用</span>
+              <span class="card-stamp">算學</span>
+            </div>
+            <h4 class="card-title">🏃 認識速率互動實驗室</h4>
+            <p class="card-desc">依康軒六上課綱編排：運動會短跑快慢比較、四車競速平分刀（距離 ÷ 時間）、火車正比倍數表格與大換小單位換算階梯。</p>
+            <ul class="card-points">
+              <li>✅ 活動 8-1～8-3 課文實驗完整對應</li>
+              <li>🚗 汽車時速儀表板 ✕ 課綱素養檢測</li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <a href="./speed-lab/" class="btn-primary-link">進入《認識速率互動實驗室》</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         三、教學相關遊戲（古裝披風奇幻 Q 版公仔 ＋ 硃砂「遊藝」印｜跨科遊戲＋4款數學闖關）
+         ========================================================= -->
+    <section class="hall-section" id="section-games" data-cat="games">
+      <div class="hall-header">
+        <div class="hall-header-main">
+          <div class="hall-seal" aria-hidden="true">遊<br>藝</div>
+          <div class="hall-title-wrap">
+            <span class="hall-kicker">EDUCATIONAL GAMES · 跨科與數學闖關遊戲</span>
+            <h3>🎮 教學相關遊戲 <span class="hall-count-pill">共 8 款</span></h3>
+            <p class="hall-lead">融合 2.5D 塔防、DQ 風唐詩 RPG、社會探索 ARPG 與數學計算對戰機制，讓學生在答題解謎中反覆精熟各科內容。</p>
+          </div>
+        </div>
+        <div class="hall-mascot">
+          <div class="hall-mascot-frame fantasy-frame">
+            <img src="./chinese-3a-pvz/assets/zhen_hd_front.png" alt="古裝青袍紅披風奇幻 Q 版朕老師公仔" />
+          </div>
+          <div class="hall-mascot-note">
+            <strong>奇幻闖關領航員</strong>
+            「披上戰袍出發！答題集靈石，擊退百怪大軍！」
+          </div>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <!-- 主打新作：康軒三上國語大作戰 -->
+        <article class="item-card is-featured" data-cat="games" data-keywords="國語 三上 康軒 植物大戰殭屍 淡水 安平 馬太鞍 狐狸 塔防 PvZ">
+          <div>
+            <div class="card-top-row">
+              <span class="card-badge">🌻 最新主打 · 2.5D 立體塔防 · 國語三上</span>
+              <span class="card-stamp solid">新作</span>
+            </div>
+            <h4 class="card-title">🌻 康軒三上國語大作戰（2.5D 植物保衛戰）</h4>
+            <p class="card-desc">結合《植物大戰殭屍》塔防機制與康軒三上國語第 0 關新手教學 ＋ 第 7～10 課完整複習！答題獲取水、雷、風、土靈石讓砲塔三系巨化升級、挑戰 100 隻怪物潮與右側隨機路線復活 Boss！</p>
+            <ul class="card-points">
+              <li>✅ 支援手機直式手滑地圖（防誤觸）＋ 電腦全景模式</li>
+              <li>📊 學生班級座號密碼登入 ＋ Google 試算表教師診斷後臺</li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <a href="./chinese-3a-pvz/" class="btn-primary-link">🌻 進入《康軒三上國語大作戰》</a>
+            <div class="sub-links">
+              <a href="./chinese-3a-pvz/teacher.html" class="sub-link">📊 教師答題分析後臺</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="item-card" data-cat="games" data-keywords="社會 六上 翰林 ARPG 冒險 RPG 能源 AI 資安">
+          <div>
+            <div class="card-top-row">
+              <span class="card-badge">⚔️ 六上社會（翰林版）· 探索 ARPG</span>
+              <span class="card-stamp">遊藝</span>
+            </div>
+            <h4 class="card-title">⚔️ 《The Legend of Social Studies Heroes》學生正式版</h4>
+            <p class="card-desc">化身朕老師、阿凱或小蓮探索 5 大科技主題區，閱讀知識地標解除結界、手動揮劍觸發答題斬擊，挑戰黑龍套裝與全圖魔王並支援雲端存檔。</p>
+            <ul class="card-points">
+              <li>✅ 5 大主題區（能源／生技／資訊／AI 資安／永續）</li>
+              <li>☁️ 班級座號 PIN 碼雲端存檔 ＋ 教師儀表板</li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <a href="https://ted710317-cloud.github.io/social6a-u3-arpg/" target="_blank" rel="noopener" class="btn-primary-link">⚔️ 進入學生正式版 ↗</a>
+            <div class="sub-links">
+              <a href="https://ted710317-cloud.github.io/social6a-u3-arpg/assets-gallery.html" target="_blank" rel="noopener" class="sub-link">🎨 素材總覽</a>
+              <a href="https://ted710317-cloud.github.io/social6a-u3-arpg/?mode=teacher" target="_blank" rel="noopener" class="sub-link">📊 教師儀表板</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="item-card" data-cat="games" data-keywords="社會 ARPG 教師 測試版 沙盒">
+          <div>
+            <div class="card-top-row">
+              <span class="card-badge">🧪 教師專用沙盒 · 免破關跳關</span>
+              <span class="card-stamp">測試</span>
+            </div>
+            <h4 class="card-title">🧪 《Social Studies Heroes》教師開發測試版</h4>
+            <p class="card-desc">免登入一鍵進場的獨立測試沙盒！可自由傳送至 1～5 區或魔王旁測試裝備與戰鬥手感，採本地隔離儲存，絕不寫入學生正式雲端。</p>
+            <ul class="card-points">
+              <li>✅ 免帳密進場 ✕ 1～5 區快速跳關</li>
+              <li>👑 支援試穿套裝、補滿血與＋500 金幣</li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <a href="https://ted710317-cloud.github.io/social6a-u3-arpg-teacher-test/" target="_blank" rel="noopener" class="btn-primary-link">🧪 開啟教師開發測試版 ↗</a>
+          </div>
+        </article>
+
+        <article class="item-card" data-cat="games" data-keywords="國語 唐詩 過故人莊 江村 RPG 孟浩然 杜甫 勇者">
+          <div>
+            <div class="card-top-row">
+              <span class="card-badge">📜 2D DQ 風雙關 RPG · 唐詩對決</span>
+              <span class="card-stamp">遊藝</span>
+            </div>
+            <h4 class="card-title">⚔️ 田園詩勇者傳（《過故人莊》×《江村》RPG）</h4>
+            <p class="card-desc">第一關化身孟浩然探索襄陽城，破關後化身杜甫挑戰《江村》七律與習作註釋，依詩序集滿詩句碎片打敗守護怪物並競速登榜！</p>
+            <ul class="card-points">
+              <li>✅ 支援 Switch 橫式 ✕ 手機直式類比搖桿</li>
+              <li>⏱️ 內建雲端速度榜與習作語譯對照頁</li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <a href="https://ted710317-cloud.github.io/lesson10-dq-rpg/" target="_blank" rel="noopener" class="btn-primary-link">⚔️ 進入《田園詩勇者傳》 ↗</a>
+            <div class="sub-links">
+              <a href="https://ted710317-cloud.github.io/lesson10-dq-rpg/?stage=2" target="_blank" rel="noopener" class="sub-link">⛵ 預覽第2關</a>
+              <a href="https://ted710317-cloud.github.io/lesson10-dq-rpg/?mode=teacher&room=607" target="_blank" rel="noopener" class="sub-link">👩‍🏫 速度榜 (607)</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="item-card" data-cat="games" data-keywords="數學 因數 質因數 短除法 射擊 對戰 遊戲">
+          <div>
+            <div class="card-top-row">
+              <span class="card-badge">🎓 國小高年級 · 質因數射擊對戰</span>
+              <span class="card-stamp">遊藝</span>
+            </div>
+            <h4 class="card-title">🚀 因數保衛戰</h4>
+            <p class="card-desc">發射質數砲彈（2、3、5、7…）進行短除法分解消滅外星複合數母艦，支援單人挑戰與雙人即時連線對戰反彈！</p>
+            <ul class="card-points">
+              <li>✅ 30 秒挑戰 ✕ 雙人即時連線反彈</li>
+              <li>📚 結算產出標準分解式複習清單</li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <a href="./factor/" class="btn-primary-link">🚀 進入《因數保衛戰》</a>
+          </div>
+        </article>
+
+        <article class="item-card" data-cat="games" data-keywords="數學 因數 倍數 神龍 貪吃蛇 冒險 遊戲">
+          <div>
+            <div class="card-top-row">
+              <span class="card-badge">🐲 國小中高年級 · 吞食搜集冒險</span>
+              <span class="card-stamp">遊藝</span>
+            </div>
+            <h4 class="card-title">🐉 貪吃因數龍</h4>
+            <p class="card-desc">操控貪吃神龍在地圖上尋找並吞食正確因數！內建展示櫃確保「一個因數都不漏找」，集齊解鎖四階神龍進化與質數雙倍暴擊。</p>
+            <ul class="card-points">
+              <li>✅ 4 大世界 16 關卡 ✕ 四階神龍進化</li>
+              <li>📱 支援平板觸控滑動與虛擬十字鍵</li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <a href="./factor-dragon/" class="btn-primary-link">🐉 進入《貪吃因數龍》</a>
+          </div>
+        </article>
+
+        <article class="item-card" data-cat="games" data-keywords="數學 九九乘法 乘法表 中年級 砲台 保衛戰 遊戲">
+          <div>
+            <div class="card-top-row">
+              <span class="card-badge">🎒 國小中年級 · 九九乘法保衛戰</span>
+              <span class="card-stamp">遊藝</span>
+            </div>
+            <h4 class="card-title">💥 九九乘法表保衛戰</h4>
+            <p class="card-desc">怪獸群帶著乘法算式來襲！支援「填空模式（2×[ ]=4）」與「乘積模式（求答案）」，更可針對魔王段 7、8、9 進行特訓並上傳英雄榜。</p>
+            <ul class="card-points">
+              <li>✅ 填空求乘數 ／ 乘積速算雙題型</li>
+              <li>☁️ Google 試算表全班即時英雄榜</li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <a href="./multiplication/" class="btn-primary-link">💥 進入《九九乘法表保衛戰》</a>
+          </div>
+        </article>
+
+        <article class="item-card" data-cat="games" data-keywords="數學 糖果 消消樂 九九乘法 低年級 三消 遊戲">
+          <div>
+            <div class="card-top-row">
+              <span class="card-badge">🍬 國小低中年級 · 三消連鎖計算</span>
+              <span class="card-stamp">遊藝</span>
+            </div>
+            <h4 class="card-title">🍭 糖果雨消消樂</h4>
+            <p class="card-desc">結合九九乘法速算與三消掉落連鎖快感！答題時可開啟「點子陣列幾何視覺提示」，讓孩子直覺理解乘法意義並越玩越熟練。</p>
+            <ul class="card-points">
+              <li>✅ 連鎖消除積分 ✕ 內建乘法表隨時查閱</li>
+              <li>💡 幾何點子陣列輔助理解</li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <a href="./candy-multiplier/" class="btn-primary-link">🍭 進入《糖果雨消消樂》</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Bottom Navigation / Legacy Subpage Compatibility -->
+    <div class="hub-footer">
+      <div>
+        <strong>📌 班級分發與獨立子大廳提示：</strong>
+        老師可直接複製各卡片連結分發給學生；既有子大廳網址亦保留相容互通。
+      </div>
+      <div class="hub-footer-links">
+        <a href="./math.html" class="sub-link">📐 數學舊版子頁 (math.html)</a>
+        <a href="./classroom.html" class="sub-link">🏫 工具舊版子頁 (classroom.html)</a>
+        <a href="./chinese-3a-pvz/" class="sub-link">🌻 康軒三上國語大作戰</a>
+      </div>
+    </div>
+
+    <footer class="signature">
+      <span class="brand-seal-mini" aria-hidden="true">朕</span>
+      <span>偉朕老師 ✕ Google Antigravity 協作製作 · 國小教學現場實戰工坊</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const chips = Array.from(document.querySelectorAll('.chip[data-filter]'));
+      const sections = Array.from(document.querySelectorAll('.hall-section[data-cat]'));
+      const cards = Array.from(document.querySelectorAll('.item-card[data-cat]'));
+      const searchInput = document.getElementById('searchInput');
+      const resultCountEl = document.getElementById('resultCount');
+      const emptyStateEl = document.getElementById('emptyState');
+      const themeToggle = document.getElementById('themeToggle');
+      const themeIcon = document.getElementById('themeIcon');
+      const themeText = document.getElementById('themeText');
+
+      let activeFilter = 'all';
+
+      function syncThemeUi() {
+        const cur = document.documentElement.getAttribute('data-theme');
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const isDark = cur === 'dark' || (!cur && prefersDark);
+        if (themeIcon) themeIcon.textContent = isDark ? '☀️' : '🌙';
+        if (themeText) themeText.textContent = isDark ? '宣紙淺色' : '護眼深色';
+      }
+
+      themeToggle?.addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-theme');
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const isDark = cur === 'dark' || (!cur && prefersDark);
+        const next = isDark ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        const meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta) meta.content = next;
+        try { localStorage.setItem('imperial_workshop_theme', next); } catch (_) {}
+        syncThemeUi();
+      });
+
+      function applyFilterAndSearch() {
+        const q = (searchInput?.value || '').trim().toLowerCase();
+        let visibleCards = 0;
+
+        sections.forEach((sec) => {
+          const cat = sec.dataset.cat;
+          const catMatches = activeFilter === 'all' || activeFilter === cat;
+          let secVisible = 0;
+
+          sec.querySelectorAll('.item-card').forEach((card) => {
+            const hay = (card.textContent + ' ' + (card.dataset.keywords || '')).toLowerCase();
+            const show = catMatches && (!q || hay.includes(q));
+            card.classList.toggle('is-hidden', !show);
+            if (show) {
+              secVisible += 1;
+              visibleCards += 1;
+            }
+          });
+
+          sec.classList.toggle('is-hidden', !catMatches || secVisible === 0);
+        });
+
+        emptyStateEl.classList.toggle('show', visibleCards === 0);
+        if (q) {
+          resultCountEl.textContent = `搜尋「${searchInput.value.trim()}」找到 ${visibleCards} 項`;
+        } else {
+          const labelMap = { all: '全部', tools: '教學工具', math: '數學教學', games: '教學相關遊戲' };
+          resultCountEl.textContent = `顯示${labelMap[activeFilter] || ''}共 ${visibleCards} 項`;
+        }
+      }
+
+      function setFilter(cat) {
+        activeFilter = cat;
+        chips.forEach((btn) => {
+          const isMatch = btn.dataset.filter === cat;
+          btn.classList.toggle('active', isMatch);
+          btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+        });
+        applyFilterAndSearch();
+      }
+
+      chips.forEach((btn) => {
+        btn.addEventListener('click', () => setFilter(btn.dataset.filter));
+      });
+
+      document.querySelectorAll('[data-jump-cat]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cat = btn.getAttribute('data-jump-cat');
+          setFilter(cat);
+          const sec = document.getElementById(`section-${cat}`);
+          if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      searchInput?.addEventListener('input', applyFilterAndSearch);
+
+      // URL param support: ?cat=tools | math | games
+      const urlCat = new URLSearchParams(window.location.search).get('cat');
+      if (urlCat && ['tools', 'math', 'games'].includes(urlCat)) {
+        setFilter(urlCat);
+      } else {
+        applyFilterAndSearch();
+      }
+      syncThemeUi();
+    })();
+  </script>
 </body>
 </html>
