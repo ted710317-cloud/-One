@@ -16,65 +16,83 @@
   ];
 
   const ENEMY_TYPES = {
-    mist: { name: '霧氣小殭屍', hp: 220, speed: 30, dps: 22 },
-    hat: { name: '燈塔先鋒', hp: 420, speed: 27, dps: 26 },
-    pot: { name: '渡船鐵桶', hp: 700, speed: 24, dps: 30 },
-    brute: { name: '巨力水手', hp: 1150, speed: 20, dps: 35 },
-    captain: { name: '渡船船長', hp: 3200, reviveHp: 2600, speed: 15, dps: 46 }
+    mist: { name: '霧氣小殭屍', hp: 220, speed: 34, dps: 22 },
+    hat: { name: '燈塔先鋒', hp: 420, speed: 30, dps: 26 },
+    pot: { name: '渡船鐵桶', hp: 700, speed: 26, dps: 30 },
+    brute: { name: '巨力水手', hp: 1150, speed: 22, dps: 35 },
+    captain: { name: '渡船船長', hp: 3400, reviveHp: 2800, speed: 16, dps: 46 }
   };
 
-  // 每波速度倍率（循序漸進明顯加快：1.15x -> 1.48x -> 1.82x）
-  const WAVE_SPEED_MULT = { 1: 1.15, 2: 1.48, 3: 1.82 };
+  // 每波速度倍率（8 欄長跑道配合大幅提速：1.25x -> 1.60x -> 1.98x）
+  const WAVE_SPEED_MULT = { 1: 1.25, 2: 1.60, 3: 1.98 };
 
-  // 約 195 秒戰鬥＋4 個轉場考題＝總時長 6～8 分鐘；數量逐波明顯遞增（9 -> 14 -> 19 = 42 隻）
+  // 8×5 大戰場：3 波共 60 隻（第1波 12 隻單線漸進 -> 第2波 20 隻雙線齊發 -> 第3波 28 隻三線狂潮＋4格復活Boss）
   const WAVE_SCRIPT = [
-    // 第 1 波（4s ~ 57s，共 9 隻，速度 1.15x）
-    { time: 4, row: 1, type: 'mist', wave: 1 },
-    { time: 11, row: 0, type: 'mist', wave: 1 },
-    { time: 18, row: 2, type: 'mist', wave: 1 },
-    { time: 25, row: 1, type: 'hat', wave: 1 },
-    { time: 31, row: 0, type: 'mist', wave: 1 },
-    { time: 37, row: 2, type: 'hat', wave: 1 },
-    { time: 43, row: 1, type: 'mist', wave: 1 },
-    { time: 49, row: 0, type: 'hat', wave: 1 },
-    { time: 54, row: 2, type: 'mist', wave: 1 },
+    // ===== 第 1 波（4s ~ 57s，12 隻，單線漸進，速度 1.25x） =====
+    { time: 4, row: 2, type: 'mist', wave: 1 },
+    { time: 9, row: 1, type: 'mist', wave: 1 },
+    { time: 14, row: 3, type: 'mist', wave: 1 },
+    { time: 19, row: 0, type: 'mist', wave: 1 },
+    { time: 24, row: 4, type: 'mist', wave: 1 },
+    { time: 29, row: 2, type: 'hat', wave: 1 },
+    { time: 34, row: 1, type: 'mist', wave: 1 },
+    { time: 39, row: 3, type: 'hat', wave: 1 },
+    { time: 44, row: 0, type: 'hat', wave: 1 },
+    { time: 48, row: 4, type: 'mist', wave: 1 },
+    { time: 52, row: 2, type: 'hat', wave: 1 },
+    { time: 56, row: 1, type: 'mist', wave: 1 },
 
-    // 第 2 波（64s ~ 121s，共 14 隻，速度 1.48x，鐵桶＋2 倍巨力水手登場！）
-    { time: 64, row: 0, type: 'hat', wave: 2, banner: '⚠️ 第 2 波！怪物加速、血量變厚＋2 倍體型「巨力水手」登場！' },
-    { time: 66, row: 2, type: 'mist', wave: 2 },
-    { time: 71, row: 1, type: 'pot', wave: 2 },
-    { time: 76, row: 0, type: 'mist', wave: 2 },
-    { time: 80, row: 2, type: 'pot', wave: 2 },
-    { time: 86, row: 1, type: 'brute', wave: 2 },
-    { time: 90, row: 0, type: 'pot', wave: 2 },
-    { time: 94, row: 2, type: 'hat', wave: 2 },
-    { time: 98, row: 1, type: 'mist', wave: 2 },
-    { time: 102, row: 0, type: 'hat', wave: 2 },
-    { time: 107, row: 2, type: 'brute', wave: 2 },
-    { time: 111, row: 1, type: 'hat', wave: 2 },
-    { time: 115, row: 0, type: 'mist', wave: 2 },
-    { time: 119, row: 2, type: 'mist', wave: 2 },
+    // ===== 第 2 波（63s ~ 121s，20 隻，雙線齊發，速度 1.60x，鐵桶與巨力水手登場） =====
+    { time: 63, row: 1, type: 'hat', wave: 2, banner: '⚠️ 第 2 波！雙線齊發＋怪物加速 1.6 倍＋巨力水手來襲！' },
+    { time: 64, row: 3, type: 'mist', wave: 2 },
+    { time: 68, row: 0, type: 'pot', wave: 2 },
+    { time: 71, row: 4, type: 'hat', wave: 2 },
+    { time: 75, row: 2, type: 'pot', wave: 2 },
+    { time: 78, row: 1, type: 'mist', wave: 2 },
+    { time: 82, row: 2, type: 'brute', wave: 2 },
+    { time: 85, row: 0, type: 'hat', wave: 2 },
+    { time: 89, row: 3, type: 'pot', wave: 2 },
+    { time: 92, row: 4, type: 'mist', wave: 2 },
+    { time: 96, row: 1, type: 'pot', wave: 2 },
+    { time: 99, row: 3, type: 'brute', wave: 2 },
+    { time: 103, row: 0, type: 'mist', wave: 2 },
+    { time: 106, row: 2, type: 'hat', wave: 2 },
+    { time: 109, row: 4, type: 'pot', wave: 2 },
+    { time: 112, row: 1, type: 'brute', wave: 2 },
+    { time: 115, row: 3, type: 'hat', wave: 2 },
+    { time: 117, row: 0, type: 'mist', wave: 2 },
+    { time: 119, row: 2, type: 'hat', wave: 2 },
+    { time: 121, row: 4, type: 'mist', wave: 2 },
 
-    // 第 3 波（127s ~ 192s，共 19 隻，速度 1.82x，巨力水手群＋4 格復活 Boss！）
-    { time: 127, row: 1, type: 'pot', wave: 3, banner: '🔥 第 3 波狂潮！移動速度再飆升！' },
-    { time: 129, row: 0, type: 'hat', wave: 3 },
-    { time: 132, row: 2, type: 'pot', wave: 3 },
-    { time: 136, row: 1, type: 'mist', wave: 3 },
-    { time: 140, row: 0, type: 'brute', wave: 3 },
-    { time: 144, row: 2, type: 'hat', wave: 3 },
-    { time: 148, row: 1, type: 'hat', wave: 3 },
-    { time: 152, row: 0, type: 'mist', wave: 3 },
-    { time: 156, row: 2, type: 'brute', wave: 3 },
-    { time: 160, row: 1, type: 'pot', wave: 3 },
-    { time: 163, row: 0, type: 'hat', wave: 3 },
-    { time: 166, row: 2, type: 'mist', wave: 3 },
-    { time: 172, row: 2, type: 'captain', wave: 3, banner: '🏴‍☠️ 巨型 4 格 Boss「渡船船長」震撼登陸（會復活喔）！' },
-    { time: 174, row: 0, type: 'brute', wave: 3 },
-    { time: 178, row: 1, type: 'hat', wave: 3 },
-    { time: 181, row: 2, type: 'mist', wave: 3 },
-    { time: 185, row: 0, type: 'pot', wave: 3 },
-    { time: 188, row: 1, type: 'hat', wave: 3 },
-    { time: 192, row: 2, type: 'mist', wave: 3 }
+    // ===== 第 3 波（127s ~ 195s，28 隻，三線狂潮，速度 1.98x，4 格復活 Boss 壓軸） =====
+    { time: 127, row: 0, type: 'pot', wave: 3, banner: '🔥 第 3 波三線狂潮！全面飆速！' },
+    { time: 128, row: 2, type: 'hat', wave: 3 },
+    { time: 129, row: 4, type: 'pot', wave: 3 },
+    { time: 133, row: 1, type: 'brute', wave: 3 },
+    { time: 135, row: 3, type: 'hat', wave: 3 },
+    { time: 138, row: 0, type: 'mist', wave: 3 },
+    { time: 141, row: 2, type: 'pot', wave: 3 },
+    { time: 143, row: 4, type: 'hat', wave: 3 },
+    { time: 146, row: 3, type: 'brute', wave: 3 },
+    { time: 148, row: 1, type: 'pot', wave: 3 },
+    { time: 151, row: 0, type: 'hat', wave: 3 },
+    { time: 153, row: 2, type: 'brute', wave: 3 },
+    { time: 156, row: 4, type: 'mist', wave: 3 },
+    { time: 158, row: 1, type: 'hat', wave: 3 },
+    { time: 161, row: 3, type: 'pot', wave: 3 },
+    { time: 163, row: 0, type: 'brute', wave: 3 },
+    { time: 165, row: 2, type: 'hat', wave: 3 },
+    { time: 167, row: 4, type: 'pot', wave: 3 },
+    { time: 172, row: 3, type: 'captain', wave: 3, banner: '🏴‍☠️ 巨型 4 格 Boss「渡船船長」震撼登陸（會復活喔）！' },
+    { time: 174, row: 0, type: 'pot', wave: 3 },
+    { time: 176, row: 1, type: 'brute', wave: 3 },
+    { time: 178, row: 4, type: 'hat', wave: 3 },
+    { time: 181, row: 2, type: 'pot', wave: 3 },
+    { time: 183, row: 0, type: 'hat', wave: 3 },
+    { time: 186, row: 4, type: 'mist', wave: 3 },
+    { time: 189, row: 1, type: 'pot', wave: 3 },
+    { time: 192, row: 3, type: 'hat', wave: 3 },
+    { time: 195, row: 2, type: 'mist', wave: 3 }
   ];
 
   // 4 個自然節點 × 2 題 = 保底 8 題
@@ -225,7 +243,7 @@
 
   // ===== Battle State Init =====
   function initState() {
-    const ferries = [0, 1, 2].map((r) => {
+    const ferries = [0, 1, 2, 3, 4].map((r) => {
       const fy = Art.rowFootY(r);
       const sp = Art.rowSpanAtY(fy);
       return { row: r, x: sp.left - 34, footY: fy, active: false, used: false };
@@ -238,7 +256,7 @@
       speed: 1,
       time: 0,
       battleTime: 0,
-      sun: 125,
+      sun: 200,
       selectedCard: null,
       selectedStoneIdx: null,
       shovelMode: false,
@@ -388,7 +406,7 @@
     if (state.cooldowns[id] > 0 || state.sun < def.cost) {
       window.gameAudio.playWrong();
       hudHintEl.textContent = state.sun < def.cost
-        ? `☀️ 陽光不夠種「${def.name}」囉！點「答題拿靈石」即可賺 +75☀️＋靈石！`
+        ? `☀️ 陽光不夠種「${def.name}」囉！點「答題拿靈石」即可賺 +100☀️＋靈石！`
         : `⏳ 「${def.name}」還在冷卻中，稍等一下下喔！`;
       return;
     }
@@ -672,8 +690,8 @@
     const pickerBox = document.getElementById('stonePickerBox');
     const contBtn = document.getElementById('btnQuizContinue');
 
-    const bonus = Math.min(25, state.streak * 10);
-    const reward = 75 + bonus;
+    const bonus = Math.min(30, state.streak * 10);
+    const reward = 100 + bonus;
     catEl.textContent = `${item.label}・${q.category}`;
     streakEl.textContent = state.rescueMode
       ? '💖 急救復活戰（2 題答對 1 題即復活！）'
@@ -883,6 +901,10 @@
   btnSound.addEventListener('click', toggleSound);
   btnMapSound.addEventListener('click', toggleSound);
 
+  document.getElementById('btnCloseLandscapeTip')?.addEventListener('click', () => {
+    document.getElementById('landscapeTip')?.classList.add('dismissed');
+  });
+
   btnPause.addEventListener('click', () => {
     if (!state || !state.running || state.ended) return;
     state.pausedByUser = !state.pausedByUser;
@@ -910,9 +932,9 @@
   function spawnEnemy(item) {
     const def = ENEMY_TYPES[item.type];
     const isBoss = item.type === 'captain';
-    // 巨型 4 格 Boss 跨越第 1、2 列（佔據 2×2 四格空間！）
-    const rows = isBoss ? [1, 2] : [item.row];
-    const fy = isBoss ? (Art.rowFootY(2) - 18) : Art.rowFootY(item.row);
+    // 巨型 4 格 Boss 跨越 5 排中的第 2、3 列（佔據中間 2×2 四格空間！）
+    const rows = isBoss ? [2, 3] : [item.row];
+    const fy = isBoss ? (Art.rowFootY(3) - 10) : Art.rowFootY(item.row);
     const sp = Art.rowSpanAtY(fy);
     const waveMult = WAVE_SPEED_MULT[item.wave] || 1;
     state.enemies.push({
@@ -922,11 +944,11 @@
       isBoss,
       row: item.row,
       rows,
-      x: sp.right + (isBoss ? 92 : 36),
+      x: sp.right + (isBoss ? 86 : 36),
       footY: fy,
       hp: def.hp,
       maxHp: def.hp,
-      speed: def.speed * waveMult * (0.94 + item.row * 0.05),
+      speed: def.speed * waveMult * (0.94 + item.row * 0.03),
       dps: def.dps,
       revivedOnce: false,
       reviveAnim: 0,
@@ -1077,7 +1099,7 @@
           p.animScaleY = 1.14;
           const dmgBoost = (state.heroTier >= 2 ? 1.25 : 1.0) * feverMult * (p.elemLv >= 2 ? 1.2 : 1.0);
           const baseDmg = Math.round((p.type === 'ice' ? 26 : 28) * dmgBoost);
-          const bulletY = p.footY - 48 * dScale;
+          const bulletY = p.footY - 38 * dScale;
           const elems = p.elements && p.elements.length ? p.elements : (p.element ? [p.element] : []);
           const e1 = elems[0] || null;
           const e2 = elems[1] || null;

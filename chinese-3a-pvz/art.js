@@ -4,16 +4,17 @@
  */
 window.TamsuiArt = (() => {
   const W = 1120;
-  const H = 620;
+  const H = 640;
 
+  // 8 欄 × 5 列（40 格）37° 俯視透視棋盤參數
   const PERSP = {
-    rows: 3,
-    cols: 6,
-    rowYs: [204, 308, 428, 566],
-    leftTop: 272,
-    rightTop: 996,
-    leftBot: 196,
-    rightBot: 1082
+    rows: 5,
+    cols: 8,
+    rowYs: [152, 228, 310, 399, 496, 602], // 5 列近大遠小：76, 82, 89, 97, 106（共 450px）
+    leftTop: 250,
+    rightTop: 1002,
+    leftBot: 166,
+    rightBot: 1086
   };
 
   function lerp(a, b, t) {
@@ -36,7 +37,7 @@ window.TamsuiArt = (() => {
   }
 
   function depthScale(r) {
-    return [0.90, 1.0, 1.10][r] || 1.0;
+    return [0.72, 0.78, 0.85, 0.92, 1.00][r] || 0.85;
   }
 
   function cellQuad(r, c) {
@@ -142,68 +143,66 @@ window.TamsuiArt = (() => {
     ctx.roundRect(x, y, w, h, r);
   }
 
-  // ===== 2D HD 37° 淡水夕陽立體景觀（結合觀音山遠景、紅毛城與傳統戎克帆船） =====
+  // ===== 2D HD 37° 淡水夕陽立體景觀（收斂上方遠景，把空間留給 8×5 大草坪） =====
   function drawBackground(ctx, canvasW, canvasH, time) {
     const harborImg = IMAGES.bg_harbor;
     const junkImg = IMAGES.bg_junk;
 
-    // 1. 天空與觀音山、淡水河 2D HD 插畫遠景
+    // 1. 壓縮後的觀音山＋淡水河 2D HD 插畫遠景（y: 0 ~ 148）
     if (harborImg && harborImg.complete && harborImg.naturalWidth > 0) {
-      // 上半部：觀音山＋夕陽雲霞＋對岸（保持山勢比例不變形）
-      ctx.drawImage(harborImg, 0, 95, 1280, 345, 0, 0, canvasW, 186);
-      // 河面翻湧藍白浪花層
-      ctx.drawImage(harborImg, 0, 470, 1280, 210, 0, 126, canvasW, 82);
+      ctx.drawImage(harborImg, 0, 105, 1280, 330, 0, 0, canvasW, 134);
+      ctx.drawImage(harborImg, 0, 485, 1280, 195, 0, 88, canvasW, 62);
     } else {
-      const skyGrad = ctx.createLinearGradient(0, 0, 0, 200);
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, 150);
       skyGrad.addColorStop(0, '#281d4c');
       skyGrad.addColorStop(0.5, '#ea7b45');
       skyGrad.addColorStop(1, '#4f858d');
       ctx.fillStyle = skyGrad;
-      ctx.fillRect(0, 0, canvasW, 200);
+      ctx.fillRect(0, 0, canvasW, 150);
     }
 
-    // 2. 淡水河上悠閒航行的傳統戎克帆船（參考圖片造型，隨波輕輕搖曳）
+    // 2. 淡水河上航行的傳統戎克帆船
     if (junkImg && junkImg.complete && junkImg.naturalWidth > 0) {
-      const ship1X = 330 + ((time * 9) % 720);
-      const ship1Y = 148 + Math.sin(time * 2.1) * 2.5;
-      drawWaterRipple(ctx, ship1X, ship1Y + 4, 86);
+      const ship1X = 320 + ((time * 10) % 740);
+      const ship1Y = 112 + Math.sin(time * 2.1) * 2;
+      drawWaterRipple(ctx, ship1X, ship1Y + 3, 66);
       ctx.save();
       ctx.translate(ship1X, ship1Y);
       ctx.rotate(Math.sin(time * 2.1) * 0.03);
-      ctx.drawImage(junkImg, -52, -96, 104, 108);
+      ctx.drawImage(junkImg, -38, -70, 76, 79);
       ctx.restore();
 
-      const ship2X = 760 + Math.sin(time * 0.35) * 35;
-      const ship2Y = 136 + Math.sin(time * 2.5 + 1.4) * 2;
-      drawWaterRipple(ctx, ship2X, ship2Y + 3, 62);
+      const ship2X = 770 + Math.sin(time * 0.35) * 35;
+      const ship2Y = 102 + Math.sin(time * 2.5 + 1.4) * 1.6;
+      drawWaterRipple(ctx, ship2X, ship2Y + 2, 50);
       ctx.save();
       ctx.translate(ship2X, ship2Y);
       ctx.rotate(Math.sin(time * 2.5 + 1.4) * 0.025);
-      ctx.drawImage(junkImg, -38, -70, 76, 79);
+      ctx.drawImage(junkImg, -29, -54, 58, 60);
       ctx.restore();
     }
 
-    // 3. 上方石磚河堤步道（分隔淡水河與 37° 立體草坪）
+    // 3. 上方石磚河堤步道（y: 135 ~ 153）
     ctx.fillStyle = '#c4966c';
-    ctx.fillRect(0, 184, canvasW, 11);
+    ctx.fillRect(0, 135, canvasW, 9);
     ctx.fillStyle = '#73482d';
-    ctx.fillRect(0, 195, canvasW, 11);
+    ctx.fillRect(0, 144, canvasW, 9);
     ctx.fillStyle = 'rgba(0,0,0,0.22)';
-    ctx.fillRect(0, 204, canvasW, 5);
+    ctx.fillRect(0, 151, canvasW, 4);
     ctx.fillStyle = '#a3754f';
-    for (let bx = 0; bx < canvasW; bx += 52) {
-      ctx.fillRect(bx + 2, 185, 46, 7);
+    for (let bx = 0; bx < canvasW; bx += 48) {
+      ctx.fillRect(bx + 2, 136, 42, 6);
     }
-    for (let lx = 310; lx <= 990; lx += 170) {
-      drawEmbankmentLamp(ctx, lx, 188, time);
+    for (let lx = 290; lx <= 1010; lx += 180) {
+      drawEmbankmentLamp(ctx, lx, 138, time);
     }
 
     // 4. 周圍基礎綠地背景
-    const outerBg = ctx.createLinearGradient(0, 204, 0, canvasH);
+    const outerBg = ctx.createLinearGradient(0, 152, 0, canvasH);
     outerBg.addColorStop(0, '#447e36');
     outerBg.addColorStop(1, '#264d1f');
     ctx.fillStyle = outerBg;
-    ctx.fillRect(0, 204, canvasW, canvasH - 204);
+    ctx.fillRect(0, 152, canvasW, canvasH - 152);
 
     // 5. 主體 3×6 透視草坪平台
     const topSpan = rowSpanAtY(PERSP.rowYs[0]);
@@ -381,38 +380,36 @@ window.TamsuiArt = (() => {
     const topL = PERSP.leftTop - 16;
     const botL = PERSP.leftBot - 16;
 
-    // 左側石磚護牆底座（延伸保護全部 3 排車道）
     ctx.fillStyle = 'rgba(18, 38, 12, 0.30)';
     ctx.beginPath();
     ctx.moveTo(topL, PERSP.rowYs[0]);
-    ctx.lineTo(topL + 26, PERSP.rowYs[0] + 6);
-    ctx.lineTo(botL + 34, PERSP.rowYs[PERSP.rows]);
+    ctx.lineTo(topL + 24, PERSP.rowYs[0] + 6);
+    ctx.lineTo(botL + 32, PERSP.rowYs[PERSP.rows]);
     ctx.lineTo(botL, PERSP.rowYs[PERSP.rows]);
     ctx.closePath();
     ctx.fill();
 
-    const baseGrad = ctx.createLinearGradient(0, 260, 0, 566);
+    const baseGrad = ctx.createLinearGradient(0, 210, 0, 602);
     baseGrad.addColorStop(0, '#9a8c7e');
     baseGrad.addColorStop(1, '#5c5147');
     ctx.fillStyle = baseGrad;
     ctx.strokeStyle = '#3b2e26';
     ctx.lineWidth = 2.4;
     ctx.beginPath();
-    ctx.moveTo(10, 260);
-    ctx.lineTo(topL - 12, 260);
-    ctx.lineTo(botL, 566);
-    ctx.lineTo(10, 566);
+    ctx.moveTo(8, 210);
+    ctx.lineTo(topL - 14, 210);
+    ctx.lineTo(botL, 602);
+    ctx.lineTo(8, 602);
     ctx.closePath();
     ctx.fill();
     ctx.stroke();
 
-    // 菱形石砌花紋（呼應紅毛城石牆！）
     ctx.strokeStyle = 'rgba(42, 34, 28, 0.32)';
     ctx.lineWidth = 1.4;
-    for (let y = 285; y < 556; y += 26) {
+    for (let y = 230; y < 592; y += 26) {
       const sp = rowSpanAtY(y);
       const maxX = sp.left - 24;
-      for (let x = 22; x < maxX; x += 26) {
+      for (let x = 20; x < maxX; x += 26) {
         ctx.beginPath();
         ctx.moveTo(x, y - 10);
         ctx.lineTo(x + 11, y);
@@ -423,14 +420,13 @@ window.TamsuiArt = (() => {
       }
     }
 
-    // 主體 2D HD 紅毛城立體插畫（高居左上山坡守護基地！）
     const fortImg = IMAGES.bg_fort;
     if (fortImg && fortImg.complete && fortImg.naturalWidth > 0) {
       ctx.save();
       ctx.shadowColor = 'rgba(20, 12, 8, 0.45)';
       ctx.shadowBlur = 14;
       ctx.shadowOffsetY = 6;
-      ctx.drawImage(fortImg, -10, 74, 276, 189);
+      ctx.drawImage(fortImg, -10, 38, 256, 176);
       ctx.restore();
     }
   }
@@ -439,7 +435,7 @@ window.TamsuiArt = (() => {
     const topR = PERSP.rightTop + 12;
     const botR = PERSP.rightBot + 16;
 
-    const deckGrad = ctx.createLinearGradient(topR, 198, canvasW, 566);
+    const deckGrad = ctx.createLinearGradient(topR, PERSP.rowYs[0], canvasW, PERSP.rowYs[PERSP.rows]);
     deckGrad.addColorStop(0, '#9c6641');
     deckGrad.addColorStop(1, '#6f4225');
     ctx.fillStyle = deckGrad;
@@ -456,7 +452,7 @@ window.TamsuiArt = (() => {
 
     ctx.strokeStyle = 'rgba(46, 24, 10, 0.45)';
     ctx.lineWidth = 2;
-    for (let y = 216; y < 560; y += 28) {
+    for (let y = 170; y < 596; y += 28) {
       const sp = rowSpanAtY(y);
       ctx.beginPath();
       ctx.moveTo(sp.right + 14, y);
@@ -465,19 +461,19 @@ window.TamsuiArt = (() => {
     }
 
     ctx.fillStyle = '#4f2c17';
-    roundRect(ctx, 1030, 212, 16, 48, 4);
+    roundRect(ctx, 1034, 166, 14, 46, 4);
     ctx.fill();
     ctx.fillStyle = '#fef3c7';
     ctx.strokeStyle = '#78350f';
     ctx.lineWidth = 2.2;
-    roundRect(ctx, 1012, 210, 88, 44, 9);
+    roundRect(ctx, 1018, 164, 86, 42, 9);
     ctx.fill();
     ctx.stroke();
     ctx.fillStyle = '#92400e';
     ctx.font = 'bold 13px "Microsoft JhengHei", sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('殭屍碼頭', 1056, 227);
-    ctx.fillText('⬅ 來襲', 1056, 244);
+    ctx.fillText('殭屍碼頭', 1061, 180);
+    ctx.fillText('⬅ 來襲', 1061, 196);
   }
 
   function drawFerry(ctx, x, footY, row, active, time) {
@@ -502,7 +498,7 @@ window.TamsuiArt = (() => {
     }
 
     if (junkImg && junkImg.complete && junkImg.naturalWidth > 0) {
-      ctx.drawImage(junkImg, -36, -68, 72, 75);
+      ctx.drawImage(junkImg, -31, -59, 62, 65);
     }
     ctx.restore();
   }
@@ -570,7 +566,7 @@ window.TamsuiArt = (() => {
 
   function drawPlant(ctx, p, time, heroTier = 1, feverActive = false) {
     const dScale = depthScale(p.row || 0);
-    const baseH = p.type === 'egg' ? 98 : 104;
+    const baseH = p.type === 'egg' ? 84 : 88;
     const drawH = baseH * dScale;
     const drawW = drawH;
 
@@ -692,10 +688,10 @@ window.TamsuiArt = (() => {
     const img = IMAGES[`enemy_${e.type}`];
     const isBoss = e.type === 'captain';
     const isBrute = e.type === 'brute';
-    const dScale = isBoss ? 1.05 : depthScale(e.row || 0);
-    // 體型梯度：一般 114–126px（1x）➔ 中間精英 brute 176px（約 2 倍面積）➔ Boss 248px（4 倍面積）
-    const heights = { mist: 114, hat: 124, pot: 126, brute: 176, captain: 248 };
-    const drawH = (heights[e.type] || 118) * dScale;
+    const dScale = isBoss ? 0.94 : depthScale(e.row || 0);
+    // 5 排棋盤比例：一般 90–100px（1x）➔ 巨力水手 138px（約 2 倍體積）➔ Boss 206px（約 4 倍體積）
+    const heights = { mist: 90, hat: 98, pot: 100, brute: 138, captain: 206 };
+    const drawH = (heights[e.type] || 94) * dScale;
     const drawW = drawH;
 
     const frozen = e.stunTimer > 0;

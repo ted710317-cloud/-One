@@ -630,6 +630,37 @@ html, body {
 }
 .wave-banner.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 
+/* 手機直式建議橫放友善提示 */
+.landscape-tip {
+  display: none;
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(28, 16, 10, 0.9);
+  color: #fef08a;
+  border: 1.5px solid #facc15;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  align-items: center;
+  gap: 8px;
+  z-index: 12;
+}
+.landscape-tip button {
+  background: none;
+  border: none;
+  color: #fff;
+  font-weight: 900;
+  cursor: pointer;
+  font-size: 13px;
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  .landscape-tip:not(.dismissed) { display: inline-flex; }
+}
+
 /* ===== Modals ===== */
 .modal-backdrop {
   position: fixed;
