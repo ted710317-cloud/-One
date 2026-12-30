@@ -577,6 +577,7 @@ window.TamsuiArt = (() => {
     const fuseScale = p.type === 'orange' ? 1 + (p.fuseProgress || 0) * 0.28 : 1;
 
     const elems = (p.elements && p.elements.length > 0) ? p.elements : (p.element ? [p.element] : []);
+    const giantScale = elems.length >= 3 ? 1.38 : (elems.length === 2 ? 1.10 : 1.0);
 
     ctx.save();
     ctx.translate(p.x + shootOffset, p.footY);
@@ -584,31 +585,39 @@ window.TamsuiArt = (() => {
     if (feverActive && p.type !== 'orange') {
       ctx.fillStyle = 'rgba(253, 224, 71, 0.26)';
       ctx.beginPath();
-      ctx.ellipse(0, 1, 52 * dScale, 19 * dScale, 0, 0, Math.PI * 2);
+      ctx.ellipse(0, 1, 56 * dScale * giantScale, 20 * dScale * giantScale, 0, 0, Math.PI * 2);
       ctx.fill();
     }
 
-    // 雙層發光光環（先畫外層第 2 屬性，再畫內層第 1 屬性！）
+    // 三層／雙層／單層發光光環（先畫最外層，再逐層往內疊加！）
+    if (elems.length >= 3) {
+      drawElementAuraLayer(ctx, elems[2], p.elemLv || 1, dScale, time, 1.65, false);
+    }
     if (elems.length >= 2) {
       drawElementAuraLayer(ctx, elems[1], p.elemLv || 1, dScale, time, 1.34, true);
     }
     if (elems.length >= 1) {
-      drawElementAuraLayer(ctx, elems[0], p.elemLv || 1, dScale, time, 1.0, false);
+      drawElementAuraLayer(ctx, elems[0], p.elemLv || 1, dScale, time, 1.04, false);
     }
 
-    const shGrad = ctx.createRadialGradient(0, 2, 4, 0, 2, 34 * dScale);
+    const shGrad = ctx.createRadialGradient(0, 2, 4, 0, 2, 34 * dScale * giantScale);
     shGrad.addColorStop(0, 'rgba(10, 24, 8, 0.45)');
     shGrad.addColorStop(1, 'rgba(10, 24, 8, 0)');
     ctx.fillStyle = shGrad;
     ctx.beginPath();
-    ctx.ellipse(0, 2, 34 * dScale, 11 * dScale, 0, 0, Math.PI * 2);
+    ctx.ellipse(0, 2, 34 * dScale * giantScale, 11 * dScale * giantScale, 0, 0, Math.PI * 2);
     ctx.fill();
 
     ctx.save();
-    ctx.scale(sx * fuseScale, sy * fuseScale);
+    ctx.scale(sx * fuseScale * giantScale, sy * fuseScale * giantScale);
 
-    // 砲台本體發光變色效果（1 種屬性單層光暈、2 種屬性雙層光芒！）
-    if (elems.length >= 2) {
+    // 砲台本體發光變色效果（1種單層、2種雙層、3種三系巨化霓虹光芒！）
+    if (elems.length >= 3) {
+      const c1 = ELEM_COLORS[elems[0]].hex;
+      const c2 = ELEM_COLORS[elems[1]].hex;
+      const c3 = ELEM_COLORS[elems[2]].hex;
+      ctx.filter = `drop-shadow(0 0 6px ${c1}) drop-shadow(0 0 12px ${c2}) drop-shadow(0 0 20px ${c3}) brightness(1.16)`;
+    } else if (elems.length === 2) {
       const c1 = ELEM_COLORS[elems[0]].hex;
       const c2 = ELEM_COLORS[elems[1]].hex;
       ctx.filter = `drop-shadow(0 0 7px ${c1}) drop-shadow(0 0 15px ${c2}) brightness(1.12)`;
@@ -648,30 +657,31 @@ window.TamsuiArt = (() => {
     ctx.filter = 'none';
     ctx.restore();
 
-    // 元素徽章 / 雙屬性徽章 / 合體徽章
+    // 元素徽章 / 三系巨化徽章 / 合體徽章
     if (elems.length > 0 || p.fusion) {
       const iconStr = elems.map((id) => ELEM_COLORS[id]?.icon || '').join('');
+      const prefix = elems.length >= 3 ? '👑' : '';
       const label = p.fusion
         ? (p.fusion === 'sun_pea' ? `✨合體${iconStr}` : `💥爆盾${iconStr}`)
-        : `${iconStr}${p.elemLv >= 2 ? '★2' : ''}`;
-      ctx.fillStyle = 'rgba(24, 14, 10, 0.88)';
-      ctx.strokeStyle = p.fusion ? '#f472b6' : (elems.length >= 2 ? '#38bdf8' : '#fde047');
-      ctx.lineWidth = 1.8;
-      const bw = Math.max(36, 16 + label.length * 10);
-      roundRect(ctx, 10 * dScale, -22 * dScale, bw, 20, 8);
+        : `${prefix}${iconStr}`;
+      ctx.fillStyle = elems.length >= 3 ? 'rgba(66, 20, 48, 0.92)' : 'rgba(24, 14, 10, 0.88)';
+      ctx.strokeStyle = elems.length >= 3 ? '#f472b6' : (p.fusion ? '#f472b6' : (elems.length >= 2 ? '#38bdf8' : '#fde047'));
+      ctx.lineWidth = elems.length >= 3 ? 2.2 : 1.8;
+      const bw = Math.max(36, 14 + label.length * 10);
+      roundRect(ctx, 10 * dScale * giantScale, -22 * dScale, bw, 20, 8);
       ctx.fill();
       ctx.stroke();
       ctx.fillStyle = '#fff9eb';
       ctx.font = 'bold 11px "Microsoft JhengHei", sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(label, 10 * dScale + bw / 2, -12 * dScale);
+      ctx.fillText(label, 10 * dScale * giantScale + bw / 2, -12 * dScale);
     }
 
-    // 受傷血條
+    // 受傷血條（依巨化與進化高度微調，避免擋住皇冠）
     if (p.hp < p.maxHp && p.type !== 'orange') {
-      const bw = 50 * dScale;
-      const barY = -drawH - (heroTier >= 3 ? 6 : 0);
+      const bw = 50 * dScale * giantScale;
+      const barY = -(drawH * giantScale) - (heroTier >= 3 ? 6 : 0);
       const ratio = Math.max(0, p.hp / p.maxHp);
       ctx.fillStyle = 'rgba(0, 0, 0, 0.65)';
       roundRect(ctx, -bw / 2, barY, bw, 7, 3);
@@ -787,7 +797,7 @@ window.TamsuiArt = (() => {
 
   // ===== 4 種專屬元素攻擊視覺：噴水柱、射閃電、丟石頭、射龍捲風！ =====
   function drawBullet(ctx, b, time) {
-    const sc = depthScale(b.row);
+    const sc = depthScale(b.row) * (b.giant ? 1.35 : 1.0);
     ctx.save();
     if (b.elem === 'water') {
       // 💧 高壓噴射水柱（長條急流水柱＋白沫噴濺！）

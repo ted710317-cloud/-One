@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>康軒三上國語大作戰：六關冒險選關地圖</title>
+  <title>康軒三上國語大作戰：2.5D 冒險大地圖</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
@@ -25,22 +25,30 @@
     <div class="map-canvas-wrap">
       <div class="map-banner">
         <div class="map-hero-text">
-          <h2>🗺️ 康軒三上國語・六課總複習冒險</h2>
-          <p>每場約 6～8 分鐘、作答 15～20 題！用「元素靈石」與「植物合體」守護各地景點吧！</p>
+          <h2>🗺️ 康軒三上國語・2.5D 立體冒險大地圖</h2>
+          <p>跟著站在起點的「朕老師」出發！點擊地圖各立體地標前往挑戰，完成第 8～12 課後開啟「大立體書・無限總複習」！</p>
         </div>
         <div class="map-stats-pill" id="mapStatsPill">⭐ 已收集星星：0 / 18</div>
       </div>
 
       <div class="map-board" id="mapBoard">
         <svg class="map-path-svg" viewBox="0 0 1000 500" preserveAspectRatio="none">
-          <path d="M 160 340 Q 245 260, 330 200 T 500 330 T 660 180 T 810 320 T 910 160"
-                fill="none" stroke="rgba(255, 245, 200, 0.45)" stroke-width="10" stroke-dasharray="16 14" stroke-linecap="round"/>
+          <path d="M 80 360 C 120 330, 160 280, 200 260 C 250 225, 305 170, 360 155 C 415 160, 445 275, 490 320 C 535 305, 570 205, 610 170 C 650 185, 665 290, 690 345 C 725 340, 755 305, 780 275 C 815 245, 855 205, 890 170"
+                fill="none" stroke="rgba(92, 52, 20, 0.44)" stroke-width="18" stroke-linecap="round"/>
+          <path d="M 80 360 C 120 330, 160 280, 200 260 C 250 225, 305 170, 360 155 C 415 160, 445 275, 490 320 C 535 305, 570 205, 610 170 C 650 185, 665 290, 690 345 C 725 340, 755 305, 780 275 C 815 245, 855 205, 890 170"
+                fill="none" stroke="rgba(255, 245, 190, 0.86)" stroke-width="7.5" stroke-dasharray="15 13" stroke-linecap="round"/>
         </svg>
+        <!-- 朕老師 Q 版走路主角（初始站於地圖最左邊） -->
+        <div class="map-hero-zhen" id="mapHeroZhen" style="left:8%;top:72%;">
+          <div class="hero-zhen-shadow"></div>
+          <img class="hero-zhen-img" src="./assets/teacher_zhen.png" alt="朕老師 Q版主角">
+          <span class="hero-zhen-tag" id="heroZhenTag">🚩 朕老師出發！</span>
+        </div>
         <!-- 關卡節點由 JS 動態填入 -->
       </div>
 
       <div class="map-footer-legend">
-        <span>✨ <b>第 1 關《淡水小鎮》已完整開放！</b>支援 💧水／⚡雷／🪨土／🌪️風四元素靈石、💧+⚡感電連鎖與雙植物合體</span>
+        <span>✨ <b>第 1 關《淡水小鎮・紅毛城》已開放！</b>2.5D 立體地標一覽：紅毛城 ➔ 安平古堡 ➔ 馬太鞍 ➔ 狐狸 ➔ 巨人 ➔ 貓 ➔ 📖大立體書（8～12課完成後開啟）</span>
         <span id="preloadStatusText">⏳ 角色圖鑑準備中…</span>
       </div>
     </div>
@@ -126,16 +134,16 @@
       </div>
       <div class="intro-hero">
         <h2>🌅 《淡水小鎮》8×5 大地圖保衛戰</h2>
-        <p>擴大為 <b>5 排 × 8 欄（40 格）</b>！共 3 大波 60 隻加速攻勢＋復活 Boss，答對 1 題就拿 <b>+100☀️</b>＋元素靈石！</p>
+        <p>擴大為 <b>5 排 × 8 欄（40 格）</b>！共有 <b>80 隻加速怪物潮</b>＋復活 Boss，集滿 <b>3 種不同元素靈石</b> 還能讓砲塔巨化升級變大！</p>
       </div>
       <div class="guide-grid">
         <div class="guide-item">
           <strong>1. ✍️ 答題賺陽光＋挑靈石</strong>
-          4 個波次轉場會自動考 2 題保底，平常也可隨時點「答題拿靈石」！答對可從 💧水／⚡雷／🪨土／🌪️風 中挑 1 顆！
+          4 個波次轉場會自動考 2 題保底，平常也可隨時點「答題拿靈石」！答對可拿 <b>+100☀️</b>＋ 1 顆靈石！
         </div>
         <div class="guide-item">
-          <strong>2. ✨ 雙屬性發光＋雙植物合體</strong>
-          同一砲台可裝備 <b>2 種元素</b>發出雙層光芒！🪨丟石頭、💧噴水柱、🌪️射龍捲風、⚡射閃電！
+          <strong>2. 👑 三系靈石巨化變大！</strong>
+          同一砲台裝備 <b>3 種不同屬性</b> 會變大 <b>1.38 倍</b> 發出三層光芒並齊發巨型三元素攻擊（🪨石頭／💧水柱／🌪️龍捲風／⚡閃電）！
         </div>
         <div class="guide-item">
           <strong>3. 🌟 15 題狂熱＋渡輪防線</strong>
@@ -160,7 +168,7 @@
       <div class="quiz-options" id="quizOptions"></div>
       <div class="quiz-feedback" id="quizFeedback"></div>
       <div class="stone-picker-box" id="stonePickerBox">
-        <div class="stone-picker-title">💎 答對獎勵！請挑選 1 顆「元素靈石」（同一砲台最多可裝 2 種不同屬性發雙層光芒）：</div>
+        <div class="stone-picker-title">💎 答對獎勵！請挑選 1 顆「元素靈石」（集滿 3 種不同屬性即可讓砲塔升級變大！）：</div>
         <div class="stone-choices" id="stoneChoices"></div>
       </div>
       <div class="modal-actions">
@@ -188,6 +196,7 @@
         <button class="btn-secondary" id="btnCloseComing" style="min-height:38px;padding:4px 12px;">關閉 ✕</button>
       </div>
       <div class="intro-hero">
+        <div class="coming-preview-wrap" id="comingPreviewWrap"></div>
         <h2 id="comingTitle">第 8 課《安平古堡參觀記》</h2>
         <p id="comingDesc"></p>
       </div>

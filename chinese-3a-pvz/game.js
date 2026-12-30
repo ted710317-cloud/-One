@@ -23,83 +23,103 @@
     captain: { name: '渡船船長', hp: 3400, reviveHp: 2800, speed: 16, dps: 46 }
   };
 
-  // 每波速度倍率（8 欄長跑道配合大幅提速：1.25x -> 1.60x -> 1.98x）
-  const WAVE_SPEED_MULT = { 1: 1.25, 2: 1.60, 3: 1.98 };
+  // 每波速度倍率（8 欄長跑道配合大幅提速：1.25x -> 1.62x -> 2.00x）
+  const WAVE_SPEED_MULT = { 1: 1.25, 2: 1.62, 3: 2.00 };
 
-  // 8×5 大戰場：3 波共 60 隻（第1波 12 隻單線漸進 -> 第2波 20 隻雙線齊發 -> 第3波 28 隻三線狂潮＋4格復活Boss）
+  // 8×5 大戰場：3 波共 80 隻（第1波 16 隻單線漸進 -> 第2波 28 隻雙線齊發 -> 第3波 36 隻三線狂潮＋4格復活Boss）
   const WAVE_SCRIPT = [
-    // ===== 第 1 波（4s ~ 57s，12 隻，單線漸進，速度 1.25x） =====
+    // ===== 第 1 波（4s ~ 61s，16 隻，單線漸進，速度 1.25x） =====
     { time: 4, row: 2, type: 'mist', wave: 1 },
-    { time: 9, row: 1, type: 'mist', wave: 1 },
-    { time: 14, row: 3, type: 'mist', wave: 1 },
-    { time: 19, row: 0, type: 'mist', wave: 1 },
-    { time: 24, row: 4, type: 'mist', wave: 1 },
-    { time: 29, row: 2, type: 'hat', wave: 1 },
-    { time: 34, row: 1, type: 'mist', wave: 1 },
-    { time: 39, row: 3, type: 'hat', wave: 1 },
-    { time: 44, row: 0, type: 'hat', wave: 1 },
-    { time: 48, row: 4, type: 'mist', wave: 1 },
-    { time: 52, row: 2, type: 'hat', wave: 1 },
-    { time: 56, row: 1, type: 'mist', wave: 1 },
+    { time: 8, row: 1, type: 'mist', wave: 1 },
+    { time: 12, row: 3, type: 'mist', wave: 1 },
+    { time: 16, row: 0, type: 'mist', wave: 1 },
+    { time: 20, row: 4, type: 'mist', wave: 1 },
+    { time: 24, row: 2, type: 'hat', wave: 1 },
+    { time: 28, row: 1, type: 'mist', wave: 1 },
+    { time: 32, row: 3, type: 'hat', wave: 1 },
+    { time: 36, row: 0, type: 'mist', wave: 1 },
+    { time: 40, row: 4, type: 'hat', wave: 1 },
+    { time: 44, row: 2, type: 'hat', wave: 1 },
+    { time: 47, row: 1, type: 'mist', wave: 1 },
+    { time: 51, row: 3, type: 'pot', wave: 1 },
+    { time: 54, row: 0, type: 'hat', wave: 1 },
+    { time: 58, row: 4, type: 'mist', wave: 1 },
+    { time: 61, row: 2, type: 'hat', wave: 1 },
 
-    // ===== 第 2 波（63s ~ 121s，20 隻，雙線齊發，速度 1.60x，鐵桶與巨力水手登場） =====
-    { time: 63, row: 1, type: 'hat', wave: 2, banner: '⚠️ 第 2 波！雙線齊發＋怪物加速 1.6 倍＋巨力水手來襲！' },
-    { time: 64, row: 3, type: 'mist', wave: 2 },
-    { time: 68, row: 0, type: 'pot', wave: 2 },
-    { time: 71, row: 4, type: 'hat', wave: 2 },
-    { time: 75, row: 2, type: 'pot', wave: 2 },
+    // ===== 第 2 波（67s ~ 133s，28 隻，雙線齊發，速度 1.62x，鐵桶與 4 隻巨力水手登場） =====
+    { time: 67, row: 1, type: 'hat', wave: 2, banner: '⚠️ 第 2 波！雙線齊發＋怪物加速 1.62 倍＋巨力水手來襲！' },
+    { time: 68, row: 3, type: 'mist', wave: 2 },
+    { time: 71, row: 0, type: 'pot', wave: 2 },
+    { time: 73, row: 4, type: 'hat', wave: 2 },
+    { time: 76, row: 2, type: 'pot', wave: 2 },
     { time: 78, row: 1, type: 'mist', wave: 2 },
-    { time: 82, row: 2, type: 'brute', wave: 2 },
-    { time: 85, row: 0, type: 'hat', wave: 2 },
-    { time: 89, row: 3, type: 'pot', wave: 2 },
-    { time: 92, row: 4, type: 'mist', wave: 2 },
-    { time: 96, row: 1, type: 'pot', wave: 2 },
-    { time: 99, row: 3, type: 'brute', wave: 2 },
-    { time: 103, row: 0, type: 'mist', wave: 2 },
-    { time: 106, row: 2, type: 'hat', wave: 2 },
-    { time: 109, row: 4, type: 'pot', wave: 2 },
-    { time: 112, row: 1, type: 'brute', wave: 2 },
-    { time: 115, row: 3, type: 'hat', wave: 2 },
-    { time: 117, row: 0, type: 'mist', wave: 2 },
-    { time: 119, row: 2, type: 'hat', wave: 2 },
-    { time: 121, row: 4, type: 'mist', wave: 2 },
+    { time: 81, row: 2, type: 'brute', wave: 2 },
+    { time: 83, row: 0, type: 'hat', wave: 2 },
+    { time: 86, row: 3, type: 'pot', wave: 2 },
+    { time: 88, row: 4, type: 'mist', wave: 2 },
+    { time: 91, row: 1, type: 'pot', wave: 2 },
+    { time: 93, row: 3, type: 'brute', wave: 2 },
+    { time: 96, row: 0, type: 'mist', wave: 2 },
+    { time: 98, row: 2, type: 'hat', wave: 2 },
+    { time: 100, row: 4, type: 'pot', wave: 2 },
+    { time: 103, row: 1, type: 'brute', wave: 2 },
+    { time: 105, row: 3, type: 'hat', wave: 2 },
+    { time: 108, row: 0, type: 'mist', wave: 2 },
+    { time: 110, row: 2, type: 'pot', wave: 2 },
+    { time: 112, row: 4, type: 'hat', wave: 2 },
+    { time: 115, row: 1, type: 'mist', wave: 2 },
+    { time: 117, row: 3, type: 'pot', wave: 2 },
+    { time: 119, row: 2, type: 'brute', wave: 2 },
+    { time: 122, row: 0, type: 'hat', wave: 2 },
+    { time: 124, row: 4, type: 'mist', wave: 2 },
+    { time: 127, row: 1, type: 'pot', wave: 2 },
+    { time: 130, row: 3, type: 'hat', wave: 2 },
+    { time: 133, row: 2, type: 'mist', wave: 2 },
 
-    // ===== 第 3 波（127s ~ 195s，28 隻，三線狂潮，速度 1.98x，4 格復活 Boss 壓軸） =====
-    { time: 127, row: 0, type: 'pot', wave: 3, banner: '🔥 第 3 波三線狂潮！全面飆速！' },
-    { time: 128, row: 2, type: 'hat', wave: 3 },
-    { time: 129, row: 4, type: 'pot', wave: 3 },
-    { time: 133, row: 1, type: 'brute', wave: 3 },
-    { time: 135, row: 3, type: 'hat', wave: 3 },
-    { time: 138, row: 0, type: 'mist', wave: 3 },
-    { time: 141, row: 2, type: 'pot', wave: 3 },
-    { time: 143, row: 4, type: 'hat', wave: 3 },
-    { time: 146, row: 3, type: 'brute', wave: 3 },
-    { time: 148, row: 1, type: 'pot', wave: 3 },
-    { time: 151, row: 0, type: 'hat', wave: 3 },
-    { time: 153, row: 2, type: 'brute', wave: 3 },
-    { time: 156, row: 4, type: 'mist', wave: 3 },
-    { time: 158, row: 1, type: 'hat', wave: 3 },
-    { time: 161, row: 3, type: 'pot', wave: 3 },
-    { time: 163, row: 0, type: 'brute', wave: 3 },
-    { time: 165, row: 2, type: 'hat', wave: 3 },
-    { time: 167, row: 4, type: 'pot', wave: 3 },
-    { time: 172, row: 3, type: 'captain', wave: 3, banner: '🏴‍☠️ 巨型 4 格 Boss「渡船船長」震撼登陸（會復活喔）！' },
-    { time: 174, row: 0, type: 'pot', wave: 3 },
-    { time: 176, row: 1, type: 'brute', wave: 3 },
-    { time: 178, row: 4, type: 'hat', wave: 3 },
-    { time: 181, row: 2, type: 'pot', wave: 3 },
-    { time: 183, row: 0, type: 'hat', wave: 3 },
-    { time: 186, row: 4, type: 'mist', wave: 3 },
-    { time: 189, row: 1, type: 'pot', wave: 3 },
-    { time: 192, row: 3, type: 'hat', wave: 3 },
-    { time: 195, row: 2, type: 'mist', wave: 3 }
+    // ===== 第 3 波（139s ~ 216s，36 隻，三線狂潮，速度 2.00x，7 隻巨力水手＋4 格復活 Boss 壓軸） =====
+    { time: 139, row: 0, type: 'pot', wave: 3, banner: '🔥 第 3 波三線狂潮！全面 2 倍飆速！' },
+    { time: 140, row: 2, type: 'hat', wave: 3 },
+    { time: 141, row: 4, type: 'pot', wave: 3 },
+    { time: 144, row: 1, type: 'brute', wave: 3 },
+    { time: 146, row: 3, type: 'hat', wave: 3 },
+    { time: 148, row: 0, type: 'mist', wave: 3 },
+    { time: 150, row: 2, type: 'pot', wave: 3 },
+    { time: 152, row: 4, type: 'hat', wave: 3 },
+    { time: 154, row: 3, type: 'brute', wave: 3 },
+    { time: 156, row: 1, type: 'pot', wave: 3 },
+    { time: 158, row: 0, type: 'hat', wave: 3 },
+    { time: 160, row: 2, type: 'brute', wave: 3 },
+    { time: 162, row: 4, type: 'mist', wave: 3 },
+    { time: 164, row: 1, type: 'hat', wave: 3 },
+    { time: 166, row: 3, type: 'pot', wave: 3 },
+    { time: 168, row: 0, type: 'brute', wave: 3 },
+    { time: 170, row: 2, type: 'hat', wave: 3 },
+    { time: 172, row: 4, type: 'pot', wave: 3 },
+    { time: 174, row: 1, type: 'mist', wave: 3 },
+    { time: 176, row: 3, type: 'brute', wave: 3 },
+    { time: 178, row: 0, type: 'pot', wave: 3 },
+    { time: 180, row: 2, type: 'hat', wave: 3 },
+    { time: 182, row: 4, type: 'mist', wave: 3 },
+    { time: 184, row: 1, type: 'pot', wave: 3 },
+    { time: 186, row: 3, type: 'hat', wave: 3 },
+    { time: 192, row: 3, type: 'captain', wave: 3, banner: '🏴‍☠️ 巨型 4 格 Boss「渡船船長」震撼登陸（會復活喔）！' },
+    { time: 194, row: 0, type: 'pot', wave: 3 },
+    { time: 196, row: 1, type: 'brute', wave: 3 },
+    { time: 198, row: 4, type: 'hat', wave: 3 },
+    { time: 201, row: 2, type: 'pot', wave: 3 },
+    { time: 204, row: 0, type: 'hat', wave: 3 },
+    { time: 207, row: 4, type: 'brute', wave: 3 },
+    { time: 210, row: 1, type: 'pot', wave: 3 },
+    { time: 213, row: 3, type: 'hat', wave: 3 },
+    { time: 215, row: 2, type: 'mist', wave: 3 },
+    { time: 216, row: 0, type: 'pot', wave: 3 }
   ];
 
-  // 4 個自然節點 × 2 題 = 保底 8 題
+  // 3 個自然節點 × 2 題 = 保底 6 題（加上主動補陽光與急救題，合計 15~20 題）
   const CHECKPOINTS = [
-    { id: 'cp1', time: 60, title: '🛡️ 第 2 波補給測驗', count: 2 },
-    { id: 'cp2', time: 124, title: '✨ 第 3 波元素共鳴測驗', count: 2 },
-    { id: 'cp3', time: 169, title: '🔥 Boss 決戰總動員測驗', count: 2 }
+    { id: 'cp1', time: 64, title: '🛡️ 第 2 波補給測驗', count: 2 },
+    { id: 'cp2', time: 136, title: '✨ 第 3 波元素共鳴測驗', count: 2 },
+    { id: 'cp3', time: 188, title: '🔥 Boss 決戰總動員測驗', count: 2 }
   ];
 
   // Views & DOM
@@ -166,48 +186,132 @@
     }
   }
 
-  // ===== 6-Stage World Map =====
+  // ===== 2.5D World Map & Teacher Zhen Walking Hero =====
+  const HERO_START = { x: 8, y: 72 };
+  const heroZhenEl = document.getElementById('mapHeroZhen');
+  const heroZhenTagEl = document.getElementById('heroZhenTag');
+  let heroState = { x: HERO_START.x, y: HERO_START.y, curIdx: -1, walkTimer: null };
+
+  function placeHeroZhen(xPct, yPct, dir = 1, label = '🚩 朕老師出發！', walking = false) {
+    if (!heroZhenEl) return;
+    heroZhenEl.style.setProperty('--hero-dir', String(dir));
+    heroZhenEl.style.left = `${xPct}%`;
+    heroZhenEl.style.top = `${yPct}%`;
+    heroZhenEl.classList.toggle('is-walking', walking);
+    if (heroZhenTagEl && label) heroZhenTagEl.textContent = label;
+    heroState.x = xPct;
+    heroState.y = yPct;
+  }
+
+  function walkZhenToStage(targetIdx, st) {
+    if (heroState.walkTimer) {
+      clearTimeout(heroState.walkTimer);
+      heroState.walkTimer = null;
+    }
+
+    const stages = window.CAMPAIGN_STAGES;
+    const waypoints = [];
+    let c = heroState.curIdx;
+    while (c !== targetIdx) {
+      c += targetIdx > c ? 1 : -1;
+      const node = stages[c];
+      waypoints.push({
+        idx: c,
+        x: Math.max(5, node.xPct - 4),
+        y: Math.min(82, node.yPct + 5)
+      });
+    }
+    if (waypoints.length === 0) {
+      openStageAction(st);
+      return;
+    }
+
+    const stepNext = () => {
+      const wp = waypoints.shift();
+      if (!wp) {
+        placeHeroZhen(heroState.x, heroState.y, 1, `✨ 抵達 ${st.landmarkName}`, false);
+        heroState.walkTimer = setTimeout(() => openStageAction(st), 170);
+        return;
+      }
+      const dir = wp.x >= heroState.x ? 1 : -1;
+      heroState.curIdx = wp.idx;
+      placeHeroZhen(wp.x, wp.y, dir, `🚶 前往${st.landmarkName}…`, true);
+      heroState.walkTimer = setTimeout(stepNext, 340);
+    };
+    stepNext();
+  }
+
+  function openStageAction(st) {
+    if (st.unlocked) {
+      enterStage(st);
+      return;
+    }
+    const previewWrap = document.getElementById('comingPreviewWrap');
+    if (previewWrap) {
+      previewWrap.innerHTML = st.landmarkImg
+        ? `<img src="${st.landmarkImg}" alt="${st.landmarkName}">`
+        : '';
+    }
+    if (st.isGrandReview) {
+      document.getElementById('comingBadge').textContent = '📖 總複習・第 8～12 課完成後開啟';
+      document.getElementById('comingTitle').textContent = `${st.icon} 《${st.title}》`;
+      document.getElementById('comingDesc').innerHTML =
+        `<b>🔒 解鎖條件：</b>需完成「<b>第 8～12 課</b>」製作與關卡後，才會正式開啟總複習！<br><br>` +
+        `未來開放後，點擊「<b>奇幻大立體書</b>」將進入<b>無限關卡模式</b>：<br>` +
+        `• ♾️ 怪物波次無限湧現，挑戰極限守城<br>` +
+        `• 🎲 國語第 7～12 課各課題庫隨機出題、無限刷題！`;
+    } else {
+      document.getElementById('comingBadge').textContent = `第 ${st.stageNum} 關・${st.lessonCode}（籌備中）`;
+      document.getElementById('comingTitle').textContent = `${st.icon} 《${st.title}》— ${st.subtitle}`;
+      document.getElementById('comingDesc').innerHTML =
+        `地標圖示：<b>${st.landmarkName}</b><br>` +
+        `本關主打機制：<b>${st.unlockElement}</b><br><br>` +
+        `目前老師已先開放第 1 關《淡水小鎮・紅毛城》（含 80 隻加速怪物潮、三系巨化升級與雙植物合體），歡迎先挑戰第 1 關！`;
+    }
+    comingModal.classList.add('open');
+  }
+
   function renderWorldMap() {
     mapBoard.querySelectorAll('.stage-node').forEach((n) => n.remove());
     const prog = loadProgress();
     let totalStars = 0;
 
-    window.CAMPAIGN_STAGES.forEach((st) => {
+    window.CAMPAIGN_STAGES.forEach((st, idx) => {
       const stProg = prog[st.id] || { stars: 0 };
-      totalStars += stProg.stars;
+      if (!st.isGrandReview) totalStars += stProg.stars;
+
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = `stage-node ${st.unlocked ? '' : 'locked'}`;
+      btn.className = `stage-node ${st.unlocked ? '' : 'locked'} ${st.isGrandReview ? 'grand-book' : ''}`;
       btn.style.left = `${st.xPct}%`;
       btn.style.top = `${st.yPct}%`;
+
       const starStr = st.unlocked
-        ? (stProg.stars > 0 ? '⭐'.repeat(stProg.stars) : '點擊進入')
-        : '🔒 籌備中';
+        ? (stProg.stars > 0 ? '⭐'.repeat(stProg.stars) : '點擊開戰')
+        : (st.isGrandReview ? '8～12課後開啟' : '🔒 籌備中');
+      const stagePillText = st.isGrandReview ? '📖 總複習・無限關' : `第 ${st.stageNum} 關`;
 
       btn.innerHTML = `
-        <div class="node-circle">
-          <span class="node-icon">${st.icon}</span>
-          <span class="node-num">第 ${st.stageNum} 關</span>
+        <div class="node-visual">
+          <span class="node-stage-pill">${stagePillText}</span>
+          ${st.unlocked ? '' : '<span class="node-lock-pin" title="尚未開啟">🔒</span>'}
+          <div class="node-pedestal"></div>
+          <img class="node-landmark" src="${st.landmarkImg}" alt="${st.landmarkName}">
         </div>
         <div class="node-card">
-          <div class="node-card-title">${st.lessonCode}《${st.title}》</div>
+          <div class="node-card-title">${st.lessonCode}・${st.landmarkName}</div>
           <div class="node-card-sub">${starStr}</div>
         </div>
       `;
       btn.addEventListener('click', () => {
         window.gameAudio.playSelect();
-        if (st.unlocked) {
-          enterStage(st);
-        } else {
-          document.getElementById('comingBadge').textContent = `第 ${st.stageNum} 關・${st.lessonCode}（即將推出）`;
-          document.getElementById('comingTitle').textContent = `${st.icon} 《${st.title}》— ${st.subtitle}`;
-          document.getElementById('comingDesc').innerHTML = `本關主打機制：<b>${st.unlockElement}</b><br><br>目前老師已先開放第 1 關《淡水小鎮》完整體驗版（含 4 元素靈石與雙植物合體），歡迎先挑戰第 1 關！`;
-          comingModal.classList.add('open');
-        }
+        walkZhenToStage(idx, st);
       });
       mapBoard.appendChild(btn);
     });
 
+    placeHeroZhen(HERO_START.x, HERO_START.y, 1, '🚩 朕老師出發！', false);
+    heroState.curIdx = -1;
     mapStatsPill.textContent = `⭐ 已收集星星：${totalStars} / 18`;
   }
 
@@ -220,6 +324,10 @@
   }
 
   function returnToWorldMap() {
+    if (heroState.walkTimer) {
+      clearTimeout(heroState.walkTimer);
+      heroState.walkTimer = null;
+    }
     if (state) {
       state.running = false;
       state.pausedByModal = true;
@@ -227,6 +335,7 @@
     introModal.classList.remove('open');
     quizModal.classList.remove('open');
     notesModal.classList.remove('open');
+    comingModal.classList.remove('open');
     resultModal.classList.remove('open');
     battleView.classList.add('view-hidden');
     worldMapView.classList.remove('view-hidden');
@@ -364,7 +473,7 @@
 
   function renderStoneSlots() {
     stoneSlotsEl.innerHTML = '';
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < 6; i++) {
       const elemId = state.stones[i];
       const slot = document.createElement('button');
       slot.type = 'button';
@@ -391,9 +500,9 @@
     state.selectedStoneIdx = state.selectedStoneIdx === idx ? null : idx;
     if (state.selectedStoneIdx !== null) {
       const ed = window.ELEMENT_DEFS[state.stones[idx]];
-      hudHintEl.textContent = `💎 已選「${ed.name}」！點場上植物可裝上（最多裝 2 種屬性發雙層光！）`;
+      hudHintEl.textContent = `💎 已選「${ed.name}」！點場上植物裝上（集滿 3 種不同屬性即「三系巨化升級」變大 1.38 倍！）`;
     } else {
-      hudHintEl.textContent = '💡 點選靈石附魔植物；「太陽花＋豌豆」或「堅果＋雙星」可同格合體！';
+      hudHintEl.textContent = '💡 點選靈石附魔植物；集滿 3 種不同屬性即變大升級！太陽花＋豌豆或堅果＋雙星可合體！';
     }
     renderStoneSlots();
     updateUI();
@@ -527,45 +636,68 @@
     const existingIdx = state.plants.findIndex((p) => p.row === cell.r && p.col === cell.c);
     const existing = existingIdx !== -1 ? state.plants[existingIdx] : null;
 
-    // 2. 元素靈石附魔（支援同砲台疊加「2 種不同屬性」發雙層光芒！）
+    // 2. 元素靈石附魔（支援同砲台疊加 3 種不同屬性 -> 三系巨化升級！）
     if (state.selectedStoneIdx !== null) {
       if (!existing || existing.type === 'orange') {
         window.gameAudio.playWrong();
         hudHintEl.textContent = '💎 請點擊草地上已經種好的植物（如太陽花、射手或堅果）進行附魔！';
         return;
       }
-      const elem = state.stones.splice(state.selectedStoneIdx, 1)[0];
-      state.selectedStoneIdx = null;
       if (!existing.elements) existing.elements = [];
+      const elem = state.stones[state.selectedStoneIdx];
 
-      if (existing.elements.includes(elem)) {
-        existing.elemLv = 2;
-        addFloatText(existing.x, existing.footY - 72, `${window.ELEMENT_DEFS[elem].icon} ★2 強化!`, window.ELEMENT_DEFS[elem].color);
-      } else if (existing.elements.length < 2) {
-        existing.elements.push(elem);
-        if (existing.elements.length === 1) {
-          existing.elemLv = 1;
-          addFloatText(existing.x, existing.footY - 72, `${window.ELEMENT_DEFS[elem].icon} 附魔發光!`, window.ELEMENT_DEFS[elem].color);
-        } else {
-          const icons = existing.elements.map((id) => window.ELEMENT_DEFS[id].icon).join('+');
-          addFloatText(existing.x, existing.footY - 78, `✨ 雙屬性發光! ${icons}`, '#38bdf8');
-        }
-      } else {
-        existing.elements = [existing.elements[1], elem];
-        const icons = existing.elements.map((id) => window.ELEMENT_DEFS[id].icon).join('+');
-        addFloatText(existing.x, existing.footY - 78, `✨ 切換雙屬性! ${icons}`, '#38bdf8');
+      if (existing.elements.length >= 3) {
+        window.gameAudio.playWrong();
+        addFloatText(existing.x, existing.footY - 82, '👑 已達三系巨化巔峰!', '#fde047');
+        hudHintEl.textContent = '🌟 這座砲塔已達【三系巨化】巔峰，請把靈石給其他夥伴！';
+        return;
       }
+      if (existing.elements.includes(elem)) {
+        window.gameAudio.playWrong();
+        addFloatText(existing.x, existing.footY - 78, '⚠️ 需要不同屬性靈石!', '#f59e0b');
+        hudHintEl.textContent = `⚠️ 這座植物已經有「${window.ELEMENT_DEFS[elem].name}」囉！請用「不同屬性」湊滿 3 種才能升級變大！`;
+        return;
+      }
+
+      state.stones.splice(state.selectedStoneIdx, 1);
+      state.selectedStoneIdx = null;
+      existing.elements.push(elem);
       existing.element = existing.elements[0] || null;
+
+      if (existing.elements.length === 1) {
+        existing.elemLv = 1;
+        addFloatText(existing.x, existing.footY - 72, `${window.ELEMENT_DEFS[elem].icon} 附魔發光!`, window.ELEMENT_DEFS[elem].color);
+      } else if (existing.elements.length === 2) {
+        existing.elemLv = 2;
+        const icons = existing.elements.map((id) => window.ELEMENT_DEFS[id].icon).join('+');
+        addFloatText(existing.x, existing.footY - 78, `✨ 雙屬性發光! ${icons}`, '#38bdf8');
+      } else {
+        existing.elemLv = 3;
+        const hpMult = existing.type === 'egg' ? 2.2 : 1.8;
+        existing.maxHp = Math.round(existing.maxHp * hpMult);
+        existing.hp = existing.maxHp;
+        existing.animScaleX = 1.38;
+        existing.animScaleY = 0.72;
+        const icons = existing.elements.map((id) => window.ELEMENT_DEFS[id].icon).join('+');
+        addFloatText(existing.x, existing.footY - 94, `👑 三系巨化升級! ${icons}`, '#fde047');
+      }
 
       if (elem === 'earth' && existing.type === 'egg') {
         existing.maxHp += 220;
         existing.hp = Math.min(existing.maxHp, existing.hp + 240);
       }
       window.gameAudio.playElement(elem);
-      addParticles(existing.x, existing.footY - 36, window.ELEMENT_DEFS[elem].color, 18);
-      hudHintEl.textContent = existing.elements.length >= 2
-        ? `🌟 砲台啟動「雙屬性雙層光芒」並同時發射雙元素攻擊！`
-        : `✨ 成功為植物賦予「${window.ELEMENT_DEFS[elem].name}」！可再疊加第 2 種屬性喔！`;
+      if (existing.elements.length >= 3) {
+        window.gameAudio.playFusion();
+        window.gameAudio.playVictory();
+        addParticles(existing.x, existing.footY - 46, '#fde047', 34);
+        hudHintEl.textContent = `👑 震撼進化！【三系巨化升級】體型變大 1.38 倍＋三系全彈齊發！`;
+      } else {
+        addParticles(existing.x, existing.footY - 36, window.ELEMENT_DEFS[elem].color, 18);
+        hudHintEl.textContent = existing.elements.length === 2
+          ? `🌟 已累積 2 種屬性！再裝上第 3 種「不同屬性」靈石就會巨化升級喔！`
+          : `✨ 成功為植物賦予「${window.ELEMENT_DEFS[elem].name}」！再湊 2 種不同屬性即可巨化升級！`;
+      }
       renderStoneSlots();
       updateUI();
       return;
@@ -758,7 +890,7 @@
       fbEl.className = 'quiz-feedback show is-ok';
       fbEl.innerHTML = `<strong>🎉 答對了！獲得 +${reward}☀️ 陽光！</strong>${evoMsg}<br>${q.explanation}`;
 
-      if (state.stones.length < 4 && !state.rescueMode) {
+      if (state.stones.length < 6 && !state.rescueMode) {
         showStoneChoices(pickerBox, contBtn);
       } else {
         contBtn.style.display = 'inline-flex';
@@ -841,7 +973,7 @@
             e.stunTimer = 1.6;
           }
         });
-        if (state.rescuePassCount >= 2 && state.stones.length < 4) {
+        if (state.rescuePassCount >= 2 && state.stones.length < 6) {
           state.sun += 100;
           state.stones.push('lightning');
           renderStoneSlots();
@@ -1061,51 +1193,55 @@
       const dScale = Art.depthScale(p.row);
       const windHaste = hasWindBuff(p) ? 1.25 : 1.0;
       const speedMult = windHaste * feverMult;
+      const elems = p.elements && p.elements.length ? p.elements : (p.element ? [p.element] : []);
+      const isGiant = elems.length >= 3;
+      const hasEarth = elems.includes('earth');
 
-      // 太陽花或合體陽光機槍花產陽光
+      // 太陽花或合體陽光機槍花產陽光（三系巨化雙倍掉落 2×+35☀️）
       if (p.type === 'sunflower' || p.fusion === 'sun_pea') {
         p.sunTimer = (p.sunTimer !== undefined ? p.sunTimer : p.timer) - bdt * windHaste;
         if (p.sunTimer <= 0) {
-          p.sunTimer = state.heroTier >= 2 ? 9.5 : 10.5;
-          p.glowTimer = 0.85;
-          const orbVal = p.fusion === 'sun_pea' ? 35 : (state.heroTier >= 3 ? 35 : (state.heroTier >= 2 ? 30 : 25));
-          state.sunOrbs.push({
-            id: Math.random(),
-            x: p.x + (Math.random() * 28 - 14),
-            y: p.footY - 56 * dScale,
-            targetY: p.footY - 14,
-            val: orbVal,
-            life: 11
-          });
+          p.sunTimer = isGiant ? 8.2 : (state.heroTier >= 2 ? 9.5 : 10.5);
+          p.glowTimer = 0.95;
+          const orbVal = isGiant ? 35 : (p.fusion === 'sun_pea' ? 35 : (state.heroTier >= 3 ? 35 : (state.heroTier >= 2 ? 30 : 25)));
+          const orbCount = isGiant ? 2 : 1;
+          for (let oi = 0; oi < orbCount; oi++) {
+            state.sunOrbs.push({
+              id: Math.random(),
+              x: p.x + (oi === 0 ? -10 : 14) + (Math.random() * 14 - 7),
+              y: p.footY - 56 * dScale,
+              targetY: p.footY - 14,
+              val: orbVal,
+              life: 11
+            });
+          }
         }
       }
 
-      const hasEarth = p.elements?.includes('earth') || p.element === 'earth';
-
-      // 鐵甲堅果或土元素回血
-      if (p.type === 'egg' && (state.heroTier >= 3 || hasEarth || p.fusion === 'wall_bomb') && p.hp < p.maxHp) {
-        p.hp = Math.min(p.maxHp, p.hp + (hasEarth ? 10 : 6) * bdt);
+      // 鐵甲堅果或土元素回血（三系巨化升級為 16/s）
+      if (p.type === 'egg' && (state.heroTier >= 3 || hasEarth || isGiant || p.fusion === 'wall_bomb') && p.hp < p.maxHp) {
+        p.hp = Math.min(p.maxHp, p.hp + (isGiant ? 16 : (hasEarth ? 10 : 6)) * bdt);
       }
 
-      // 射手與合體陽光機槍花攻擊（支援單屬性＋雙屬性雙發！）
+      // 射手與合體陽光機槍花攻擊（支援單屬性、雙屬性雙發、與三系巨化全彈齊發！）
       if (p.type === 'pea' || p.type === 'ice' || p.fusion === 'sun_pea') {
         p.timer -= bdt * speedMult;
         const hasTarget = state.enemies.some((e) => (e.rows ? e.rows.includes(p.row) : e.row === p.row) && e.x > p.x - (e.isBoss ? 70 : 10));
         if (hasTarget && p.timer <= 0) {
           const baseCd = p.fusion === 'sun_pea' ? 0.95 : (p.type === 'ice' ? 1.32 : 1.12);
-          p.timer = state.heroTier >= 2 ? baseCd * 0.82 : baseCd;
+          p.timer = baseCd * (state.heroTier >= 2 ? 0.82 : 1) * (isGiant ? 0.75 : 1);
           p.shootAnim = 1;
           p.animScaleX = 0.86;
           p.animScaleY = 1.14;
-          const dmgBoost = (state.heroTier >= 2 ? 1.25 : 1.0) * feverMult * (p.elemLv >= 2 ? 1.2 : 1.0);
+          const dmgBoost = (state.heroTier >= 2 ? 1.25 : 1.0) * feverMult * (isGiant ? 1.45 : (p.elemLv >= 2 ? 1.2 : 1.0));
           const baseDmg = Math.round((p.type === 'ice' ? 26 : 28) * dmgBoost);
           const bulletY = p.footY - 38 * dScale;
-          const elems = p.elements && p.elements.length ? p.elements : (p.element ? [p.element] : []);
           const e1 = elems[0] || null;
           const e2 = elems[1] || null;
+          const e3 = elems[2] || null;
 
           const spawnBullet = (offsetX, dmgScale, elemId) => {
-            const pierce = elemId === 'water' ? (p.elemLv >= 2 ? 4 : 3) : 1;
+            const pierce = elemId === 'water' ? (isGiant ? 5 : (p.elemLv >= 2 ? 4 : 3)) : 1;
             state.bullets.push({
               row: p.row,
               x: p.x + offsetX * dScale,
@@ -1115,14 +1251,21 @@
               ice: p.type === 'ice',
               elem: elemId,
               elemLv: p.elemLv || 0,
+              giant: isGiant,
               pierceLeft: pierce,
               hitSet: new Set(),
-              hero: state.heroTier >= 2
+              hero: state.heroTier >= 2 || isGiant
             });
           };
 
           spawnBullet(28, 1, e1);
-          if (e2) {
+          if (e3) {
+            spawnBullet(10, 0.92, e2);
+            spawnBullet(-8, 0.88, e3);
+            if (state.heroTier >= 3 || p.fusion === 'sun_pea') {
+              spawnBullet(-22, 0.72, e1);
+            }
+          } else if (e2) {
             spawnBullet(6, 0.92, e2);
             if (state.heroTier >= 3 || p.fusion === 'sun_pea') {
               spawnBullet(-10, 0.72, e1);
@@ -1195,8 +1338,8 @@
             addFloatText(e.x, e.footY - 82, '⚡💧感電!', '#fde047');
             window.gameAudio.playShock();
           }
-          // 跳躍最多 2 隻（Lv2 跳 3 隻）附近敵人
-          const maxChain = b.elemLv >= 2 ? 3 : 2;
+          // 跳躍最多 2 隻（Lv2 跳 3 隻，三系巨化跳 4 隻）附近敵人
+          const maxChain = b.giant ? 4 : (b.elemLv >= 2 ? 3 : 2);
           let chained = 0;
           for (let k = state.enemies.length - 1; k >= 0 && chained < maxChain; k--) {
             const other = state.enemies[k];
@@ -1217,7 +1360,7 @@
         }
 
         // 🌪️ 風元素：龍捲風機率把敵人吹退 1 格
-        if (b.elem === 'wind' && Math.random() < (b.elemLv >= 2 ? 0.55 : 0.36)) {
+        if (b.elem === 'wind' && Math.random() < (b.giant ? 0.65 : (b.elemLv >= 2 ? 0.55 : 0.36))) {
           const maxR = Art.rowSpanAtY(e.footY).right + 20;
           e.x = Math.min(maxR, e.x + (e.isBoss ? 26 : 58));
           addFloatText(e.x, e.footY - 76, '🌪️龍捲吹退!', '#4ade80');
@@ -1263,10 +1406,11 @@
       });
       if (blocking) {
         blocking.hp -= e.dps * bdt;
-        // 🪨 土元素反傷／爆裂盾反傷
+        // 🪨 土元素反傷／爆裂盾反傷（三系巨化 48 dmg/s）
+        const isGiantPlant = (blocking.elements?.length || 0) >= 3;
         const bHasEarth = blocking.elements?.includes('earth') || blocking.element === 'earth';
         if (bHasEarth || blocking.fusion === 'wall_bomb') {
-          const reflectDps = blocking.fusion === 'wall_bomb' ? 35 : (blocking.elemLv >= 2 ? 32 : 24);
+          const reflectDps = isGiantPlant ? 48 : (blocking.fusion === 'wall_bomb' ? 35 : (blocking.elemLv >= 2 ? 32 : 24));
           e.hp -= reflectDps * bdt;
           if (e.hp <= 0) {
             handleEnemyZeroHp(i);

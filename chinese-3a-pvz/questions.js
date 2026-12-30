@@ -9,12 +9,14 @@ window.CAMPAIGN_STAGES = [
     lessonCode: '第 7 課',
     title: '淡水小鎮',
     subtitle: '紅毛城保衛戰',
+    landmarkName: '紅毛城',
+    landmarkImg: './assets/fort_hongmaocheng.png',
     unlockElement: '💧 水・🪨 土・🌪️ 風・⚡ 雷（全元素試玩體驗）',
     durationHint: '約 6～8 分鐘・15～20 題完整複習',
     unlocked: true,
-    xPct: 16,
-    yPct: 68,
-    icon: '🌅'
+    xPct: 20,
+    yPct: 52,
+    icon: '🏰'
   },
   {
     id: 'lesson8',
@@ -22,11 +24,13 @@ window.CAMPAIGN_STAGES = [
     lessonCode: '第 8 課',
     title: '安平古堡參觀記',
     subtitle: '古砲城牆防衛戰',
+    landmarkName: '安平古堡',
+    landmarkImg: './assets/map_anping.png',
     unlockElement: '🪨 土元素・破甲重岩專場',
     durationHint: '籌備製作中（敬請期待）',
     unlocked: false,
-    xPct: 33,
-    yPct: 40,
+    xPct: 36,
+    yPct: 31,
     icon: '🏯'
   },
   {
@@ -35,11 +39,13 @@ window.CAMPAIGN_STAGES = [
     lessonCode: '第 9 課',
     title: '馬太鞍的巴拉告',
     subtitle: '生態濕地守護戰',
+    landmarkName: '馬太鞍濕地',
+    landmarkImg: './assets/map_mataian.png',
     unlockElement: '💧 水草雙生生態共鳴',
     durationHint: '籌備製作中（敬請期待）',
     unlocked: false,
-    xPct: 50,
-    yPct: 66,
+    xPct: 49,
+    yPct: 64,
     icon: '🐟'
   },
   {
@@ -48,11 +54,13 @@ window.CAMPAIGN_STAGES = [
     lessonCode: '第 10 課',
     title: '狐狸的故事',
     subtitle: '林間疾風追逐戰',
+    landmarkName: '立體狐狸',
+    landmarkImg: './assets/map_fox.png',
     unlockElement: '🌪️ 風元素・龍捲吹退',
     durationHint: '籌備製作中（敬請期待）',
     unlocked: false,
-    xPct: 66,
-    yPct: 36,
+    xPct: 61,
+    yPct: 34,
     icon: '🦊'
   },
   {
@@ -61,25 +69,45 @@ window.CAMPAIGN_STAGES = [
     lessonCode: '第 11 課',
     title: '巨人的花園',
     subtitle: '四季雷鳴攻防戰',
+    landmarkName: '立體巨人',
+    landmarkImg: './assets/map_giant.png',
     unlockElement: '⚡ 雷元素・連鎖感電清場',
     durationHint: '籌備製作中（敬請期待）',
     unlocked: false,
-    xPct: 81,
-    yPct: 64,
-    icon: '🌩️'
+    xPct: 69,
+    yPct: 69,
+    icon: '🌳'
   },
   {
     id: 'lesson12',
     stageNum: 6,
     lessonCode: '第 12 課',
     title: '模仿貓',
-    subtitle: '期末總複習大決戰',
-    unlockElement: '👑 四元素齊聚 × 雙植物合體終局戰',
+    subtitle: '巧計模仿大對決',
+    landmarkName: '立體貓',
+    landmarkImg: './assets/map_cat.png',
+    unlockElement: '👑 四元素齊聚 × 雙植物合體',
     durationHint: '籌備製作中（敬請期待）',
     unlocked: false,
-    xPct: 91,
-    yPct: 32,
+    xPct: 78,
+    yPct: 55,
     icon: '🐱'
+  },
+  {
+    id: 'final_review',
+    stageNum: 7,
+    lessonCode: '總複習',
+    title: '國語三上無限試煉',
+    subtitle: '無限怪物潮 × 全課隨機刷題',
+    landmarkName: '奇幻大立體書',
+    landmarkImg: './assets/map_grand_book.png',
+    unlockElement: '♾️ 無限波次挑戰・第 7～12 課全課隨機出題',
+    durationHint: '第 8～12 課完成後正式開啟！',
+    unlocked: false,
+    isGrandReview: true,
+    xPct: 89,
+    yPct: 34,
+    icon: '📖'
   }
 ];
 
@@ -154,9 +182,9 @@ window.LESSON7_DATA = {
       ]
     },
     {
-      title: '✨ 雙屬性發光進化與合體秘笈',
+      title: '✨ 三系巨化進化與雙植物合體秘笈',
       items: [
-        '同一砲台可疊加「2 種不同元素靈石」：會發出雙層發光光環，並同時打出雙元素攻擊！',
+        '同一砲塔集滿「3 種不同元素靈石」會升級變大（1.38 倍），發出三層光芒並齊發巨大三元素彈幕！',
         '💧水柱（穿透減速）｜ ⚡閃電（連鎖感電）｜ 🪨石頭（重擊破甲）｜ 🌪️龍捲風（擊退＋加速）。',
         '【同格合體】「太陽花＋豌豆砲手」➔ 陽光機槍花；「鐵甲堅果＋雙星爆爆」➔ 爆裂重甲堅果！'
       ]
