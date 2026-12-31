@@ -106,14 +106,14 @@ window.TamsuiArt = (() => {
     bg_tamsui: './assets/bg_tamsui_2x.png?v=20261231i',
     bg_fort: './assets/fort_hongmaocheng.png',
     bg_junk: './assets/junk_ship.png',
-    bg_anping: './assets/bg_anping_harbor.svg',
+    bg_anping: './assets/bg_anping_2x.png?v=20261231j',
     fort_anping: './assets/map_anping.png',
-    cannon: './assets/cannon_rescue.svg',
-    dutch_mist: './assets/dutch_sailor.svg',
-    dutch_hat: './assets/dutch_musketeer.svg',
-    dutch_pot: './assets/dutch_gunner.svg',
-    dutch_brute: './assets/dutch_guard.png',
-    dutch_captain: './assets/dutch_captain.svg',
+    cannon: './assets/cannon_rescue.png?v=20261231j',
+    dutch_mist: './assets/dutch_sailor.png?v=20261231j',
+    dutch_hat: './assets/dutch_musketeer.png?v=20261231j',
+    dutch_pot: './assets/dutch_gunner.png?v=20261231j',
+    dutch_brute: './assets/dutch_guard.png?v=20261231j',
+    dutch_captain: './assets/dutch_captain.png?v=20261231j',
     bg_mataian: './assets/bg_mataian_2x.png',
     fort_mataian: './assets/map_mataian.png',
     palakaw_raft: './assets/palakaw_raft.svg',
@@ -201,7 +201,7 @@ window.TamsuiArt = (() => {
       },
       lesson8: {
         bgKey: 'bg_anping', fortKey: 'fort_anping', unitKey: 'cannon',
-        cropTopSky: true, ripples: true, rippleColor: 'rgba(254, 240, 138, 0.45)',
+        cropTopSky: false, ripples: true, rippleColor: 'rgba(254, 240, 138, 0.45)',
         skyTop: '#1e3a5f', skyMid: '#f59e0b', skyBot: '#3b82a6',
         railTop: '#d97757', railBot: '#8b3722', railBrick: '#b4533a',
         outerTop: '#4d7c32', outerBot: '#284719', borderFill: '#7c3422',
@@ -580,7 +580,12 @@ window.TamsuiArt = (() => {
       ctx.shadowBlur = 14;
       ctx.shadowOffsetY = 6;
       if (isGrand || (th && th.fortKey !== 'bg_fort')) {
-        ctx.drawImage(fortImg, 2, 12, 216, 202);
+        const fw = fortImg.naturalWidth || 216;
+        const fh = fortImg.naturalHeight || 202;
+        const fitScale = Math.min(220 / fw, 204 / fh);
+        const dw = fw * fitScale;
+        const dh = fh * fitScale;
+        ctx.drawImage(fortImg, 110 - dw * 0.5, 214 - dh, dw, dh);
       } else {
         ctx.drawImage(fortImg, -10, 38, 256, 176);
       }
