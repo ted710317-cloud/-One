@@ -472,26 +472,78 @@
   let quizPool = [];
   let quizIndex = 0;
 
+  function getProgressStorageKey() {
+    if (window.QuizBackend && !window.QuizBackend.isTestMode()) {
+      const st = window.QuizBackend.getCurrentStudent();
+      if (st && st.className && st.seat) {
+        return `${STORAGE_KEY}::${st.className}::${st.seat}`;
+      }
+    }
+    return STORAGE_KEY;
+  }
+
   function loadProgress() {
     try {
-      return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      return JSON.parse(localStorage.getItem(getProgressStorageKey()) || '{}');
     } catch {
       return {};
     }
   }
 
-  function saveStageProgress(stageId, stars, bestAcc) {
+  function saveProgressMap(data) {
     try {
-      const data = loadProgress();
-      const prev = data[stageId] || { stars: 0, bestAcc: 0 };
-      data[stageId] = {
-        stars: Math.max(prev.stars, stars),
-        bestAcc: Math.max(prev.bestAcc, bestAcc)
-      };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      localStorage.setItem(getProgressStorageKey(), JSON.stringify(data || {}));
     } catch {
       // ignore storage errors
     }
+  }
+
+  function saveStageProgress(stageId, stars, bestAcc) {
+    const data = loadProgress();
+    const prev = data[stageId] || { stars: 0, bestAcc: 0 };
+    data[stageId] = {
+      stars: Math.max(prev.stars, stars),
+      bestAcc: Math.max(prev.bestAcc, bestAcc),
+      cleared: true
+    };
+    saveProgressMap(data);
+  }
+
+  function applyCloudProgress(cloudProg) {
+    if (!cloudProg || typeof cloudProg !== 'object') return false;
+    const localProg = loadProgress();
+    let changed = false;
+    Object.entries(cloudProg).forEach(([stageId, cEntry]) => {
+      if (!cEntry || typeof cEntry !== 'object') return;
+      const prev = localProg[stageId] || { stars: 0, bestAcc: 0 };
+      const mergedStars = Math.max(prev.stars || 0, Number(cEntry.stars) || 0);
+      const mergedAcc = Math.max(prev.bestAcc || 0, Number(cEntry.bestAcc) || 0);
+      const mergedCleared = !!(prev.cleared || cEntry.cleared);
+      const mergedDefeated = Math.max(prev.bestDefeated || 0, Number(cEntry.bestDefeated) || 0);
+      const mergedWave = Math.max(
+        prev.bestWave || 0,
+        (stageId === 'final_review' && mergedCleared) ? GRAND_MAX_WAVE : 0,
+        Number(cEntry.bestWave) || 0
+      );
+      const nextEntry = { stars: mergedStars, bestAcc: mergedAcc };
+      if (stageId === 'final_review' || mergedCleared) {
+        if (mergedWave > 0) nextEntry.bestWave = mergedWave;
+        if (mergedDefeated > 0) nextEntry.bestDefeated = mergedDefeated;
+        if (mergedCleared) nextEntry.cleared = true;
+      }
+      if (
+        mergedStars !== (prev.stars || 0) ||
+        mergedAcc !== (prev.bestAcc || 0) ||
+        mergedCleared !== !!prev.cleared ||
+        mergedDefeated !== (prev.bestDefeated || 0) ||
+        mergedWave !== (prev.bestWave || 0)
+      ) {
+        changed = true;
+      }
+      localProg[stageId] = nextEntry;
+    });
+    if (changed) saveProgressMap(localProg);
+    return changed;
   }
 
   // ===== 2.5D World Map & Teacher Zhen Walking Hero =====
@@ -2118,9 +2170,14 @@
       const res = await window.QuizBackend.authenticateStudent(cls, seat, pwd);
       if (res && res.status === 'success') {
         window.gameAudio.playCorrect();
+        if (res.progress) applyCloudProgress(res.progress);
         updateStudentBadges();
+        renderWorldMap();
+        const syncedStages = res.progress ? Object.keys(res.progress).length : 0;
         loginFeedbackEl.className = 'login-feedback show is-ok';
-        loginFeedbackEl.textContent = `✅ ${res.message || '登入成功！'}`;
+        loginFeedbackEl.textContent = syncedStages > 0
+          ? `✅ ${res.message || '登入成功！'}（已恢復 ${syncedStages} 關雲端通關進度）`
+          : `✅ ${res.message || '登入成功！'}`;
         setTimeout(() => {
           studentLoginModal.classList.remove('open');
           const cb = pendingLoginCallback;
@@ -3030,7 +3087,7 @@
           bestDefeated: Math.max(prev.bestDefeated || 0, kills),
           cleared: !!(prev.cleared || victory)
         };
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(progData));
+        saveProgressMap(progData);
       } catch (_) {}
     } else {
       if (victory) window.gameAudio.playVictory();
@@ -3301,6 +3358,15 @@
   updateStudentBadges();
   renderNotes();
   renderWorldMap();
+  if (window.QuizBackend && window.QuizBackend.syncCurrentStudent) {
+    window.QuizBackend.syncCurrentStudent().then((res) => {
+      if (res && res.status === 'success') {
+        if (res.progress) applyCloudProgress(res.progress);
+        updateStudentBadges();
+        renderWorldMap();
+      }
+    }).catch(() => {});
+  }
   applyPortraitZoomLayout();
   Art.preloadImages(
     (done, total) => {

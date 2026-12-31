@@ -101,7 +101,46 @@ function doPost(e) {
   }
 }
 
-// ===== 學生登入與首次自訂密碼綁定 =====
+// ===== 學生登入與首次自訂密碼綁定（含跨裝置雲端過關進度還原） =====
+function getStudentProgressMap_(sheets, className, seat) {
+  const sesRows = sheets.sessions.getDataRange().getValues().slice(1);
+  const progress = {};
+  sesRows.forEach((r) => {
+    const rClass = String(r[2] || '').trim();
+    const rSeat = String(r[3] || '').trim();
+    if (rClass !== className || rSeat !== seat) return;
+    const stageId = String(r[4] || '').trim();
+    if (!stageId) return;
+    const victory = String(r[5] || '').trim() === '通關';
+    const stars = Number(r[6]) || 0;
+    const acc = Number(r[9]) || 0;
+    const defeated = Number(r[10]) || 0;
+    const prev = progress[stageId] || { stars: 0, bestAcc: 0, cleared: false, bestDefeated: 0 };
+    progress[stageId] = {
+      stars: Math.max(prev.stars, stars),
+      bestAcc: Math.max(prev.bestAcc, acc),
+      cleared: !!(prev.cleared || victory),
+      bestDefeated: Math.max(prev.bestDefeated, defeated)
+    };
+  });
+  return progress;
+}
+
+function buildStudentAuthSuccess_(sheets, className, seat, mode, message, rowArr) {
+  return {
+    status: 'success',
+    mode,
+    message,
+    student: {
+      className,
+      seat,
+      totalAnswered: rowArr ? (Number(rowArr[5]) || 0) : 0,
+      totalCorrect: rowArr ? (Number(rowArr[6]) || 0) : 0
+    },
+    progress: getStudentProgressMap_(sheets, className, seat)
+  };
+}
+
 function handleStudentAuth_(payload) {
   const className = String(payload.className || '').trim();
   const seat = String(payload.seat || '').trim();
@@ -126,17 +165,7 @@ function handleStudentAuth_(payload) {
         // 教師重設密碼後，允許學生再次自訂新密碼
         stSheet.getRange(r + 1, 3).setValue(pwdHash);
         stSheet.getRange(r + 1, 5).setValue(now);
-        return {
-          status: 'success',
-          mode: 'rebound',
-          message: '密碼已重新綁定成功！',
-          student: {
-            className,
-            seat,
-            totalAnswered: Number(rows[r][5]) || 0,
-            totalCorrect: Number(rows[r][6]) || 0
-          }
-        };
+        return buildStudentAuthSuccess_(sheets, className, seat, 'rebound', '密碼已重新綁定成功！', rows[r]);
       }
       if (storedHash !== pwdHash) {
         return {
@@ -146,28 +175,13 @@ function handleStudentAuth_(payload) {
         };
       }
       stSheet.getRange(r + 1, 5).setValue(now);
-      return {
-        status: 'success',
-        mode: 'logged_in',
-        message: '歡迎回來，登入成功！',
-        student: {
-          className,
-          seat,
-          totalAnswered: Number(rows[r][5]) || 0,
-          totalCorrect: Number(rows[r][6]) || 0
-        }
-      };
+      return buildStudentAuthSuccess_(sheets, className, seat, 'logged_in', '歡迎回來，登入成功！', rows[r]);
     }
   }
 
   // 首次登入自動建立名冊並綁定密碼
   stSheet.appendRow([className, seat, pwdHash, now, now, 0, 0]);
-  return {
-    status: 'success',
-    mode: 'registered',
-    message: '首次登入成功！系統已為您記住這組專屬密碼。',
-    student: { className, seat, totalAnswered: 0, totalCorrect: 0 }
-  };
+  return buildStudentAuthSuccess_(sheets, className, seat, 'registered', '首次登入成功！系統已為您記住這組專屬密碼。', null);
 }
 
 // ===== 逐題答題紀錄寫入 =====

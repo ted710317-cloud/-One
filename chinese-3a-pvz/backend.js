@@ -165,7 +165,24 @@ window.QuizBackend = (() => {
     }
   }
 
-  // 學生登入（首次自訂綁定；已存在則驗證密碼）
+  function computeLocalProgress(db, className, seat) {
+    const progress = {};
+    (db.sessions || []).forEach((s) => {
+      if (String(s.className || '').trim() !== className || String(s.seat || '').trim() !== seat) return;
+      const stageId = String(s.stageId || '').trim();
+      if (!stageId) return;
+      const prev = progress[stageId] || { stars: 0, bestAcc: 0, cleared: false, bestDefeated: 0 };
+      progress[stageId] = {
+        stars: Math.max(prev.stars, Number(s.stars) || 0),
+        bestAcc: Math.max(prev.bestAcc, Number(s.accuracy) || 0),
+        cleared: !!(prev.cleared || s.victory),
+        bestDefeated: Math.max(prev.bestDefeated, Number(s.defeatedCount) || 0)
+      };
+    });
+    return progress;
+  }
+
+  // 學生登入（首次自訂綁定；已存在則驗證密碼，並回傳各關通關星數與進度）
   async function authenticateStudent(className, seat, password) {
     const cls = String(className || '').trim();
     const st = String(seat || '').trim();
@@ -195,7 +212,7 @@ window.QuizBackend = (() => {
         existing.lastLoginAt = now;
         writeLocalDb(db);
         setCurrentStudent({ className: cls, seat: st, password: pwd });
-        return { status: 'success', mode: 'rebound', message: '密碼已重新綁定並登入成功！', student: existing };
+        return { status: 'success', mode: 'rebound', message: '密碼已重新綁定並登入成功！', student: existing, progress: computeLocalProgress(db, cls, st) };
       }
       if (existing.pwdHash !== pwdHash) {
         return { status: 'error', code: 'WRONG_PASSWORD', message: '密碼不正確！若忘記密碼，請老師於「教師後臺」重設密碼。' };
@@ -203,7 +220,7 @@ window.QuizBackend = (() => {
       existing.lastLoginAt = now;
       writeLocalDb(db);
       setCurrentStudent({ className: cls, seat: st, password: pwd });
-      return { status: 'success', mode: 'logged_in', message: '歡迎回來，登入成功！', student: existing };
+      return { status: 'success', mode: 'logged_in', message: '歡迎回來，登入成功！', student: existing, progress: computeLocalProgress(db, cls, st) };
     }
 
     const newSt = {
@@ -219,7 +236,15 @@ window.QuizBackend = (() => {
     db.students.push(newSt);
     writeLocalDb(db);
     setCurrentStudent({ className: cls, seat: st, password: pwd });
-    return { status: 'success', mode: 'registered', message: '首次登入成功！系統已記住您的專屬密碼。', student: newSt };
+    return { status: 'success', mode: 'registered', message: '首次登入成功！系統已記住您的專屬密碼。', student: newSt, progress: {} };
+  }
+
+  async function syncCurrentStudent() {
+    if (isTestMode()) return null;
+    const st = getCurrentStudent();
+    if (!st || !st.className || !st.seat || !st.password) return null;
+    await flushPendingQueue();
+    return await authenticateStudent(st.className, st.seat, st.password);
   }
 
   function enqueuePending(payload) {
@@ -418,6 +443,7 @@ window.QuizBackend = (() => {
     setCurrentStudent,
     getLastClassName,
     authenticateStudent,
+    syncCurrentStudent,
     logAnswer,
     logSession,
     flushPendingQueue,
