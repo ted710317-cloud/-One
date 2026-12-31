@@ -711,6 +711,7 @@
       state.running = false;
       state.pausedByModal = true;
     }
+    hideWaveBanner();
     clearTutorialSpotlights();
     document.getElementById('tutorialCoach')?.classList.remove('open');
     introModal.classList.remove('open');
@@ -794,8 +795,10 @@
       endlessBossTimer: 0,
       endlessUsedBossTopRows: [],
       endlessWaveThemesDone: [],
+      pendingGrandWaveAnnounce: isGrand ? 1 : 0,
       ended: false
     };
+    hideWaveBanner();
     shuffleQuizPool();
     renderSeedCards();
     renderStoneSlots();
@@ -1642,9 +1645,7 @@
         if (state.quizQueue.length > 0) {
           showNextQueuedQuiz();
         } else {
-          quizModal.classList.remove('open');
-          state.pausedByModal = false;
-          checkTutorialProgress();
+          finishQuizTurn();
         }
       });
       choicesEl.appendChild(btn);
@@ -1700,8 +1701,7 @@
       return;
     }
 
-    state.pausedByModal = false;
-    checkTutorialProgress();
+    finishQuizTurn();
   });
 
   // ===== Interactive 7-Step Tutorial System =====
@@ -2237,11 +2237,79 @@
     return bossSpotText;
   }
 
+  let waveBannerTimer = null;
+
+  function hideWaveBanner() {
+    if (waveBannerTimer) {
+      clearTimeout(waveBannerTimer);
+      waveBannerTimer = null;
+    }
+    if (waveBannerEl) {
+      waveBannerEl.classList.remove('show', 'wave-title-grand');
+      delete waveBannerEl.dataset.grandWave;
+    }
+  }
+
   function showWaveBanner(msg) {
+    hideWaveBanner();
     waveBannerEl.textContent = msg;
     waveBannerEl.classList.add('show');
     window.gameAudio.playWave();
-    setTimeout(() => waveBannerEl.classList.remove('show'), 2800);
+    waveBannerTimer = setTimeout(() => {
+      waveBannerEl.classList.remove('show');
+      waveBannerTimer = null;
+    }, 2800);
+  }
+
+  function showGrandWaveTitle(waveNum) {
+    hideWaveBanner();
+    const w = Math.max(1, Number(waveNum) || 1);
+    const cycleProf = STAGE_PROFILES[GRAND_REQUIRED_STAGES[(w - 1) % GRAND_REQUIRED_STAGES.length]];
+    const enemyTarget = w === 1 ? 16 : (w === 2 ? 22 : (w === 3 ? 28 : Math.min(54, 24 + w * 4)));
+    const cleared = w - 1;
+
+    let kicker = '♾️ 無盡試煉開戰・全力守護奇幻大立體書';
+    if (w === 2) {
+      kicker = '🏆 成功守住第 1 波！邁向 ⭐ 1 星門檻，繼續挺進！';
+    } else if (w === 4) {
+      kicker = `🏆 已連守 ${cleared} 波！邁向 ⭐⭐ 2 星＆👑 雙魔王試煉！`;
+    } else if (w === 6) {
+      kicker = `🏆 太強了！已連守 ${cleared} 波！挑戰 ⭐⭐⭐ 3 星榮耀！`;
+    } else if (w > 1) {
+      kicker = `🏆 太棒了！已成功守住前 ${cleared} 波・戰績持續推進中！`;
+    }
+
+    const subParts = [
+      `場景輪轉【${cycleProf ? cycleProf.fortName : '紅毛城'}】`,
+      `敵軍 ${enemyTarget} 隻`,
+      w >= 4 ? '👑 雙魔王登場' : '👹 隨機魔王登場'
+    ];
+    if (w >= 3 && w % 2 === 1) subParts.push('✨ 已修復 1 條防線');
+
+    waveBannerEl.dataset.grandWave = String(w);
+    waveBannerEl.innerHTML = `
+      <div class="wave-title-kicker">${kicker}</div>
+      <div class="wave-title-main">🚩 第 ${w} 波即將開戰！</div>
+      <div class="wave-title-sub">${subParts.join(' ・ ')}</div>
+    `;
+    waveBannerEl.classList.add('wave-title-grand', 'show');
+    window.gameAudio.playWave();
+    waveBannerTimer = setTimeout(() => {
+      waveBannerEl.classList.remove('show', 'wave-title-grand');
+      waveBannerTimer = null;
+    }, 3400);
+  }
+
+  function finishQuizTurn() {
+    quizModal.classList.remove('open');
+    state.pausedByModal = false;
+    checkTutorialProgress();
+    if (isGrandReviewStage() && state.pendingGrandWaveAnnounce > 0 && !state.ended) {
+      const nw = state.pendingGrandWaveAnnounce;
+      state.pendingGrandWaveAnnounce = 0;
+      state.endlessSpawnTimer = Math.max(state.endlessSpawnTimer || 0, 3.6);
+      showGrandWaveTitle(nw);
+    }
   }
 
   function addParticles(x, y, color, count) {
@@ -2390,8 +2458,7 @@
           }
         }
 
-        const cycleProf = STAGE_PROFILES[GRAND_REQUIRED_STAGES[(nw - 1) % GRAND_REQUIRED_STAGES.length]];
-        showWaveBanner(`♾️ 第 ${nw} 波開啟！風景輪轉【${cycleProf.fortName}】${nw >= 4 ? '（本波將出現雙魔王！）' : ''}！`);
+        state.pendingGrandWaveAnnounce = nw;
         uiDirty = true;
         triggerQuizSequence(2, `📖 第 ${nw} 波跨課總複習補給`);
         return;
