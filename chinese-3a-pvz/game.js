@@ -218,13 +218,13 @@
       stageNum: 7,
       lessonCode: '總複習',
       title: '國語三上無限試煉',
-      subtitle: '六課混戰・雙魔王無盡挑戰',
+      subtitle: '10 波終極試煉・雙輪三魔王決戰',
       fortName: '奇幻大立體書',
       theme: 'tamsui',
       introBadge: '📖 最終隱藏試煉・康軒國語三上第 7～12 課全冊總複習',
-      introTitle: '♾️ 《國語三上無限試煉》六課大匯流無盡戰',
-      introDesc: '第 7～12 課全破解鎖！每波動態輪播<b>前 6 課高清風景</b>與<b>混合救援艦隊</b>，迎戰<b>六課 30 種怪物與 6 大復活魔王</b>（第 4 波起更將出現<b>雙魔王同時壓境</b>）！搭配 <b>144 題全冊隨機刷題</b>，挑戰你能守護大立體書到第幾波！',
-      introStartBtn: '♾️ 開啟無限試煉！',
+      introTitle: '👑 《國語三上十波終極試煉》六課大匯流決戰',
+      introDesc: '第 7～12 課全破解鎖！共 <b>10 波終極試煉</b>：保留高難度怪物血量與速度成長，每波輪播<b>前 6 課風景與混合救援車</b>，第 4～9 波出現<b>雙魔王壓境</b>；最終<b>第 10 波分為兩輪，每輪同時登場 3 位不同魔王</b>（合計六課魔王全數出戰），守完兩輪即正式全破！',
+      introStartBtn: '👑 開啟 10 波終極試煉！',
       notesBtn: '📖 檢視第 7～12 課總筆記',
       notesTitle: '📖 康軒三上國語（第 7～12 課）全冊總複習精華',
       rescueIcon: '✨',
@@ -232,10 +232,11 @@
       bossIcon: '👑',
       bossName: '六課大魔王聯軍',
       enemyNames: { mist: '混編小怪', hat: '混編先鋒', pot: '混編重甲', brute: '混編巨獸', captain: '聯軍魔王' },
-      loseTip: '無限試煉越後面血量越高！記得答題疊滿 4 欄三系巨化砲塔＋「💧水＋⚡雷」感電控場，第 4 波起會有雙魔王同時來襲喔！'
+      loseTip: '第 4～9 波血量與速度大幅提升，第 10 波更有兩輪三魔王同時壓境！記得疊滿 4 欄三系巨化砲塔＋「💧水＋⚡雷」感電控場，一路守到第 10 波第 2 輪！'
     }
   };
 
+  const GRAND_MAX_WAVE = 10;
   const GRAND_REQUIRED_STAGES = ['lesson7', 'lesson8', 'lesson9', 'lesson10', 'lesson11', 'lesson12'];
   const GRAND_RESCUE_UNITS = ['bg_junk', 'cannon', 'palakaw_raft', 'grape_cart', 'spring_cart', 'yarn_cart'];
 
@@ -627,7 +628,7 @@
       if (st.isGrandReview) {
         const sum = getGrandUnlockSummary(prog);
         if (unlocked) {
-          const bestW = stProg.bestWave ? `最高第${stProg.bestWave}波` : '點擊開戰';
+          const bestW = stProg.cleared ? '👑已全破' : (stProg.bestWave ? `最高第${stProg.bestWave}波` : '點擊開戰');
           starStr = stProg.stars > 0 ? `${'⭐'.repeat(stProg.stars)}・${bestW}` : bestW;
         } else {
           starStr = `需7～12課≥1⭐(${sum.clearedCount}/6)`;
@@ -795,7 +796,10 @@
       endlessBossTimer: 0,
       endlessUsedBossTopRows: [],
       endlessWaveThemesDone: [],
+      finalWaveRound: 1,
+      finalBossPlan: [],
       pendingGrandWaveAnnounce: isGrand ? 1 : 0,
+      pendingGrandWaveRound: 1,
       ended: false
     };
     hideWaveBanner();
@@ -1149,11 +1153,18 @@
       seedCardsEl.querySelectorAll('.seed-card').forEach((c) => c.classList.remove('tut-spotlight', 'tut-locked'));
       btnQuizSun?.classList.remove('tut-spotlight', 'tut-locked');
       btnShovel?.classList.remove('tut-locked');
-      const target = Math.max(1, state.endlessWaveTarget || 16);
-      const pct = Math.min(100, Math.round(((state.endlessWaveSpawned || 0) / target) * 100));
+      const target = Math.max(1, state.endlessWaveTarget || 0);
+      const pct = state.currentWave === GRAND_MAX_WAVE && state.finalWaveRound === 2
+        ? Math.min(100, Math.round(((3 - state.enemies.filter((e) => e.isBoss).length) / 3) * 100))
+        : Math.min(100, Math.round(((state.endlessWaveSpawned || 0) / target) * 100));
       const cycleProf = STAGE_PROFILES[GRAND_REQUIRED_STAGES[(state.currentWave - 1) % GRAND_REQUIRED_STAGES.length]];
       waveBarFillEl.style.width = `${pct}%`;
-      waveLabelEl.textContent = `♾️ 第 ${state.currentWave} 波（${cycleProf?.fortName || ''}）・擊退 ${state.defeatedCount} 隻`;
+      if (state.currentWave >= GRAND_MAX_WAVE) {
+        const roundTag = state.finalWaveRound === 2 ? '最終第 2 輪' : '第 1 輪';
+        waveLabelEl.textContent = `👑 第 10/${GRAND_MAX_WAVE} 波（${roundTag}・${cycleProf?.fortName || ''}）・擊退 ${state.defeatedCount} 隻`;
+      } else {
+        waveLabelEl.textContent = `🚩 第 ${state.currentWave}/${GRAND_MAX_WAVE} 波（${cycleProf?.fortName || ''}）・擊退 ${state.defeatedCount} 隻`;
+      }
       reviewCounterPillEl.textContent = `📖 總複習刷題：${state.quizAsked} 題`;
     } else {
       seedCardsEl.querySelectorAll('.seed-card').forEach((c) => c.classList.remove('tut-spotlight', 'tut-locked'));
@@ -1185,7 +1196,10 @@
       bossBarWrap.classList.add('show');
       const totalHp = bosses.reduce((s, b) => s + Math.max(0, b.hp), 0);
       const totalMaxHp = bosses.reduce((s, b) => s + Math.max(1, b.maxHp), 0);
-      if (bosses.length > 1) {
+      if (bosses.length >= 3) {
+        const rTxt = state.finalWaveRound === 2 ? '第 2 輪' : '第 1 輪';
+        bossBarName.textContent = `👑🔥🔥 第 ${state.currentWave} 波・${rTxt}三魔王合擊（剩 ${bosses.length} 隻）：${bosses.map((b) => (b.bossIcon || prof.bossIcon) + b.name).join(' ＋ ')}`;
+      } else if (bosses.length === 2) {
         bossBarName.textContent = `👑🔥 雙魔王同時壓境：${bosses.map((b) => b.name).join(' ＋ ')}`;
       } else {
         const b0 = bosses[0];
@@ -2178,9 +2192,11 @@
     let bossSpotText = '';
 
     if (isBoss) {
-      // 魔王依然從地圖右側邊緣進場，隨機從上／中／下（4 組相鄰雙排：1~2, 2~3, 3~4, 4~5 排）擇一路線現身！
+      // 魔王依然從地圖右側邊緣進場，隨機從上／中／下（4 組相鄰雙排：1~2, 2~3, 3~4, 4~5 排）擇一路線現身；三魔王模式可指定分路避免重疊
       const candidateTopRows = [0, 1, 2, 3].filter((r) => r !== item.avoidTopRow);
-      const topRow = candidateTopRows[Math.floor(Math.random() * candidateTopRows.length)];
+      const topRow = (typeof item.forcedTopRow === 'number' && item.forcedTopRow >= 0 && item.forcedTopRow <= 3)
+        ? item.forcedTopRow
+        : candidateTopRows[Math.floor(Math.random() * candidateTopRows.length)];
       const botRow = topRow + 1;
       rows = [topRow, botRow];
       spawnRow = botRow;
@@ -2261,35 +2277,52 @@
     }, 2800);
   }
 
-  function showGrandWaveTitle(waveNum) {
+  function showGrandWaveTitle(waveNum, roundNum = 1) {
     hideWaveBanner();
-    const w = Math.max(1, Number(waveNum) || 1);
+    const w = Math.max(1, Math.min(GRAND_MAX_WAVE, Number(waveNum) || 1));
+    const r = Number(roundNum) || 1;
     const cycleProf = STAGE_PROFILES[GRAND_REQUIRED_STAGES[(w - 1) % GRAND_REQUIRED_STAGES.length]];
     const enemyTarget = w === 1 ? 16 : (w === 2 ? 22 : (w === 3 ? 28 : Math.min(54, 24 + w * 4)));
     const cleared = w - 1;
 
-    let kicker = '♾️ 無盡試煉開戰・全力守護奇幻大立體書';
-    if (w === 2) {
-      kicker = '🏆 成功守住第 1 波！邁向 ⭐ 1 星門檻，繼續挺進！';
-    } else if (w === 4) {
-      kicker = `🏆 已連守 ${cleared} 波！邁向 ⭐⭐ 2 星＆👑 雙魔王試煉！`;
-    } else if (w === 6) {
-      kicker = `🏆 太強了！已連守 ${cleared} 波！挑戰 ⭐⭐⭐ 3 星榮耀！`;
-    } else if (w > 1) {
-      kicker = `🏆 太棒了！已成功守住前 ${cleared} 波・戰績持續推進中！`;
-    }
-
-    const subParts = [
+    let kicker = '♾️ 十波試煉開戰・全力守護奇幻大立體書！';
+    let mainTitle = `🚩 第 ${w} / ${GRAND_MAX_WAVE} 波即將開戰！`;
+    let subParts = [
       `場景輪轉【${cycleProf ? cycleProf.fortName : '紅毛城'}】`,
       `敵軍 ${enemyTarget} 隻`,
       w >= 4 ? '👑 雙魔王登場' : '👹 隨機魔王登場'
     ];
-    if (w >= 3 && w % 2 === 1) subParts.push('✨ 已修復 1 條防線');
+
+    if (w === GRAND_MAX_WAVE && r === 1) {
+      kicker = '🏆 太神了！已成功連守前 9 波，正式邁向大結局！';
+      mainTitle = '⚔️ 最終第 10 波（第 1 輪）開戰！';
+      subParts = [
+        `場景【${cycleProf ? cycleProf.fortName : ''}】`,
+        `敵軍 ${enemyTarget} 隻 ＋ 👑 三大魔王同時登場！（守完兩輪即破關）`
+      ];
+    } else if (w === GRAND_MAX_WAVE && r === 2) {
+      kicker = '🔥 第 1 輪三魔王擊退！勝利就在眼前，最後守住就全破！';
+      mainTitle = '👑 第 10 波（最終第 2 輪）大決戰！';
+      subParts = [
+        '六大課剩餘 3 位魔王同時壓境（上／中／下三路齊發）',
+        '全部擊敗即全破慶祝！'
+      ];
+    } else if (w === 3) {
+      kicker = '🏆 太棒了！已守住前 2 波・本波達標即可保底 ⭐！';
+    } else if (w === 6) {
+      kicker = '🏆 超強！已連守 5 波・撐過本波先拿 ⭐⭐ 榮譽！';
+    } else if (w > 1) {
+      kicker = `🏆 太棒了！已成功守住前 ${cleared} 波・距離第 10 波破關更近一步！`;
+    }
+    if (w >= 3 && w % 2 === 1 && !(w === GRAND_MAX_WAVE && r === 2)) {
+      subParts.push('✨ 已修復 1 條防線');
+    }
 
     waveBannerEl.dataset.grandWave = String(w);
+    waveBannerEl.dataset.grandRound = String(r);
     waveBannerEl.innerHTML = `
       <div class="wave-title-kicker">${kicker}</div>
-      <div class="wave-title-main">🚩 第 ${w} 波即將開戰！</div>
+      <div class="wave-title-main">${mainTitle}</div>
       <div class="wave-title-sub">${subParts.join(' ・ ')}</div>
     `;
     waveBannerEl.classList.add('wave-title-grand', 'show');
@@ -2297,7 +2330,7 @@
     waveBannerTimer = setTimeout(() => {
       waveBannerEl.classList.remove('show', 'wave-title-grand');
       waveBannerTimer = null;
-    }, 3400);
+    }, 3600);
   }
 
   function finishQuizTurn() {
@@ -2306,9 +2339,14 @@
     checkTutorialProgress();
     if (isGrandReviewStage() && state.pendingGrandWaveAnnounce > 0 && !state.ended) {
       const nw = state.pendingGrandWaveAnnounce;
+      const nr = state.pendingGrandWaveRound || 1;
       state.pendingGrandWaveAnnounce = 0;
+      state.pendingGrandWaveRound = 1;
       state.endlessSpawnTimer = Math.max(state.endlessSpawnTimer || 0, 3.6);
-      showGrandWaveTitle(nw);
+      if (nw === GRAND_MAX_WAVE && nr === 2) {
+        state.endlessBossTimer = Math.max(state.endlessBossTimer || 0, 3.6);
+      }
+      showGrandWaveTitle(nw, nr);
     }
   }
 
@@ -2411,19 +2449,42 @@
       } else if (state.endlessWaveBossSpawned < state.endlessWaveBossTarget) {
         state.endlessBossTimer -= bdt;
         if (state.endlessBossTimer <= 0) {
-          const unusedThemes = GRAND_REQUIRED_STAGES.filter((id) => !state.endlessWaveThemesDone.includes(id));
-          const pool = unusedThemes.length > 0 ? unusedThemes : GRAND_REQUIRED_STAGES;
-          const bossStageId = pool[Math.floor(Math.random() * pool.length)];
+          let bossStageId;
+          let forcedTopRow;
+          if (w === GRAND_MAX_WAVE) {
+            if (!state.finalBossPlan || state.finalBossPlan.length < 6) {
+              const shuffled = [...GRAND_REQUIRED_STAGES];
+              for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+              }
+              state.finalBossPlan = shuffled;
+            }
+            const roundOffset = state.finalWaveRound === 2 ? 3 : 0;
+            bossStageId = state.finalBossPlan[roundOffset + state.endlessWaveBossSpawned] || GRAND_REQUIRED_STAGES[0];
+            const tripleLanes = state.finalWaveRound === 2 ? [0, 1, 3] : [0, 2, 3];
+            forcedTopRow = tripleLanes[state.endlessWaveBossSpawned % 3];
+          } else {
+            const unusedThemes = GRAND_REQUIRED_STAGES.filter((id) => !state.endlessWaveThemesDone.includes(id));
+            const pool = unusedThemes.length > 0 ? unusedThemes : GRAND_REQUIRED_STAGES;
+            bossStageId = pool[Math.floor(Math.random() * pool.length)];
+          }
           state.endlessWaveThemesDone.push(bossStageId);
           const bossProf = STAGE_PROFILES[bossStageId];
           const avoidTopRow = state.endlessUsedBossTopRows[state.endlessUsedBossTopRows.length - 1];
-          const bossItem = { row: 2, type: 'captain', wave: 3, themeStageId: bossStageId, hpMult, speedMultOverride: spdMult, avoidTopRow };
+          const bossItem = { row: 2, type: 'captain', wave: 3, themeStageId: bossStageId, hpMult, speedMultOverride: spdMult, avoidTopRow, forcedTopRow };
           const spotText = spawnEnemy(bossItem);
           state.endlessUsedBossTopRows.push(bossItem._chosenTopRow);
           state.endlessWaveBossSpawned += 1;
-          state.endlessBossTimer = 2.8;
+          state.endlessBossTimer = (w === GRAND_MAX_WAVE) ? 0.35 : 2.8;
 
-          if (state.endlessWaveBossTarget >= 2 && state.endlessWaveBossSpawned === 1) {
+          if (w === GRAND_MAX_WAVE) {
+            if (state.endlessWaveBossSpawned === 1) {
+              showWaveBanner(`👑🔥 第 10 波（第 ${state.finalWaveRound} 輪）三魔王同時壓境！「${bossProf.bossName}」打頭陣從【${spotText}】現身！`);
+            } else if (state.endlessWaveBossSpawned === 3) {
+              showWaveBanner(`🚨 三魔王全員到齊！「${bossProf.bossName}」壓陣【${spotText}】，全力開火！`);
+            }
+          } else if (state.endlessWaveBossTarget >= 2 && state.endlessWaveBossSpawned === 1) {
             showWaveBanner(`👑 第 ${w} 波雙魔王警報第一彈！「${bossProf.bossName}」從右側【${spotText}】現身！`);
           } else if (state.endlessWaveBossTarget >= 2 && state.endlessWaveBossSpawned === 2) {
             showWaveBanner(`🔥 雙魔王第二彈齊發！「${bossProf.bossName}」也從右側【${spotText}】壓境！`);
@@ -2433,19 +2494,63 @@
           uiDirty = true;
         }
       } else if (state.enemies.length === 0) {
-        // 進入下一波無盡試煉！
+        if (w >= GRAND_MAX_WAVE) {
+          if (state.finalWaveRound === 1) {
+            // 第 10 波第 1 輪完勝 ➔ 進補給答題 ＋ 修復 1 條防線 ➔ 開啟第 2 輪剩餘 3 隻魔王！
+            state.finalWaveRound = 2;
+            state.endlessWaveSpawned = 0;
+            state.endlessWaveTarget = 0;
+            state.endlessWaveBossSpawned = 0;
+            state.endlessWaveBossTarget = 3;
+            state.endlessSpawnTimer = 3.6;
+            state.endlessBossTimer = 3.6;
+            state.endlessUsedBossTopRows = [];
+            state.endlessWaveThemesDone = [];
+
+            const spent = state.ferries.filter((f) => f.used && !f.active);
+            if (spent.length > 0) {
+              const pick = spent[Math.floor(Math.random() * spent.length)];
+              const sp = Art.rowSpanAtY(pick.footY);
+              pick.used = false;
+              pick.x = sp.left - 34;
+              pick.unitKey = GRAND_RESCUE_UNITS[Math.floor(Math.random() * GRAND_RESCUE_UNITS.length)];
+              addFloatText(sp.left + 30, pick.footY - 30, '✨ 最終決戰修復救援車！', '#fde047');
+            }
+
+            state.pendingGrandWaveAnnounce = GRAND_MAX_WAVE;
+            state.pendingGrandWaveRound = 2;
+            uiDirty = true;
+            triggerQuizSequence(2, '👑 第 10 波・最終第 2 輪決戰補給');
+            return;
+          }
+          // 第 10 波兩輪皆全部守住 ➔ 正式破關勝利！
+          endGame(true);
+          return;
+        }
+
+        // 進入下一波（第 2 ~ 10 波）
         state.currentWave += 1;
         const nw = state.currentWave;
+        state.finalWaveRound = 1;
         state.endlessWaveSpawned = 0;
         state.endlessWaveTarget = nw === 2 ? 22 : (nw === 3 ? 28 : Math.min(54, 24 + nw * 4));
         state.endlessWaveBossSpawned = 0;
-        state.endlessWaveBossTarget = nw >= 4 ? 2 : 1;
-        state.endlessSpawnTimer = 3.2;
-        state.endlessBossTimer = 1.8;
+        state.endlessWaveBossTarget = nw >= GRAND_MAX_WAVE ? 3 : (nw >= 4 ? 2 : 1);
+        state.endlessSpawnTimer = 3.6;
+        state.endlessBossTimer = nw >= GRAND_MAX_WAVE ? 0.35 : 1.8;
         state.endlessUsedBossTopRows = [];
         state.endlessWaveThemesDone = [];
 
-        // 每逢第 3、5、7... 波隨機恢復 1 條已用掉的防線救援載具
+        if (nw === GRAND_MAX_WAVE) {
+          const shuffled = [...GRAND_REQUIRED_STAGES];
+          for (let i = shuffled.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+          }
+          state.finalBossPlan = shuffled;
+        }
+
+        // 每逢第 3、5、7、9 波隨機恢復 1 條已用掉的防線救援載具
         if (nw >= 3 && nw % 2 === 1) {
           const spent = state.ferries.filter((f) => f.used && !f.active);
           if (spent.length > 0) {
@@ -2459,6 +2564,7 @@
         }
 
         state.pendingGrandWaveAnnounce = nw;
+        state.pendingGrandWaveRound = 1;
         uiDirty = true;
         triggerQuizSequence(2, `📖 第 ${nw} 波跨課總複習補給`);
         return;
@@ -2905,18 +3011,24 @@
     if (isGrand) {
       const w = state.currentWave || 1;
       const kills = state.defeatedCount || 0;
-      stars = (w >= 6 || kills >= 140) ? 3 : ((w >= 4 || kills >= 80) ? 2 : ((w >= 2 || kills >= 30) ? 1 : 0));
-      isClear = stars >= 1;
-      if (isClear) window.gameAudio.playVictory();
-      else window.gameAudio.playDefeat();
+      if (victory) {
+        stars = acc >= 80 ? 3 : 2;
+        isClear = true;
+        window.gameAudio.playVictory();
+      } else {
+        stars = w >= 6 ? 2 : (w >= 3 ? 1 : 0);
+        isClear = false;
+        window.gameAudio.playDefeat();
+      }
       try {
         const progData = loadProgress();
-        const prev = progData.final_review || { stars: 0, bestAcc: 0, bestWave: 0, bestDefeated: 0 };
+        const prev = progData.final_review || { stars: 0, bestAcc: 0, bestWave: 0, bestDefeated: 0, cleared: false };
         progData.final_review = {
           stars: Math.max(prev.stars || 0, stars),
           bestAcc: Math.max(prev.bestAcc || 0, acc),
           bestWave: Math.max(prev.bestWave || 0, w),
-          bestDefeated: Math.max(prev.bestDefeated || 0, kills)
+          bestDefeated: Math.max(prev.bestDefeated || 0, kills),
+          cleared: !!(prev.cleared || victory)
         };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(progData));
       } catch (_) {}
@@ -2950,10 +3062,20 @@
     }
 
     if (isGrand) {
-      document.getElementById('resultBadge').textContent = stars >= 1 ? '🏆 無限試煉戰績結算！' : '📖 無限試煉再接再厲！';
-      document.getElementById('resultStars').textContent = stars >= 1 ? '⭐'.repeat(stars) : '繼續挑戰第 2 波拿星！';
-      document.getElementById('resultTitle').textContent = `奇幻大立體書試煉結束：最高挺進第 ${state.currentWave} 波、擊退 ${state.defeatedCount} 隻怪物！`;
-      document.getElementById('resultDesc').textContent = `本場共橫跨第 7～12 課刷題 ${state.quizAsked} 題（正確率 ${acc}%）！${stars >= 3 ? '已達傳說三星榮譽！' : '下次再挑戰更高波數與雙魔王吧！'}`;
+      if (victory) {
+        document.getElementById('resultBadge').textContent = '🎉 總複習全破・制霸十波！';
+        document.getElementById('resultStars').textContent = '⭐'.repeat(stars);
+        document.getElementById('resultTitle').textContent = '太傳奇了！你守住全部 10 波並擊敗第 10 波雙輪六大魔王聯軍！';
+        document.getElementById('resultDesc').textContent = stars >= 3
+          ? `本場橫跨第 7～12 課共完成 ${state.quizAsked} 題（正確率 ${acc}%），完美拿下三星全破榮譽！`
+          : `本場共完成 ${state.quizAsked} 題（正確率 ${acc}%）！已成功全破，下次把答題正確率衝到 80% 以上即可拿滿三星！`;
+      } else {
+        const roundLabel = (state.currentWave === GRAND_MAX_WAVE && state.finalWaveRound === 2) ? ' 波（最終第 2 輪）' : ' 波';
+        document.getElementById('resultBadge').textContent = stars >= 1 ? '🛡️ 雖敗猶榮・戰績紀錄！' : '📖 總複習十波試煉再接再厲！';
+        document.getElementById('resultStars').textContent = stars >= 1 ? '⭐'.repeat(stars) : '挺進第 3 波即可先拿 ⭐';
+        document.getElementById('resultTitle').textContent = `守護止步於第 ${state.currentWave}${roundLabel}・共擊退 ${state.defeatedCount} 隻怪物！`;
+        document.getElementById('resultDesc').textContent = `本場橫跨第 7～12 課刷題 ${state.quizAsked} 題（正確率 ${acc}%）！第 10 波兩輪皆守住就能正式全破喔！`;
+      }
     } else {
       document.getElementById('resultBadge').textContent = isTut
         ? (victory ? '🎓 新手訓練畢業！' : '💪 再練習一下')
