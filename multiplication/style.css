@@ -1756,13 +1756,13 @@ html, body {
 /* Mobile Optimized Layout (方案 A: <= 560px) */
 @media (max-width: 560px) {
   #hud {
-    padding: 5px 8px;
-    padding-top: max(5px, env(safe-area-inset-top));
-    gap: 5px;
+    padding: 3px 6px;
+    padding-top: max(4px, env(safe-area-inset-top));
+    gap: 3px;
   }
 
   .hud-status-group {
-    gap: 4px;
+    gap: 3px;
   }
 
   /* Hide mode badge on narrow mobile to keep status row super clean */
@@ -1771,27 +1771,27 @@ html, body {
   }
 
   .hud-item {
-    padding: 2px 4px;
-    border-radius: 6px;
+    padding: 1px 3px;
+    border-radius: 5px;
   }
 
   .hud-label {
-    font-size: 9.5px;
+    font-size: 9px;
     letter-spacing: 0;
   }
 
   .hud-value {
-    font-size: 14px;
+    font-size: 13px;
   }
 
   .shield-bar-outer {
-    max-width: 68px;
-    height: 9px;
+    max-width: 62px;
+    height: 8px;
   }
 
   /* Collapse secondary buttons into Mobile Menu drawer; keep only Menu + Pause */
   .hud-controls {
-    gap: 6px;
+    gap: 5px;
   }
 
   .hud-controls > *:not(.hud-btn-mobile-menu):not(.hud-btn-pause) {
@@ -1801,31 +1801,31 @@ html, body {
   .hud-btn-mobile-menu {
     display: flex !important;
     flex: 1.25 1 0;
-    height: 36px;
-    font-size: 13px;
+    height: 30px;
+    font-size: 12px;
   }
 
   .hud-btn-pause {
     flex: 1 1 0;
-    height: 36px;
-    font-size: 13px;
+    height: 30px;
+    font-size: 12px;
   }
 
-  /* Bottom Console: Compact 1-Line Target Pill + Full-Width Thumb Keypad */
+  /* Bottom Console: Ultra-Slim 1-Line Target Pill + Compact Thumb Keypad */
   #cannon-console {
-    padding: 6px 8px;
-    padding-bottom: max(8px, env(safe-area-inset-bottom));
-    gap: 5px;
+    padding: 4px 8px;
+    padding-bottom: max(5px, env(safe-area-inset-bottom));
+    gap: 4px;
   }
 
   .console-tactical-wrapper {
-    gap: 5px;
+    gap: 4px;
   }
 
   .tactical-cockpit-left {
     width: 100%;
     max-width: 100%;
-    gap: 4px;
+    gap: 3px;
   }
 
   .tactical-cockpit-left .console-hint,
@@ -1839,22 +1839,22 @@ html, body {
     align-items: center;
     justify-content: space-between;
     min-height: 0;
-    padding: 5px 12px;
-    border-radius: 10px;
+    padding: 3px 10px;
+    border-radius: 8px;
   }
 
   .target-title {
-    font-size: 11px;
+    font-size: 10.5px;
     margin: 0;
   }
 
   .target-equation-display {
-    font-size: 20px;
+    font-size: 17px;
     margin: 0;
   }
 
   .ammo-buffer-bar {
-    padding: 4px 10px;
+    padding: 3px 8px;
   }
 
   .tactical-keypad-right {
@@ -1864,22 +1864,22 @@ html, body {
 
   .ammo-buttons-container {
     max-width: 100%;
-    gap: 6px;
+    gap: 4px;
   }
 
   .ammo-btn {
-    min-height: 46px;
-    padding: 4px 2px;
-    border-radius: 10px;
+    min-height: 36px;
+    padding: 2px;
+    border-radius: 8px;
   }
 
   #cannon-console.mode-product .ammo-btn,
   .mode-product #cannon-console .ammo-btn {
-    min-height: 40px;
+    min-height: 31px;
   }
 
   .ammo-num {
-    font-size: 22px;
+    font-size: 18px;
   }
 
   .key-badge {

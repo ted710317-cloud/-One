@@ -303,10 +303,13 @@
   function getCannonMetrics() {
     const screenW = canvas.logicalWidth || 800;
     const screenH = canvas.logicalHeight || 600;
-    // Cannon width ~28-34% of battlefield width, clamped for desktop & mobile readability
-    const size = Math.max(124, Math.min(200, Math.round(screenW * 0.30)));
+    const isMobile = screenW <= 560;
+    // Sleeker cannon on narrow mobile so monsters have maximum falling runway
+    const size = isMobile
+      ? Math.max(96, Math.min(130, Math.round(screenW * 0.25)))
+      : Math.max(124, Math.min(200, Math.round(screenW * 0.30)));
     const cx = screenW / 2;
-    const cy = screenH - size * 0.44;
+    const cy = screenH - size * (isMobile ? 0.38 : 0.44);
     const muzzleX = cx + Math.cos(cannonAnim.aimAngle) * (size * 0.32);
     const muzzleY = cy + Math.sin(cannonAnim.aimAngle) * (size * 0.32);
     return { size, cx, cy, muzzleX, muzzleY };
@@ -468,7 +471,10 @@
       const screenW = canvas.logicalWidth || 800;
       const screenH = canvas.logicalHeight || 600;
       const minDim = Math.min(screenW, screenH);
-      const baseSpriteSize = Math.max(96, Math.min(144, Math.round(minDim * 0.24)));
+      const isMobile = screenW <= 560;
+      const baseSpriteSize = isMobile
+        ? Math.max(82, Math.min(116, Math.round(minDim * 0.22)))
+        : Math.max(96, Math.min(144, Math.round(minDim * 0.24)));
 
       // Visual dimensions: proportional to viewport, larger for Boss
       this.spriteSize = isBoss ? Math.round(baseSpriteSize * 1.32) : baseSpriteSize;
@@ -496,11 +502,12 @@
       // Start slightly visible at top so it glides smoothly down immediately
       this.y = -10;
 
-      // Realistic, gentle falling speed designed for 3rd graders
+      // Height-normalized gentle falling speed for 3rd graders (ensures ample thinking time on shorter phone screens!)
       const waveMult = getWaveSpeedMultiplier();
-      let baseSpeed = isBoss ? 0.60 : 0.82;
+      const heightScale = Math.max(0.55, Math.min(1.0, screenH / 560));
+      let baseSpeed = (isBoss ? 0.52 : 0.70) * heightScale;
       if (state.mode === 'practice') baseSpeed *= 0.8;
-      this.speed = baseSpeed * waveMult + Math.random() * 0.08;
+      this.speed = baseSpeed * waveMult + Math.random() * 0.05;
 
       this.staggerTimer = 0;
       this.hitFlash = 0;
