@@ -141,6 +141,14 @@
   const btnRule = document.getElementById('btn-rule');
   const btnPause = document.getElementById('btn-pause');
   const btnLeaderboard = document.getElementById('btn-leaderboard');
+  const btnMobileMenu = document.getElementById('btn-mobile-menu');
+  const modalMobileMenu = document.getElementById('modal-mobile-menu');
+  const btnCloseMobileMenu = document.getElementById('btn-close-mobile-menu');
+  const btnMobLeaderboard = document.getElementById('btn-mob-leaderboard');
+  const btnMobSpeed = document.getElementById('btn-mob-speed');
+  const btnMobSound = document.getElementById('btn-mob-sound');
+  const btnMobBgm = document.getElementById('btn-mob-bgm');
+  const btnMobRule = document.getElementById('btn-mob-rule');
 
   // Start Modal Buttons
   const btnModeCampaign = document.getElementById('btn-mode-campaign');
@@ -2251,6 +2259,9 @@ function createJsonResponse(obj) {
 
   function closeLeaderboard() {
     if (modalLeaderboard) modalLeaderboard.classList.add('hidden');
+    if (state.isPaused && modalPause.classList.contains('hidden') && !state.isGameOver && modalStart.classList.contains('hidden')) {
+      state.isPaused = false;
+    }
   }
 
   function openCloudSetup() {
@@ -2540,18 +2551,70 @@ function createJsonResponse(obj) {
   btnSpeed.addEventListener('click', () => {
     state.speedIndex = (state.speedIndex + 1) % state.speedLevels.length;
     btnSpeed.textContent = state.speedLevels[state.speedIndex].label;
+    if (btnMobSpeed) btnMobSpeed.textContent = `${state.speedLevels[state.speedIndex].label}（點此切換速度）`;
     updateHUD();
   });
 
   btnSound.addEventListener('click', () => {
     const on = window.soundManager.toggleSound();
     btnSound.textContent = on ? '🔊' : '🔇';
+    if (btnMobSound) btnMobSound.textContent = on ? '🔊 音效：開啟' : '🔇 音效：關閉';
   });
 
   btnBgm.addEventListener('click', () => {
     const on = window.soundManager.toggleBgm();
     btnBgm.textContent = on ? '🎵' : '🎶';
+    if (btnMobBgm) btnMobBgm.textContent = on ? '🎵 音樂：開啟' : '🎶 音樂：關閉';
   });
+
+  // Mobile Menu Drawer (方案 A)
+  let wasPausedBeforeMobMenu = false;
+  function syncMobileMenuLabels() {
+    if (btnMobSpeed) btnMobSpeed.textContent = `${state.speedLevels[state.speedIndex].label}（點此切換速度）`;
+    if (btnMobSound) btnMobSound.textContent = window.soundManager.soundEnabled ? '🔊 音效：開啟' : '🔇 音效：關閉';
+    if (btnMobBgm) btnMobBgm.textContent = window.soundManager.bgmEnabled ? '🎵 音樂：開啟' : '🎶 音樂：關閉';
+  }
+  function closeMobileMenu(resumeIfActive = true) {
+    if (!modalMobileMenu) return;
+    modalMobileMenu.classList.add('hidden');
+    if (resumeIfActive && !wasPausedBeforeMobMenu && !state.isGameOver && modalStart.classList.contains('hidden')) {
+      state.isPaused = false;
+    }
+  }
+  if (btnMobileMenu && modalMobileMenu) {
+    btnMobileMenu.addEventListener('click', () => {
+      wasPausedBeforeMobMenu = state.isPaused;
+      if (!state.isGameOver && modalStart.classList.contains('hidden')) {
+        state.isPaused = true;
+      }
+      syncMobileMenuLabels();
+      modalMobileMenu.classList.remove('hidden');
+    });
+  }
+  if (btnCloseMobileMenu) {
+    btnCloseMobileMenu.addEventListener('click', () => closeMobileMenu(true));
+  }
+  if (btnMobLeaderboard) {
+    btnMobLeaderboard.addEventListener('click', () => {
+      closeMobileMenu(false);
+      openLeaderboard();
+    });
+  }
+  if (btnMobSpeed) {
+    btnMobSpeed.addEventListener('click', () => btnSpeed.click());
+  }
+  if (btnMobSound) {
+    btnMobSound.addEventListener('click', () => btnSound.click());
+  }
+  if (btnMobBgm) {
+    btnMobBgm.addEventListener('click', () => btnBgm.click());
+  }
+  if (btnMobRule) {
+    btnMobRule.addEventListener('click', () => {
+      closeMobileMenu(false);
+      modalRules.classList.remove('hidden');
+    });
+  }
 
   btnRule.addEventListener('click', () => {
     modalRules.classList.remove('hidden');
@@ -2559,6 +2622,9 @@ function createJsonResponse(obj) {
 
   btnCloseRules.addEventListener('click', () => {
     modalRules.classList.add('hidden');
+    if (state.isPaused && modalPause.classList.contains('hidden') && !state.isGameOver && modalStart.classList.contains('hidden')) {
+      state.isPaused = false;
+    }
   });
 
   function togglePause() {

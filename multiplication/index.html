@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261231_1020">
+  <link rel="stylesheet" href="style.css?v=20261231_1025">
 </head>
 <body>
   <div id="game-container">
@@ -58,6 +58,7 @@
         <button id="btn-sound" class="hud-btn" title="開關音效" aria-label="音效開關">🔊</button>
         <button id="btn-bgm" class="hud-btn" title="開關音樂" aria-label="音樂開關">🎵</button>
         <button id="btn-rule" class="hud-btn" title="九九乘法速算口訣與秘笈">📖 秘笈</button>
+        <button id="btn-mobile-menu" class="hud-btn hud-btn-mobile-menu" title="開啟功能選單">⚙️ 功能選單</button>
         <button id="btn-pause" class="hud-btn hud-btn-pause" title="暫停遊戲">⏸️ 暫停</button>
         <a href="../" class="hud-btn" style="text-decoration: none;" title="返回「朕的數學遊戲吧」大廳">👑 大廳</a>
       </div>
@@ -327,6 +328,22 @@
       </div>
     </div>
 
+    <!-- MOBILE ACTION MENU MODAL (方案 A) -->
+    <div id="modal-mobile-menu" class="modal-overlay hidden">
+      <div class="modal-card">
+        <h2>⚙️ 遊戲功能選單</h2>
+        <div class="modal-buttons pause-buttons-uniform">
+          <button class="secondary-btn" id="btn-mob-leaderboard">🏆 查看英雄排行榜</button>
+          <button class="secondary-btn" id="btn-mob-speed">🚶 遊戲速度：溫和心算</button>
+          <button class="secondary-btn" id="btn-mob-sound">🔊 音效：開啟</button>
+          <button class="secondary-btn" id="btn-mob-bgm">🎵 音樂：開啟</button>
+          <button class="secondary-btn" id="btn-mob-rule">📖 九九乘法速算秘笈</button>
+          <a href="../" class="tertiary-btn" style="text-decoration: none; display: flex; align-items: center; justify-content: center;">👑 返回「朕的數學遊戲吧」大廳</a>
+          <button class="primary-btn" id="btn-close-mobile-menu">▶️ 關閉選單並繼續</button>
+        </div>
+      </div>
+    </div>
+
     <!-- PAUSE MODAL -->
     <div id="modal-pause" class="modal-overlay hidden">
       <div class="modal-card">
@@ -484,8 +501,8 @@
   </div>
 
   <!-- Audio synthesizers & Core Game Engine -->
-  <script src="audio.js?v=20261231_1020"></script>
-  <script src="config.js?v=20261231_1020"></script>
-  <script src="game.js?v=20261231_1020"></script>
+  <script src="audio.js?v=20261231_1025"></script>
+  <script src="config.js?v=20261231_1025"></script>
+  <script src="game.js?v=20261231_1025"></script>
 </body>
 </html>
