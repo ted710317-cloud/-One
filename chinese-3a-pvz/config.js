@@ -7,5 +7,5 @@
  * 3. 若暫時留空 ""，系統會自動啟用「本機瀏覽器紀錄模式」，仍可正常體驗學生登入、逐題記錄與教師分析後臺！
  */
 window.CHINESE_PVZ_CONFIG = {
-  cloudApiUrl: ""
+  cloudApiUrl: "https://script.google.com/macros/s/AKfycbxD3QWBhASyFyO-GBTz1RihQmYmWNkfKOhEO6mFyVj6Cc_lMrcgQUayCp_1VbYSTlVXKA/exec"
 };
