@@ -757,8 +757,10 @@
       const metrics = getCannonMetrics();
       this.x = metrics.muzzleX;
       this.y = metrics.muzzleY;
-      this.speed = 36; // Fast and snappy (flight time ~0.15s)
-      this.radius = this.isTwoDigits ? 13 : 9;
+      const screenH = canvas.logicalHeight || 600;
+      // Visible, satisfying flight speed (~0.45s-0.65s travel across battlefield)
+      this.speed = Math.max(10, Math.min(16, Math.round(screenH * 0.025)));
+      this.radius = this.isTwoDigits ? 15 : 12;
       this.isAlive = true;
       this.trail = [];
     }
@@ -774,7 +776,7 @@
       const dist = Math.hypot(dx, dy);
 
       this.trail.push({ x: this.x, y: this.y });
-      if (this.trail.length > 5) this.trail.shift();
+      if (this.trail.length > 10) this.trail.shift();
 
       if (dist < this.speed + this.target.radius) {
         this.isAlive = false;
