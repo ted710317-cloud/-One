@@ -6,7 +6,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>九九乘法砲台保衛戰 - 國小中年級九九乘法練習遊戲</title>
-  <link rel="stylesheet" href="style.css?v=20261021_0820">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20261231_1020">
 </head>
 <body>
   <div id="game-container">
@@ -329,10 +332,10 @@
       <div class="modal-card">
         <h2>戰事暫停中</h2>
         <p>整理好思緒，準備好隨時迎戰！</p>
-        <div class="modal-buttons">
-          <button class="primary-btn" id="btn-resume">繼續作戰</button>
-          <button class="secondary-btn" id="btn-restart">重新開始</button>
-          <a href="../" class="btn-play btn-return-hub" style="text-decoration: none; width: 100%; margin-top: 6px;">👑 返回「朕的數學遊戲吧」大廳</a>
+        <div class="modal-buttons pause-buttons-uniform">
+          <button class="primary-btn" id="btn-resume">▶️ 繼續作戰</button>
+          <button class="secondary-btn" id="btn-restart">🔄 重新開始</button>
+          <a href="../" class="tertiary-btn" style="text-decoration: none; display: flex; align-items: center; justify-content: center;">👑 返回「朕的數學遊戲吧」大廳</a>
         </div>
       </div>
     </div>
@@ -481,8 +484,8 @@
   </div>
 
   <!-- Audio synthesizers & Core Game Engine -->
-  <script src="audio.js?v=20261122_2102"></script>
-  <script src="config.js?v=20261122_2102"></script>
-  <script src="game.js?v=20261122_2102"></script>
+  <script src="audio.js?v=20261231_1020"></script>
+  <script src="config.js?v=20261231_1020"></script>
+  <script src="game.js?v=20261231_1020"></script>
 </body>
 </html>

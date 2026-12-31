@@ -782,10 +782,31 @@ html, body {
   border: 2px solid var(--border-neon);
   box-shadow: 0 0 35px rgba(0, 243, 255, 0.25);
   border-radius: 16px;
-  padding: 24px;
+  padding: 20px 22px;
   max-width: 600px;
   width: 100%;
-  max-height: 90vh;
+  max-height: 92vh;
+  overflow-y: auto;
+}
+
+.pause-buttons-uniform {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.pause-buttons-uniform > button,
+.pause-buttons-uniform > a {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 16px;
+  font-size: 16px;
+  font-weight: 800;
+  border-radius: 10px;
+  box-sizing: border-box;
+  margin: 0 !important;
+}
   overflow-y: auto;
   text-align: center;
   position: relative;

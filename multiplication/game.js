@@ -195,14 +195,18 @@
   let stars = [];
   let screenShake = 0;
 
-  // --- Resize Canvas for Crisp 1:1 Native Resolution ---
+  // --- Resize Canvas for Crisp HiDPI (devicePixelRatio) Resolution ---
   function resizeCanvas() {
     const wrapper = document.getElementById('canvas-wrapper');
     if (!wrapper) return;
-    canvas.width = wrapper.clientWidth;
-    canvas.height = wrapper.clientHeight;
-    canvas.logicalWidth = wrapper.clientWidth;
-    canvas.logicalHeight = wrapper.clientHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const logicalW = wrapper.clientWidth || 800;
+    const logicalH = wrapper.clientHeight || 600;
+    canvas.width = Math.round(logicalW * dpr);
+    canvas.height = Math.round(logicalH * dpr);
+    canvas.logicalWidth = logicalW;
+    canvas.logicalHeight = logicalH;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   window.addEventListener('resize', resizeCanvas);
   window.addEventListener('orientationchange', () => {
@@ -213,6 +217,92 @@
     window.visualViewport.addEventListener('resize', resizeCanvas);
   }
   resizeCanvas();
+
+  // --- HD 2D Sprite Assets Preloader ---
+  function loadSprite(src) {
+    const img = new Image();
+    img.src = src;
+    return img;
+  }
+  function isSpriteReady(img) {
+    return !!(img && img.complete && img.naturalWidth > 0);
+  }
+
+  const SPRITES = {
+    bgSpace: loadSprite('assets/bg_space.png'),
+    aliens: {
+      alien_slime: [loadSprite('assets/alien_slime.png'), loadSprite('assets/alien_slime_f2.png'), loadSprite('assets/alien_slime_f3.png')],
+      alien_robot: [loadSprite('assets/alien_robot.png'), loadSprite('assets/alien_robot_f2.png'), loadSprite('assets/alien_robot_f3.png')],
+      alien_crab:  [loadSprite('assets/alien_crab.png'),  loadSprite('assets/alien_crab_f2.png'),  loadSprite('assets/alien_crab_f3.png')],
+      alien_jelly: [loadSprite('assets/alien_jelly.png'), loadSprite('assets/alien_jelly_f2.png'), loadSprite('assets/alien_jelly_f3.png')],
+      alien_brute: [loadSprite('assets/alien_brute.png'), loadSprite('assets/alien_brute_f2.png'), loadSprite('assets/alien_brute_f3.png')],
+      alien_boss:  [loadSprite('assets/alien_boss.png'),  loadSprite('assets/alien_boss_f2.png'),  loadSprite('assets/alien_boss_f3.png')]
+    },
+    cannonDir: {
+      left45:  loadSprite('assets/zhen_cannon_left45.png'),
+      left20:  loadSprite('assets/zhen_cannon_left20.png'),
+      up:      loadSprite('assets/zhen_cannon_up.png'),
+      right20: loadSprite('assets/zhen_cannon_right20.png'),
+      right45: loadSprite('assets/zhen_cannon_right45.png')
+    },
+    cannonFire: {
+      charge:  loadSprite('assets/zhen_cannon_fire1_charge.png'),
+      blast:   loadSprite('assets/zhen_cannon_fire2_blast.png'),
+      recoil:  loadSprite('assets/zhen_cannon_fire3_recoil.png'),
+      recover: loadSprite('assets/zhen_cannon_fire4_recover.png')
+    }
+  };
+
+  // Calibrated plaque (equation screen) centers & sizes on 512x512 alien sprites
+  const ALIEN_PLAQUE_MAP = {
+    alien_slime: { yRatio: 0.19, wRatio: 0.44, hRatio: 0.21 },
+    alien_robot: { yRatio: 0.19, wRatio: 0.38, hRatio: 0.20 },
+    alien_crab:  { yRatio: 0.18, wRatio: 0.38, hRatio: 0.19 },
+    alien_jelly: { yRatio: -0.02, wRatio: 0.36, hRatio: 0.18 },
+    alien_brute: { yRatio: 0.24, wRatio: 0.40, hRatio: 0.20 },
+    alien_boss:  { yRatio: 0.21, wRatio: 0.42, hRatio: 0.22 }
+  };
+
+  const cannonAnim = {
+    aimAngle: -Math.PI / 2,
+    firePhase: 'idle', // 'idle' | 'charge' | 'blast' | 'recoil' | 'recover'
+    fireTimer: null,
+    recoilTimers: []
+  };
+
+  function triggerCannonFireAnim() {
+    cannonAnim.recoilTimers.forEach(t => clearTimeout(t));
+    cannonAnim.recoilTimers = [];
+
+    // 120ms charge -> 100ms blast -> 160ms recoil -> 200ms recover
+    cannonAnim.firePhase = 'charge';
+    cannonAnim.recoilTimers.push(setTimeout(() => {
+      cannonAnim.firePhase = 'blast';
+      screenShake = Math.max(screenShake, 3);
+    }, 120));
+    cannonAnim.recoilTimers.push(setTimeout(() => {
+      cannonAnim.firePhase = 'recoil';
+      state.cannonRecoil = 8;
+    }, 220));
+    cannonAnim.recoilTimers.push(setTimeout(() => {
+      cannonAnim.firePhase = 'recover';
+    }, 380));
+    cannonAnim.recoilTimers.push(setTimeout(() => {
+      cannonAnim.firePhase = 'idle';
+    }, 580));
+  }
+
+  function getCannonMetrics() {
+    const screenW = canvas.logicalWidth || 800;
+    const screenH = canvas.logicalHeight || 600;
+    // Cannon width ~28-34% of battlefield width, clamped for desktop & mobile readability
+    const size = Math.max(124, Math.min(200, Math.round(screenW * 0.30)));
+    const cx = screenW / 2;
+    const cy = screenH - size * 0.44;
+    const muzzleX = cx + Math.cos(cannonAnim.aimAngle) * (size * 0.32);
+    const muzzleY = cy + Math.sin(cannonAnim.aimAngle) * (size * 0.32);
+    return { size, cx, cy, muzzleX, muzzleY };
+  }
 
   // --- Starfield Initialization ---
   function initStars() {
@@ -367,12 +457,33 @@
       this.currentPhaseIndex = 1;
       this.totalPhases = isBoss ? bossPhases.length + 1 : 1;
 
-      // Visual dimensions: comfortable width ensuring equation never touches border
-      this.width = isBoss ? 180 : 156;
-      this.height = isBoss ? 78 : 60;
-      this.radius = isBoss ? 56 : 42;
-
       const screenW = canvas.logicalWidth || 800;
+      const screenH = canvas.logicalHeight || 600;
+      const minDim = Math.min(screenW, screenH);
+      const baseSpriteSize = Math.max(96, Math.min(144, Math.round(minDim * 0.24)));
+
+      // Visual dimensions: proportional to viewport, larger for Boss
+      this.spriteSize = isBoss ? Math.round(baseSpriteSize * 1.32) : baseSpriteSize;
+      this.width = this.spriteSize;
+      this.height = this.spriteSize;
+      this.radius = this.spriteSize * 0.38;
+
+      // Assign Q-version HD alien sprite type by Boss / factorA
+      if (isBoss) {
+        this.alienType = 'alien_boss';
+      } else if (factorA <= 3) {
+        this.alienType = 'alien_slime';
+      } else if (factorA <= 5) {
+        this.alienType = 'alien_robot';
+      } else if (factorA === 6) {
+        this.alienType = 'alien_crab';
+      } else if (factorA === 7) {
+        this.alienType = 'alien_jelly';
+      } else {
+        this.alienType = 'alien_brute';
+      }
+      this.animTime = Math.random() * 1000;
+
       this.x = isBoss ? screenW / 2 : getAvailableSpawnLane(this.width);
       // Start slightly visible at top so it glides smoothly down immediately
       this.y = -10;
@@ -426,6 +537,7 @@
 
       this.pulsePhase += 0.06;
       this.antennaWobble += 0.08;
+      this.animTime += state.activeTarget === this ? 0.14 : 0.095;
 
       if (this.hitFlash > 0) this.hitFlash--;
       if (this.wrongFlash > 0) this.wrongFlash--;
@@ -442,217 +554,180 @@
     }
 
     draw(c) {
+      const bobY = Math.sin(this.pulsePhase * 1.4) * 3;
       const drawX = Math.round(this.x);
-      const drawY = Math.round(this.y);
+      const drawY = Math.round(this.y + bobY);
 
       c.save();
       c.translate(drawX, drawY);
 
       const color = NUM_COLORS[this.factorA] || '#00f3ff';
-      const w = this.width;
-      const h = this.height;
+      const sSize = this.spriteSize || 116;
 
-      // 1. Descending Jet Thruster Flames (Clean, fast vector rendering)
-      const flameH = 8 + Math.sin(this.pulsePhase * 3) * 3;
-      c.fillStyle = color;
-      // Left thruster
-      c.beginPath();
-      c.moveTo(-w * 0.35, h * 0.45);
-      c.lineTo(-w * 0.28, h * 0.45 + flameH);
-      c.lineTo(-w * 0.21, h * 0.45);
-      c.fill();
-      // Right thruster
-      c.beginPath();
-      c.moveTo(w * 0.21, h * 0.45);
-      c.lineTo(w * 0.28, h * 0.45 + flameH);
-      c.lineTo(w * 0.35, h * 0.45);
-      c.fill();
-
-      // 2. Target Reticle if activeTarget
+      // 1. Sleek Target Reticle (when locked as activeTarget)
       if (state.activeTarget === this) {
+        const reticleR = sSize * 0.48;
+        c.save();
         c.strokeStyle = '#00f3ff';
         c.lineWidth = 2.5;
+        c.shadowColor = '#00f3ff';
+        c.shadowBlur = 10;
 
-        const reticleR = Math.max(w, h) * 0.62 + 8;
         c.beginPath();
         c.arc(0, 0, reticleR, 0, Math.PI * 2);
         c.stroke();
 
-        const bSize = 12;
-        const offset = reticleR + 3;
-        c.lineWidth = 2;
-        // 4 corner notch brackets
+        const bSize = 10;
+        const offset = reticleR + 4;
         c.beginPath(); c.moveTo(-offset, -offset + bSize); c.lineTo(-offset, -offset); c.lineTo(-offset + bSize, -offset); c.stroke();
         c.beginPath(); c.moveTo(offset - bSize, -offset); c.lineTo(offset, -offset); c.lineTo(offset, -offset + bSize); c.stroke();
         c.beginPath(); c.moveTo(-offset, offset - bSize); c.lineTo(-offset, offset); c.lineTo(-offset + bSize, offset); c.stroke();
         c.beginPath(); c.moveTo(offset - bSize, offset); c.lineTo(offset, offset); c.lineTo(offset, offset - bSize); c.stroke();
+        c.restore();
       }
 
-      // 3. Cute Monster Top Antennae / Horns
-      const wobble = Math.sin(this.antennaWobble) * 4;
-      c.strokeStyle = color;
-      c.lineWidth = 2.5;
-      c.lineCap = 'round';
-      // Left
-      c.beginPath();
-      c.moveTo(-w * 0.25, -h * 0.48);
-      c.quadraticCurveTo(-w * 0.35 + wobble, -h * 0.75, -w * 0.3 + wobble, -h * 0.85);
-      c.stroke();
-      c.fillStyle = '#ffe600';
-      c.beginPath();
-      c.arc(-w * 0.3 + wobble, -h * 0.85, 3.5, 0, Math.PI * 2);
-      c.fill();
-      // Right
-      c.beginPath();
-      c.moveTo(w * 0.25, -h * 0.48);
-      c.quadraticCurveTo(w * 0.35 - wobble, -h * 0.75, w * 0.3 - wobble, -h * 0.85);
-      c.stroke();
-      c.fillStyle = '#ffe600';
-      c.beginPath();
-      c.arc(w * 0.3 - wobble, -h * 0.85, 3.5, 0, Math.PI * 2);
-      c.fill();
+      // 2. 3-Frame Animated HD Alien Sprite (f1 -> f2 -> f1 -> f3 loop at ~5-6 fps)
+      const frames = SPRITES.aliens[this.alienType] || SPRITES.aliens.alien_slime;
+      const seq = [0, 1, 0, 2];
+      const frameIdx = seq[Math.floor(this.animTime) % seq.length];
+      const spriteImg = isSpriteReady(frames[frameIdx]) ? frames[frameIdx] : frames[0];
 
-      // 4. Monster Body (Rounded Rectangle Capsule)
-      c.beginPath();
-      c.roundRect(-w / 2, -h / 2, w, h, 14);
+      if (isSpriteReady(spriteImg)) {
+        c.drawImage(spriteImg, -sSize / 2, -sSize / 2, sSize, sSize);
 
-      if (this.hitFlash > 0) {
-        c.fillStyle = '#ffffff';
-      } else if (this.wrongFlash > 0) {
-        c.fillStyle = 'rgba(255, 0, 85, 0.95)';
-      } else {
-        c.fillStyle = 'rgba(16, 26, 48, 0.96)';
-      }
-      c.fill();
-
-      c.lineWidth = this.isBoss ? 3.5 : 2.5;
-      c.strokeStyle = this.wrongFlash > 0 ? '#ff0055' : (this.hitFlash > 0 ? '#ffffff' : color);
-      c.stroke();
-
-      // 5. Expressive Cyber Eyes (Follow player cannon at bottom center)
-      const eyeY = -h * 0.24;
-      const eyeSpacing = w * 0.22;
-      const eyeR = this.isBoss ? 7.5 : 5.5;
-
-      const cannonX = (canvas.logicalWidth || canvas.width || 800) / 2;
-      const cannonY = (canvas.logicalHeight || canvas.height || 600) - 10;
-      const lookAngle = Math.atan2(cannonY - this.y, cannonX - this.x);
-      const pupilOffset = 2;
-      const pupilX = Math.cos(lookAngle) * pupilOffset;
-      const pupilY = Math.sin(lookAngle) * pupilOffset;
-
-      [-eyeSpacing, eyeSpacing].forEach(ex => {
-        if (this.isBlinking) {
-          c.strokeStyle = '#ffffff';
-          c.lineWidth = 2;
+        // Hit / Wrong flash tint overlay
+        if (this.hitFlash > 0) {
+          c.fillStyle = 'rgba(255, 255, 255, 0.45)';
           c.beginPath();
-          c.moveTo(ex - eyeR, eyeY);
-          c.lineTo(ex + eyeR, eyeY);
-          c.stroke();
-        } else {
-          c.fillStyle = '#ffffff';
-          c.beginPath();
-          c.arc(ex, eyeY, eyeR, 0, Math.PI * 2);
+          c.arc(0, 0, sSize * 0.36, 0, Math.PI * 2);
           c.fill();
-
-          c.fillStyle = color;
+        } else if (this.wrongFlash > 0) {
+          c.fillStyle = 'rgba(255, 0, 85, 0.35)';
           c.beginPath();
-          c.arc(ex + pupilX, eyeY + pupilY, eyeR * 0.55, 0, Math.PI * 2);
+          c.arc(0, 0, sSize * 0.36, 0, Math.PI * 2);
           c.fill();
         }
-      });
+      } else {
+        // Fallback vector capsule while image loads
+        c.beginPath();
+        c.roundRect(-sSize * 0.45, -sSize * 0.25, sSize * 0.9, sSize * 0.5, 14);
+        c.fillStyle = 'rgba(16, 26, 48, 0.95)';
+        c.fill();
+        c.lineWidth = 2.5;
+        c.strokeStyle = color;
+        c.stroke();
+      }
 
-      // 6. Educational Equation Badge: Mathematically Centered, Zero Overflow
-      const eqY = h * 0.20;
+      // 3. Chest / Forehead Glowing Plaque + Dark High-Contrast Equation Text
+      const plaqueCfg = ALIEN_PLAQUE_MAP[this.alienType] || { yRatio: 0.19, wRatio: 0.40, hRatio: 0.20 };
+      const eqY = Math.round(sSize * plaqueCfg.yRatio);
       const isProductMode = state.mathMode === 'product';
-      const fontSize = this.isBoss ? 21 : 18;
-      c.font = `900 ${fontSize}px 'Chakra Petch', 'Segoe UI', monospace, sans-serif`;
+      const fontSize = Math.max(13, Math.round(sSize * (this.isBoss ? 0.145 : 0.15)));
+      c.font = `900 ${fontSize}px 'Chakra Petch', 'Microsoft JhengHei', 'Segoe UI', sans-serif`;
       c.textBaseline = 'middle';
 
       let prefix = '';
       let suffix = '';
-      let boxW = 32;
+      let boxW = Math.round(fontSize * 1.45);
 
       if (isProductMode) {
-        // 💥 乘積模式: "2 × 8 = [ 16 ]"
-        prefix = `${this.factorA} × ${this.factorB} = `;
+        prefix = `${this.factorA}×${this.factorB}=`;
         suffix = '';
-        boxW = this.isBoss ? 46 : 40;
+        boxW = Math.round(fontSize * 1.85);
       } else {
-        // 🎯 填空模式: "2 × [ 8 ] = 16"
-        prefix = `${this.factorA} × `;
-        suffix = ` = ${this.product}`;
-        boxW = this.isBoss ? 36 : 30;
+        prefix = `${this.factorA}×`;
+        suffix = `=${this.product}`;
+        boxW = Math.round(fontSize * 1.40);
       }
 
-      const boxH = this.isBoss ? 28 : 24;
+      const boxH = Math.round(fontSize * 1.25);
       const prefixW = c.measureText(prefix).width;
       const suffixW = suffix ? c.measureText(suffix).width : 0;
       const totalEqW = prefixW + boxW + suffixW;
 
-      // Perfectly center the entire equation around x = 0
+      // Frosted bright ice-white backing inside the alien's screen so dark text pops clearly
+      const plaqueW = Math.max(sSize * plaqueCfg.wRatio, totalEqW + 12);
+      const plaqueH = Math.max(sSize * plaqueCfg.hRatio, boxH + 8);
+      c.beginPath();
+      c.roundRect(-plaqueW / 2, eqY - plaqueH / 2, plaqueW, plaqueH, 8);
+      if (this.wrongFlash > 0) {
+        c.fillStyle = 'rgba(255, 220, 228, 0.96)';
+        c.strokeStyle = '#ff0055';
+      } else if (this.solvedNumber !== null) {
+        c.fillStyle = 'rgba(218, 255, 236, 0.96)';
+        c.strokeStyle = '#00c864';
+      } else {
+        c.fillStyle = 'rgba(235, 249, 255, 0.92)';
+        c.strokeStyle = state.activeTarget === this ? '#00d9ff' : 'rgba(130, 225, 255, 0.85)';
+      }
+      c.lineWidth = 2;
+      c.fill();
+      c.stroke();
+
+      // Center equation inside plaque
       const startX = -totalEqW / 2;
       const boxX = startX + prefixW;
       const boxY = eqY - boxH / 2;
 
-      // Draw Prefix
-      c.fillStyle = '#ffffff';
+      // Draw Prefix (Dark Navy)
+      c.fillStyle = '#07162e';
       c.textAlign = 'left';
-      c.fillText(prefix, startX, eqY);
+      c.fillText(prefix, startX, eqY + 1);
 
-      // Draw Middle Slot Box
+      // Draw Answer Slot Box
       c.beginPath();
-      c.roundRect(boxX, boxY, boxW, boxH, 6);
+      c.roundRect(boxX, boxY, boxW, boxH, 5);
 
       if (this.solvedNumber !== null) {
-        c.fillStyle = 'rgba(0, 255, 136, 0.4)';
-        c.strokeStyle = '#00ff88';
-        c.lineWidth = 2;
+        c.fillStyle = '#00c864';
         c.fill();
-        c.stroke();
-
-        c.fillStyle = '#00ff88';
+        c.fillStyle = '#ffffff';
         c.textAlign = 'center';
-        c.fillText(this.solvedNumber, boxX + boxW / 2, eqY);
+        c.fillText(this.solvedNumber, boxX + boxW / 2, eqY + 1);
       } else if (this.wrongNumber !== null && this.wrongFlash > 0) {
-        c.fillStyle = 'rgba(255, 0, 85, 0.45)';
-        c.strokeStyle = '#ff0055';
-        c.lineWidth = 2;
+        c.fillStyle = '#ff0055';
         c.fill();
-        c.stroke();
-
         c.fillStyle = '#ffffff';
         c.textAlign = 'center';
-        c.fillText(this.wrongNumber, boxX + boxW / 2, eqY);
+        c.fillText(this.wrongNumber, boxX + boxW / 2, eqY + 1);
       } else {
-        const boxPulse = 0.5 + Math.sin(this.pulsePhase * 2.5) * 0.4;
-        c.fillStyle = 'rgba(0, 243, 255, 0.15)';
-        c.strokeStyle = `rgba(0, 243, 255, ${0.5 + boxPulse * 0.5})`;
-        c.lineWidth = 2;
+        c.fillStyle = 'rgba(0, 140, 255, 0.16)';
+        c.strokeStyle = '#0077cc';
+        c.lineWidth = 1.8;
         c.fill();
         c.stroke();
 
-        c.fillStyle = '#ffe600';
+        c.fillStyle = '#d95b00';
         c.textAlign = 'center';
-        c.fillText('?', boxX + boxW / 2, eqY);
+        c.fillText('?', boxX + boxW / 2, eqY + 1);
       }
 
-      // Draw Suffix (if in fill-blank mode)
+      // Draw Suffix
       if (suffix) {
-        c.fillStyle = '#ffffff';
+        c.fillStyle = '#07162e';
         c.textAlign = 'left';
-        c.fillText(suffix, boxX + boxW, eqY);
+        c.fillText(suffix, boxX + boxW, eqY + 1);
       }
 
-      // 7. Boss Phase Banner
+      // 4. Boss Phase Banner
       if (this.isBoss) {
-        c.font = 'bold 11px sans-serif';
+        const badgeW = 104;
+        const badgeH = 20;
+        const badgeY = -sSize * 0.46;
+        c.beginPath();
+        c.roundRect(-badgeW / 2, badgeY - badgeH / 2, badgeW, badgeH, 10);
+        c.fillStyle = 'rgba(20, 10, 42, 0.88)';
+        c.strokeStyle = '#ffe600';
+        c.lineWidth = 1.5;
+        c.fill();
+        c.stroke();
+
+        c.font = 'bold 11px "Microsoft JhengHei", sans-serif';
         c.fillStyle = '#ffe600';
         c.textAlign = 'center';
-        c.fillText(`👑 BOSS 階段 ${this.currentPhaseIndex}/${this.totalPhases}`, 0, -h * 0.46);
+        c.fillText(`👑 BOSS ${this.currentPhaseIndex}/${this.totalPhases}`, 0, badgeY + 1);
       }
 
-      // Restore outer translation cleanly (EXACTLY 1 SAVE, 1 RESTORE!)
       c.restore();
     }
   }
@@ -664,8 +739,9 @@
       this.isTwoDigits = String(num).length > 1;
       this.color = NUM_COLORS[num] || NUM_COLORS[Math.floor(num / 10)] || '#ffe600';
       this.target = target;
-      this.x = (canvas.logicalWidth || 800) / 2;
-      this.y = (canvas.logicalHeight || 600) - 15;
+      const metrics = getCannonMetrics();
+      this.x = metrics.muzzleX;
+      this.y = metrics.muzzleY;
       this.speed = 36; // Fast and snappy (flight time ~0.15s)
       this.radius = this.isTwoDigits ? 13 : 9;
       this.isAlive = true;
@@ -1243,8 +1319,8 @@
 
     if (state.isOverheated) return;
 
-    // Cannon kickback recoil
-    state.cannonRecoil = 8;
+    // Cannon kickback recoil & 4-frame firing animation
+    triggerCannonFireAnim();
 
     // Sound synthesis
     window.soundManager.playShoot(shotVal % 10 || 1);
@@ -1517,7 +1593,7 @@
 
   // --- Reset & Start Game ---
   function startGame(selectedMode = 'campaign') {
-    if (!savePlayerProfile()) return;
+    if (selectedMode !== 'practice' && !savePlayerProfile()) return;
 
     state.mode = selectedMode;
     state.wave = 1;
@@ -2679,8 +2755,8 @@ function createJsonResponse(obj) {
     if (state.cannonRecoil > 0) state.cannonRecoil *= 0.80;
     if (state.cannonRecoil < 0.2) state.cannonRecoil = 0;
 
-    // --- 2. Render Screen (Crisp 1:1 Native Buffer Clearing) ---
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    // --- 2. Render Screen (Crisp HiDPI Buffer Clearing) ---
+    ctx.clearRect(0, 0, screenW, screenH);
 
     ctx.save();
     if (screenShake > 0) {
@@ -2689,10 +2765,37 @@ function createJsonResponse(obj) {
       ctx.translate(shakeX, shakeY);
     }
 
-    // Draw Starfield
+    // Draw HD Space Background (cover aspect-ratio + subtle center dark overlay for readability)
+    if (isSpriteReady(SPRITES.bgSpace)) {
+      const bg = SPRITES.bgSpace;
+      const imgAspect = bg.naturalWidth / bg.naturalHeight;
+      const viewAspect = screenW / screenH;
+      let drawW, drawH, drawX, drawY;
+      if (viewAspect > imgAspect) {
+        drawW = screenW;
+        drawH = screenW / imgAspect;
+        drawX = 0;
+        drawY = (screenH - drawH) * 0.35;
+      } else {
+        drawH = screenH;
+        drawW = screenH * imgAspect;
+        drawX = (screenW - drawW) / 2;
+        drawY = 0;
+      }
+      ctx.drawImage(bg, drawX, drawY, drawW, drawH);
+
+      // Subtle center-darkening vignette for crisp equation contrast
+      const grad = ctx.createRadialGradient(screenW / 2, screenH * 0.45, screenW * 0.1, screenW / 2, screenH * 0.5, Math.max(screenW, screenH) * 0.75);
+      grad.addColorStop(0, 'rgba(5, 10, 25, 0.34)');
+      grad.addColorStop(1, 'rgba(5, 10, 25, 0.18)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, screenW, screenH);
+    }
+
+    // Draw Starfield (subtle parallax motion on top of space backdrop)
     for (let s of stars) {
       ctx.fillStyle = (state.mode === 'endless' && state.isFever) ? '#ffe600' : '#ffffff';
-      ctx.globalAlpha = s.opacity;
+      ctx.globalAlpha = s.opacity * 0.65;
       ctx.fillRect(s.x, s.y, s.size, s.size);
     }
     ctx.globalAlpha = 1.0;
@@ -2737,45 +2840,55 @@ function createJsonResponse(obj) {
     ctx.restore();
   }
 
-  // Draw Bottom Turret Cannon
+  // Draw Bottom Zhen Star-Cannon (5-direction smooth aiming + 4-frame firing animation)
   function drawCannonTurret(c) {
-    const cx = (canvas.logicalWidth || 800) / 2;
-    const cy = (canvas.logicalHeight || 600) - 8;
+    const { size, cx, cy } = getCannonMetrics();
 
-    c.save();
-
-    // Turret Base Dome
-    c.beginPath();
-    c.arc(cx, cy + 12, 34, Math.PI, 0, false);
-    c.fillStyle = '#101a33';
-    c.strokeStyle = '#00f3ff';
-    c.lineWidth = 2.5;
-    c.fill();
-    c.stroke();
-
-    // Center Energy Core
-    c.beginPath();
-    c.arc(cx, cy + 2, 11, 0, Math.PI * 2);
-    c.fillStyle = '#ffe600';
-    c.fill();
-
-    // Aim barrel towards active target if any
-    let angle = -Math.PI / 2;
+    // Smoothly interpolate aim angle towards active target (~80ms responsiveness)
+    let desiredAngle = -Math.PI / 2;
     if (state.activeTarget) {
-      angle = Math.atan2(state.activeTarget.y - cy, state.activeTarget.x - cx);
+      desiredAngle = Math.atan2(state.activeTarget.y - cy, state.activeTarget.x - cx);
+      // Clamp to upper hemisphere (-155 deg to -25 deg)
+      desiredAngle = Math.max(-Math.PI * 0.86, Math.min(-Math.PI * 0.14, desiredAngle));
+    }
+    cannonAnim.aimAngle += (desiredAngle - cannonAnim.aimAngle) * 0.35;
+
+    // Choose directional or firing frame
+    let spriteImg = null;
+    if (cannonAnim.firePhase !== 'idle' && isSpriteReady(SPRITES.cannonFire[cannonAnim.firePhase])) {
+      spriteImg = SPRITES.cannonFire[cannonAnim.firePhase];
+    } else {
+      const degFromUp = (cannonAnim.aimAngle + Math.PI / 2) * (180 / Math.PI);
+      let dirKey = 'up';
+      if (degFromUp < -30) dirKey = 'left45';
+      else if (degFromUp < -10) dirKey = 'left20';
+      else if (degFromUp > 30) dirKey = 'right45';
+      else if (degFromUp > 10) dirKey = 'right20';
+      spriteImg = SPRITES.cannonDir[dirKey];
     }
 
-    c.translate(cx, cy);
-    c.rotate(angle);
+    c.save();
+    // Apply recoil kickback on Y during blast/recoil
+    const recoilY = state.cannonRecoil * 0.7;
+    c.translate(cx, cy + recoilY);
 
-    // Recoil kickback
-    const recoilOffset = -state.cannonRecoil;
-    c.fillStyle = '#00f3ff';
-    c.fillRect(recoilOffset, -6, 28, 12);
-
-    // Muzzle tip
-    c.fillStyle = '#ffe600';
-    c.fillRect(recoilOffset + 24, -7, 6, 14);
+    if (isSpriteReady(spriteImg)) {
+      // If firing animation is active, slightly tilt towards target for dynamic feel
+      if (cannonAnim.firePhase !== 'idle') {
+        const tilt = (cannonAnim.aimAngle + Math.PI / 2) * 0.35;
+        c.rotate(tilt);
+      }
+      c.drawImage(spriteImg, -size / 2, -size / 2, size, size);
+    } else {
+      // Fallback vector turret while loading
+      c.beginPath();
+      c.arc(0, 12, 34, Math.PI, 0, false);
+      c.fillStyle = '#101a33';
+      c.strokeStyle = '#00f3ff';
+      c.lineWidth = 2.5;
+      c.fill();
+      c.stroke();
+    }
 
     c.restore();
   }
