@@ -129,6 +129,7 @@ window.TamsuiArt = (() => {
     fox_pot: './assets/fox_barrel.png',
     fox_brute: './assets/fox_wolf_brute.png',
     fox_captain: './assets/fox_king_boss.png',
+    fort_grand: './assets/map_grand_book.png',
     bg_giant: './assets/bg_giant_2x.png',
     fort_giant: './assets/map_giant.png',
     spring_cart: './assets/spring_flower_cart.svg',
@@ -245,8 +246,9 @@ window.TamsuiArt = (() => {
     return map[stageId] || null;
   }
 
-  function drawBackground(ctx, canvasW, canvasH, time, stageId = 'lesson7') {
-    const th = getStageVisualTheme(stageId);
+  function drawBackground(ctx, canvasW, canvasH, time, stageId = 'lesson7', opts = null) {
+    const bgStageId = (stageId === 'final_review' && opts?.cycleStageId) ? opts.cycleStageId : stageId;
+    const th = getStageVisualTheme(bgStageId);
     const harborImg = th ? IMAGES[th.bgKey] : IMAGES.bg_harbor;
     const junkImg = IMAGES.bg_junk;
 
@@ -413,11 +415,11 @@ window.TamsuiArt = (() => {
       ctx.fill();
     }
 
-    // 7. 左側 2D HD 城堡壘防線（紅毛城／安平古堡瞭望臺）
-    drawFort3D(ctx, time, stageId);
+    // 7. 左側 2D HD 城堡壘防線（一般關卡地標或總複習奇幻大立體書）
+    drawFort3D(ctx, time, stageId, opts);
 
     // 8. 右側 2.5D 透視碼頭／登陸岸
-    drawPier3D(ctx, canvasW, stageId);
+    drawPier3D(ctx, canvasW, stageId, opts);
   }
 
   function drawWaterRipple(ctx, x, y, w) {
@@ -505,8 +507,10 @@ window.TamsuiArt = (() => {
     ctx.stroke();
   }
 
-  function drawFort3D(ctx, time, stageId = 'lesson7') {
-    const th = getStageVisualTheme(stageId);
+  function drawFort3D(ctx, time, stageId = 'lesson7', opts = null) {
+    const isGrand = stageId === 'final_review';
+    const visId = (isGrand && opts?.cycleStageId) ? opts.cycleStageId : stageId;
+    const th = getStageVisualTheme(visId);
     const topL = PERSP.leftTop - 16;
     const botL = PERSP.leftBot - 16;
 
@@ -555,13 +559,15 @@ window.TamsuiArt = (() => {
       }
     }
 
-    const fortImg = th ? IMAGES[th.fortKey] : IMAGES.bg_fort;
+    const fortImg = isGrand
+      ? IMAGES.fort_grand
+      : (th ? IMAGES[th.fortKey] : IMAGES.bg_fort);
     if (fortImg && fortImg.complete && fortImg.naturalWidth > 0) {
       ctx.save();
       ctx.shadowColor = 'rgba(20, 12, 8, 0.45)';
       ctx.shadowBlur = 14;
       ctx.shadowOffsetY = 6;
-      if (th) {
+      if (isGrand || th) {
         ctx.drawImage(fortImg, 2, 12, 216, 202);
       } else {
         ctx.drawImage(fortImg, -10, 38, 256, 176);
@@ -570,8 +576,9 @@ window.TamsuiArt = (() => {
     }
   }
 
-  function drawPier3D(ctx, canvasW, stageId = 'lesson7') {
-    const th = getStageVisualTheme(stageId);
+  function drawPier3D(ctx, canvasW, stageId = 'lesson7', opts = null) {
+    const visId = (stageId === 'final_review' && opts?.cycleStageId) ? opts.cycleStageId : stageId;
+    const th = getStageVisualTheme(visId);
     const topR = PERSP.rightTop + 12;
     const botR = PERSP.rightBot + 16;
 
@@ -613,14 +620,15 @@ window.TamsuiArt = (() => {
     ctx.fillStyle = '#92400e';
     ctx.font = 'bold 13px "Microsoft JhengHei", sans-serif';
     ctx.textAlign = 'center';
-    const signTitle = th ? th.signTitle : '殭屍碼頭';
+    const signTitle = stageId === 'final_review' ? '無限總複習' : (th ? th.signTitle : '殭屍碼頭');
     ctx.fillText(signTitle, 1061, 180);
     ctx.fillText('⬅ 來襲', 1061, 196);
   }
 
-  function drawFerry(ctx, x, footY, row, active, time, stageId = 'lesson7') {
+  function drawFerry(ctx, x, footY, row, active, time, stageId = 'lesson7', customUnitKey = null) {
     const th = getStageVisualTheme(stageId);
-    const unitImg = th ? IMAGES[th.unitKey] : IMAGES.bg_junk;
+    const unitKey = customUnitKey || (th ? th.unitKey : 'bg_junk');
+    const unitImg = IMAGES[unitKey] || IMAGES.bg_junk;
     ctx.save();
     const sc = depthScale(row) * 0.94;
     const bob = (th && th.flatBob)

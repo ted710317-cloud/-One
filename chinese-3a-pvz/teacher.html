@@ -208,13 +208,14 @@
           </div>
           <div class="filter-row">
             <select id="filterLesson" class="input" style="width:auto;min-width:170px;padding:6px 10px;">
-              <option value="ALL">全部課次（第7～12課）</option>
+              <option value="ALL">全部課次（第7～12課＋總複習）</option>
               <option value="lesson7">第 7 課《淡水小鎮》</option>
               <option value="lesson8">第 8 課《安平古堡參觀記》</option>
               <option value="lesson9">第 9 課《馬太鞍的巴拉告》</option>
               <option value="lesson10">第 10 課《狐狸的故事》</option>
               <option value="lesson11">第 11 課《巨人的花園》</option>
               <option value="lesson12">第 12 課《模仿貓》</option>
+              <option value="final_review">📖 總複習《無限試煉》</option>
             </select>
             <select id="filterClass" class="input" style="width:auto;min-width:120px;padding:6px 10px;">
               <option value="ALL">全部班級</option>
@@ -513,6 +514,7 @@
         if (rec.stageId) return rec.stageId;
         const code = String(rec.lessonCode || '');
         const qid = String(rec.questionId || '');
+        if (code.includes('總複習')) return 'final_review';
         if (code.includes('12') || qid.startsWith('l12_')) return 'lesson12';
         if (code.includes('11') || qid.startsWith('l11_')) return 'lesson11';
         if (code.includes('10') || qid.startsWith('l10_')) return 'lesson10';
@@ -522,6 +524,7 @@
       }
 
       function lessonBadgeText(stageId) {
+        if (stageId === 'final_review') return '📖 總複習';
         if (stageId === 'lesson12') return '第12課・模仿貓';
         if (stageId === 'lesson11') return '第11課・巨人';
         if (stageId === 'lesson10') return '第10課・狐狸';
