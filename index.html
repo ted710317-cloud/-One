@@ -824,6 +824,53 @@
       flex-direction: column;
       gap: 8px;
     }
+    .game-preview-link {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1.5px solid var(--gold-border);
+      background: var(--surface-alt);
+      box-shadow: var(--shadow-sm);
+      text-decoration: none;
+      margin-bottom: 2px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .game-preview-link:hover {
+      border-color: var(--accent-seal);
+      box-shadow: 0 6px 16px rgba(168, 36, 25, 0.18);
+    }
+    .game-preview-link img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 0.28s ease;
+    }
+    .game-preview-link:hover img {
+      transform: scale(1.04);
+    }
+    .game-preview-tag {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(19, 45, 50, 0.84);
+      border: 1px solid rgba(253, 230, 138, 0.55);
+      color: #FEF3C7;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      backdrop-filter: blur(4px);
+      pointer-events: none;
+    }
     .btn-primary-link {
       display: inline-flex;
       align-items: center;
@@ -1327,6 +1374,10 @@
             </ul>
           </div>
           <div class="card-actions">
+            <a href="./chinese-3a-pvz/" class="game-preview-link" aria-label="預覽並開啟《康軒三上國語大作戰》">
+              <img src="./assets/hub/games/chinese-3a-pvz.jpg" alt="康軒三上國語大作戰 2.5D 實機戰鬥畫面截圖" loading="lazy" />
+              <span class="game-preview-tag">📷 實機戰況・點擊開玩</span>
+            </a>
             <a href="./chinese-3a-pvz/" class="btn-primary-link">🌻 進入《康軒三上國語大作戰》</a>
             <div class="sub-links">
               <a href="./chinese-3a-pvz/teacher.html" class="sub-link">📊 教師答題分析後臺</a>
@@ -1348,6 +1399,10 @@
             </ul>
           </div>
           <div class="card-actions">
+            <a href="https://ted710317-cloud.github.io/social6a-u3-arpg/" target="_blank" rel="noopener" class="game-preview-link" aria-label="預覽並開啟《The Legend of Social Studies Heroes》學生正式版">
+              <img src="./assets/hub/games/social6a-student.jpg" alt="The Legend of Social Studies Heroes 學生正式版封面畫面截圖" loading="lazy" />
+              <span class="game-preview-tag">📷 主視覺・點擊開玩 ↗</span>
+            </a>
             <a href="https://ted710317-cloud.github.io/social6a-u3-arpg/" target="_blank" rel="noopener" class="btn-primary-link">⚔️ 進入學生正式版 ↗</a>
             <div class="sub-links">
               <a href="https://ted710317-cloud.github.io/social6a-u3-arpg/assets-gallery.html" target="_blank" rel="noopener" class="sub-link">🎨 素材總覽</a>
@@ -1370,6 +1425,10 @@
             </ul>
           </div>
           <div class="card-actions">
+            <a href="https://ted710317-cloud.github.io/social6a-u3-arpg-teacher-test/" target="_blank" rel="noopener" class="game-preview-link" aria-label="預覽並開啟《Social Studies Heroes》教師開發測試版">
+              <img src="./assets/hub/games/social6a-teacher.jpg" alt="Social Studies Heroes 教師開發測試版實機探索地圖截圖" loading="lazy" />
+              <span class="game-preview-tag">📷 實機地圖・點擊試玩 ↗</span>
+            </a>
             <a href="https://ted710317-cloud.github.io/social6a-u3-arpg-teacher-test/" target="_blank" rel="noopener" class="btn-primary-link">🧪 開啟教師開發測試版 ↗</a>
           </div>
         </article>
@@ -1388,6 +1447,10 @@
             </ul>
           </div>
           <div class="card-actions">
+            <a href="https://ted710317-cloud.github.io/lesson10-dq-rpg/" target="_blank" rel="noopener" class="game-preview-link" aria-label="預覽並開啟《田園詩勇者傳》">
+              <img src="./assets/hub/games/lesson10-dq-rpg.jpg" alt="田園詩勇者傳 DQ 風實機城鎮地圖畫面截圖" loading="lazy" />
+              <span class="game-preview-tag">📷 實機地圖・點擊冒險 ↗</span>
+            </a>
             <a href="https://ted710317-cloud.github.io/lesson10-dq-rpg/" target="_blank" rel="noopener" class="btn-primary-link">⚔️ 進入《田園詩勇者傳》 ↗</a>
             <div class="sub-links">
               <a href="https://ted710317-cloud.github.io/lesson10-dq-rpg/?stage=2" target="_blank" rel="noopener" class="sub-link">⛵ 預覽第2關</a>
@@ -1410,6 +1473,10 @@
             </ul>
           </div>
           <div class="card-actions">
+            <a href="./factor/" class="game-preview-link" aria-label="預覽並開啟《因數保衛戰》">
+              <img src="./assets/hub/games/factor.jpg" alt="因數保衛戰實機質因數射擊對戰畫面截圖" loading="lazy" />
+              <span class="game-preview-tag">📷 實機戰況・點擊開玩</span>
+            </a>
             <a href="./factor/" class="btn-primary-link">🚀 進入《因數保衛戰》</a>
           </div>
         </article>
@@ -1428,6 +1495,10 @@
             </ul>
           </div>
           <div class="card-actions">
+            <a href="./factor-dragon/" class="game-preview-link" aria-label="預覽並開啟《貪吃因數龍》">
+              <img src="./assets/hub/games/factor-dragon.jpg" alt="貪吃因數龍實機地圖盤面畫面截圖" loading="lazy" />
+              <span class="game-preview-tag">📷 實機盤面・點擊開玩</span>
+            </a>
             <a href="./factor-dragon/" class="btn-primary-link">🐉 進入《貪吃因數龍》</a>
           </div>
         </article>
@@ -1446,6 +1517,10 @@
             </ul>
           </div>
           <div class="card-actions">
+            <a href="./multiplication/" class="game-preview-link" aria-label="預覽並開啟《九九乘法表保衛戰》">
+              <img src="./assets/hub/games/multiplication.jpg" alt="九九乘法表保衛戰實機砲塔對戰怪獸畫面截圖" loading="lazy" />
+              <span class="game-preview-tag">📷 實機對戰・點擊開玩</span>
+            </a>
             <a href="./multiplication/" class="btn-primary-link">💥 進入《九九乘法表保衛戰》</a>
           </div>
         </article>
@@ -1464,6 +1539,10 @@
             </ul>
           </div>
           <div class="card-actions">
+            <a href="./candy-multiplier/" class="game-preview-link" aria-label="預覽並開啟《糖果雨消消樂》">
+              <img src="./assets/hub/games/candy-multiplier.jpg" alt="糖果雨消消樂實機糖果盤面與算式畫面截圖" loading="lazy" />
+              <span class="game-preview-tag">📷 實機盤面・點擊開玩</span>
+            </a>
             <a href="./candy-multiplier/" class="btn-primary-link">🍭 進入《糖果雨消消樂》</a>
           </div>
         </article>
