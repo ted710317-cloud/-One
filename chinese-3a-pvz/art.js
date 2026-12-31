@@ -103,6 +103,7 @@ window.TamsuiArt = (() => {
     enemy_brute: './assets/brute.png?v=20261231h',
     enemy_captain: './assets/captain.png?v=20261231h',
     bg_harbor: './assets/bg_harbor.jpg',
+    bg_tamsui: './assets/bg_tamsui_2x.png?v=20261231i',
     bg_fort: './assets/fort_hongmaocheng.png',
     bg_junk: './assets/junk_ship.png',
     bg_anping: './assets/bg_anping_harbor.svg',
@@ -187,6 +188,17 @@ window.TamsuiArt = (() => {
   // ===== 2D HD 37° 立體戰場場景（依關卡切換淡水 / 安平古堡 / 馬太鞍溼地 / 狐狸森林 / 巨人的花園 / 模仿貓） =====
   function getStageVisualTheme(stageId) {
     const map = {
+      lesson7: {
+        bgKey: 'bg_tamsui', fortKey: 'bg_fort', unitKey: 'bg_junk',
+        cropTopSky: false, ripples: true, rippleColor: 'rgba(253, 224, 138, 0.52)',
+        skyTop: '#281d4c', skyMid: '#ea7b45', skyBot: '#4f858d',
+        railTop: '#c4966c', railBot: '#73482d', railBrick: '#a3754f',
+        outerTop: '#447e36', outerBot: '#264d1f', borderFill: '#6b4228',
+        even: ['#86d65e', '#67bb45', '#55a337'], odd: ['#72c24f', '#54a637', '#448d2b'],
+        cliff: ['#8d5b3a', '#6d4128', '#3d2214'], cliffGrass: '#488d2f', cliffBrick: 'rgba(255, 224, 180, 0.12)',
+        fortGrad: ['#9a8c7e', '#5c5147'], fortStroke: '#3b2e26', brickGrid: false, brickStroke: 'rgba(42, 34, 28, 0.32)',
+        pierGrad: ['#9c6641', '#6f4225'], signTitle: '殭屍碼頭', trailColor: 'rgba(255, 255, 255, 0.85)', flatBob: false
+      },
       lesson8: {
         bgKey: 'bg_anping', fortKey: 'fort_anping', unitKey: 'cannon',
         cropTopSky: true, ripples: true, rippleColor: 'rgba(254, 240, 138, 0.45)',
@@ -567,7 +579,7 @@ window.TamsuiArt = (() => {
       ctx.shadowColor = 'rgba(20, 12, 8, 0.45)';
       ctx.shadowBlur = 14;
       ctx.shadowOffsetY = 6;
-      if (isGrand || th) {
+      if (isGrand || (th && th.fortKey !== 'bg_fort')) {
         ctx.drawImage(fortImg, 2, 12, 216, 202);
       } else {
         ctx.drawImage(fortImg, -10, 38, 256, 176);
@@ -652,7 +664,7 @@ window.TamsuiArt = (() => {
     }
 
     if (unitImg && unitImg.complete && unitImg.naturalWidth > 0) {
-      if (th) {
+      if (th && unitKey !== 'bg_junk') {
         ctx.drawImage(unitImg, -33, -62, 68, 68);
       } else {
         ctx.drawImage(unitImg, -31, -59, 62, 65);
