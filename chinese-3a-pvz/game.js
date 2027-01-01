@@ -33,8 +33,8 @@
       fortName: '紅毛城訓練場',
       theme: 'tamsui',
       introBadge: '🎓 第 0 關・第一次玩必學新手訓練',
-      introTitle: '🎯 跟著 8 步驟一步一步學：架炮塔、拿靈石、三系巨化 ➔ 超級賽亞人！',
-      introDesc: '只要 <b>1～2 分鐘</b>！帶你親自練習「<b>5 種砲塔作用</b>」、「<b>4 選 1 答題拿靈石</b>」、「<b>3 靈石三系巨化</b>」與「<b>第 2 輪同 3 顆靈石覺醒⚡超級賽亞人</b>」，學完就能挑戰第 7 課！',
+      introTitle: '🎯 跟著 8 步驟一步一步學：架炮塔、拿靈石、累積 5 顆變身超級賽亞人！',
+      introDesc: '只要 <b>1～2 分鐘</b>！帶你親自練習「<b>5 種砲塔作用</b>」、「<b>4 選 1 答題拿靈石</b>」、「<b>3 顆巨化</b>」與「<b>不限屬性累積 5 顆靈石覺醒⚡超級賽亞人</b>」，學完就能挑戰第 7 課！',
       introStartBtn: '🎓 開始新手教學！',
       notesBtn: '📖 看砲塔與靈石圖鑑',
       notesTitle: '📖 第 0 關《新手訓練營》砲塔與靈石圖鑑',
@@ -61,7 +61,7 @@
       theme: 'tamsui',
       introBadge: '🏫 第 1 關・康軒國語三上第七課',
       introTitle: '🌅 《淡水小鎮》8×5 大地圖保衛戰',
-      introDesc: '擴大為 <b>5 排 × 8 欄（40 格）</b>！共有 <b>120 隻高密度怪物潮</b>＋<b>右側上／中／下隨機路線登陸</b>的復活 Boss，先集滿 <b>3 種不同靈石巨化</b>，再集第 2 輪相同 3 顆就能覺醒 <b>⚡超級賽亞人</b>！',
+      introDesc: '擴大為 <b>5 排 × 8 欄（40 格）</b>！共有 <b>120 隻循序漸進怪物潮</b>＋<b>右側上／中／下隨機路線登陸</b>的復活 Boss，同一砲塔累積 <b>3 顆靈石巨化</b>、累積滿 <b>5 顆靈石（可重複！）</b>即可覺醒 <b>⚡超級賽亞人</b>！',
       introStartBtn: '🚀 開始第一關！',
       notesBtn: '📖 先看第 7 課筆記',
       notesTitle: '📖 第七課《淡水小鎮》重點與合體秘笈',
@@ -232,7 +232,7 @@
       bossIcon: '👑',
       bossName: '六課大魔王聯軍',
       enemyNames: { mist: '混編小怪', hat: '混編先鋒', pot: '混編重甲', brute: '混編巨獸', captain: '聯軍魔王' },
-      loseTip: '第 4～9 波血量與速度大幅提升，第 10 波更有兩輪三魔王同時壓境！記得疊滿 4 欄三系巨化砲塔＋「💧水＋⚡雷」感電控場，一路守到第 10 波第 2 輪！'
+      loseTip: '第 4～9 波血量與速度大幅提升，第 10 波更有兩輪三魔王同時壓境！記得多湊幾排超級賽亞人與 3 顆巨化砲塔＋「💧水＋⚡雷」感電控場，一路守到第 10 波第 2 輪！'
     }
   };
 
@@ -1129,9 +1129,9 @@
     state.selectedStoneIdx = state.selectedStoneIdx === idx ? null : idx;
     if (state.selectedStoneIdx !== null) {
       const ed = window.ELEMENT_DEFS[state.stones[idx]];
-      hudHintEl.textContent = `💎 已選「${ed.name}」！點植物裝上：第 1 輪集 3 種不同屬性巨化，第 2 輪集相同 3 顆變身超級賽亞人！`;
+      hudHintEl.textContent = `💎 已選「${ed.name}」！點植物裝上（不限元素可重複）：累積 3 顆巨化 ➔ 累積滿 5 顆變身超級賽亞人！`;
     } else {
-      hudHintEl.textContent = '💡 點選靈石附魔植物；集滿 3 種巨化 ➔ 再收齊相同 3 顆覺醒超級賽亞人！';
+      hudHintEl.textContent = '💡 點選靈石附魔植物；累積 3 顆巨化 ➔ 不限元素累積滿 5 顆即覺醒超級賽亞人！';
     }
     renderStoneSlots();
     updateUI();
@@ -1389,7 +1389,7 @@
     const existingIdx = state.plants.findIndex((p) => p.row === cell.r && p.col === cell.c);
     const existing = existingIdx !== -1 ? state.plants[existingIdx] : null;
 
-    // 2. 元素靈石附魔（第 1 輪集 3 種不同屬性 ➔ 三系巨化；第 2 輪再集完全相同的 3 顆 ➔ 超級賽亞人變身！）
+    // 2. 元素靈石附魔（不限元素、可重複累積：第 3 顆巨化 1.38x，累積第 5 顆覺醒⚡超級賽亞人！）
     if (state.selectedStoneIdx !== null) {
       if (!existing || existing.type === 'orange') {
         window.gameAudio.playWrong();
@@ -1397,77 +1397,12 @@
         return;
       }
       if (!existing.elements) existing.elements = [];
-      if (!existing.saiyanElements) existing.saiyanElements = [];
       const elem = state.stones[state.selectedStoneIdx];
 
-      if (existing.saiyan) {
+      if (existing.saiyan || existing.elements.length >= 5) {
         window.gameAudio.playWrong();
         addFloatText(existing.x, existing.footY - 88, '⚡ 已達超級賽亞人巔峰!', '#fde047');
-        hudHintEl.textContent = '⚡ 這位夥伴已是【超級賽亞人】終極形態，請把靈石留給其他隊友！';
-        return;
-      }
-
-      // 第 2 輪：已三系巨化 -> 收集第 2 輪「完全相同 3 顆靈石」（不限順序）
-      if (existing.elements.length >= 3) {
-        const needed = existing.elements.filter((id) => !existing.saiyanElements.includes(id));
-        const neededNames = needed.map((id) => `${window.ELEMENT_DEFS[id].icon}${window.ELEMENT_DEFS[id].name.replace('靈石', '')}`).join('、');
-
-        if (!existing.elements.includes(elem)) {
-          window.gameAudio.playWrong();
-          addFloatText(existing.x, existing.footY - 84, `⚠️ 需相同 3 顆: ${neededNames}`, '#f59e0b');
-          hudHintEl.textContent = `⚡ 變身超級賽亞人需要跟第 1 輪完全相同的靈石！還差：【${neededNames}】`;
-          return;
-        }
-        if (existing.saiyanElements.includes(elem)) {
-          window.gameAudio.playWrong();
-          addFloatText(existing.x, existing.footY - 84, `⚠️ 還差: ${neededNames}`, '#f59e0b');
-          hudHintEl.textContent = `⚡ 這顆第 2 輪已經集過了！還差：【${neededNames}】`;
-          return;
-        }
-
-        state.stones.splice(state.selectedStoneIdx, 1);
-        state.selectedStoneIdx = null;
-        existing.saiyanElements.push(elem);
-
-        if (existing.saiyanElements.length < 3) {
-          const left = existing.elements.filter((id) => !existing.saiyanElements.includes(id))
-            .map((id) => `${window.ELEMENT_DEFS[id].icon}${window.ELEMENT_DEFS[id].name.replace('靈石', '')}`).join('、');
-          window.gameAudio.playElement(elem);
-          addParticles(existing.x, existing.footY - 46, '#fde047', 22);
-          addFloatText(existing.x, existing.footY - 86, `⚡ 賽亞蓄氣 ${existing.saiyanElements.length}/3!`, '#fde047');
-          hudHintEl.textContent = `⚡ 賽亞蓄氣 ${existing.saiyanElements.length} / 3！再集齊【${left}】就能變身超級賽亞人！`;
-        } else {
-          existing.saiyan = true;
-          const sHpMult = existing.type === 'egg' ? 2.2 : 1.7;
-          existing.maxHp = Math.round(existing.maxHp * sHpMult);
-          existing.hp = existing.maxHp;
-          existing.animScaleX = 1.54;
-          existing.animScaleY = 0.68;
-          existing.ultTimer = (existing.type === 'pea' || existing.type === 'ice') ? (isTutorialStage() ? 0.55 : 1.6) : 0;
-          state.screenShake = Math.max(state.screenShake || 0, 10);
-          window.gameAudio.playFusion();
-          window.gameAudio.playVictory();
-          window.gameAudio.playShock();
-          addParticles(existing.x, existing.footY - 54, '#fde047', 42);
-          addParticles(existing.x, existing.footY - 54, '#38bdf8', 24);
-          const ultName = existing.type === 'ice'
-            ? '⚡ 龜派氣功'
-            : (existing.type === 'sunflower'
-              ? '☀️ 太陽神＋加速光環'
-              : (existing.type === 'egg' ? '🛡️ 黃金震波神盾' : '🔥 元氣彈'));
-          addFloatText(existing.x, existing.footY - 102, `⚡👑 超級賽亞人變身!! ${ultName}`, '#fde047');
-          hudHintEl.textContent = `⚡ 究極覺醒！【超級賽亞人】變身成功，已解放必殺技「${ultName}」！`;
-        }
-        renderStoneSlots();
-        updateUI();
-        checkTutorialProgress();
-        return;
-      }
-
-      if (existing.elements.includes(elem)) {
-        window.gameAudio.playWrong();
-        addFloatText(existing.x, existing.footY - 78, '⚠️ 需要不同屬性靈石!', '#f59e0b');
-        hudHintEl.textContent = `⚠️ 這座植物已經有「${window.ELEMENT_DEFS[elem].name}」囉！請用「不同屬性」湊滿 3 種才能升級變大！`;
+        hudHintEl.textContent = '⚡ 這位夥伴已集滿 5 顆靈石成為【超級賽亞人】，請把靈石裝給其他隊友！';
         return;
       }
 
@@ -1475,42 +1410,73 @@
       state.selectedStoneIdx = null;
       existing.elements.push(elem);
       existing.element = existing.elements[0] || null;
+      const cnt = existing.elements.length;
+      const repeatCount = existing.elements.filter((id) => id === elem).length;
+      const masteryNote = repeatCount >= 2 ? `（同系 ${repeatCount} 疊・專精威力 +${(repeatCount - 1) * 15}%！）` : '';
 
-      if (existing.elements.length === 1) {
+      if (elem === 'earth' && existing.type === 'egg') {
+        existing.maxHp += 180;
+        existing.hp = Math.min(existing.maxHp, existing.hp + 200);
+      }
+
+      if (cnt === 1) {
         existing.elemLv = 1;
-        addFloatText(existing.x, existing.footY - 72, `${window.ELEMENT_DEFS[elem].icon} 附魔發光!`, window.ELEMENT_DEFS[elem].color);
-      } else if (existing.elements.length === 2) {
+        window.gameAudio.playElement(elem);
+        addParticles(existing.x, existing.footY - 36, window.ELEMENT_DEFS[elem].color, 18);
+        addFloatText(existing.x, existing.footY - 72, `${window.ELEMENT_DEFS[elem].icon} 附魔發光! (1/5)`, window.ELEMENT_DEFS[elem].color);
+        hudHintEl.textContent = `✨ 成功裝上「${window.ELEMENT_DEFS[elem].name}」（1/5）！不限種類可重複：滿 3 顆巨化、滿 5 顆變身超級賽亞人！`;
+      } else if (cnt === 2) {
         existing.elemLv = 2;
-        const icons = existing.elements.map((id) => window.ELEMENT_DEFS[id].icon).join('+');
-        addFloatText(existing.x, existing.footY - 78, `✨ 雙屬性發光! ${icons}`, '#38bdf8');
-      } else {
+        window.gameAudio.playElement(elem);
+        addParticles(existing.x, existing.footY - 38, window.ELEMENT_DEFS[elem].color, 20);
+        addFloatText(existing.x, existing.footY - 78, `✨ 雙重附魔! (2/5)${repeatCount >= 2 ? ' +15%' : ''}`, '#38bdf8');
+        hudHintEl.textContent = `🌟 已累積 2/5 顆靈石${masteryNote}！再裝任意 1 顆靈石立即巨化變大！`;
+      } else if (cnt === 3) {
         existing.elemLv = 3;
         const hpMult = existing.type === 'egg' ? 2.2 : 1.8;
         existing.maxHp = Math.round(existing.maxHp * hpMult);
         existing.hp = existing.maxHp;
         existing.animScaleX = 1.38;
         existing.animScaleY = 0.72;
-        const icons = existing.elements.map((id) => window.ELEMENT_DEFS[id].icon).join('+');
-        addFloatText(existing.x, existing.footY - 94, `👑 三系巨化升級! ${icons}`, '#fde047');
-      }
-
-      if (elem === 'earth' && existing.type === 'egg') {
-        existing.maxHp += 220;
-        existing.hp = Math.min(existing.maxHp, existing.hp + 240);
-      }
-      window.gameAudio.playElement(elem);
-      if (existing.elements.length >= 3) {
+        window.gameAudio.playElement(elem);
         window.gameAudio.playFusion();
         window.gameAudio.playVictory();
         addParticles(existing.x, existing.footY - 46, '#fde047', 34);
-        const needCopy = existing.elements.map((id) => window.ELEMENT_DEFS[id].icon).join('');
-        hudHintEl.textContent = `👑 【三系巨化升級】變大 1.38 倍！💡 再收集相同的 3 顆（${needCopy}）就能變身⚡超級賽亞人！`;
+        addFloatText(existing.x, existing.footY - 94, `👑 巨化升級 1.38 倍! (3/5)`, '#fde047');
+        hudHintEl.textContent = `👑 【3 顆靈石巨化升級】變大 1.38 倍＋三彈齊發${masteryNote}！再累積任意 2 顆靈石就覺醒⚡超級賽亞人！`;
+      } else if (cnt === 4) {
+        existing.elemLv = 3;
+        existing.maxHp = Math.round(existing.maxHp * 1.15);
+        existing.hp = Math.min(existing.maxHp, existing.hp + Math.round(existing.maxHp * 0.25));
+        window.gameAudio.playElement(elem);
+        addParticles(existing.x, existing.footY - 48, '#fde047', 26);
+        addFloatText(existing.x, existing.footY - 96, `⚡ 賽亞蓄氣 4/5! 差 1 顆!`, '#fde047');
+        hudHintEl.textContent = `⚡ 賽亞蓄氣 4 / 5${masteryNote}！再裝上任意 1 顆靈石立刻變身⚡超級賽亞人！`;
       } else {
-        addParticles(existing.x, existing.footY - 36, window.ELEMENT_DEFS[elem].color, 18);
-        hudHintEl.textContent = existing.elements.length === 2
-          ? `🌟 已累積 2 種屬性！再裝上第 3 種「不同屬性」靈石就會巨化升級喔！`
-          : `✨ 成功為植物賦予「${window.ELEMENT_DEFS[elem].name}」！再湊 2 種不同屬性即可巨化升級！`;
+        existing.elemLv = 3;
+        existing.saiyan = true;
+        const sHpMult = existing.type === 'egg' ? 2.1 : 1.65;
+        existing.maxHp = Math.round(existing.maxHp * sHpMult);
+        existing.hp = existing.maxHp;
+        existing.animScaleX = 1.54;
+        existing.animScaleY = 0.68;
+        existing.ultTimer = (existing.type === 'pea' || existing.type === 'ice') ? (isTutorialStage() ? 0.55 : 1.6) : 0;
+        state.screenShake = Math.max(state.screenShake || 0, 10);
+        window.gameAudio.playElement(elem);
+        window.gameAudio.playFusion();
+        window.gameAudio.playVictory();
+        window.gameAudio.playShock();
+        addParticles(existing.x, existing.footY - 54, '#fde047', 42);
+        addParticles(existing.x, existing.footY - 54, '#38bdf8', 24);
+        const ultName = existing.type === 'ice'
+          ? '⚡ 龜派氣功'
+          : (existing.type === 'sunflower'
+            ? '☀️ 太陽神＋加速光環'
+            : (existing.type === 'egg' ? '🛡️ 黃金震波神盾' : '🔥 元氣彈'));
+        addFloatText(existing.x, existing.footY - 102, `⚡👑 超級賽亞人變身!! ${ultName}`, '#fde047');
+        hudHintEl.textContent = `⚡ 究極覺醒！已集滿 5 顆靈石變身【超級賽亞人】，解放必殺技「${ultName}」！`;
       }
+
       renderStoneSlots();
       updateUI();
       checkTutorialProgress();
@@ -1916,32 +1882,32 @@
     state.tutorialTargetPlantId = target.id;
     const have = target.elements || [];
     const needCount = Math.max(0, 3 - have.length);
-    const usableInBag = state.stones.filter((s) => !have.includes(s)).length;
-    const allElems = ['water', 'lightning', 'earth', 'wind'];
-    const candidates = allElems.filter((id) => !have.includes(id) && !state.stones.includes(id));
-    let missingNeeded = Math.max(0, needCount - usableInBag);
-    while (missingNeeded > 0 && candidates.length > 0 && state.stones.length < 6) {
-      state.stones.push(candidates.shift());
-      missingNeeded -= 1;
+    const pool = ['lightning', 'water', 'earth', 'wind'].filter((id) => !have.includes(id));
+    const fallbackPool = ['lightning', 'water', 'earth', 'wind'];
+    let idx = 0;
+    while (state.stones.length < needCount && state.stones.length < 6) {
+      state.stones.push(pool[idx] || fallbackPool[idx % fallbackPool.length]);
+      idx += 1;
     }
     renderStoneSlots();
   }
 
   function ensureTutorialSaiyanStones() {
     if (!state) return;
-    let target = state.plants.find((p) => p.id === state.tutorialTargetPlantId && (p.elements?.length || 0) >= 3)
-      || state.plants.find((p) => p.type === 'pea' && (p.elements?.length || 0) >= 3)
-      || state.plants.find((p) => p.type !== 'orange' && (p.elements?.length || 0) >= 3);
+    let target = state.plants.find((p) => p.id === state.tutorialTargetPlantId && !p.saiyan)
+      || state.plants.find((p) => p.type === 'pea' && !p.saiyan)
+      || state.plants.find((p) => p.type !== 'orange' && !p.saiyan);
     if (!target) return;
     state.tutorialTargetPlantId = target.id;
-    const baseElems = target.elements || [];
-    const doneElems = target.saiyanElements || [];
-    const missing = baseElems.filter((id) => !doneElems.includes(id));
-    missing.forEach((eid) => {
-      if (state.stones.filter((s) => s === eid).length === 0 && state.stones.length < 6) {
-        state.stones.push(eid);
-      }
-    });
+    const haveCount = target.elements?.length || 0;
+    const needMore = Math.max(0, 5 - haveCount);
+    const starter = target.elements?.[0] || 'lightning';
+    const sample = [starter, 'water', 'earth', 'wind'];
+    let idx = 0;
+    while (state.stones.length < needMore && state.stones.length < 6) {
+      state.stones.push(sample[idx % sample.length]);
+      idx += 1;
+    }
     renderStoneSlots();
   }
 
@@ -1984,18 +1950,14 @@
     } else if (step === 6) {
       const target = state.plants.find((p) => p.id === state.tutorialTargetPlantId);
       const count = target?.elements?.length || 1;
-      tutCoachTitleEl.textContent = `第 1 輪：集滿 3 種不同屬性靈石 ➔ 三系巨化！（目前 ${count} / 3）`;
-      tutCoachDescEl.innerHTML = '再送你 <b>2 顆不同靈石</b>！同一座砲塔只要裝滿 <b>3 種不同靈石</b>，就會變大 <b>1.38 倍</b>、發出三層光環！快點上方發亮靈石，全部裝到 <b>藍框豌豆砲手</b> 上吧！';
+      tutCoachTitleEl.textContent = `先累積 3 顆靈石（可重複）➔ 巨化變大！（目前 ${count} / 3）`;
+      tutCoachDescEl.innerHTML = '再送你 <b>2 顆靈石</b>！不管任何屬性（就算跟前面重複也沒關係），同一座砲塔累積滿 <b>3 顆靈石</b> 就會變大 <b>1.38 倍</b>並三彈齊發！快點上方發亮靈石裝到 <b>藍框豌豆砲手</b> 上吧！';
     } else if (step === 7) {
       const target = state.plants.find((p) => p.id === state.tutorialTargetPlantId);
-      const baseList = target?.elements || [];
-      const doneList = target?.saiyanElements || [];
-      const neededIcons = baseList
-        .filter((id) => !doneList.includes(id))
-        .map((id) => `${window.ELEMENT_DEFS[id].icon}${window.ELEMENT_DEFS[id].name.replace('靈石', '')}`)
-        .join(' ＋ ');
-      tutCoachTitleEl.textContent = `⚡ 第 2 輪終極進化：收集完全相同的 3 顆靈石 ➔ 超級賽亞人！（目前 ${doneList.length} / 3）`;
-      tutCoachDescEl.innerHTML = `巨化後還能再次覺醒！訓練小幫手已把與第 1 輪<b>完全相同的 3 顆靈石</b>放進靈石槽，快依序點上方發亮靈石（還差：<b>${neededIcons}</b>）裝到 <b>金框巨化豌豆</b>，見證「<b>⚡ 超級賽亞人＋🔥 元氣彈</b>」覺醒吧！`;
+      const count = target?.elements?.length || 3;
+      const left = Math.max(1, 5 - count);
+      tutCoachTitleEl.textContent = `⚡ 累積滿 5 顆任意靈石 ➔ 超級賽亞人變身！（目前 ${count} / 5）`;
+      tutCoachDescEl.innerHTML = `好簡單！不管什麼屬性、重複也沒關係，只要把靈石再裝上 <b>${left} 顆</b>湊滿 <b>5 顆靈石</b>，巨化豌豆就會覺醒變身「<b>⚡ 超級賽亞人＋🔥 元氣彈</b>」！快點上方發亮靈石裝到 <b>金框豌豆</b> 上吧！`;
     } else if (step === 8) {
       const hasIce = state.plants.some((p) => p.type === 'ice');
       if (!hasIce) {
@@ -2933,24 +2895,30 @@
           p.shootAnim = 1;
           p.animScaleX = 0.86;
           p.animScaleY = 1.14;
+          const elemCounts = {};
+          elems.forEach((id) => { elemCounts[id] = (elemCounts[id] || 0) + 1; });
           const dmgBoost = (state.heroTier >= 2 ? 1.25 : 1.0) * feverMult * (isSaiyan ? 1.75 : (isGiant ? 1.45 : (p.elemLv >= 2 ? 1.2 : 1.0)));
           const baseDmg = Math.round((p.type === 'ice' ? 26 : 28) * dmgBoost);
           const bulletY = p.footY - 38 * dScale;
           const e1 = elems[0] || null;
           const e2 = elems[1] || null;
           const e3 = elems[2] || null;
+          const e4 = elems[3] || null;
 
           const spawnBullet = (offsetX, dmgScale, elemId) => {
-            const pierce = elemId === 'water' ? (isGiant ? 5 : (p.elemLv >= 2 ? 4 : 3)) : 1;
+            const stackCnt = elemId ? (elemCounts[elemId] || 1) : 1;
+            const masteryMult = 1 + (stackCnt - 1) * 0.15;
+            const pierce = elemId === 'water' ? ((isGiant ? 5 : (p.elemLv >= 2 ? 4 : 3)) + (stackCnt - 1)) : 1;
             state.bullets.push({
               row: p.row,
               x: p.x + offsetX * dScale,
               y: bulletY,
               vx: elemId === 'wind' ? 420 : (elemId === 'water' ? 440 : 380),
-              dmg: Math.round(baseDmg * dmgScale),
+              dmg: Math.round(baseDmg * dmgScale * masteryMult),
               ice: p.type === 'ice',
               elem: elemId,
               elemLv: p.elemLv || 0,
+              stackCnt,
               giant: isGiant,
               pierceLeft: pierce,
               hitSet: new Set(),
@@ -2959,7 +2927,11 @@
           };
 
           spawnBullet(28, 1, e1);
-          if (e3) {
+          if (e4) {
+            spawnBullet(14, 0.92, e2);
+            spawnBullet(0, 0.88, e3);
+            spawnBullet(-16, 0.82, e4);
+          } else if (e3) {
             spawnBullet(10, 0.92, e2);
             spawnBullet(-8, 0.88, e3);
             if (state.heroTier >= 3 || p.fusion === 'sun_pea') {
@@ -3015,9 +2987,10 @@
         b.hitSet.add(e.id);
         let finalDmg = b.dmg;
 
-        // 🪨 土元素：丟石頭對路障/鐵桶/巨力水手/船長重甲 +65% 破甲傷害
+        // 🪨 土元素：丟石頭對路障/鐵桶/巨力水手/船長重甲 +65% 破甲傷害（重複疊加每多一顆再 +20%）
+        const bStack = b.stackCnt || 1;
         if (b.elem === 'earth' && (e.type === 'hat' || e.type === 'pot' || e.type === 'brute' || e.type === 'captain')) {
-          finalDmg = Math.round(finalDmg * 1.65);
+          finalDmg = Math.round(finalDmg * (1.65 + (bStack - 1) * 0.20));
           addFloatText(e.x, e.footY - 76, '🪨石塊破甲!', '#fb923c');
         }
 
@@ -3042,8 +3015,8 @@
             }
             window.gameAudio.playShock();
           }
-          // 跳躍最多 2 隻（Lv2 跳 3 隻，三系巨化跳 4 隻）附近敵人
-          const maxChain = b.giant ? 4 : (b.elemLv >= 2 ? 3 : 2);
+          // 跳躍最多 2 隻（Lv2 跳 3 隻，巨化跳 4 隻，重複疊加每顆再 +1 隻）附近敵人
+          const maxChain = (b.giant ? 4 : (b.elemLv >= 2 ? 3 : 2)) + (bStack - 1);
           let chained = 0;
           for (let k = state.enemies.length - 1; k >= 0 && chained < maxChain; k--) {
             const other = state.enemies[k];
@@ -3063,8 +3036,9 @@
           }
         }
 
-        // 🌪️ 風元素：龍捲風機率把一般敵人吹退 1 格（Boss 半霸體完全免疫擊退！）
-        if (b.elem === 'wind' && Math.random() < (b.giant ? 0.65 : (b.elemLv >= 2 ? 0.55 : 0.36))) {
+        // 🌪️ 風元素：龍捲風機率把一般敵人吹退 1 格（Boss 半霸體完全免疫擊退；重複疊加機率提高！）
+        const windChance = (b.giant ? 0.65 : (b.elemLv >= 2 ? 0.55 : 0.36)) + (bStack - 1) * 0.12;
+        if (b.elem === 'wind' && Math.random() < windChance) {
           if (e.isBoss) {
             if (Math.random() < 0.25) {
               addFloatText(e.x, e.footY - 116, '🛡️半霸體免疫擊退!', '#fca5a5');
@@ -3451,7 +3425,7 @@
         : (victory ? '🎉 闖關成功！' : '💪 差一點點！');
       document.getElementById('resultStars').textContent = victory ? '⭐'.repeat(stars) : '繼續加油';
       document.getElementById('resultTitle').textContent = isTut && victory
-        ? '太厲害了！你已經學會架設砲塔、三系巨化與超級賽亞人變身了！'
+        ? '太厲害了！你已經學會架設砲塔、3 顆巨化與 5 顆超級賽亞人變身了！'
         : (victory
           ? `太棒了！你成功守護了${prof.fortName}並擊退${prof.bossName}！`
           : `敵人衝進${prof.fortName}了，再試一次一定沒問題！`);

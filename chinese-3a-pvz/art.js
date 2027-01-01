@@ -907,7 +907,17 @@ window.TamsuiArt = (() => {
       ctx.fill();
     }
 
-    // 三層／雙層／單層發光光環（先畫最外層，再逐層往內疊加！）
+    // 三層／雙層／單層發光光環 ＋ 4/5 賽亞蓄氣金環（先畫最外層，再逐層往內疊加！）
+    if (elems.length >= 4 && !isSaiyan) {
+      const glowA = 0.35 + Math.sin(time * 9) * 0.16;
+      ctx.strokeStyle = `rgba(253, 224, 71, ${glowA + 0.35})`;
+      ctx.lineWidth = 3 * dScale;
+      ctx.setLineDash([8, 5]);
+      ctx.beginPath();
+      ctx.ellipse(0, 1, 56 * dScale * giantScale, 20 * dScale * giantScale, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
     if (elems.length >= 3) {
       drawElementAuraLayer(ctx, elems[2], p.elemLv || 1, dScale, time, 1.65, false);
     }
@@ -985,29 +995,34 @@ window.TamsuiArt = (() => {
       drawKamehamehaCharge(ctx, 44 * dScale * giantScale, -46 * dScale * giantScale, p.kameCharge, dScale, time);
     }
 
-    // 元素徽章 / 三系巨化徽章 / 超級賽亞人蓄力與變身徽章 / 合體徽章
+    // 元素徽章 / 巨化進度徽章 / 超級賽亞人徽章 / 合體徽章
     if (elems.length > 0 || p.fusion || isSaiyan) {
-      const iconStr = elems.map((id) => ELEM_COLORS[id]?.icon || '').join('');
-      const saiyanCount = Array.isArray(p.saiyanElements) ? p.saiyanElements.length : 0;
+      const uniqElems = [...new Set(elems)];
+      const iconStr = uniqElems.map((id) => ELEM_COLORS[id]?.icon || '').join('');
+      const stoneCnt = elems.length;
       let prefix = '';
       if (isSaiyan) {
         prefix = '⚡賽亞';
-      } else if (elems.length >= 3) {
-        prefix = saiyanCount > 0 ? `⚡${saiyanCount}/3・` : '👑';
+      } else if (stoneCnt >= 4) {
+        prefix = `⚡${stoneCnt}/5・`;
+      } else if (stoneCnt >= 3) {
+        prefix = `👑${stoneCnt}/5・`;
+      } else if (stoneCnt > 0) {
+        prefix = `${stoneCnt}/5・`;
       }
       const label = p.fusion
         ? (p.fusion === 'sun_pea'
-          ? (isSaiyan ? `⚡賽亞機槍${iconStr}` : `✨合體${iconStr}`)
-          : (isSaiyan ? `⚡神盾炸甲${iconStr}` : `💥爆盾${iconStr}`))
+          ? (isSaiyan ? `⚡賽亞機槍${iconStr}` : `✨合體${stoneCnt > 0 ? stoneCnt + '/5' : ''}${iconStr}`)
+          : (isSaiyan ? `⚡神盾炸甲${iconStr}` : `💥爆盾${stoneCnt > 0 ? stoneCnt + '/5' : ''}${iconStr}`))
         : `${prefix}${iconStr}`;
       ctx.fillStyle = isSaiyan
         ? 'rgba(69, 26, 3, 0.94)'
-        : (elems.length >= 3 ? 'rgba(66, 20, 48, 0.92)' : 'rgba(24, 14, 10, 0.88)');
+        : (stoneCnt >= 4 ? 'rgba(82, 41, 6, 0.93)' : (stoneCnt >= 3 ? 'rgba(66, 20, 48, 0.92)' : 'rgba(24, 14, 10, 0.88)'));
       ctx.strokeStyle = isSaiyan
         ? '#fde047'
-        : (elems.length >= 3 ? (saiyanCount > 0 ? '#f59e0b' : '#f472b6') : (p.fusion ? '#f472b6' : (elems.length >= 2 ? '#38bdf8' : '#fde047')));
-      ctx.lineWidth = (isSaiyan || elems.length >= 3) ? 2.2 : 1.8;
-      const bw = Math.max(38, 14 + label.length * 10.5);
+        : (stoneCnt >= 4 ? '#facc15' : (stoneCnt >= 3 ? '#f472b6' : (p.fusion ? '#f472b6' : (stoneCnt >= 2 ? '#38bdf8' : '#fde047'))));
+      ctx.lineWidth = (isSaiyan || stoneCnt >= 3) ? 2.2 : 1.8;
+      const bw = Math.max(42, 14 + label.length * 10);
       roundRect(ctx, 10 * dScale * giantScale, -22 * dScale, bw, 20, 8);
       ctx.fill();
       ctx.stroke();
