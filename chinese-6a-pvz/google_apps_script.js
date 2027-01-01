@@ -382,7 +382,7 @@ function getOrInitSheet_(ss, name, headers) {
 }
 
 function hashPwd_(className, seat, password) {
-  const raw = 'CH3APVZ::' + className + '::' + seat + '::' + password;
+  const raw = 'CH6APVZ::' + className + '::' + seat + '::' + password;
   const bytes = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, raw, Utilities.Charset.UTF_8);
   return bytes.map((b) => ('0' + ((b + 256) % 256).toString(16)).slice(-2)).join('');
 }
