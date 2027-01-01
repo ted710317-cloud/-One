@@ -1,0 +1,1740 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230f172a' stroke='%23fde047' stroke-width='4'/%3E%3Ctext x='32' y='43' font-size='34' text-anchor='middle'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E" />
+  <title>翰林六上國語大作戰｜遊戲攻略・砲塔攻擊・靈石與超級賽亞人動畫圖鑑</title>
+  <style>
+    :root {
+      --bg-deep: #090e1c;
+      --card-bg: rgba(17, 24, 39, 0.92);
+      --sub-card: rgba(15, 23, 42, 0.88);
+      --gold: #fde047;
+      --gold-warm: #f59e0b;
+      --cyan: #38bdf8;
+      --cyan-soft: #bae6fd;
+      --green: #4ade80;
+      --pink: #f472b6;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --border: rgba(253, 224, 71, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+      background:
+        radial-gradient(circle at 14% 8%, rgba(245, 158, 11, 0.16), transparent 34%),
+        radial-gradient(circle at 86% 14%, rgba(56, 189, 248, 0.16), transparent 38%),
+        radial-gradient(circle at 50% 92%, rgba(244, 114, 182, 0.10), transparent 40%),
+        linear-gradient(180deg, #080c18 0%, #11192e 52%, #090d1a 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 18px 16px 48px;
+    }
+
+    .page-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Top Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .title-block h1 {
+      margin: 0;
+      font-size: clamp(20px, 2.5vw, 29px);
+      letter-spacing: 0.3px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      text-shadow: 0 2px 14px rgba(245, 158, 11, 0.32);
+    }
+
+    .title-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #f59e0b, #fde047);
+      color: #1e1b09;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-shadow: none;
+    }
+
+    .title-block p {
+      margin: 5px 0 0;
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      text-decoration: none;
+      color: #f8fafc;
+      background: rgba(30, 41, 59, 0.9);
+      border: 1.5px solid rgba(148, 163, 184, 0.35);
+      padding: 9px 15px;
+      border-radius: 11px;
+      font-size: 14px;
+      font-weight: 800;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-btn.primary {
+      background: linear-gradient(135deg, #ea580c, #f59e0b);
+      border-color: #fde047;
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(234, 88, 12, 0.38);
+    }
+
+    .nav-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--gold);
+    }
+
+    /* Quick How-To-Play Strip */
+    .howto-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .howto-card {
+      background: var(--card-bg);
+      border: 1.5px solid rgba(148, 163, 184, 0.24);
+      border-radius: 15px;
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
+    }
+
+    .howto-step {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .howto-card h3 {
+      margin: 0;
+      font-size: 16px;
+      color: #fff;
+    }
+
+    .howto-card p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    /* Quick Anchor Pills */
+    .section-jumps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .jump-pill {
+      text-decoration: none;
+      color: #e2e8f0;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .jump-pill:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* Main Live Showcase Stage */
+    .stage-panel {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.5);
+    }
+
+    .stage-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    .mode-tab {
+      cursor: pointer;
+      border: 1.5px solid rgba(148, 163, 184, 0.28);
+      border-radius: 11px;
+      padding: 8px 14px;
+      background: rgba(15, 23, 42, 0.88);
+      color: #cbd5e1;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      transition: all 0.15s ease;
+    }
+
+    .mode-tab:hover {
+      border-color: var(--cyan);
+      color: #fff;
+    }
+
+    .mode-tab.active {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(56, 189, 248, 0.22));
+      border-color: var(--gold);
+      color: var(--gold);
+      box-shadow: 0 0 16px rgba(250, 204, 21, 0.22);
+    }
+
+    .stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--cyan-soft);
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 8px #4ade80;
+      animation: pulseDot 1.1s infinite ease-in-out;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      cursor: pointer;
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      border-radius: 10px;
+      padding: 7px 13px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #fff;
+      background: #1e293b;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .ctrl-btn:hover { transform: translateY(-1px); }
+    .ctrl-btn:active { transform: scale(0.97); }
+    .ctrl-btn.btn-spirit { background: linear-gradient(135deg, #0284c7, #2563eb); border-color: #7dd3fc; }
+    .ctrl-btn.btn-kame { background: linear-gradient(135deg, #0891b2, #f59e0b); border-color: #fde047; }
+    .ctrl-btn.btn-combo { background: linear-gradient(135deg, #d97706, #dc2626); border-color: #fde047; }
+    .ctrl-btn.is-active { background: linear-gradient(135deg, #16a34a, #059669); border-color: #86efac; }
+
+    .canvas-shell {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1120 / 640;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #0f172a;
+      border: 2px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .canvas-shell canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .loading-mask {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(9, 13, 26, 0.86);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--gold);
+      transition: opacity 0.25s ease;
+    }
+
+    .loading-mask.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .lane-notes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .note-box {
+      background: var(--sub-card);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    .note-box strong { color: var(--gold); }
+
+    /* Section Headings */
+    .section-head {
+      margin: 30px 0 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(18px, 2.2vw, 22px);
+      font-weight: 800;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-head span {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    /* Animated Unit Grids */
+    .anim-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    .anim-grid.cols-4 {
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+
+    .anim-card {
+      background: var(--card-bg);
+      border: 1.5px solid rgba(148, 163, 184, 0.24);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.34);
+    }
+
+    .anim-card.elem-water { border-color: rgba(56, 189, 248, 0.45); }
+    .anim-card.elem-lightning { border-color: rgba(250, 204, 21, 0.45); }
+    .anim-card.elem-earth { border-color: rgba(251, 146, 60, 0.45); }
+    .anim-card.elem-wind { border-color: rgba(74, 222, 128, 0.45); }
+    .anim-card.fusion-card { border-color: rgba(244, 114, 182, 0.45); }
+
+    .mini-stage-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 480 / 210;
+      border-radius: 11px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #0f172a;
+    }
+
+    .mini-stage-wrap canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .cost-pill {
+      position: absolute;
+      top: 7px;
+      left: 7px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(253, 224, 71, 0.55);
+      color: var(--gold);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .role-pill {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: var(--cyan-soft);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .anim-card h3 {
+      margin: 0;
+      font-size: 16.5px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .anim-card p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      flex: 1;
+    }
+
+    .anim-tip {
+      font-size: 12px;
+      font-weight: 700;
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      border-radius: 8px;
+      padding: 5px 9px;
+    }
+
+    /* Saiyan Hero Showcase Grid */
+    .heroes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: 14px;
+    }
+
+    .hero-card {
+      background: var(--card-bg);
+      border: 1.5px solid rgba(253, 224, 71, 0.3);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-art-box {
+      position: relative;
+      height: 180px;
+      border-radius: 12px;
+      background:
+        radial-gradient(circle at 50% 62%, rgba(250, 204, 21, 0.34), rgba(56, 189, 248, 0.12) 55%, rgba(15, 23, 42, 0.96) 85%);
+      border: 1px solid rgba(253, 224, 71, 0.34);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-art-box img {
+      width: 154px;
+      height: 154px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 14px rgba(253, 224, 71, 0.55));
+      transition: transform 0.22s ease;
+    }
+
+    .hero-card:hover .hero-art-box img {
+      transform: scale(1.06) translateY(-3px);
+    }
+
+    .hero-tag {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(253, 224, 71, 0.55);
+      color: var(--gold);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .hero-card h3 {
+      margin: 0;
+      font-size: 17px;
+      color: #fff;
+    }
+
+    .hero-card p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      flex: 1;
+    }
+
+    .try-btn {
+      align-self: flex-start;
+      cursor: pointer;
+      border: 1px solid rgba(56, 189, 248, 0.6);
+      background: rgba(14, 116, 144, 0.38);
+      color: #e0f2fe;
+      border-radius: 9px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .try-btn:hover { background: rgba(14, 116, 144, 0.65); }
+
+    @media (max-width: 640px) {
+      body { padding: 12px 10px 34px; }
+      .ctrl-btn, .mode-tab { font-size: 12.5px; padding: 7px 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="topbar">
+      <div class="title-block">
+        <h1>
+          🎮 翰林六上國語大作戰｜全砲塔・靈石・超級賽亞人圖鑑
+          <span class="title-badge">2D HD 實機動態介紹</span>
+        </h1>
+        <p>開戰前先看懂所有植物砲塔、4 種元素靈石砲彈、雙植物合體與「累積任意 5 顆靈石（可重複）覺醒超級賽亞人」實戰威力！</p>
+      </div>
+      <div class="nav-links">
+        <a class="nav-btn primary" href="./index.html">🚀 立即開始玩遊戲</a>
+        <a class="nav-btn" href="../index.html">🏠 教學工坊總大廳</a>
+      </div>
+    </header>
+
+    <!-- 三步驟快速認識遊戲 -->
+    <section class="howto-strip">
+      <div class="howto-card">
+        <span class="howto-step">📘 STEP 1・答題領陽光＋4 選 1 挑靈石</span>
+        <h3>答對國語題，戰力馬上飆升！</h3>
+        <p>每波轉場或點擊「✍️ 答題拿靈石」，答對課文理解、詞語運用、成語或修辭題即可拿 <b>+100☀️</b>，並從 <b>💧水・⚡雷・🪨土・🌪️風</b> 中自由挑選 1 顆靈石！</p>
+      </div>
+      <div class="howto-card">
+        <span class="howto-step">👑 STEP 2・累積 3 顆巨化 ➔ 累積 5 顆變身賽亞人</span>
+        <h3>超直覺累積進化系統！</h3>
+        <p>不限元素種類、就算跟前面重複也沒關係！同一座砲塔累積 <b>3 顆靈石</b>就會變大 <b>1.38 倍（巨化升級）</b>；累積滿 <b>5 顆靈石</b>立即覺醒成 <b>⚡超級賽亞人</b>！</p>
+      </div>
+      <div class="howto-card">
+        <span class="howto-step">⚔️ STEP 3・8×5 大戰場・120 隻怪物潮與 Boss</span>
+        <h3>守住 3 波共 120 隻高密度強敵！</h3>
+        <p>第 1～6 關每關都有 <b>120 隻怪物潮</b>（波速循序漸進、密度大幅提高），第 3 波還有會狂暴復活的 4 格巨型 Boss 隨機從右側路線突襲！</p>
+      </div>
+    </section>
+
+    <nav class="section-jumps">
+      <a class="jump-pill" href="#sec-stage">🎬 實機綜合戰場演示</a>
+      <a class="jump-pill" href="#sec-plants">🌱 5 種植物砲塔攻擊動畫</a>
+      <a class="jump-pill" href="#sec-stones">💎 4 種元素靈石砲彈動畫</a>
+      <a class="jump-pill" href="#sec-fusions">✨ 雙植物同格合體動畫</a>
+      <a class="jump-pill" href="#sec-saiyan">⚡ 四位超級賽亞人形態</a>
+    </nav>
+
+    <!-- 實機 2D HD 綜合戰場演示台 -->
+    <section class="stage-panel" id="sec-stage">
+      <div class="stage-tabs" id="stageTabs">
+        <button class="mode-tab active" data-mode="saiyan">⚡ 超級賽亞人必殺技秀</button>
+        <button class="mode-tab" data-mode="elements">💎 四大元素靈石砲彈秀</button>
+        <button class="mode-tab" data-mode="fusions">✨ 3 顆巨化＆合體爆破秀</button>
+      </div>
+
+      <div class="stage-header">
+        <div class="status-pill" id="statusPill">
+          <span class="status-dot"></span>
+          <span id="statusText">載入實機引擎中…</span>
+        </div>
+        <div class="controls-bar" id="saiyanControls">
+          <button class="ctrl-btn btn-spirit" id="btnSpirit">🔥 播放元氣彈</button>
+          <button class="ctrl-btn btn-kame" id="btnKame">⚡ 播放龜派氣功</button>
+          <button class="ctrl-btn btn-combo" id="btnCombo">👑 雙招齊發</button>
+          <button class="ctrl-btn" id="btnSlow">🐢 0.5x 慢動作</button>
+          <button class="ctrl-btn is-active" id="btnAuto">🔄 自動輪播：開</button>
+        </div>
+      </div>
+
+      <div class="canvas-shell">
+        <canvas id="previewCanvas" width="1120" height="640"></canvas>
+        <div class="loading-mask" id="loadingMask">載入 2D HD 戰場與全部砲塔素材中…</div>
+      </div>
+
+      <div class="lane-notes" id="stageNotes"></div>
+    </section>
+
+    <!-- 區塊 1：五大基礎植物砲塔攻擊動畫 -->
+    <div class="section-head" id="sec-plants">
+      <h2>🌱 五大植物砲塔・實機攻擊動畫一覽</h2>
+      <span>每張卡片皆使用遊戲實際引擎即時演繹，幫你開戰前先認識每位夥伴的專長！</span>
+    </div>
+    <section class="anim-grid">
+      <article class="anim-card">
+        <div class="mini-stage-wrap">
+          <canvas class="mini-canvas" data-demo="plant_sunflower" width="480" height="210"></canvas>
+          <span class="cost-pill">☀️ 50</span>
+          <span class="role-pill">經濟產陽光</span>
+        </div>
+        <h3>🌻 太陽花英雄</h3>
+        <p>站在後方安全位置，定時頭頂發光產出「☀️ 陽光球」（點擊收集 +25☀️），是後期蓋滿高階砲塔與雙植物的能量來源。</p>
+        <div class="anim-tip">⚡ 超級賽亞進化：一次掉落 3 顆 +50☀️ 超大陽光，並讓上下左右相鄰隊友攻速大幅加速！</div>
+      </article>
+
+      <article class="anim-card">
+        <div class="mini-stage-wrap">
+          <canvas class="mini-canvas" data-demo="plant_pea" width="480" height="210"></canvas>
+          <span class="cost-pill">☀️ 100</span>
+          <span class="role-pill">單線連射</span>
+        </div>
+        <h3>🫛 豌豆砲手</h3>
+        <p>攻守兼備的主力射手，答對 4 題後升級雙發連射，裝備元素靈石更能發射水柱、閃電、破甲石塊或龍捲風。</p>
+        <div class="anim-tip">⚡ 超級賽亞進化：定期蓄力高拋「🔥 藍金元氣彈」，落地引發全範圍大爆炸＋麻痺震波！</div>
+      </article>
+
+      <article class="anim-card">
+        <div class="mini-stage-wrap">
+          <canvas class="mini-canvas" data-demo="plant_egg" width="480" height="210"></canvas>
+          <span class="cost-pill">☀️ 50</span>
+          <span class="role-pill">高防盾牌</span>
+        </div>
+        <h3>🥔 鐵甲堅果</h3>
+        <p>擁有極高血量的前線壁壘！擋在射手前面阻攔敵人推進；裝上「🪨 土靈石」還會長出尖刺反傷啃咬它的怪物。</p>
+        <div class="anim-tip">⚡ 超級賽亞進化：獲得超大血量與高速自癒（28/s），敵人啃咬時反彈「🛡️ 黃金震波」擊暈並微幅震退！</div>
+      </article>
+
+      <article class="anim-card">
+        <div class="mini-stage-wrap">
+          <canvas class="mini-canvas" data-demo="plant_ice" width="480" height="210"></canvas>
+          <span class="cost-pill">☀️ 150</span>
+          <span class="role-pill">冰凍減速</span>
+        </div>
+        <h3>❄️ 寒冰射手</h3>
+        <p>射出極寒冰球讓怪物全身結霜、移動速度大減 46%！配合閃電靈石的「💧濕潤／結冰 ➔ ⚡雙倍感電」效果更是絕配。</p>
+        <div class="anim-tip">⚡ 超級賽亞進化：砲口聚能發射貫穿全排的「⚡ 極光龜派氣功」，橫掃整條路線並強力擊退急凍！</div>
+      </article>
+
+      <article class="anim-card">
+        <div class="mini-stage-wrap">
+          <canvas class="mini-canvas" data-demo="plant_orange" width="480" height="210"></canvas>
+          <span class="cost-pill">☀️ 150</span>
+          <span class="role-pill">範圍炸彈</span>
+        </div>
+        <h3>🍒 雙星爆爆（急救神卡）</h3>
+        <p>只要種在敵人身邊，0.85 秒後立即引發「夕陽大爆發」，對九宮格（±1 排）所有敵人造成 440 點瞬間巨額爆破傷害！</p>
+        <div class="anim-tip">💡 進階秘訣：把它直接種在「🥔 鐵甲堅果」同一格，還能同格合體為「💥 爆裂重甲堅果」喔！</div>
+      </article>
+    </section>
+
+    <!-- 區塊 2：四大元素靈石砲彈動畫 -->
+    <div class="section-head" id="sec-stones">
+      <h2>💎 四大元素靈石・專屬特效武器動畫</h2>
+      <span>答題獲得 4 選 1 靈石並點植物裝備：任意靈石（可重複）累積 3 顆變「👑 巨化升級」➔ 累積滿 5 顆變「⚡ 超級賽亞人」！</span>
+    </div>
+    <section class="anim-grid cols-4">
+      <article class="anim-card elem-water">
+        <div class="mini-stage-wrap">
+          <canvas class="mini-canvas" data-demo="elem_water" width="480" height="210"></canvas>
+          <span class="cost-pill">💧 水靈石</span>
+          <span class="role-pill">穿透水柱</span>
+        </div>
+        <h3>💧 高壓穿透水柱</h3>
+        <p>發射高速貫穿水柱同時穿透多名敵人（巨化最多穿 5 隻），並讓敵人陷入腳底水環的「濕潤減速」狀態。</p>
+      </article>
+
+      <article class="anim-card elem-lightning">
+        <div class="mini-stage-wrap">
+          <canvas class="mini-canvas" data-demo="elem_lightning" width="480" height="210"></canvas>
+          <span class="cost-pill">⚡ 雷靈石</span>
+          <span class="role-pill">連鎖感電</span>
+        </div>
+        <h3>⚡ 連鎖閃電感電</h3>
+        <p>射出雷電光矛並在敵人之間跳出連鎖電弧！若擊中「💧濕潤／冰凍」目標，傷害瞬間 <b>×2 倍</b> 並麻痺定身！</p>
+      </article>
+
+      <article class="anim-card elem-earth">
+        <div class="mini-stage-wrap">
+          <canvas class="mini-canvas" data-demo="elem_earth" width="480" height="210"></canvas>
+          <span class="cost-pill">🪨 土靈石</span>
+          <span class="role-pill">破甲巨石</span>
+        </div>
+        <h3>🪨 重擊破甲巨石</h3>
+        <p>丟出沉重岩石塊，對「鐵桶・路障・巨漢・Boss」額外造成 <b>+65% 破甲爆擊</b>！給堅果裝上還會持續反傷！</p>
+      </article>
+
+      <article class="anim-card elem-wind">
+        <div class="mini-stage-wrap">
+          <canvas class="mini-canvas" data-demo="elem_wind" width="480" height="210"></canvas>
+          <span class="cost-pill">🌪️ 風靈石</span>
+          <span class="role-pill">吹退＋光環</span>
+        </div>
+        <h3>🌪️ 旋轉龍捲吹退</h3>
+        <p>射出旋轉龍捲風把一般怪物直接往右吹退 1 格拖延時間，並對上下左右相鄰的植物夥伴提供 <b>+25% 攻速光環</b>！</p>
+      </article>
+    </section>
+
+    <!-- 區塊 3：雙植物同格合體 ＋ 三系巨化進化 -->
+    <div class="section-head" id="sec-fusions">
+      <h2>✨ 雙植物同格合體 ＆ 👑 3 顆靈石巨化進化</h2>
+      <span>節省寶貴格位、打造超高爆發防線！合體後照樣能裝備靈石並進階成超級賽亞人！</span>
+    </div>
+    <section class="anim-grid">
+      <article class="anim-card fusion-card">
+        <div class="mini-stage-wrap">
+          <canvas class="mini-canvas" data-demo="fusion_sunpea" width="480" height="210"></canvas>
+          <span class="cost-pill">🌻 ＋ 🫛 同格合體</span>
+          <span class="role-pill">雙效主力</span>
+        </div>
+        <h3>☀️ 陽光機槍花（太陽花 ＋ 豌豆）</h3>
+        <p>把「太陽花」和「豌豆砲手」種在同一格即可合體！一邊快速雙連射消滅敵人，一邊源源不絕產出 +35☀️ 陽光球！</p>
+      </article>
+
+      <article class="anim-card fusion-card">
+        <div class="mini-stage-wrap">
+          <canvas class="mini-canvas" data-demo="fusion_wallbomb" width="480" height="210"></canvas>
+          <span class="cost-pill">🥔 ＋ 🍒 同格合體</span>
+          <span class="role-pill">反傷亡語盾</span>
+        </div>
+        <h3>💥 爆裂重甲堅果（堅果 ＋ 雙星）</h3>
+        <p>超高防禦（720 HP）帶自動反傷！就算血量耗盡被咬破，最後一瞬間還會原地引發 440 點範圍炸裂帶走周圍整群強敵！</p>
+      </article>
+
+      <article class="anim-card">
+        <div class="mini-stage-wrap">
+          <canvas class="mini-canvas" data-demo="giant_triple" width="480" height="210"></canvas>
+          <span class="cost-pill">👑 累積 3 顆任意靈石</span>
+          <span class="role-pill">體型 1.38 倍</span>
+        </div>
+        <h3>👑 巨化強化型態（體型變大＋三彈齊發）</h3>
+        <p>不管是混合屬性（💧＋⚡＋🌪️）還是重複疊加同元素（+15%/顆專精威力），只要累積裝滿 3 顆靈石，砲塔立刻變大 1.38 倍、身上浮現三層法陣並三彈齊發！</p>
+      </article>
+    </section>
+
+    <!-- 區塊 4：四位超級賽亞人終極型態 -->
+    <div class="section-head" id="sec-saiyan">
+      <h2>⚡ 四位超級賽亞人終極型態（不限種類累積滿 5 顆靈石覺醒）</h2>
+      <span>不管任何元素、可重複累積，只要幫同一座砲塔裝滿 5 顆靈石，立即變身超級賽亞人！</span>
+    </div>
+    <section class="heroes-grid">
+      <article class="hero-card">
+        <div class="hero-art-box">
+          <span class="hero-tag">🔥 必殺：元氣彈</span>
+          <img src="./assets/pea_saiyan.png?v=20270101a" alt="超級賽亞碗豆射手" />
+        </div>
+        <h3>超級賽亞碗豆射手</h3>
+        <p>金色衝天髮焰與電漿氣場，普通攻擊威力 ×1.75 之外，每數秒自動蓄力高拋「🔥 藍金元氣彈」，落地引發巨大範圍爆炸與全場震動！</p>
+        <button class="try-btn" data-trigger="spirit">🔥 到上方戰場試播元氣彈</button>
+      </article>
+
+      <article class="hero-card">
+        <div class="hero-art-box">
+          <span class="hero-tag">⚡ 必殺：龜派氣功</span>
+          <img src="./assets/ice_saiyan.png?v=20270101a" alt="超級賽亞寒冰射手" />
+        </div>
+        <h3>超級賽亞寒冰射手</h3>
+        <p>冰晶鎧甲結合黃金氣焰，蓄力後從砲口發射貫穿整條路線的「⚡ 極光龜派氣功」，造成高傷、強力擊退與 4.5 秒深度急凍緩速！</p>
+        <button class="try-btn" data-trigger="kame">⚡ 到上方戰場試播龜派氣功</button>
+      </article>
+
+      <article class="hero-card">
+        <div class="hero-art-box">
+          <span class="hero-tag">☀️ 太陽神＋加速環</span>
+          <img src="./assets/sunflower_saiyan.png?v=20270101a" alt="超級賽亞黃金太陽花" />
+        </div>
+        <h3>超級賽亞黃金太陽花</h3>
+        <p>化身黃金太陽神！一次噴出 <b>3 顆超大陽光（共 +150☀️）</b>，並對上下左右相鄰格子的隊友施加 <b>1.35 倍戰意加速</b>！</p>
+        <button class="try-btn" data-trigger="saiyan_mode">☀️ 在上方戰場看太陽神演示</button>
+      </article>
+
+      <article class="hero-card">
+        <div class="hero-art-box">
+          <span class="hero-tag">🛡️ 黃金震波神盾</span>
+          <img src="./assets/walnut_saiyan.png?v=20270101a" alt="超級賽亞黃金神盾" />
+        </div>
+        <h3>超級賽亞黃金神盾</h3>
+        <p>金光護體與聖盾紋章！血量大幅翻倍＋每秒高速自癒 28 點，敵人啃咬時立即吃下 <b>90/s 反傷＋震波擊暈微退</b>！</p>
+        <button class="try-btn" data-trigger="saiyan_mode">🛡️ 在上方戰場看神盾演示</button>
+      </article>
+    </section>
+  </div>
+
+  <script src="./art.js?v=20270101d"></script>
+  <script>
+    (function () {
+      const Art = window.TamsuiArt;
+      const canvas = document.getElementById('previewCanvas');
+      const ctx = canvas.getContext('2d');
+      const statusTextEl = document.getElementById('statusText');
+      const loadingMask = document.getElementById('loadingMask');
+      const stageNotesEl = document.getElementById('stageNotes');
+      const saiyanControlsEl = document.getElementById('saiyanControls');
+
+      const btnSpirit = document.getElementById('btnSpirit');
+      const btnKame = document.getElementById('btnKame');
+      const btnCombo = document.getElementById('btnCombo');
+      const btnSlow = document.getElementById('btnSlow');
+      const btnAuto = document.getElementById('btnAuto');
+
+      let stageMode = 'saiyan'; // 'saiyan' | 'elements' | 'fusions'
+      let slowMo = false;
+      let autoLoop = true;
+      let simTime = 0;
+      let screenShake = 0;
+
+      // 共用飄浮文字／粒子
+      let floats = [];
+      let particles = [];
+      let arcs = [];
+      let sunOrbs = [];
+
+      function pushFloat(x, y, text, color) {
+        floats.push({ x, y, text, color, life: 1.0 });
+      }
+      function pushParticles(x, y, color, count) {
+        for (let i = 0; i < count; i++) {
+          const a = Math.random() * Math.PI * 2;
+          const spd = 40 + Math.random() * 110;
+          particles.push({ x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd - 25, r: 3 + Math.random() * 3.5, color, life: 0.45 + Math.random() * 0.25 });
+        }
+      }
+
+      // 預覽舞台的三種情境界說
+      const MODE_NOTES = {
+        saiyan: `
+          <div class="note-box"><strong>☀️ 第 1 排・超級賽亞太陽神：</strong>一次產出 3 顆 +50☀️ 超大陽光，並加速周圍夥伴冷卻！</div>
+          <div class="note-box"><strong>🔥 第 2 排・超級賽亞碗豆：</strong>頭頂聚氣 0.72 秒 ➔ 高拋「元氣彈」落地引爆衝天藍金光柱！</div>
+          <div class="note-box"><strong>🛡️ 第 3 排・超級賽亞神盾：</strong>硬扛強敵啃咬，每 1.5 秒觸發「黃金震波」反傷＋震暈微退！</div>
+          <div class="note-box"><strong>⚡ 第 4 排・超級賽亞寒冰：</strong>砲口聚能 0.65 秒 ➔ 全排極光冰電「龜派氣功」橫掃急凍！</div>
+        `,
+        elements: `
+          <div class="note-box"><strong>💧 第 1 排・水靈石砲：</strong>發射穿透高壓水柱，沿線掛上「💧濕潤減速」藍圈！</div>
+          <div class="note-box"><strong>⚡ 第 2 排・雷靈石砲：</strong>射出尖銳閃電光束，命中後自動跳出電弧連鎖鄰近敵人！</div>
+          <div class="note-box"><strong>🪨 第 3 排・土靈石砲：</strong>拋出滾動重岩巨石，對鐵桶與巨力水手打出 +65% 破甲重擊！</div>
+          <div class="note-box"><strong>🌪️ 第 4 排・風靈石砲：</strong>射出旋轉龍捲風把殭屍往後吹退，維持安全距離！</div>
+        `,
+        fusions: `
+          <div class="note-box"><strong>☀️ 第 1 排・陽光機槍花（🌻+🫛）：</strong>太陽花＋豌豆同格合體，產陽光又雙連射！</div>
+          <div class="note-box"><strong>👑 第 2 排・巨化升級豌豆：</strong>累積滿 3 顆靈石（可重複！），體型變大 1.38 倍、三彈齊發！</div>
+          <div class="note-box"><strong>💥 第 3 排・爆裂重甲堅果（🥔+🍒）：</strong>抗傷反彈兼亡語大爆發示範！</div>
+          <div class="note-box"><strong>🍒 第 4 排・雙星爆爆：</strong>定時在敵陣前原地引爆 440 傷大範圍「夕陽大爆發」！</div>
+        `
+      };
+
+      // ===== 情境界：1. 超級賽亞人秀 =====
+      const sunGodAnchor = Art.cellAnchor(0, 1);
+      const peaAnchor = Art.cellAnchor(1, 1);
+      const wallAnchor = Art.cellAnchor(2, 2);
+      const iceAnchor = Art.cellAnchor(3, 1);
+
+      const sunGodHero = {
+        type: 'sunflower', row: 0, col: 1, x: sunGodAnchor.x, footY: sunGodAnchor.y,
+        saiyan: true, elements: ['wind', 'water', 'earth'], saiyanElements: ['wind', 'water', 'earth'], elemLv: 3,
+        hp: 500, maxHp: 500, glowTimer: 0, animScaleX: 1, animScaleY: 1, sunTimer: 1.2
+      };
+      const peaHero = {
+        type: 'pea', row: 1, col: 1, x: peaAnchor.x, footY: peaAnchor.y,
+        saiyan: true, elements: ['lightning', 'wind', 'water'], saiyanElements: ['lightning', 'wind', 'water'], elemLv: 3,
+        hp: 300, maxHp: 300, spiritCharge: 0, kameCharge: 0, animScaleX: 1, animScaleY: 1, shootAnim: 0
+      };
+      const wallHero = {
+        type: 'egg', row: 2, col: 2, x: wallAnchor.x, footY: wallAnchor.y,
+        saiyan: true, elements: ['earth', 'water', 'lightning'], saiyanElements: ['earth', 'water', 'lightning'], elemLv: 3,
+        hp: 1900, maxHp: 2200, animScaleX: 1, animScaleY: 1, shieldTimer: 1.0
+      };
+      const iceHero = {
+        type: 'ice', row: 3, col: 1, x: iceAnchor.x, footY: iceAnchor.y,
+        saiyan: true, elements: ['water', 'earth', 'lightning'], saiyanElements: ['water', 'earth', 'lightning'], elemLv: 3,
+        hp: 300, maxHp: 300, spiritCharge: 0, kameCharge: 0, animScaleX: 1, animScaleY: 1, shootAnim: 0
+      };
+
+      function createSaiyanDummies() {
+        return [
+          { id: 's1', type: 'hat', row: 1, baseX: Art.cellAnchor(1, 5).x - 16, seed: 0.4 },
+          { id: 's2', type: 'pot', row: 1, baseX: Art.cellAnchor(1, 5).x + 28, seed: 1.7 },
+          { id: 's3', type: 'brute', row: 1, baseX: Art.cellAnchor(1, 6).x + 22, seed: 2.5 },
+          { id: 'w1', type: 'pot', row: 2, baseX: wallAnchor.x + 48, seed: 1.2 },
+          { id: 'w2', type: 'brute', row: 2, baseX: wallAnchor.x + 76, seed: 2.9 },
+          { id: 'b1', type: 'mist', row: 3, baseX: Art.cellAnchor(3, 3).x + 12, seed: 0.9 },
+          { id: 'b2', type: 'hat', row: 3, baseX: Art.cellAnchor(3, 5).x - 8, seed: 2.1 },
+          { id: 'b3', type: 'brute', row: 3, baseX: Art.cellAnchor(3, 6).x + 30, seed: 3.4 }
+        ].map((d) => ({
+          ...d, theme: 'l6', x: d.baseX, footY: Art.rowFootY(d.row),
+          hp: 1000, maxHp: 1000, hitFlash: 0, slowTimer: 0, wetTimer: 0, stunTimer: 0, vxKnock: 0
+        }));
+      }
+
+      // ===== 情境界：2. 四大元素靈石攻擊秀 =====
+      const ELEM_LIST = ['water', 'lightning', 'earth', 'wind'];
+      const elemHeroes = ELEM_LIST.map((el, r) => {
+        const a = Art.cellAnchor(r, 1);
+        return {
+          type: 'pea', row: r, col: 1, x: a.x, footY: a.y,
+          elements: [el], elemLv: 1, hp: 300, maxHp: 300,
+          animScaleX: 1, animScaleY: 1, shootAnim: 0, fireCd: 0.4 + r * 0.18
+        };
+      });
+      function createElemDummies() {
+        const list = [];
+        for (let r = 0; r < 4; r++) {
+          list.push({ id: `el_${r}_1`, type: r === 2 ? 'pot' : 'hat', row: r, baseX: Art.cellAnchor(r, 5).x - 10, seed: r * 1.1 });
+          list.push({ id: `el_${r}_2`, type: r === 2 ? 'brute' : 'mist', row: r, baseX: Art.cellAnchor(r, 6).x + 18, seed: r * 1.7 + 0.5 });
+        }
+        return list.map((d) => ({
+          ...d, theme: 'l6', x: d.baseX, footY: Art.rowFootY(d.row),
+          hp: 900, maxHp: 900, hitFlash: 0, slowTimer: 0, wetTimer: 0, stunTimer: 0, vxKnock: 0
+        }));
+      }
+
+      // ===== 情境界：3. 三系巨化＆雙植物合體爆破秀 =====
+      const fuseHeroes = [
+        { type: 'pea', fusion: 'sun_pea', row: 0, col: 1, x: Art.cellAnchor(0, 1).x, footY: Art.rowFootY(0), elements: ['wind'], elemLv: 1, hp: 230, maxHp: 230, animScaleX: 1, animScaleY: 1, shootAnim: 0, fireCd: 0.4, sunTimer: 1.5 },
+        { type: 'pea', fusion: null, row: 1, col: 1, x: Art.cellAnchor(1, 1).x, footY: Art.rowFootY(1), elements: ['water', 'lightning', 'wind'], elemLv: 3, hp: 400, maxHp: 400, animScaleX: 1, animScaleY: 1, shootAnim: 0, fireCd: 0.5 },
+        { type: 'egg', fusion: 'wall_bomb', row: 2, col: 2, x: Art.cellAnchor(2, 2).x, footY: Art.rowFootY(2), elements: ['earth'], elemLv: 1, hp: 620, maxHp: 720, animScaleX: 1, animScaleY: 1, boomTimer: 2.8 },
+        { type: 'orange', fusion: null, row: 3, col: 4, x: Art.cellAnchor(3, 4).x, footY: Art.rowFootY(3), elements: [], elemLv: 0, hp: 100, maxHp: 100, animScaleX: 1, animScaleY: 1, fuseProgress: 0, cherryCooldown: 0 }
+      ];
+      function createFuseDummies() {
+        return [
+          { id: 'f1', type: 'hat', row: 0, baseX: Art.cellAnchor(0, 5).x, seed: 0.2 },
+          { id: 'f2', type: 'pot', row: 1, baseX: Art.cellAnchor(1, 5).x, seed: 1.3 },
+          { id: 'f3', type: 'brute', row: 1, baseX: Art.cellAnchor(1, 6).x + 15, seed: 2.1 },
+          { id: 'f4', type: 'hat', row: 2, baseX: Art.cellAnchor(2, 2).x + 48, seed: 0.8 },
+          { id: 'f5', type: 'pot', row: 3, baseX: Art.cellAnchor(3, 5).x - 10, seed: 1.9 },
+          { id: 'f6', type: 'mist', row: 3, baseX: Art.cellAnchor(3, 5).x + 32, seed: 2.7 }
+        ].map((d) => ({
+          ...d, theme: 'l6', x: d.baseX, footY: Art.rowFootY(d.row),
+          hp: 900, maxHp: 900, hitFlash: 0, slowTimer: 0, wetTimer: 0, stunTimer: 0, vxKnock: 0
+        }));
+      }
+
+      let saiyanEnemies = createSaiyanDummies();
+      let elemEnemies = createElemDummies();
+      let fuseEnemies = createFuseDummies();
+      let stageBullets = [];
+      let spiritBombs = [];
+      let spiritExplosions = [];
+      let kameBeams = [];
+
+      const spiritCtrl = { phase: 'idle', timer: 0 };
+      const kameCtrl = { phase: 'idle', timer: 0 };
+      let autoStep = 0;
+      let autoCooldown = 0.25;
+
+      function switchStageMode(mode) {
+        stageMode = mode;
+        document.querySelectorAll('#stageTabs .mode-tab').forEach((t) => {
+          t.classList.toggle('active', t.dataset.mode === mode);
+        });
+        stageNotesEl.innerHTML = MODE_NOTES[mode] || '';
+        saiyanControlsEl.style.display = mode === 'saiyan' ? 'flex' : 'none';
+        stageBullets = [];
+        floats = [];
+        particles = [];
+        arcs = [];
+        sunOrbs = [];
+        updateStatusLabel();
+      }
+
+      function triggerSpiritBomb() {
+        if (stageMode !== 'saiyan') switchStageMode('saiyan');
+        spiritCtrl.phase = 'charge';
+        spiritCtrl.timer = 0;
+        peaHero.spiritCharge = 0.02;
+        updateStatusLabel();
+      }
+
+      function triggerKamehameha() {
+        if (stageMode !== 'saiyan') switchStageMode('saiyan');
+        kameCtrl.phase = 'charge';
+        kameCtrl.timer = 0;
+        iceHero.kameCharge = 0.02;
+        updateStatusLabel();
+      }
+
+      function triggerCombo() {
+        triggerSpiritBomb();
+        triggerKamehameha();
+      }
+
+      function updateStatusLabel() {
+        if (stageMode === 'elements') {
+          statusTextEl.textContent = '💎 實機展示中：水／雷／土／風 4 種元素靈石砲彈即時發射效果';
+          return;
+        }
+        if (stageMode === 'fusions') {
+          statusTextEl.textContent = '✨ 實機展示中：陽光機槍花 ＋ 三系巨化全彈齊發 ＋ 爆裂重甲堅果 ＋ 雙星爆爆';
+          return;
+        }
+        const parts = [];
+        if (spiritCtrl.phase === 'charge') parts.push('🔥 元氣彈集氣中');
+        else if (spiritCtrl.phase === 'fly') parts.push('☄️ 元氣彈高拋墜落');
+        else if (spiritExplosions.length > 0) parts.push('💥 元氣彈大爆炸');
+
+        if (kameCtrl.phase === 'charge') parts.push('⚡ 龜派氣功聚能中');
+        else if (kameBeams.length > 0) parts.push('🌊 極光龜派氣功貫穿');
+
+        if (parts.length === 0) {
+          parts.push(autoLoop ? '🔄 自動輪播演示：4 位超級賽亞人實戰特效' : '⏸️ 待機中（點擊右側按鈕隨時重播必殺技）');
+        }
+        statusTextEl.textContent = (slowMo ? '[0.5x慢動作] ' : '') + parts.join(' ｜ ');
+      }
+
+      function updateCommonEffects(dt, enemyList) {
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const pt = particles[i];
+          pt.x += pt.vx * dt;
+          pt.y += pt.vy * dt;
+          pt.vy += 240 * dt;
+          pt.life -= dt;
+          if (pt.life <= 0) particles.splice(i, 1);
+        }
+        for (let i = floats.length - 1; i >= 0; i--) {
+          const fl = floats[i];
+          fl.y -= 28 * dt;
+          fl.life -= dt;
+          if (fl.life <= 0) floats.splice(i, 1);
+        }
+        for (let i = arcs.length - 1; i >= 0; i--) {
+          arcs[i].life -= dt;
+          if (arcs[i].life <= 0) arcs.splice(i, 1);
+        }
+        for (let i = sunOrbs.length - 1; i >= 0; i--) {
+          const orb = sunOrbs[i];
+          if (orb.y < orb.targetY) orb.y = Math.min(orb.targetY, orb.y + 68 * dt);
+          else {
+            orb.life -= dt;
+            if (orb.life <= 0) sunOrbs.splice(i, 1);
+          }
+        }
+        enemyList.forEach((e) => {
+          e.hitFlash = Math.max(0, e.hitFlash - dt);
+          e.slowTimer = Math.max(0, e.slowTimer - dt);
+          e.wetTimer = Math.max(0, e.wetTimer - dt);
+          e.stunTimer = Math.max(0, e.stunTimer - dt);
+          if (e.vxKnock > 1) {
+            e.x = Math.min(Art.W - 60, e.x + e.vxKnock * dt);
+            e.vxKnock *= Math.pow(0.06, dt);
+          } else {
+            e.x += (e.baseX - e.x) * Math.min(1, dt * 1.4);
+          }
+          if (e.stunTimer <= 0 && e.hp < e.maxHp) {
+            e.hp = Math.min(e.maxHp, e.hp + 210 * dt);
+          }
+        });
+      }
+
+      function updateMainStage(dt) {
+        simTime += dt;
+        screenShake = Math.max(0, screenShake - dt * 28);
+
+        if (stageMode === 'saiyan') {
+          if (autoLoop && spiritCtrl.phase === 'idle' && kameCtrl.phase === 'idle' &&
+              spiritBombs.length === 0 && spiritExplosions.length === 0 && kameBeams.length === 0) {
+            autoCooldown -= dt;
+            if (autoCooldown <= 0) {
+              if (autoStep % 3 === 0) triggerSpiritBomb();
+              else if (autoStep % 3 === 1) triggerKamehameha();
+              else triggerCombo();
+              autoStep++;
+              autoCooldown = 0.72;
+            }
+          }
+
+          // 太陽神定時掉落 3 顆超大陽光
+          sunGodHero.sunTimer -= dt;
+          if (sunGodHero.glowTimer > 0) sunGodHero.glowTimer = Math.max(0, sunGodHero.glowTimer - dt);
+          if (sunGodHero.sunTimer <= 0) {
+            sunGodHero.sunTimer = 3.2;
+            sunGodHero.glowTimer = 0.85;
+            for (let oi = 0; oi < 3; oi++) {
+              sunOrbs.push({
+                x: sunGodHero.x + (oi - 1) * 20,
+                y: sunGodHero.footY - 46,
+                targetY: sunGodHero.footY - 8,
+                val: 50,
+                life: 2.2
+              });
+            }
+            pushFloat(sunGodHero.x, sunGodHero.footY - 104, '☀️ +150 太陽神光環!', '#fde047');
+          }
+
+          // 黃金神盾反傷震波示範
+          wallHero.shieldTimer -= dt;
+          if (wallHero.shieldTimer <= 0) {
+            wallHero.shieldTimer = 2.1;
+            wallHero.animScaleX = 1.15;
+            wallHero.animScaleY = 0.9;
+            saiyanEnemies.forEach((e) => {
+              if (e.row === 2) {
+                e.hitFlash = 0.25;
+                e.stunTimer = 0.45;
+                e.vxKnock = 45;
+                e.hp = Math.max(220, e.hp - 180);
+              }
+            });
+            pushParticles(wallHero.x + 20, wallHero.footY - 42, '#fde047', 12);
+            pushFloat(wallHero.x + 24, wallHero.footY - 96, '🛡️ 黃金震波反傷!', '#fde047');
+          }
+          wallHero.animScaleX += (1 - wallHero.animScaleX) * Math.min(1, dt * 8);
+          wallHero.animScaleY += (1 - wallHero.animScaleY) * Math.min(1, dt * 8);
+
+          // 元氣彈狀態機
+          if (spiritCtrl.phase === 'charge') {
+            spiritCtrl.timer += dt;
+            peaHero.spiritCharge = Math.min(1, spiritCtrl.timer / 0.72);
+            peaHero.animScaleX = 1 + Math.sin(simTime * 28) * 0.04;
+            peaHero.animScaleY = 1 - Math.sin(simTime * 28) * 0.04;
+            if (spiritCtrl.timer >= 0.72) {
+              peaHero.spiritCharge = 0;
+              peaHero.animScaleX = 0.9;
+              peaHero.animScaleY = 1.14;
+              const targetPt = Art.cellAnchor(1, 5);
+              spiritBombs.push({ startX: peaHero.x + 8, startY: peaHero.footY - 145, targetX: targetPt.x + 14, targetY: Art.rowFootY(1) - 8, row: 1, t: 0 });
+              spiritCtrl.phase = 'fly';
+              spiritCtrl.timer = 0;
+              updateStatusLabel();
+            }
+          } else {
+            peaHero.animScaleX += (1 - peaHero.animScaleX) * Math.min(1, dt * 8);
+            peaHero.animScaleY += (1 - peaHero.animScaleY) * Math.min(1, dt * 8);
+          }
+
+          for (let i = spiritBombs.length - 1; i >= 0; i--) {
+            const sb = spiritBombs[i];
+            sb.t += dt / 0.68;
+            if (sb.t >= 1) {
+              spiritExplosions.push({ x: sb.targetX, y: sb.targetY, row: sb.row, p: 0 });
+              spiritBombs.splice(i, 1);
+              spiritCtrl.phase = 'idle';
+              screenShake = 11;
+              saiyanEnemies.forEach((e) => {
+                if (e.row === 1) {
+                  e.hitFlash = 0.34;
+                  e.stunTimer = 0.85;
+                  e.vxKnock = 85;
+                  e.hp = Math.max(240, e.hp - 360);
+                }
+              });
+              updateStatusLabel();
+            }
+          }
+          for (let i = spiritExplosions.length - 1; i >= 0; i--) {
+            spiritExplosions[i].p += dt / 0.72;
+            if (spiritExplosions[i].p >= 1) {
+              spiritExplosions.splice(i, 1);
+              updateStatusLabel();
+            }
+          }
+
+          // 龜派氣功狀態機
+          if (kameCtrl.phase === 'charge') {
+            kameCtrl.timer += dt;
+            iceHero.kameCharge = Math.min(1, kameCtrl.timer / 0.65);
+            iceHero.animScaleX = 1 + Math.sin(simTime * 32) * 0.045;
+            iceHero.animScaleY = 1 - Math.sin(simTime * 32) * 0.045;
+            if (kameCtrl.timer >= 0.65) {
+              iceHero.kameCharge = 0;
+              iceHero.shootAnim = 1;
+              kameBeams.push({ x: iceHero.x + 56, y: iceHero.footY - 58, endX: Art.W + 30, row: 3, p: 0, hitDone: false });
+              kameCtrl.phase = 'fire';
+              kameCtrl.timer = 0;
+              screenShake = Math.max(screenShake, 8);
+              updateStatusLabel();
+            }
+          } else {
+            iceHero.animScaleX += (1 - iceHero.animScaleX) * Math.min(1, dt * 8);
+            iceHero.animScaleY += (1 - iceHero.animScaleY) * Math.min(1, dt * 8);
+            iceHero.shootAnim = Math.max(0, iceHero.shootAnim - dt * 3.5);
+          }
+
+          for (let i = kameBeams.length - 1; i >= 0; i--) {
+            const b = kameBeams[i];
+            b.p += dt / 0.88;
+            if (!b.hitDone && b.p >= 0.14) {
+              b.hitDone = true;
+              saiyanEnemies.forEach((e) => {
+                if (e.row === 3) {
+                  e.hitFlash = 0.28;
+                  e.slowTimer = 1.6;
+                  e.wetTimer = 1.6;
+                  e.vxKnock = 62;
+                  e.hp = Math.max(240, e.hp - 340);
+                }
+              });
+            }
+            if (b.p >= 1) {
+              kameBeams.splice(i, 1);
+              kameCtrl.phase = 'idle';
+              updateStatusLabel();
+            }
+          }
+          updateCommonEffects(dt, saiyanEnemies);
+        } else if (stageMode === 'elements') {
+          elemHeroes.forEach((h) => {
+            h.animScaleX += (1 - h.animScaleX) * Math.min(1, dt * 10);
+            h.animScaleY += (1 - h.animScaleY) * Math.min(1, dt * 10);
+            h.shootAnim = Math.max(0, h.shootAnim - dt * 4);
+            h.fireCd -= dt;
+            if (h.fireCd <= 0) {
+              h.fireCd = 0.95;
+              h.shootAnim = 1;
+              h.animScaleX = 0.86;
+              h.animScaleY = 1.14;
+              const elemId = h.elements[0];
+              stageBullets.push({
+                row: h.row, x: h.x + 28, y: h.footY - 38 * Art.depthScale(h.row),
+                vx: elemId === 'water' ? 440 : (elemId === 'wind' ? 410 : 370),
+                elem: elemId, dmg: 140, pierceLeft: elemId === 'water' ? 3 : 1, hitSet: new Set()
+              });
+            }
+          });
+          updateBulletsFor(dt, elemEnemies);
+          updateCommonEffects(dt, elemEnemies);
+        } else if (stageMode === 'fusions') {
+          fuseHeroes.forEach((h) => {
+            h.animScaleX += (1 - h.animScaleX) * Math.min(1, dt * 10);
+            h.animScaleY += (1 - h.animScaleY) * Math.min(1, dt * 10);
+            h.shootAnim = Math.max(0, (h.shootAnim || 0) - dt * 4);
+            if (h.fusion === 'sun_pea') {
+              h.sunTimer -= dt;
+              if (h.sunTimer <= 0) {
+                h.sunTimer = 2.6;
+                sunOrbs.push({ x: h.x + 6, y: h.footY - 46, targetY: h.footY - 8, val: 35, life: 2.0 });
+                pushFloat(h.x, h.footY - 86, '+35☀️', '#fde047');
+              }
+            }
+            if (h.type === 'pea' || h.fusion === 'sun_pea') {
+              h.fireCd -= dt;
+              if (h.fireCd <= 0) {
+                h.fireCd = h.elements.length >= 3 ? 0.92 : 0.85;
+                h.shootAnim = 1;
+                h.animScaleX = 0.86;
+                h.animScaleY = 1.14;
+                const dS = Art.depthScale(h.row);
+                h.elements.forEach((el, k) => {
+                  stageBullets.push({
+                    row: h.row, x: h.x + (26 - k * 16) * dS, y: h.footY - 38 * dS,
+                    vx: 410, elem: el, giant: h.elements.length >= 3, dmg: 120,
+                    pierceLeft: el === 'water' ? 3 : 1, hitSet: new Set()
+                  });
+                });
+              }
+            } else if (h.fusion === 'wall_bomb') {
+              h.boomTimer -= dt;
+              if (h.boomTimer <= 0) {
+                h.boomTimer = 3.2;
+                pushParticles(h.x + 28, h.footY - 36, '#fb923c', 22);
+                pushFloat(h.x + 24, h.footY - 84, '💥 爆盾大反擊!', '#fb923c');
+                fuseEnemies.forEach((e) => {
+                  if (e.row === 2) {
+                    e.hitFlash = 0.28;
+                    e.vxKnock = 60;
+                    e.hp = Math.max(200, e.hp - 300);
+                  }
+                });
+              }
+            } else if (h.type === 'orange') {
+              if (h.cherryCooldown > 0) {
+                h.cherryCooldown -= dt;
+                h.fuseProgress = 0;
+              } else {
+                h.fuseProgress += dt / 1.4;
+                if (h.fuseProgress >= 1) {
+                  h.fuseProgress = 0;
+                  h.cherryCooldown = 1.6;
+                  pushParticles(h.x, h.footY - 38, '#fb923c', 24);
+                  pushParticles(h.x, h.footY - 38, '#fde047', 16);
+                  pushFloat(h.x, h.footY - 76, '💥 夕陽大爆發!', '#fde047');
+                  fuseEnemies.forEach((e) => {
+                    if (e.row === 3) {
+                      e.hitFlash = 0.3;
+                      e.vxKnock = 70;
+                      e.hp = Math.max(200, e.hp - 380);
+                    }
+                  });
+                }
+              }
+            }
+          });
+          updateBulletsFor(dt, fuseEnemies);
+          updateCommonEffects(dt, fuseEnemies);
+        }
+      }
+
+      function updateBulletsFor(dt, enemyList) {
+        for (let i = stageBullets.length - 1; i >= 0; i--) {
+          const b = stageBullets[i];
+          b.x += b.vx * dt;
+          if (b.x > Art.W + 30) { stageBullets.splice(i, 1); continue; }
+          for (let j = 0; j < enemyList.length; j++) {
+            const e = enemyList[j];
+            if (e.row !== b.row || b.hitSet.has(e.id) || Math.abs(e.x - b.x) >= 34) continue;
+            b.hitSet.add(e.id);
+            e.hitFlash = 0.14;
+            e.hp = Math.max(180, e.hp - b.dmg);
+            if (b.elem === 'water') e.wetTimer = 2.0;
+            if (b.elem === 'earth') pushFloat(e.x, e.footY - 74, '🪨 破甲!', '#fb923c');
+            if (b.elem === 'wind') { e.vxKnock = 46; pushFloat(e.x, e.footY - 74, '🌪️ 吹退!', '#4ade80'); }
+            if (b.elem === 'lightning') {
+              const other = enemyList.find((o) => o.id !== e.id && o.row === e.row);
+              if (other) {
+                arcs.push({ x1: e.x, y1: e.footY - 42, x2: other.x, y2: other.footY - 42, life: 0.24, color: '#fef08a' });
+                other.hitFlash = 0.14;
+              }
+            }
+            pushParticles(b.x, b.y, '#fde047', 6);
+            b.pierceLeft -= 1;
+            if (b.pierceLeft <= 0) { stageBullets.splice(i, 1); break; }
+          }
+        }
+      }
+
+      function renderMainStage() {
+        ctx.save();
+        if (screenShake > 0.2) {
+          ctx.translate((Math.random() - 0.5) * screenShake, (Math.random() - 0.5) * screenShake * 0.7);
+        }
+        Art.drawBackground(ctx, Art.W, Art.H, simTime, 'lesson6');
+
+        let heroes = [];
+        let enemies = [];
+        let badges = [];
+        if (stageMode === 'saiyan') {
+          heroes = [sunGodHero, peaHero, wallHero, iceHero];
+          enemies = saiyanEnemies;
+          badges = [
+            [sunGodHero.x, sunGodHero.footY + 14, '☀️ 太陽神 (+150☀️+加速)', '#fde047'],
+            [peaHero.x, peaHero.footY + 14, '🔥 超級賽亞碗豆 (元氣彈)', '#fde047'],
+            [wallHero.x, wallHero.footY + 14, '🛡️ 黃金神盾 (震波反傷)', '#fde047'],
+            [iceHero.x, iceHero.footY + 14, '⚡ 超級賽亞寒冰 (龜派氣功)', '#7dd3fc']
+          ];
+        } else if (stageMode === 'elements') {
+          heroes = elemHeroes;
+          enemies = elemEnemies;
+          badges = [
+            [elemHeroes[0].x, elemHeroes[0].footY + 14, '💧 水靈石：穿透水柱', '#7dd3fc'],
+            [elemHeroes[1].x, elemHeroes[1].footY + 14, '⚡ 雷靈石：連鎖閃電', '#fde047'],
+            [elemHeroes[2].x, elemHeroes[2].footY + 14, '🪨 土靈石：破甲巨石', '#fb923c'],
+            [elemHeroes[3].x, elemHeroes[3].footY + 14, '🌪️ 風靈石：龍捲吹退', '#4ade80']
+          ];
+        } else {
+          heroes = fuseHeroes.filter((h) => h.type !== 'orange' || h.cherryCooldown <= 0);
+          enemies = fuseEnemies;
+          badges = [
+            [fuseHeroes[0].x, fuseHeroes[0].footY + 14, '☀️ 陽光機槍花 (合體)', '#f472b6'],
+            [fuseHeroes[1].x, fuseHeroes[1].footY + 14, '👑 三系巨化 (3彈齊發)', '#fde047'],
+            [fuseHeroes[2].x, fuseHeroes[2].footY + 14, '💥 爆裂重甲堅果 (合體)', '#fb923c'],
+            [fuseHeroes[3].x, fuseHeroes[3].footY + 14, '🍒 雙星爆爆 (範圍炸彈)', '#fb7185']
+          ];
+        }
+
+        const actors = [
+          ...heroes.map((h) => ({ y: h.footY, draw: () => Art.drawPlant(ctx, h, simTime, 3, !!h.saiyan) })),
+          ...enemies.map((e) => ({ y: e.footY, draw: () => Art.drawEnemy(ctx, e, simTime) }))
+        ];
+        actors.sort((a, b) => a.y - b.y);
+        actors.forEach((a) => a.draw());
+
+        stageBullets.forEach((b) => Art.drawBullet(ctx, b, simTime));
+        arcs.forEach((arc) => Art.drawLightningArc(ctx, arc));
+        sunOrbs.forEach((orb) => Art.drawSunOrb(ctx, orb, simTime));
+        spiritBombs.forEach((sb) => Art.drawSpiritBomb(ctx, sb, simTime));
+        spiritExplosions.forEach((exp) => Art.drawSpiritExplosion(ctx, exp, simTime));
+        kameBeams.forEach((beam) => Art.drawKamehameha(ctx, beam, simTime));
+
+        particles.forEach((pt) => {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, pt.life * 2);
+          ctx.fillStyle = pt.color;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+        floats.forEach((fl) => {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, fl.life);
+          ctx.font = 'bold 17px "Microsoft JhengHei", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.strokeStyle = 'rgba(0,0,0,0.8)';
+          ctx.lineWidth = 4;
+          ctx.strokeText(fl.text, fl.x, fl.y);
+          ctx.fillStyle = fl.color;
+          ctx.fillText(fl.text, fl.x, fl.y);
+          ctx.restore();
+        });
+
+        // 英雄說明標籤永遠畫在最上層，避免被光環遮擋
+        ctx.save();
+        ctx.font = 'bold 13px "Microsoft JhengHei", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        badges.forEach(([cx, cy, text, color]) => {
+          const w = 186;
+          const h = 24;
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.90)';
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          if (ctx.roundRect) ctx.roundRect(cx - w / 2, cy, w, h, 8);
+          else ctx.rect(cx - w / 2, cy, w, h);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = color;
+          ctx.fillText(text, cx, cy + h / 2 + 0.5);
+        });
+        ctx.restore();
+        ctx.restore();
+      }
+
+      // ===== 迷你動態圖鑑畫布系統（讓每張砲塔／靈石／合體卡都在跑實機動畫！） =====
+      const miniDemos = [];
+      const miniPlantX = Art.cellAnchor(2, 1).x;
+      const miniY = Art.rowFootY(2);
+      const miniZomX1 = Art.cellAnchor(2, 4).x - 10;
+      const miniZomX2 = Art.cellAnchor(2, 5).x + 12;
+
+      function initMiniDemos() {
+        document.querySelectorAll('.mini-canvas').forEach((cv) => {
+          const kind = cv.dataset.demo;
+          const st = {
+            cv,
+            ctx: cv.getContext('2d'),
+            kind,
+            t: Math.random() * 2,
+            cd: 0.35,
+            bullets: [],
+            orbs: [],
+            arcs: [],
+            particles: [],
+            floats: [],
+            plant: null,
+            enemies: []
+          };
+
+          const basePlant = (type, extras = {}) => ({
+            type, fusion: null, elements: [], elemLv: 0, row: 2, col: 1,
+            x: miniPlantX, footY: miniY, hp: 300, maxHp: 300,
+            animScaleX: 1, animScaleY: 1, shootAnim: 0, glowTimer: 0, fuseProgress: 0,
+            ...extras
+          });
+          const makeEnemy = (type, x) => ({
+            type, theme: 'l6', row: 2, baseX: x, x, footY: miniY,
+            hp: 800, maxHp: 800, seed: x * 0.02, hitFlash: 0, slowTimer: 0, wetTimer: 0, stunTimer: 0, vxKnock: 0
+          });
+
+          if (kind === 'plant_sunflower') {
+            st.plant = basePlant('sunflower');
+          } else if (kind === 'plant_pea') {
+            st.plant = basePlant('pea');
+            st.enemies = [makeEnemy('mist', miniZomX1 + 20)];
+          } else if (kind === 'plant_egg') {
+            st.plant = basePlant('egg', { x: Art.cellAnchor(2, 2).x + 15, elements: ['earth'], elemLv: 1 });
+            st.enemies = [makeEnemy('hat', Art.cellAnchor(2, 2).x + 56)];
+          } else if (kind === 'plant_ice') {
+            st.plant = basePlant('ice');
+            st.enemies = [makeEnemy('hat', miniZomX1 + 10)];
+          } else if (kind === 'plant_orange') {
+            st.plant = basePlant('orange', { x: Art.cellAnchor(2, 3).x + 30 });
+            st.enemies = [makeEnemy('hat', Art.cellAnchor(2, 4).x - 18), makeEnemy('pot', Art.cellAnchor(2, 4).x + 28)];
+            st.cd = 0;
+          } else if (kind.startsWith('elem_')) {
+            const elem = kind.replace('elem_', '');
+            st.plant = basePlant('pea', { elements: [elem], elemLv: 1 });
+            st.enemies = elem === 'earth'
+              ? [makeEnemy('pot', miniZomX1)]
+              : [makeEnemy('hat', miniZomX1 - 12), makeEnemy('mist', miniZomX2 - 12)];
+          } else if (kind === 'fusion_sunpea') {
+            st.plant = basePlant('pea', { fusion: 'sun_pea', elements: ['wind'], elemLv: 1 });
+            st.enemies = [makeEnemy('hat', miniZomX1 + 20)];
+          } else if (kind === 'fusion_wallbomb') {
+            st.plant = basePlant('egg', { fusion: 'wall_bomb', x: Art.cellAnchor(2, 2).x + 15 });
+            st.enemies = [makeEnemy('pot', Art.cellAnchor(2, 2).x + 60)];
+          } else if (kind === 'giant_triple') {
+            st.plant = basePlant('pea', { elements: ['water', 'lightning', 'wind'], elemLv: 3 });
+            st.enemies = [makeEnemy('pot', miniZomX1 - 10), makeEnemy('brute', miniZomX2 - 6)];
+          }
+          miniDemos.push(st);
+        });
+      }
+
+      function updateAndRenderMini(st, dt) {
+        st.t += dt;
+        const p = st.plant;
+        const c = st.ctx;
+        p.animScaleX += (1 - p.animScaleX) * Math.min(1, dt * 9);
+        p.animScaleY += (1 - p.animScaleY) * Math.min(1, dt * 9);
+        p.shootAnim = Math.max(0, (p.shootAnim || 0) - dt * 4);
+        p.glowTimer = Math.max(0, (p.glowTimer || 0) - dt);
+
+        if (st.kind === 'plant_sunflower' || st.kind === 'fusion_sunpea') {
+          st.sunCd = (st.sunCd ?? 1.2) - dt;
+          if (st.sunCd <= 0) {
+            st.sunCd = 2.4;
+            p.glowTimer = 0.85;
+            st.orbs.push({ x: p.x + 14, y: p.footY - 46, targetY: p.footY - 10, val: st.kind === 'fusion_sunpea' ? 35 : 25, life: 1.8 });
+          }
+        }
+        if (st.kind === 'plant_pea' || st.kind === 'plant_ice' || st.kind.startsWith('elem_') || st.kind === 'fusion_sunpea' || st.kind === 'giant_triple') {
+          st.cd -= dt;
+          if (st.cd <= 0) {
+            st.cd = st.kind === 'fusion_sunpea' ? 0.85 : 1.05;
+            p.shootAnim = 1;
+            p.animScaleX = 0.86;
+            p.animScaleY = 1.14;
+            const elems = p.elements.length ? p.elements : [null];
+            elems.forEach((el, idx) => {
+              st.bullets.push({
+                row: 2, x: p.x + (26 - idx * 14), y: p.footY - 34,
+                vx: el === 'water' ? 420 : 370,
+                ice: st.kind === 'plant_ice',
+                elem: el,
+                giant: p.elements.length >= 3,
+                pierceLeft: el === 'water' ? 3 : 1,
+                hitSet: new Set()
+              });
+            });
+          }
+        } else if (st.kind === 'plant_egg' || st.kind === 'fusion_wallbomb') {
+          st.cd -= dt;
+          if (st.cd <= 0) {
+            st.cd = st.kind === 'fusion_wallbomb' ? 2.5 : 1.4;
+            const tgt = st.enemies[0];
+            if (tgt) {
+              tgt.hitFlash = 0.2;
+              if (st.kind === 'fusion_wallbomb') {
+                tgt.vxKnock = 48;
+                for (let k = 0; k < 14; k++) {
+                  const a = (k / 14) * Math.PI * 2;
+                  st.particles.push({ x: p.x + 15, y: p.footY - 30, vx: Math.cos(a) * 110, vy: Math.sin(a) * 70 - 20, r: 4, color: '#fb923c', life: 0.45 });
+                }
+                st.floats.push({ x: p.x + 24, y: p.footY - 78, text: '💥 亡語大爆炸!', color: '#fb923c', life: 0.9 });
+              } else {
+                st.particles.push({ x: p.x + 26, y: p.footY - 26, vx: 35, vy: -30, r: 3.5, color: '#fb923c', life: 0.35 });
+                st.floats.push({ x: tgt.x, y: tgt.footY - 70, text: '🪨 反傷刺!', color: '#fb923c', life: 0.75 });
+              }
+            }
+          }
+        } else if (st.kind === 'plant_orange') {
+          if (st.cd > 0) {
+            st.cd -= dt;
+          } else {
+            p.fuseProgress += dt / 1.25;
+            if (p.fuseProgress >= 1) {
+              p.fuseProgress = 0;
+              st.cd = 1.4;
+              for (let k = 0; k < 18; k++) {
+                const a = (k / 18) * Math.PI * 2;
+                st.particles.push({ x: p.x, y: p.footY - 32, vx: Math.cos(a) * 130, vy: Math.sin(a) * 80 - 20, r: 4.5, color: k % 2 ? '#fde047' : '#fb923c', life: 0.5 });
+              }
+              st.floats.push({ x: p.x, y: p.footY - 72, text: '💥 夕陽大爆發!', color: '#fde047', life: 0.95 });
+              st.enemies.forEach((e) => { e.hitFlash = 0.3; e.vxKnock = 50; });
+            }
+          }
+        }
+
+        // Update mini bullets & effects
+        for (let i = st.bullets.length - 1; i >= 0; i--) {
+          const b = st.bullets[i];
+          b.x += b.vx * dt;
+          if (b.x > miniZomX2 + 70) { st.bullets.splice(i, 1); continue; }
+          for (const e of st.enemies) {
+            if (b.hitSet.has(e) || Math.abs(e.x - b.x) > 26) continue;
+            b.hitSet.add(e);
+            e.hitFlash = 0.16;
+            if (b.ice) e.slowTimer = 1.8;
+            if (b.elem === 'water') e.wetTimer = 2.0;
+            if (b.elem === 'wind') e.vxKnock = 45;
+            if (b.elem === 'lightning' && st.enemies[1] && e === st.enemies[0]) {
+              st.arcs.push({ x1: e.x, y1: e.footY - 38, x2: st.enemies[1].x, y2: st.enemies[1].footY - 38, life: 0.25, color: '#fef08a' });
+              st.enemies[1].hitFlash = 0.16;
+            }
+            for (let k = 0; k < 4; k++) {
+              st.particles.push({ x: b.x, y: b.y, vx: (Math.random() - 0.5) * 90, vy: (Math.random() - 0.5) * 90, r: 3, color: '#fde047', life: 0.3 });
+            }
+            b.pierceLeft -= 1;
+            if (b.pierceLeft <= 0) { st.bullets.splice(i, 1); break; }
+          }
+        }
+        st.enemies.forEach((e) => {
+          e.hitFlash = Math.max(0, e.hitFlash - dt);
+          e.slowTimer = Math.max(0, e.slowTimer - dt);
+          e.wetTimer = Math.max(0, e.wetTimer - dt);
+          if (e.vxKnock > 1) {
+            e.x += e.vxKnock * dt;
+            e.vxKnock *= Math.pow(0.06, dt);
+          } else {
+            e.x += (e.baseX - e.x) * Math.min(1, dt * 1.4);
+          }
+        });
+        for (let i = st.orbs.length - 1; i >= 0; i--) {
+          const o = st.orbs[i];
+          if (o.y < o.targetY) o.y += 60 * dt;
+          else { o.life -= dt; if (o.life <= 0) st.orbs.splice(i, 1); }
+        }
+        for (let i = st.arcs.length - 1; i >= 0; i--) {
+          st.arcs[i].life -= dt;
+          if (st.arcs[i].life <= 0) st.arcs.splice(i, 1);
+        }
+        for (let i = st.particles.length - 1; i >= 0; i--) {
+          const pt = st.particles[i];
+          pt.x += pt.vx * dt; pt.y += pt.vy * dt; pt.life -= dt;
+          if (pt.life <= 0) st.particles.splice(i, 1);
+        }
+        for (let i = st.floats.length - 1; i >= 0; i--) {
+          st.floats[i].y -= 24 * dt; st.floats[i].life -= dt;
+          if (st.floats[i].life <= 0) st.floats.splice(i, 1);
+        }
+
+        // Render cropped 2D HD closeup on Tamsui Row 3
+        c.clearRect(0, 0, st.cv.width, st.cv.height);
+        c.save();
+        const zoom = st.cv.width / 540;
+        c.scale(zoom, zoom);
+        c.translate(-268, -238);
+        Art.drawBackground(c, Art.W, Art.H, st.t, 'lesson6');
+
+        if (st.kind !== 'plant_orange' || st.cd <= 0) {
+          Art.drawPlant(c, p, st.t, st.kind === 'plant_pea' ? 2 : 1, false);
+        }
+        st.enemies.forEach((e) => Art.drawEnemy(c, e, st.t));
+        st.bullets.forEach((b) => Art.drawBullet(c, b, st.t));
+        st.arcs.forEach((a) => Art.drawLightningArc(c, a));
+        st.orbs.forEach((o) => Art.drawSunOrb(c, o, st.t));
+        st.particles.forEach((pt) => {
+          c.save();
+          c.globalAlpha = Math.max(0, pt.life * 2);
+          c.fillStyle = pt.color;
+          c.beginPath();
+          c.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+          c.fill();
+          c.restore();
+        });
+        st.floats.forEach((fl) => {
+          c.save();
+          c.globalAlpha = Math.max(0, fl.life);
+          c.font = 'bold 16px "Microsoft JhengHei", sans-serif';
+          c.textAlign = 'center';
+          c.strokeStyle = 'rgba(0,0,0,0.85)';
+          c.lineWidth = 3.5;
+          c.strokeText(fl.text, fl.x, fl.y);
+          c.fillStyle = fl.color;
+          c.fillText(fl.text, fl.x, fl.y);
+          c.restore();
+        });
+        c.restore();
+      }
+
+      // 控制按鈕事件
+      document.querySelectorAll('#stageTabs .mode-tab').forEach((tab) => {
+        tab.addEventListener('click', () => switchStageMode(tab.dataset.mode));
+      });
+      btnSpirit.addEventListener('click', triggerSpiritBomb);
+      btnKame.addEventListener('click', triggerKamehameha);
+      btnCombo.addEventListener('click', triggerCombo);
+      btnSlow.addEventListener('click', () => {
+        slowMo = !slowMo;
+        btnSlow.classList.toggle('is-active', slowMo);
+        btnSlow.textContent = slowMo ? '🐢 0.5x 慢動作：開' : '🐢 0.5x 慢動作';
+        updateStatusLabel();
+      });
+      btnAuto.addEventListener('click', () => {
+        autoLoop = !autoLoop;
+        btnAuto.classList.toggle('is-active', autoLoop);
+        btnAuto.textContent = autoLoop ? '🔄 自動輪播：開' : '🔄 自動輪播：關';
+        updateStatusLabel();
+      });
+
+      document.querySelectorAll('.try-btn[data-trigger]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.getAttribute('data-trigger');
+          document.getElementById('sec-stage').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (mode === 'spirit') triggerSpiritBomb();
+          else if (mode === 'kame') triggerKamehameha();
+          else switchStageMode('saiyan');
+        });
+      });
+
+      let lastTs = performance.now();
+      function loop(now) {
+        const rawDt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
+        lastTs = now;
+        const dt = (slowMo && stageMode === 'saiyan') ? rawDt * 0.5 : rawDt;
+        updateMainStage(dt);
+        renderMainStage();
+        miniDemos.forEach((st) => updateAndRenderMini(st, rawDt));
+        requestAnimationFrame(loop);
+      }
+
+      stageNotesEl.innerHTML = MODE_NOTES.saiyan;
+      Art.preloadImages(null, () => {
+        initMiniDemos();
+        loadingMask.classList.add('hidden');
+        updateStatusLabel();
+        requestAnimationFrame(loop);
+      });
+    })();
+  </script>
+</body>
+</html>

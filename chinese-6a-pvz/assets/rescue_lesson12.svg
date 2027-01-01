@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <ellipse cx="256" cy="448" rx="174" ry="26" fill="#0f172a" opacity="0.35"/>
+  <!-- Giant Pumpkin & Stub on Retro Handcar -->
+  <ellipse cx="222" cy="202" rx="68" ry="52" fill="#f97316" stroke="#431407" stroke-width="7"/>
+  <path d="M 212 152 L 218 124 L 234 126 L 230 152 Z" fill="#15803d" stroke="#052e16" stroke-width="5"/>
+  <rect x="282" y="156" width="96" height="86" rx="8" fill="#fef3c7" stroke="#78350f" stroke-width="6" stroke-dasharray="8 5"/>
+  <text x="330" y="210" font-size="28" font-weight="900" text-anchor="middle" fill="#7c2d12">存根</text>
+  <!-- Railway Handcar Platform -->
+  <rect x="86" y="256" width="340" height="58" rx="12" fill="#0284c7" stroke="#0f172a" stroke-width="8"/>
+  <rect x="112" y="274" width="288" height="16" fill="#fde047" stroke="#78350f" stroke-width="3"/>
+  <path d="M 102 266 L 44 228" stroke="#334155" stroke-width="18" stroke-linecap="round"/>
+  <!-- Iron Railway Wheels -->
+  <g stroke="#0f172a" stroke-width="8">
+    <circle cx="166" cy="390" r="54" fill="#64748b"/>
+    <circle cx="166" cy="390" r="20" fill="#e2e8f0"/>
+    <circle cx="344" cy="390" r="54" fill="#64748b"/>
+    <circle cx="344" cy="390" r="20" fill="#e2e8f0"/>
+  </g>
+</svg>

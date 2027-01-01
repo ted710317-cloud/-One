@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230f172a' stroke='%23fde047' stroke-width='4'/%3E%3Ctext x='32' y='43' font-size='34' text-anchor='middle'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E" />
+  <title>翰林六上國語大作戰：2.5D 冒險大地圖</title>
+  <link rel="stylesheet" href="./style.css?v=20270101b">
+</head>
+<body>
+  <!-- ===== VIEW 1: 六關選關大地圖 ===== -->
+  <div class="map-shell" id="worldMapView">
+    <header class="top-bar">
+      <div class="brand-group">
+        <a href="../" class="btn-back" title="返回教學工坊大廳">🏠 返回大廳</a>
+        <div class="title-badge">
+          <span class="lesson-tag">翰林國語 6上</span>
+          <h1 class="title-text">第 6～12 課期末考 × 閱讀冒險大地圖</h1>
+        </div>
+      </div>
+      <div class="top-controls">
+        <span class="student-badge-pill" id="mapStudentBadge">👤 尚未登入</span>
+        <button class="ctrl-btn" id="btnStudentLoginOpen">🔑 學生登入</button>
+        <button class="ctrl-btn" id="btnTestModeOpen" title="免輸入班級座號密碼直接試玩，答題不會寫入後臺紀錄">🧪 測試模式</button>
+        <a class="ctrl-btn btn-teacher-link" href="./saiyan-preview.html" title="認識 5 種砲塔、4 種靈石與超級賽亞人動畫圖鑑">📖 遊戲圖鑑</a>
+        <a class="ctrl-btn btn-teacher-link" href="./teacher.html" title="開啟教師管理與答題分析後臺">👨‍🏫 教師後臺</a>
+        <button class="ctrl-btn" id="btnMapViewMode" title="切換手機直式放大捲動／全景模式">📱 直式</button>
+        <button class="ctrl-btn" id="btnMapSound">🔊 音效</button>
+      </div>
+    </header>
+
+    <div class="map-canvas-wrap">
+      <div class="map-banner">
+        <div class="map-hero-text">
+          <h2>🗺️ 翰林六上國語・2.5D 立體冒險大地圖</h2>
+          <p>跟著站在起點的「朕老師」出發！點擊地圖各立體地標前往挑戰，完成第 6～12 課後開啟「大立體書・期末無限總複習」！</p>
+        </div>
+        <div class="map-stats-pill" id="mapStatsPill">⭐ 已收集星星：0 / 21</div>
+      </div>
+
+      <div class="map-scroll-viewport" id="mapScrollViewport">
+        <div class="map-board" id="mapBoard">
+          <svg class="map-path-svg" viewBox="0 0 1000 500" preserveAspectRatio="none">
+            <path d="M 70 360 C 115 390, 155 405, 190 395 C 165 340, 150 280, 160 235 C 205 180, 255 145, 300 135 C 345 190, 375 270, 400 315 C 445 260, 485 185, 520 155 C 555 215, 585 305, 610 350 C 655 295, 690 220, 720 185 C 755 235, 775 300, 800 340 C 835 280, 870 215, 900 165"
+                  fill="none" stroke="rgba(92, 52, 20, 0.44)" stroke-width="18" stroke-linecap="round"/>
+            <path d="M 70 360 C 115 390, 155 405, 190 395 C 165 340, 150 280, 160 235 C 205 180, 255 145, 300 135 C 345 190, 375 270, 400 315 C 445 260, 485 185, 520 155 C 555 215, 585 305, 610 350 C 655 295, 690 220, 720 185 C 755 235, 775 300, 800 340 C 835 280, 870 215, 900 165"
+                  fill="none" stroke="rgba(255, 245, 190, 0.86)" stroke-width="7.5" stroke-dasharray="15 13" stroke-linecap="round"/>
+          </svg>
+          <!-- 朕老師 Q 版全身 2D HD 公仔（初始站於地圖左下海岸出發點） -->
+          <div class="map-hero-zhen" id="mapHeroZhen" style="left:7%;top:72%;">
+            <div class="hero-zhen-shadow"></div>
+            <img class="hero-zhen-img" id="heroZhenImg" src="./assets/zhen_hd_front.png" alt="朕老師 Q版全身公仔">
+            <span class="hero-zhen-tag" id="heroZhenTag">🚩 朕老師出發！</span>
+          </div>
+          <!-- 關卡節點由 JS 動態填入 -->
+        </div>
+      </div>
+
+      <!-- 手機直式大地圖左右捲動控制列 -->
+      <div class="pan-nav-bar" id="mapPanBar">
+        <button type="button" class="pan-quick-btn" id="btnMapPanLeft">◀ 0～6課</button>
+        <input type="range" class="pan-range-slider" id="mapPanRange" min="0" max="1000" value="0" aria-label="左右移動大地圖視野">
+        <button type="button" class="pan-quick-btn" id="btnMapPanMid">7～10課</button>
+        <button type="button" class="pan-quick-btn" id="btnMapPanRight">11～總複習 ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== VIEW 2: 戰鬥舞台 ===== -->
+  <div class="app-shell view-hidden" id="battleView">
+    <header class="top-bar">
+      <div class="brand-group">
+        <button type="button" class="btn-back" id="btnBackToMap" title="返回六關大地圖">🗺️ 回地圖</button>
+        <div class="title-badge">
+          <span class="lesson-tag" id="battleLessonTag">第 1 關・第 6 課</span>
+          <h1 class="title-text" id="battleTitleText">善用自嘲展現幽默：脫口秀聚光燈保衛戰</h1>
+        </div>
+      </div>
+      <div class="top-controls">
+        <span class="student-badge-pill" id="battleStudentBadge">👤 未登入</span>
+        <span class="review-counter-pill" id="reviewCounterPill">📚 複習進度：0 / 18 題</span>
+        <button class="ctrl-btn" id="btnBattleViewMode" title="切換手機直式放大捲動／全景模式">📱 直式</button>
+        <button class="ctrl-btn" id="btnNotes" title="課文與字詞小抄">📖 筆記</button>
+        <button class="ctrl-btn" id="btnSpeed" title="切換遊戲速度">⏩ 1x</button>
+        <button class="ctrl-btn" id="btnSound" title="開關音效">🔊</button>
+        <button class="ctrl-btn" id="btnPause" title="暫停／繼續">⏸️</button>
+      </div>
+    </header>
+
+    <!-- Command Tray -->
+    <section class="command-tray" aria-label="植物卡槽與元素靈石槽">
+      <div class="tray-utility-group">
+        <div class="sun-meter" title="目前擁有的陽光能量">
+          <div class="sun-meter-top">☀️ 陽光</div>
+          <div class="sun-count" id="sunCount">150</div>
+        </div>
+
+        <button class="btn-quiz-sun" id="btnQuizSun" title="回答第六課國語題目，獲得陽光與元素靈石">
+          <span class="btn-quiz-main">✍️ 答題拿靈石</span>
+          <span class="btn-quiz-sub">暫停 +100☀️ ＋靈石</span>
+        </button>
+
+        <div class="stone-dock" title="點擊靈石，再點草地上的植物進行元素附魔">
+          <span class="stone-dock-label">靈石</span>
+          <div class="stone-slots" id="stoneSlots"></div>
+        </div>
+
+        <button class="btn-shovel" id="btnShovel" title="移除草地上的植物">
+          <span>🪴</span>
+          <span>鏟除</span>
+        </button>
+      </div>
+
+      <div class="seed-cards" id="seedCards"></div>
+    </section>
+
+    <!-- Main 37° Perspective Canvas Stage -->
+    <main class="stage-frame" id="stageFrame">
+      <div class="stage-scroll-viewport" id="stageScrollViewport">
+        <canvas id="gameCanvas" width="1120" height="640"></canvas>
+      </div>
+
+      <div class="landscape-tip" id="landscapeTip">
+        <span>📱 8×5 大戰場建議「橫放手機」遊玩，格子更大更好點！</span>
+        <button type="button" id="btnCloseLandscapeTip" aria-label="關閉提示">✕</button>
+      </div>
+
+      <div class="boss-bar-wrap" id="bossBarWrap">
+        <span class="boss-bar-name" id="bossBarName">🏴‍☠️ 渡船船長 Boss</span>
+        <div class="boss-bar-track"><div class="boss-bar-fill" id="bossBarFill"></div></div>
+      </div>
+
+      <div class="wave-banner" id="waveBanner">⚠️ 一大波小殭屍逼近中！</div>
+
+      <!-- Interactive Step-by-Step Tutorial Coach Card -->
+      <div class="tutorial-coach" id="tutorialCoach">
+        <div class="tut-coach-head">
+          <span class="tut-step-pill" id="tutStepPill">🎓 新手引導・步驟 1 / 7</span>
+          <span class="tut-coach-title" id="tutCoachTitle">認識 5 位植物砲塔夥伴</span>
+          <button type="button" class="tut-toggle-btn" id="btnTutToggle" title="收合／展開教學提示">🔽</button>
+        </div>
+        <div class="tut-coach-body" id="tutCoachBody">
+          <p class="tut-coach-desc" id="tutCoachDesc"></p>
+          <div class="tut-ref-grid" id="tutRefGrid"></div>
+          <div class="tut-coach-actions" id="tutCoachActions">
+            <button type="button" class="tut-next-btn" id="btnTutNext">下一步 ▶</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-hud-bottom">
+        <div class="hero-tier-pill" id="heroTierPill">⭐ Lv.1 守衛・再對 2 題覺醒</div>
+        <div class="hud-hint" id="hudHint">💡 點選靈石附魔植物；「太陽花＋豌豆」或「堅果＋雙星」可同格合體！</div>
+        <div class="wave-progress-box">
+          <span class="wave-label" id="waveLabel">第 1 / 3 波</span>
+          <div class="wave-bar"><div class="wave-bar-fill" id="waveBarFill"></div></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- 手機直式專用：左右視野大捲軸條與快切鍵（杜絕草地誤觸） -->
+    <div class="pan-nav-bar battle-pan-bar" id="battlePanBar">
+      <button type="button" class="pan-quick-btn" id="btnBattlePanLeft">🏠 左守城<span class="pan-alert-dot" id="alertPanLeft"></span></button>
+      <input type="range" class="pan-range-slider" id="battlePanRange" min="0" max="1000" value="0" aria-label="左右移動戰場視野">
+      <button type="button" class="pan-quick-btn" id="btnBattlePanMid">🎯 中段</button>
+      <button type="button" class="pan-quick-btn" id="btnBattlePanRight">⛵ 右出怪<span class="pan-alert-dot" id="alertPanRight"></span></button>
+    </div>
+  </div>
+
+  <!-- Intro Modal -->
+  <div class="modal-backdrop" id="introModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span class="badge-pill" id="introBadgePill">🏫 第 1 關・翰林國語六上第六課</span>
+        <span class="streak-pill" id="introDurationPill">⏱️ 約 6～8 分鐘・30 題精選題庫</span>
+      </div>
+      <div class="intro-hero">
+        <h2 id="introTitle">🎤 《善用自嘲展現幽默》8×5 大地圖保衛戰</h2>
+        <p id="introDesc">擴大為 <b>5 排 × 8 欄（40 格）</b>！共有 <b>120 隻循序漸進怪物潮</b>＋<b>右側上／中／下隨機路線登陸</b>的復活 Boss，同一砲塔累積 <b>3 顆靈石巨化</b>、累積滿 <b>5 顆靈石（可重複！）</b>即可覺醒 <b>⚡超級賽亞人</b>！</p>
+      </div>
+      <div class="guide-grid">
+        <div class="guide-item">
+          <strong>1. ✍️ 答題賺陽光＋4 選 1 挑靈石</strong>
+          4 個波次轉場會自動考 2 題保底，平常也可隨時點「答題拿靈石」！答對可拿 <b>+100☀️</b>，並從 <b>4 種靈石自由挑 1 顆</b>！
+        </div>
+        <div class="guide-item">
+          <strong>2. ⚡ 累積 5 顆靈石 ➔ 超級賽亞人變身！</strong>
+          不限元素、可重複累積！裝滿 <b>3 顆靈石</b>先變大 1.38 倍，累積到 <b>5 顆靈石</b>立即變身超級賽亞人：碗豆轟出 <b>🔥元氣彈</b>、寒冰射出 <b>⚡龜派氣功</b>！
+        </div>
+        <div class="guide-item">
+          <strong id="introRescueTitle">3. 🌟 15 題狂熱＋渡輪防線</strong>
+          <span id="introRescueDesc">答對 15 題啟動全體狂熱覺醒！每排有 1 台淡水渡輪保底，萬一被突破還有 1 次「急救復活」機會！</span>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <a class="btn-secondary" href="./saiyan-preview.html" style="text-decoration:none;">⚡ 看砲塔與必殺技動畫介紹</a>
+        <button class="btn-secondary" id="btnIntroNotes">📖 先看第六課筆記</button>
+        <button class="btn-primary" id="btnStartGame" disabled>⏳ 角色圖鑑載入中…</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quiz Modal -->
+  <div class="modal-backdrop" id="quizModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span class="badge-pill" id="quizCategory">課文理解</span>
+        <span class="streak-pill" id="quizStreak">連對 0 題・+100☀️</span>
+      </div>
+      <div class="quiz-question" id="quizQuestion">載入題目中…</div>
+      <div class="quiz-options" id="quizOptions"></div>
+      <div class="quiz-feedback" id="quizFeedback"></div>
+      <div class="stone-picker-box" id="stonePickerBox">
+        <div class="stone-picker-title">💎 答對獎勵！請自由挑選 1 顆「元素靈石」（不限種類可重複：累積 3 顆巨化、累積 5 顆覺醒超級賽亞人！）：</div>
+        <div class="stone-choices" id="stoneChoices"></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-primary" id="btnQuizContinue" style="display:none;">繼續 ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notes Modal -->
+  <div class="modal-backdrop" id="notesModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span class="badge-pill" id="notesModalTitle">📖 第六課《善用自嘲展現幽默》重點與合體秘笈</span>
+        <button class="btn-secondary" id="btnCloseNotes" style="min-height:38px;padding:4px 12px;">關閉 ✕</button>
+      </div>
+      <div id="notesBody"></div>
+    </div>
+  </div>
+
+  <!-- Stage Preview Modal (for Lessons 8-12 on Map) -->
+  <div class="modal-backdrop" id="comingModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span class="badge-pill" id="comingBadge">籌備中關卡</span>
+        <button class="btn-secondary" id="btnCloseComing" style="min-height:38px;padding:4px 12px;">關閉 ✕</button>
+      </div>
+      <div class="intro-hero">
+        <div class="coming-preview-wrap" id="comingPreviewWrap"></div>
+        <h2 id="comingTitle">第 8 課《安平古堡參觀記》</h2>
+        <p id="comingDesc"></p>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-primary" id="btnComingOk">了解！先去挑戰第 1 關</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Result Modal -->
+  <div class="modal-backdrop" id="resultModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span class="badge-pill" id="resultBadge">🎉 闖關成功</span>
+        <span class="streak-pill" id="resultStars">⭐⭐⭐</span>
+      </div>
+      <div class="intro-hero">
+        <h2 id="resultTitle">太棒了！成功守護紅毛城！</h2>
+        <p id="resultDesc"></p>
+      </div>
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="stat-val" id="statCorrect">0 / 0</div>
+          <div class="stat-lbl">國語答對題數</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="statAccuracy">0%</div>
+          <div class="stat-lbl">答題正確率</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="statDefeated">0</div>
+          <div class="stat-lbl">擊退小殭屍數</div>
+        </div>
+      </div>
+      <div id="wrongReviewBox"></div>
+      <div class="modal-actions">
+        <button class="btn-secondary" id="btnResultMap">🗺️ 回冒險地圖</button>
+        <button class="btn-primary" id="btnTutorialNextStage" style="display:none;">🚀 立即挑戰第 1 關《善用自嘲展現幽默》！</button>
+        <button class="btn-primary" id="btnReplay">🔄 再玩一次</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Student Login Modal (班級・座號・密碼) -->
+  <div class="modal-backdrop" id="studentLoginModal">
+    <div class="modal-card" style="max-width:480px;">
+      <div class="modal-header">
+        <span class="badge-pill">🎓 學生答題身分登入</span>
+        <button class="btn-secondary" id="btnCloseLogin" style="min-height:36px;padding:4px 12px;">取消 ✕</button>
+      </div>
+      <div class="intro-hero" style="margin-bottom:10px;">
+        <h2>✍️ 填寫班級、座號與密碼</h2>
+        <p>登入後，您本場每題的作答結果與正確率都會安全記錄給老師查看喔！</p>
+      </div>
+      <form id="studentLoginForm" class="login-form-grid">
+        <div class="login-field">
+          <label for="loginClass">班級（例：601 或 六甲）</label>
+          <input type="text" id="loginClass" required maxlength="16" placeholder="例如：601" autocomplete="off">
+        </div>
+        <div class="login-field">
+          <label for="loginSeat">座號（1～45）</label>
+          <input type="number" id="loginSeat" required min="1" max="60" placeholder="例如：5">
+        </div>
+        <div class="login-field login-field-full">
+          <label for="loginPwd">個人密碼（首次登入可直接自訂並自動綁定！）</label>
+          <input type="password" id="loginPwd" required minlength="2" maxlength="32" placeholder="輸入您的個人密碼">
+        </div>
+        <div class="login-tip-box login-field-full">
+          💡 <b>密碼小提醒：</b>第一次輸入該「班級＋座號」的密碼時，系統會為您<b>記住這組專屬密碼</b>；之後答題須輸入相同密碼（忘記密碼可請老師在教師後臺重設）。
+        </div>
+        <div class="login-feedback login-field-full" id="loginFeedback"></div>
+        <div class="modal-actions login-field-full" style="margin-top:4px;flex-direction:column;gap:8px;">
+          <button type="submit" class="btn-primary" id="btnLoginSubmit" style="width:100%;">✅ 登入並開始答題</button>
+          <button type="button" class="btn-secondary" id="btnEnterTestMode" style="width:100%;">🧪 測試模式（不記錄成績・直接試玩）</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="./questions.js?v=20270101d"></script>
+  <script src="./config.js?v=20261231k"></script>
+  <script src="./backend.js?v=20261231n"></script>
+  <script src="./audio.js?v=20261231a"></script>
+  <script src="./art.js?v=20270101d"></script>
+  <script src="./game.js?v=20270101d"></script>
+</body>
+</html>

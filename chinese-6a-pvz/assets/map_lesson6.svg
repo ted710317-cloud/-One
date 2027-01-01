@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="curtainL6" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#7f1d1d"/>
+    </linearGradient>
+    <linearGradient id="stageWoodL6" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#78350f"/>
+    </linearGradient>
+    <linearGradient id="spotBeamL6" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fef08a" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#fde047" stop-opacity="0.08"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="256" cy="456" rx="188" ry="26" fill="#0f172a" opacity="0.38"/>
+  <!-- Stage Backdrop Frame -->
+  <rect x="76" y="106" width="360" height="270" rx="22" fill="#451a03" stroke="#291206" stroke-width="10"/>
+  <rect x="96" y="126" width="320" height="230" rx="14" fill="#9a3412"/>
+  <!-- Spotlight Beam -->
+  <polygon points="256,126 146,356 366,356" fill="url(#spotBeamL6)"/>
+  <!-- Red Velvet Curtains -->
+  <path d="M 92 122 L 178 122 Q 148 240 120 356 L 92 356 Z" fill="url(#curtainL6)" stroke="#450a0a" stroke-width="6"/>
+  <path d="M 420 122 L 334 122 Q 364 240 392 356 L 420 356 Z" fill="url(#curtainL6)" stroke="#450a0a" stroke-width="6"/>
+  <!-- Top Arch Pelmet -->
+  <path d="M 76 118 Q 166 154 256 124 Q 346 154 436 118 L 436 92 L 76 92 Z" fill="#dc2626" stroke="#450a0a" stroke-width="7"/>
+  <!-- Stage Floor -->
+  <path d="M 46 356 L 466 356 L 444 432 L 68 432 Z" fill="url(#stageWoodL6)" stroke="#451a0a" stroke-width="8"/>
+  <rect x="60" y="388" width="392" height="14" fill="#fbbf24" stroke="#78350f" stroke-width="4"/>
+  <!-- Retro Stand Microphone -->
+  <ellipse cx="256" cy="378" rx="44" ry="12" fill="#334155" stroke="#0f172a" stroke-width="5"/>
+  <rect x="249" y="232" width="14" height="146" rx="6" fill="#cbd5e1" stroke="#1e293b" stroke-width="5"/>
+  <rect x="234" y="180" width="44" height="58" rx="22" fill="#e2e8f0" stroke="#1e293b" stroke-width="6"/>
+  <line x1="238" y1="200" x2="274" y2="200" stroke="#475569" stroke-width="4"/>
+  <line x1="238" y1="214" x2="274" y2="214" stroke="#475569" stroke-width="4"/>
+  <!-- Laughing Sparkle Badges -->
+  <circle cx="152" cy="212" r="24" fill="#fde047" stroke="#854d0e" stroke-width="5"/>
+  <text x="152" y="221" font-size="26" font-weight="900" text-anchor="middle" fill="#7c2d12">笑</text>
+  <circle cx="360" cy="212" r="24" fill="#fde047" stroke="#854d0e" stroke-width="5"/>
+  <text x="360" y="221" font-size="26" font-weight="900" text-anchor="middle" fill="#7c2d12">妙</text>
+</svg>
