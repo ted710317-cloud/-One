@@ -3440,21 +3440,78 @@
     document.getElementById('statDefeated').textContent = `${state.defeatedCount}`;
 
     const wrongBox = document.getElementById('wrongReviewBox');
+    const lockHintEl = document.getElementById('resultLockHint');
+    const btnResultMapEl = document.getElementById('btnResultMap');
+    const btnReplayEl = document.getElementById('btnReplay');
+    const setResultActionLock = (locked, reviewedCnt = 0, totalCnt = 0) => {
+      [btnResultMapEl, btnReplayEl, btnTutorialNextStageEl].forEach((btn) => {
+        if (btn) btn.disabled = locked;
+      });
+      if (!lockHintEl) return;
+      if (totalCnt <= 0) {
+        lockHintEl.style.display = 'none';
+        return;
+      }
+      lockHintEl.style.display = 'block';
+      if (locked) {
+        const left = Math.max(0, totalCnt - reviewedCnt);
+        lockHintEl.className = 'result-lock-hint';
+        lockHintEl.textContent = `🔒 請先逐題看過並勾選上方錯題小複習（還差 ${left} 題），勾完後才能回地圖或再玩一次喔！`;
+      } else {
+        lockHintEl.className = 'result-lock-hint is-done';
+        lockHintEl.textContent = '🎉 錯題已全部複習完畢！現在可以點選下方「回冒險地圖」或「再玩一次」囉！';
+      }
+    };
+
     if (state.wrongLog.length === 0) {
       wrongBox.innerHTML = `<div class="quiz-feedback show is-ok">🌟 本次作答完全零失誤，超強的《${prof.title}》小專家！</div>`;
+      setResultActionLock(false, 0, 0);
     } else {
+      const totalWrong = state.wrongLog.length;
       wrongBox.innerHTML = `
-        <p style="font-weight:900;color:#7c2d12;margin-top:6px;">📝 錯題小複習（共 ${state.wrongLog.length} 題）：</p>
+        <div class="wrong-review-head">
+          <p class="wrong-review-title">📝 錯題小複習（共 ${totalWrong} 題，請逐題看過並打勾）：</p>
+          <span class="wrong-progress-pill" id="wrongProgressPill">已複習 0 / ${totalWrong} 題</span>
+        </div>
         <div class="wrong-list">
-          ${state.wrongLog.map((w) => `
-            <div class="wrong-item">
-              <div><b>題目：</b>${w.prompt}</div>
-              <div><strong>正確答案：${w.correctText}</strong></div>
-              <div>${w.explanation}</div>
-            </div>
+          ${state.wrongLog.map((w, idx) => `
+            <label class="wrong-item" data-wrong-idx="${idx}">
+              <span class="wrong-check-wrap">
+                <input type="checkbox" class="wrong-check" data-wrong-idx="${idx}" aria-label="已複習第 ${idx + 1} 題錯題">
+                <span class="wrong-check-tag">未讀</span>
+              </span>
+              <div class="wrong-body">
+                <div><b>第 ${idx + 1} 題：</b>${w.prompt}</div>
+                <div><strong>正確答案：${w.correctText}</strong></div>
+                <div>${w.explanation}</div>
+              </div>
+            </label>
           `).join('')}
         </div>
       `;
+
+      const pillEl = document.getElementById('wrongProgressPill');
+      const checkboxes = Array.from(wrongBox.querySelectorAll('.wrong-check'));
+      setResultActionLock(true, 0, totalWrong);
+
+      checkboxes.forEach((cb) => {
+        cb.addEventListener('change', () => {
+          const card = cb.closest('.wrong-item');
+          const tag = card?.querySelector('.wrong-check-tag');
+          card?.classList.toggle('reviewed', cb.checked);
+          if (tag) tag.textContent = cb.checked ? '已看' : '未讀';
+
+          const reviewedCount = checkboxes.filter((box) => box.checked).length;
+          const allDone = reviewedCount >= totalWrong;
+          if (pillEl) {
+            pillEl.textContent = allDone ? `✅ 已全部複習 (${reviewedCount}/${totalWrong})` : `已複習 ${reviewedCount} / ${totalWrong} 題`;
+            pillEl.classList.toggle('is-done', allDone);
+          }
+          if (allDone) window.gameAudio.playCorrect();
+          else window.gameAudio.playSelect();
+          setResultActionLock(!allDone, reviewedCount, totalWrong);
+        });
+      });
     }
     updateUI();
     resultModal.classList.add('open');
