@@ -33,8 +33,8 @@
       fortName: '紅毛城訓練場',
       theme: 'tamsui',
       introBadge: '🎓 第 0 關・第一次玩必學新手訓練',
-      introTitle: '🎯 跟著一步一步學：架炮塔、拿靈石、三系巨化！',
-      introDesc: '只要 <b>1～2 分鐘</b>！帶你親自練習「<b>5 種砲塔作用</b>」、「<b>答題拿靈石</b>」、「<b>4 種元素特殊攻擊</b>」與「<b>3 靈石升級變大</b>」，學完就能直接挑戰第 7 課！',
+      introTitle: '🎯 跟著 8 步驟一步一步學：架炮塔、拿靈石、三系巨化 ➔ 超級賽亞人！',
+      introDesc: '只要 <b>1～2 分鐘</b>！帶你親自練習「<b>5 種砲塔作用</b>」、「<b>4 選 1 答題拿靈石</b>」、「<b>3 靈石三系巨化</b>」與「<b>第 2 輪同 3 顆靈石覺醒⚡超級賽亞人</b>」，學完就能挑戰第 7 課！',
       introStartBtn: '🎓 開始新手教學！',
       notesBtn: '📖 看砲塔與靈石圖鑑',
       notesTitle: '📖 第 0 關《新手訓練營》砲塔與靈石圖鑑',
@@ -61,7 +61,7 @@
       theme: 'tamsui',
       introBadge: '🏫 第 1 關・康軒國語三上第七課',
       introTitle: '🌅 《淡水小鎮》8×5 大地圖保衛戰',
-      introDesc: '擴大為 <b>5 排 × 8 欄（40 格）</b>！共有 <b>100 隻加速怪物潮</b>＋<b>右側上／中／下隨機路線登陸</b>的復活 Boss，集滿 <b>3 種不同元素靈石</b> 還能讓砲塔巨化升級變大！',
+      introDesc: '擴大為 <b>5 排 × 8 欄（40 格）</b>！共有 <b>120 隻高密度怪物潮</b>＋<b>右側上／中／下隨機路線登陸</b>的復活 Boss，先集滿 <b>3 種不同靈石巨化</b>，再集第 2 輪相同 3 顆就能覺醒 <b>⚡超級賽亞人</b>！',
       introStartBtn: '🚀 開始第一關！',
       notesBtn: '📖 先看第 7 課筆記',
       notesTitle: '📖 第七課《淡水小鎮》重點與合體秘笈',
@@ -88,7 +88,7 @@
       theme: 'anping',
       introBadge: '🏫 第 2 關・康軒國語三上第八課',
       introTitle: '🏯 《安平古堡參觀記》8×5 大地圖保衛戰',
-      introDesc: '守衛臺南 <b>安平古堡</b>！迎戰 <b>100 隻</b> 荷蘭水手、火槍兵、重盾炮手、東印度衛兵與 <b>右側上／中／下隨機路線登陸・4 格狂暴復活「荷蘭艦隊船長」</b>！邊答閱讀理解與句型題、邊用三系靈石巨化砲塔退敵！',
+      introDesc: '守衛臺南 <b>安平古堡</b>！迎戰 <b>120 隻</b> 荷蘭水手、火槍兵、重盾炮手、東印度衛兵與 <b>右側上／中／下隨機路線登陸・4 格狂暴復活「荷蘭艦隊船長」</b>！邊答閱讀理解與句型題、邊讓砲塔巨化並覺醒超級賽亞人退敵！',
       introStartBtn: '🚀 開始第二關！',
       notesBtn: '📖 先看第 8 課筆記',
       notesTitle: '📖 第八課《安平古堡參觀記》重點與合體秘笈',
@@ -115,7 +115,7 @@
       theme: 'mataian',
       introBadge: '🏫 第 3 關・康軒國語三上第九課',
       introTitle: '🐟 《馬太鞍的巴拉告》8×5 濕地保衛戰',
-      introDesc: '守護花蓮 <b>馬太鞍溼地巴拉告魚屋</b>！擊退 <b>100 隻</b> 白鷺鷥、水蛇王、鐵甲螯蟹、泥澤大野豬與 <b>右側上／中／下隨機路線登陸・4 格狂暴復活「巨型蒼鷺王」</b>，每排還有「🛶 阿美族竹筏」保底救援！',
+      introDesc: '守護花蓮 <b>馬太鞍溼地巴拉告魚屋</b>！擊退 <b>120 隻</b> 白鷺鷥、水蛇王、鐵甲螯蟹、泥澤大野豬與 <b>右側上／中／下隨機路線登陸・4 格狂暴復活「巨型蒼鷺王」</b>，每排還有「🛶 阿美族竹筏」保底救援！',
       introStartBtn: '🚀 開始第三關！',
       notesBtn: '📖 先看第 9 課筆記',
       notesTitle: '📖 第九課《馬太鞍的巴拉告》重點與合體秘笈',
@@ -142,7 +142,7 @@
       theme: 'foxforest',
       introBadge: '🏫 第 4 關・康軒國語三上第十課',
       introTitle: '🦊 《狐狸的故事》8×5 森林保衛戰',
-      introDesc: '守衛《伊索寓言》葡萄園！迎戰 <b>100 隻</b> 頑皮小狐狸、狡猾大烏鴉、葡萄木桶狐狸、巨牙大灰狼與 <b>右側上／中／下隨機路線登陸・4 格狂暴復活「千計九尾狐大王」</b>，萬一失守還有「🍇 滾動葡萄車」衝鋒救援！',
+      introDesc: '守衛《伊索寓言》葡萄園！迎戰 <b>120 隻</b> 頑皮小狐狸、狡猾大烏鴉、葡萄木桶狐狸、巨牙大灰狼與 <b>右側上／中／下隨機路線登陸・4 格狂暴復活「千計九尾狐大王」</b>，萬一失守還有「🍇 滾動葡萄車」衝鋒救援！',
       introStartBtn: '🚀 開始第四關！',
       notesBtn: '📖 先看第 10 課筆記',
       notesTitle: '📖 第十課《狐狸的故事》重點與合體秘笈',
@@ -169,7 +169,7 @@
       theme: 'giantforest',
       introBadge: '🏫 第 5 關・康軒國語三上第十一課',
       introTitle: '🌳 《巨人的花園》8×5 四季庭園保衛戰',
-      introDesc: '守護<b>巨人的春天花園</b>！擊退 <b>100 隻</b> 冰霜雪球怪、寒風冰錐精靈、高牆石磚守衛、冰封枯樹巨人與 <b>右側上／中／下隨機路線登陸・4 格狂暴復活「嚴冬冰雹魔王」</b>，各排還有「🌸 春風花球車」救援退敵！',
+      introDesc: '守護<b>巨人的春天花園</b>！擊退 <b>120 隻</b> 冰霜雪球怪、寒風冰錐精靈、高牆石磚守衛、冰封枯樹巨人與 <b>右側上／中／下隨機路線登陸・4 格狂暴復活「嚴冬冰雹魔王」</b>，各排還有「🌸 春風花球車」救援退敵！',
       introStartBtn: '🚀 開始第五關！',
       notesBtn: '📖 先看第 11 課筆記',
       notesTitle: '📖 第十一課《巨人的花園》重點與合體秘笈',
@@ -196,7 +196,7 @@
       theme: 'catfarm',
       introBadge: '🏫 第 6 關・康軒國語三上第十二課',
       introTitle: '🐱 《模仿貓》8×5 動物才藝農場戰',
-      introDesc: '守衛熱鬧的<b>晨曦動物農場</b>！迎戰 <b>100 隻</b> 學步小鴨、紅冠大公雞、池塘大白鵝、巨牙啃果松鼠王與 <b>右側上／中／下隨機路線登陸・4 格狂暴復活「百變幻影模仿貓大王」</b>，失守時還有「🧶 彩虹毛線球車」衝鋒救援！',
+      introDesc: '守衛熱鬧的<b>晨曦動物農場</b>！迎戰 <b>120 隻</b> 學步小鴨、紅冠大公雞、池塘大白鵝、巨牙啃果松鼠王與 <b>右側上／中／下隨機路線登陸・4 格狂暴復活「百變幻影模仿貓大王」</b>，失守時還有「🧶 彩虹毛線球車」衝鋒救援！',
       introStartBtn: '🚀 開始第六關！',
       notesBtn: '📖 先看第 12 課筆記',
       notesTitle: '📖 第十二課《模仿貓》重點與合體秘笈',
@@ -303,116 +303,136 @@
       : window.LESSON7_DATA;
   }
 
-  // 每波速度倍率（8 欄長跑道配合大幅提速：1.25x -> 1.62x -> 2.00x）
+  // 每波速度倍率維持不變（8 欄長跑道：1.25x -> 1.62x -> 2.00x），僅提高出怪密度至 120 隻！
   const WAVE_SPEED_MULT = { 1: 1.25, 2: 1.62, 3: 2.00 };
 
-  // 8×5 大戰場：3 波共 100 隻（第1波 16 隻單線漸進 -> 第2波 28 隻雙線齊發 -> 第3波 56 隻百怪狂潮＋全地圖隨機現身 4 格復活 Boss）
+  // 8×5 大戰場：3 波共 120 隻（波速不變、登場密度提升：第1波 20 隻 -> 第2波 34 隻 -> 第3波 66 隻＋全地圖隨機現身 4 格復活 Boss）
   const WAVE_SCRIPT = [
-    // ===== 第 1 波（4s ~ 61s，16 隻，單線漸進，速度 1.25x） =====
+    // ===== 第 1 波（4s ~ 61s，20 隻，速度 1.25x，高密度暖身節奏） =====
     { time: 4, row: 2, type: 'mist', wave: 1 },
-    { time: 8, row: 1, type: 'mist', wave: 1 },
-    { time: 12, row: 3, type: 'mist', wave: 1 },
-    { time: 16, row: 0, type: 'mist', wave: 1 },
-    { time: 20, row: 4, type: 'mist', wave: 1 },
-    { time: 24, row: 2, type: 'hat', wave: 1 },
-    { time: 28, row: 1, type: 'mist', wave: 1 },
-    { time: 32, row: 3, type: 'hat', wave: 1 },
-    { time: 36, row: 0, type: 'mist', wave: 1 },
-    { time: 40, row: 4, type: 'hat', wave: 1 },
-    { time: 44, row: 2, type: 'hat', wave: 1 },
-    { time: 47, row: 1, type: 'mist', wave: 1 },
-    { time: 51, row: 3, type: 'pot', wave: 1 },
-    { time: 54, row: 0, type: 'hat', wave: 1 },
-    { time: 58, row: 4, type: 'mist', wave: 1 },
-    { time: 61, row: 2, type: 'hat', wave: 1 },
+    { time: 7, row: 1, type: 'mist', wave: 1 },
+    { time: 10, row: 3, type: 'mist', wave: 1 },
+    { time: 13, row: 0, type: 'mist', wave: 1 },
+    { time: 16, row: 4, type: 'mist', wave: 1 },
+    { time: 19, row: 2, type: 'hat', wave: 1 },
+    { time: 22, row: 1, type: 'mist', wave: 1 },
+    { time: 25, row: 3, type: 'hat', wave: 1 },
+    { time: 28, row: 0, type: 'mist', wave: 1 },
+    { time: 31, row: 4, type: 'hat', wave: 1 },
+    { time: 34, row: 2, type: 'hat', wave: 1 },
+    { time: 37, row: 1, type: 'mist', wave: 1 },
+    { time: 40, row: 3, type: 'pot', wave: 1 },
+    { time: 43, row: 0, type: 'hat', wave: 1 },
+    { time: 46, row: 4, type: 'mist', wave: 1 },
+    { time: 49, row: 2, type: 'hat', wave: 1 },
+    { time: 52, row: 1, type: 'hat', wave: 1 },
+    { time: 55, row: 3, type: 'mist', wave: 1 },
+    { time: 58, row: 4, type: 'pot', wave: 1 },
+    { time: 61, row: 0, type: 'hat', wave: 1 },
 
-    // ===== 第 2 波（67s ~ 133s，28 隻，雙線齊發，速度 1.62x，鐵桶與 4 隻巨力水手登場） =====
-    { time: 67, row: 1, type: 'hat', wave: 2, banner: '⚠️ 第 2 波！雙線齊發＋怪物加速 1.62 倍＋巨力水手來襲！' },
+    // ===== 第 2 波（67s ~ 133s，34 隻，速度維持 1.62x，高密度雙線／三線進攻＋巨力強敵） =====
+    { time: 67, row: 1, type: 'hat', wave: 2, banner: '⚠️ 第 2 波！高密度進攻＋巨力強敵來襲（波速維持 1.62x）！' },
     { time: 68, row: 3, type: 'mist', wave: 2 },
-    { time: 71, row: 0, type: 'pot', wave: 2 },
-    { time: 73, row: 4, type: 'hat', wave: 2 },
-    { time: 76, row: 2, type: 'pot', wave: 2 },
-    { time: 78, row: 1, type: 'mist', wave: 2 },
-    { time: 81, row: 2, type: 'brute', wave: 2 },
-    { time: 83, row: 0, type: 'hat', wave: 2 },
+    { time: 70, row: 0, type: 'pot', wave: 2 },
+    { time: 72, row: 4, type: 'hat', wave: 2 },
+    { time: 74, row: 2, type: 'pot', wave: 2 },
+    { time: 76, row: 1, type: 'mist', wave: 2 },
+    { time: 78, row: 3, type: 'hat', wave: 2 },
+    { time: 80, row: 2, type: 'brute', wave: 2 },
+    { time: 82, row: 0, type: 'hat', wave: 2 },
+    { time: 84, row: 4, type: 'mist', wave: 2 },
     { time: 86, row: 3, type: 'pot', wave: 2 },
-    { time: 88, row: 4, type: 'mist', wave: 2 },
-    { time: 91, row: 1, type: 'pot', wave: 2 },
-    { time: 93, row: 3, type: 'brute', wave: 2 },
-    { time: 96, row: 0, type: 'mist', wave: 2 },
-    { time: 98, row: 2, type: 'hat', wave: 2 },
-    { time: 100, row: 4, type: 'pot', wave: 2 },
-    { time: 103, row: 1, type: 'brute', wave: 2 },
-    { time: 105, row: 3, type: 'hat', wave: 2 },
-    { time: 108, row: 0, type: 'mist', wave: 2 },
-    { time: 110, row: 2, type: 'pot', wave: 2 },
-    { time: 112, row: 4, type: 'hat', wave: 2 },
-    { time: 115, row: 1, type: 'mist', wave: 2 },
-    { time: 117, row: 3, type: 'pot', wave: 2 },
-    { time: 119, row: 2, type: 'brute', wave: 2 },
-    { time: 122, row: 0, type: 'hat', wave: 2 },
-    { time: 124, row: 4, type: 'mist', wave: 2 },
-    { time: 127, row: 1, type: 'pot', wave: 2 },
-    { time: 130, row: 3, type: 'hat', wave: 2 },
-    { time: 133, row: 2, type: 'mist', wave: 2 },
+    { time: 88, row: 1, type: 'pot', wave: 2 },
+    { time: 90, row: 0, type: 'mist', wave: 2 },
+    { time: 92, row: 3, type: 'brute', wave: 2 },
+    { time: 94, row: 2, type: 'hat', wave: 2 },
+    { time: 96, row: 4, type: 'pot', wave: 2 },
+    { time: 98, row: 1, type: 'hat', wave: 2 },
+    { time: 100, row: 0, type: 'pot', wave: 2 },
+    { time: 102, row: 2, type: 'mist', wave: 2 },
+    { time: 104, row: 1, type: 'brute', wave: 2 },
+    { time: 106, row: 3, type: 'hat', wave: 2 },
+    { time: 108, row: 4, type: 'mist', wave: 2 },
+    { time: 110, row: 0, type: 'hat', wave: 2 },
+    { time: 112, row: 2, type: 'pot', wave: 2 },
+    { time: 114, row: 3, type: 'pot', wave: 2 },
+    { time: 116, row: 4, type: 'brute', wave: 2 },
+    { time: 118, row: 1, type: 'mist', wave: 2 },
+    { time: 120, row: 0, type: 'pot', wave: 2 },
+    { time: 122, row: 2, type: 'hat', wave: 2 },
+    { time: 124, row: 3, type: 'hat', wave: 2 },
+    { time: 126, row: 4, type: 'mist', wave: 2 },
+    { time: 128, row: 2, type: 'brute', wave: 2 },
+    { time: 130, row: 1, type: 'pot', wave: 2 },
+    { time: 133, row: 0, type: 'hat', wave: 2 },
 
-    // ===== 第 3 波（139s ~ 237s，56 隻，五線百怪狂潮，速度 2.00x，全地圖隨機空降 4 格復活 Boss＋後期 26 隻無雙清場潮） =====
-    { time: 139, row: 0, type: 'pot', wave: 3, banner: '🔥 第 3 波百怪狂潮開閘！全面 2 倍飆速！' },
+    // ===== 第 3 波（139s ~ 235s，66 隻，速度維持 2.00x，密集五線百二大軍＋隨機空降 4 格復活 Boss） =====
+    { time: 139, row: 0, type: 'pot', wave: 3, banner: '🔥 第 3 波密集狂潮開閘！集滿超級賽亞人迎擊大軍！' },
     { time: 140, row: 2, type: 'hat', wave: 3 },
     { time: 141, row: 4, type: 'pot', wave: 3 },
     { time: 142, row: 1, type: 'mist', wave: 3 },
-    { time: 144, row: 1, type: 'brute', wave: 3 },
-    { time: 146, row: 3, type: 'hat', wave: 3 },
-    { time: 148, row: 0, type: 'mist', wave: 3 },
-    { time: 150, row: 2, type: 'pot', wave: 3 },
-    { time: 152, row: 4, type: 'hat', wave: 3 },
+    { time: 143, row: 3, type: 'hat', wave: 3 },
+    { time: 145, row: 1, type: 'brute', wave: 3 },
+    { time: 146, row: 0, type: 'hat', wave: 3 },
+    { time: 148, row: 2, type: 'pot', wave: 3 },
+    { time: 149, row: 4, type: 'hat', wave: 3 },
+    { time: 151, row: 1, type: 'pot', wave: 3 },
+    { time: 152, row: 3, type: 'mist', wave: 3 },
     { time: 154, row: 3, type: 'brute', wave: 3 },
     { time: 155, row: 0, type: 'hat', wave: 3 },
-    { time: 156, row: 1, type: 'pot', wave: 3 },
-    { time: 158, row: 0, type: 'hat', wave: 3 },
+    { time: 156, row: 4, type: 'pot', wave: 3 },
+    { time: 157, row: 2, type: 'hat', wave: 3 },
+    { time: 159, row: 1, type: 'hat', wave: 3 },
     { time: 160, row: 2, type: 'brute', wave: 3 },
+    { time: 161, row: 0, type: 'pot', wave: 3 },
     { time: 162, row: 4, type: 'mist', wave: 3 },
-    { time: 164, row: 1, type: 'hat', wave: 3 },
-    { time: 166, row: 3, type: 'pot', wave: 3 },
+    { time: 164, row: 3, type: 'pot', wave: 3 },
+    { time: 165, row: 1, type: 'mist', wave: 3 },
+    { time: 167, row: 2, type: 'pot', wave: 3 },
     { time: 168, row: 0, type: 'brute', wave: 3 },
     { time: 169, row: 4, type: 'pot', wave: 3 },
     { time: 170, row: 2, type: 'hat', wave: 3 },
-    { time: 172, row: 4, type: 'pot', wave: 3 },
-    { time: 174, row: 1, type: 'mist', wave: 3 },
+    { time: 171, row: 3, type: 'hat', wave: 3 },
+    { time: 173, row: 1, type: 'pot', wave: 3 },
+    { time: 174, row: 4, type: 'mist', wave: 3 },
     { time: 176, row: 3, type: 'brute', wave: 3 },
-    { time: 178, row: 0, type: 'pot', wave: 3 },
-    { time: 180, row: 2, type: 'hat', wave: 3 },
-    { time: 182, row: 4, type: 'mist', wave: 3 },
+    { time: 177, row: 0, type: 'hat', wave: 3 },
+    { time: 178, row: 2, type: 'pot', wave: 3 },
+    { time: 180, row: 1, type: 'hat', wave: 3 },
+    { time: 181, row: 4, type: 'pot', wave: 3 },
     { time: 183, row: 2, type: 'pot', wave: 3 },
     { time: 184, row: 1, type: 'pot', wave: 3 },
+    { time: 185, row: 0, type: 'mist', wave: 3 },
     { time: 186, row: 3, type: 'hat', wave: 3 },
     { time: 192, row: 2, type: 'captain', wave: 3, banner: '🏴‍☠️ Boss 隨機空降突襲！' },
+    { time: 193, row: 1, type: 'hat', wave: 3 },
     { time: 194, row: 0, type: 'pot', wave: 3 },
     { time: 195, row: 2, type: 'mist', wave: 3 },
     { time: 196, row: 1, type: 'brute', wave: 3 },
     { time: 197, row: 3, type: 'hat', wave: 3 },
     { time: 198, row: 4, type: 'hat', wave: 3 },
-    { time: 200, row: 0, type: 'mist', wave: 3 },
-    { time: 201, row: 2, type: 'pot', wave: 3 },
+    { time: 199, row: 0, type: 'pot', wave: 3 },
+    { time: 200, row: 2, type: 'hat', wave: 3 },
+    { time: 201, row: 4, type: 'pot', wave: 3 },
     { time: 202, row: 3, type: 'brute', wave: 3 },
+    { time: 203, row: 1, type: 'pot', wave: 3 },
     { time: 204, row: 0, type: 'hat', wave: 3 },
     { time: 205, row: 1, type: 'pot', wave: 3 },
+    { time: 206, row: 2, type: 'pot', wave: 3 },
     { time: 207, row: 4, type: 'brute', wave: 3 },
     { time: 208, row: 2, type: 'hat', wave: 3 },
     { time: 210, row: 1, type: 'pot', wave: 3 },
     { time: 211, row: 3, type: 'mist', wave: 3 },
     { time: 213, row: 3, type: 'hat', wave: 3 },
     { time: 214, row: 0, type: 'brute', wave: 3 },
-    { time: 215, row: 2, type: 'mist', wave: 3 },
-    { time: 216, row: 0, type: 'pot', wave: 3 },
+    { time: 216, row: 2, type: 'mist', wave: 3 },
     { time: 218, row: 4, type: 'pot', wave: 3 },
     { time: 220, row: 1, type: 'hat', wave: 3 },
     { time: 222, row: 2, type: 'brute', wave: 3 },
-    { time: 224, row: 3, type: 'pot', wave: 3 },
-    { time: 227, row: 0, type: 'hat', wave: 3 },
-    { time: 230, row: 4, type: 'hat', wave: 3 },
-    { time: 233, row: 1, type: 'mist', wave: 3 },
-    { time: 236, row: 2, type: 'pot', wave: 3 }
+    { time: 225, row: 3, type: 'pot', wave: 3 },
+    { time: 228, row: 0, type: 'hat', wave: 3 },
+    { time: 231, row: 4, type: 'hat', wave: 3 },
+    { time: 235, row: 2, type: 'pot', wave: 3 }
   ];
 
   // 3 個自然節點 × 2 題 = 保底 6 題（加上主動補陽光與急救題，合計 15~20 題）
@@ -817,6 +837,10 @@
       enemies: [],
       bullets: [],
       arcs: [],
+      spiritBombs: [],
+      spiritExplosions: [],
+      kameBeams: [],
+      screenShake: 0,
       sunOrbs: [],
       particles: [],
       floats: [],
@@ -1089,9 +1113,9 @@
         slot.innerHTML = '<span style="font-size:12px;opacity:0.45;">空</span>';
       }
       stoneSlotsEl.appendChild(slot);
-      if (elemId && isTutorialStage() && (state.tutorialStep === 5 || state.tutorialStep === 6) && state.selectedStoneIdx === null) {
+      if (elemId && isTutorialStage() && (state.tutorialStep === 5 || state.tutorialStep === 6 || state.tutorialStep === 7) && state.selectedStoneIdx === null) {
         slot.classList.add('tut-spotlight');
-      } else if (elemId && isTutorialStage() && state.tutorialStep !== 5 && state.tutorialStep !== 6) {
+      } else if (elemId && isTutorialStage() && state.tutorialStep !== 5 && state.tutorialStep !== 6 && state.tutorialStep !== 7) {
         slot.classList.add('tut-locked');
       }
     }
@@ -1105,9 +1129,9 @@
     state.selectedStoneIdx = state.selectedStoneIdx === idx ? null : idx;
     if (state.selectedStoneIdx !== null) {
       const ed = window.ELEMENT_DEFS[state.stones[idx]];
-      hudHintEl.textContent = `💎 已選「${ed.name}」！點場上植物裝上（集滿 3 種不同屬性即「三系巨化升級」變大 1.38 倍！）`;
+      hudHintEl.textContent = `💎 已選「${ed.name}」！點植物裝上：第 1 輪集 3 種不同屬性巨化，第 2 輪集相同 3 顆變身超級賽亞人！`;
     } else {
-      hudHintEl.textContent = '💡 點選靈石附魔植物；集滿 3 種不同屬性即變大升級！太陽花＋豌豆或堅果＋雙星可合體！';
+      hudHintEl.textContent = '💡 點選靈石附魔植物；集滿 3 種巨化 ➔ 再收齊相同 3 顆覺醒超級賽亞人！';
     }
     renderStoneSlots();
     updateUI();
@@ -1169,7 +1193,7 @@
       if (step === 1) targetCardId = 'pea';
       else if (step === 2) targetCardId = 'sunflower';
       else if (step === 3) targetCardId = 'egg';
-      else if (step === 7) {
+      else if (step === 8) {
         const hasIce = state.plants.some((p) => p.type === 'ice');
         if (!hasIce) targetCardId = 'ice';
         else if (!state.tutorialCherryUsed) targetCardId = 'orange';
@@ -1197,9 +1221,9 @@
         btnShovel.classList.add('tut-locked');
       }
 
-      const stepPct = Math.round((step / 7) * 100);
+      const stepPct = Math.round((step / 8) * 100);
       waveBarFillEl.style.width = `${Math.min(100, stepPct)}%`;
-      waveLabelEl.textContent = `教學 ${step} / 7 步`;
+      waveLabelEl.textContent = `教學 ${step} / 8 步`;
       reviewCounterPillEl.textContent = `🎓 練習題數：${state.quizAsked} 題`;
     } else if (isGrandReviewStage()) {
       seedCardsEl.querySelectorAll('.seed-card').forEach((c) => c.classList.remove('tut-spotlight', 'tut-locked'));
@@ -1365,7 +1389,7 @@
     const existingIdx = state.plants.findIndex((p) => p.row === cell.r && p.col === cell.c);
     const existing = existingIdx !== -1 ? state.plants[existingIdx] : null;
 
-    // 2. 元素靈石附魔（支援同砲台疊加 3 種不同屬性 -> 三系巨化升級！）
+    // 2. 元素靈石附魔（第 1 輪集 3 種不同屬性 ➔ 三系巨化；第 2 輪再集完全相同的 3 顆 ➔ 超級賽亞人變身！）
     if (state.selectedStoneIdx !== null) {
       if (!existing || existing.type === 'orange') {
         window.gameAudio.playWrong();
@@ -1373,14 +1397,73 @@
         return;
       }
       if (!existing.elements) existing.elements = [];
+      if (!existing.saiyanElements) existing.saiyanElements = [];
       const elem = state.stones[state.selectedStoneIdx];
 
-      if (existing.elements.length >= 3) {
+      if (existing.saiyan) {
         window.gameAudio.playWrong();
-        addFloatText(existing.x, existing.footY - 82, '👑 已達三系巨化巔峰!', '#fde047');
-        hudHintEl.textContent = '🌟 這座砲塔已達【三系巨化】巔峰，請把靈石給其他夥伴！';
+        addFloatText(existing.x, existing.footY - 88, '⚡ 已達超級賽亞人巔峰!', '#fde047');
+        hudHintEl.textContent = '⚡ 這位夥伴已是【超級賽亞人】終極形態，請把靈石留給其他隊友！';
         return;
       }
+
+      // 第 2 輪：已三系巨化 -> 收集第 2 輪「完全相同 3 顆靈石」（不限順序）
+      if (existing.elements.length >= 3) {
+        const needed = existing.elements.filter((id) => !existing.saiyanElements.includes(id));
+        const neededNames = needed.map((id) => `${window.ELEMENT_DEFS[id].icon}${window.ELEMENT_DEFS[id].name.replace('靈石', '')}`).join('、');
+
+        if (!existing.elements.includes(elem)) {
+          window.gameAudio.playWrong();
+          addFloatText(existing.x, existing.footY - 84, `⚠️ 需相同 3 顆: ${neededNames}`, '#f59e0b');
+          hudHintEl.textContent = `⚡ 變身超級賽亞人需要跟第 1 輪完全相同的靈石！還差：【${neededNames}】`;
+          return;
+        }
+        if (existing.saiyanElements.includes(elem)) {
+          window.gameAudio.playWrong();
+          addFloatText(existing.x, existing.footY - 84, `⚠️ 還差: ${neededNames}`, '#f59e0b');
+          hudHintEl.textContent = `⚡ 這顆第 2 輪已經集過了！還差：【${neededNames}】`;
+          return;
+        }
+
+        state.stones.splice(state.selectedStoneIdx, 1);
+        state.selectedStoneIdx = null;
+        existing.saiyanElements.push(elem);
+
+        if (existing.saiyanElements.length < 3) {
+          const left = existing.elements.filter((id) => !existing.saiyanElements.includes(id))
+            .map((id) => `${window.ELEMENT_DEFS[id].icon}${window.ELEMENT_DEFS[id].name.replace('靈石', '')}`).join('、');
+          window.gameAudio.playElement(elem);
+          addParticles(existing.x, existing.footY - 46, '#fde047', 22);
+          addFloatText(existing.x, existing.footY - 86, `⚡ 賽亞蓄氣 ${existing.saiyanElements.length}/3!`, '#fde047');
+          hudHintEl.textContent = `⚡ 賽亞蓄氣 ${existing.saiyanElements.length} / 3！再集齊【${left}】就能變身超級賽亞人！`;
+        } else {
+          existing.saiyan = true;
+          const sHpMult = existing.type === 'egg' ? 2.2 : 1.7;
+          existing.maxHp = Math.round(existing.maxHp * sHpMult);
+          existing.hp = existing.maxHp;
+          existing.animScaleX = 1.54;
+          existing.animScaleY = 0.68;
+          existing.ultTimer = (existing.type === 'pea' || existing.type === 'ice') ? (isTutorialStage() ? 0.55 : 1.6) : 0;
+          state.screenShake = Math.max(state.screenShake || 0, 10);
+          window.gameAudio.playFusion();
+          window.gameAudio.playVictory();
+          window.gameAudio.playShock();
+          addParticles(existing.x, existing.footY - 54, '#fde047', 42);
+          addParticles(existing.x, existing.footY - 54, '#38bdf8', 24);
+          const ultName = existing.type === 'ice'
+            ? '⚡ 龜派氣功'
+            : (existing.type === 'sunflower'
+              ? '☀️ 太陽神＋加速光環'
+              : (existing.type === 'egg' ? '🛡️ 黃金震波神盾' : '🔥 元氣彈'));
+          addFloatText(existing.x, existing.footY - 102, `⚡👑 超級賽亞人變身!! ${ultName}`, '#fde047');
+          hudHintEl.textContent = `⚡ 究極覺醒！【超級賽亞人】變身成功，已解放必殺技「${ultName}」！`;
+        }
+        renderStoneSlots();
+        updateUI();
+        checkTutorialProgress();
+        return;
+      }
+
       if (existing.elements.includes(elem)) {
         window.gameAudio.playWrong();
         addFloatText(existing.x, existing.footY - 78, '⚠️ 需要不同屬性靈石!', '#f59e0b');
@@ -1420,7 +1503,8 @@
         window.gameAudio.playFusion();
         window.gameAudio.playVictory();
         addParticles(existing.x, existing.footY - 46, '#fde047', 34);
-        hudHintEl.textContent = `👑 震撼進化！【三系巨化升級】體型變大 1.38 倍＋三系全彈齊發！`;
+        const needCopy = existing.elements.map((id) => window.ELEMENT_DEFS[id].icon).join('');
+        hudHintEl.textContent = `👑 【三系巨化升級】變大 1.38 倍！💡 再收集相同的 3 顆（${needCopy}）就能變身⚡超級賽亞人！`;
       } else {
         addParticles(existing.x, existing.footY - 36, window.ELEMENT_DEFS[elem].color, 18);
         hudHintEl.textContent = existing.elements.length === 2
@@ -1486,6 +1570,8 @@
         fusion: null,
         element: null,
         elements: [],
+        saiyanElements: [],
+        saiyan: false,
         elemLv: 0,
         row: cell.r,
         col: cell.c,
@@ -1495,6 +1581,11 @@
         maxHp: def.hp,
         timer: def.id === 'sunflower' ? 5.5 : 0.6,
         sunTimer: isTutorialStage() ? 4 : 8,
+        ultTimer: 0,
+        spiritCharging: false,
+        spiritCharge: 0,
+        kameCharging: false,
+        kameCharge: 0,
         glowTimer: 0,
         shootAnim: 0,
         fuseProgress: 0,
@@ -1688,18 +1779,18 @@
   }
 
   function showStoneChoices(pickerBox, contBtn) {
-    const allIds = Object.keys(window.ELEMENT_DEFS);
-    const shuffled = [...allIds].sort(() => Math.random() - 0.5).slice(0, 2);
+    const orderedIds = ['water', 'lightning', 'earth', 'wind'].filter((id) => window.ELEMENT_DEFS[id]);
     const choicesEl = document.getElementById('stoneChoices');
     choicesEl.innerHTML = '';
 
-    shuffled.forEach((eid) => {
+    orderedIds.forEach((eid, idx) => {
       const ed = window.ELEMENT_DEFS[eid];
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = `stone-choice-btn ${isTutorialStage() ? 'tut-spotlight' : ''}`;
+      const isTutHighlight = isTutorialStage() && idx === 0;
+      btn.className = `stone-choice-btn ${isTutHighlight ? 'tut-spotlight' : ''}`;
       btn.innerHTML = `
-        <span class="stone-choice-head">${ed.icon} ${ed.name}${isTutorialStage() ? '（👇 點這顆！）' : ''}</span>
+        <span class="stone-choice-head">${ed.icon} ${ed.name}${isTutHighlight ? '（👇 點這顆！）' : ''}</span>
         <span class="stone-choice-desc">${ed.detail}</span>
       `;
       btn.addEventListener('click', () => {
@@ -1770,7 +1861,7 @@
     finishQuizTurn();
   });
 
-  // ===== Interactive 7-Step Tutorial System =====
+  // ===== Interactive 8-Step Tutorial System =====
   const tutorialCoachEl = document.getElementById('tutorialCoach');
   const tutStepPillEl = document.getElementById('tutStepPill');
   const tutCoachTitleEl = document.getElementById('tutCoachTitle');
@@ -1825,11 +1916,32 @@
     state.tutorialTargetPlantId = target.id;
     const have = target.elements || [];
     const needCount = Math.max(0, 3 - have.length);
+    const usableInBag = state.stones.filter((s) => !have.includes(s)).length;
     const allElems = ['water', 'lightning', 'earth', 'wind'];
     const candidates = allElems.filter((id) => !have.includes(id) && !state.stones.includes(id));
-    while (state.stones.length < needCount && candidates.length > 0 && state.stones.length < 6) {
+    let missingNeeded = Math.max(0, needCount - usableInBag);
+    while (missingNeeded > 0 && candidates.length > 0 && state.stones.length < 6) {
       state.stones.push(candidates.shift());
+      missingNeeded -= 1;
     }
+    renderStoneSlots();
+  }
+
+  function ensureTutorialSaiyanStones() {
+    if (!state) return;
+    let target = state.plants.find((p) => p.id === state.tutorialTargetPlantId && (p.elements?.length || 0) >= 3)
+      || state.plants.find((p) => p.type === 'pea' && (p.elements?.length || 0) >= 3)
+      || state.plants.find((p) => p.type !== 'orange' && (p.elements?.length || 0) >= 3);
+    if (!target) return;
+    state.tutorialTargetPlantId = target.id;
+    const baseElems = target.elements || [];
+    const doneElems = target.saiyanElements || [];
+    const missing = baseElems.filter((id) => !doneElems.includes(id));
+    missing.forEach((eid) => {
+      if (state.stones.filter((s) => s === eid).length === 0 && state.stones.length < 6) {
+        state.stones.push(eid);
+      }
+    });
     renderStoneSlots();
   }
 
@@ -1843,7 +1955,7 @@
 
     tutorialCoachEl.classList.add('open');
     const step = state.tutorialStep || 1;
-    tutStepPillEl.textContent = `🎓 新手引導・步驟 ${step} / 7`;
+    tutStepPillEl.textContent = `🎓 新手引導・步驟 ${step} / 8`;
     tutRefGridEl.innerHTML = '';
     tutCoachActionsEl.classList.add('hidden');
 
@@ -1857,8 +1969,8 @@
       tutCoachTitleEl.textContent = '架設前排盾牌：「🥔 鐵甲堅果」';
       tutCoachDescEl.innerHTML = '接著點擊上方發亮的 <b>「🥔 鐵甲堅果 (50☀️)」</b>，種在前排 <b>（第 3 排第 5 格）</b>！（作用：超高血量盾牌，擋在最前面保護後方射手！）';
     } else if (step === 4) {
-      tutCoachTitleEl.textContent = '如何取得「元素靈石」？（點擊發亮的答題按鈕）';
-      tutCoachDescEl.innerHTML = '除了每波自動出題，平常點擊左上角發亮的橘色 <b>「✍️ 答題拿靈石」</b>，答對國語題就能賺 <b>+100☀️</b>＋<b>1 顆靈石</b>！練習題我們已經幫你把正確答案發亮了，快點點看吧！';
+      tutCoachTitleEl.textContent = '如何取得「元素靈石」？（4 選 1 自由挑！）';
+      tutCoachDescEl.innerHTML = '除了每波自動出題，平常點擊左上角發亮的橘色 <b>「✍️ 答題拿靈石」</b>，答對國語題就能賺 <b>+100☀️</b> 並從 <b>4 種靈石自由挑 1 顆</b>！練習題已將正確答案發亮，快來試試看！';
     } else if (step === 5) {
       tutCoachTitleEl.textContent = '認識 4 種靈石特殊攻擊 ＆ 裝上第 1 顆靈石！';
       tutCoachDescEl.innerHTML = '下面 4 種靈石各有特殊攻擊！請先點上方靈石槽 <b>發亮的靈石</b>，再點草地上藍框發亮的 <b>「🫛 豌豆砲手」</b> 裝上去看看！';
@@ -1872,19 +1984,29 @@
     } else if (step === 6) {
       const target = state.plants.find((p) => p.id === state.tutorialTargetPlantId);
       const count = target?.elements?.length || 1;
-      tutCoachTitleEl.textContent = `集滿 3 種不同屬性靈石 ➔ 砲塔巨化升級變大！（目前 ${count} / 3）`;
-      tutCoachDescEl.innerHTML = '再送你 <b>2 顆不同靈石</b>！同一座砲塔只要裝滿 <b>3 種不同靈石</b>，就會變大 <b>1.38 倍</b>、發出三層光環並齊發 3 種元素巨彈！快點上方發亮靈石，全部裝到 <b>藍框豌豆砲手</b> 上吧！';
+      tutCoachTitleEl.textContent = `第 1 輪：集滿 3 種不同屬性靈石 ➔ 三系巨化！（目前 ${count} / 3）`;
+      tutCoachDescEl.innerHTML = '再送你 <b>2 顆不同靈石</b>！同一座砲塔只要裝滿 <b>3 種不同靈石</b>，就會變大 <b>1.38 倍</b>、發出三層光環！快點上方發亮靈石，全部裝到 <b>藍框豌豆砲手</b> 上吧！';
     } else if (step === 7) {
+      const target = state.plants.find((p) => p.id === state.tutorialTargetPlantId);
+      const baseList = target?.elements || [];
+      const doneList = target?.saiyanElements || [];
+      const neededIcons = baseList
+        .filter((id) => !doneList.includes(id))
+        .map((id) => `${window.ELEMENT_DEFS[id].icon}${window.ELEMENT_DEFS[id].name.replace('靈石', '')}`)
+        .join(' ＋ ');
+      tutCoachTitleEl.textContent = `⚡ 第 2 輪終極進化：收集完全相同的 3 顆靈石 ➔ 超級賽亞人！（目前 ${doneList.length} / 3）`;
+      tutCoachDescEl.innerHTML = `巨化後還能再次覺醒！訓練小幫手已把與第 1 輪<b>完全相同的 3 顆靈石</b>放進靈石槽，快依序點上方發亮靈石（還差：<b>${neededIcons}</b>）裝到 <b>金框巨化豌豆</b>，見證「<b>⚡ 超級賽亞人＋🔥 元氣彈</b>」覺醒吧！`;
+    } else if (step === 8) {
       const hasIce = state.plants.some((p) => p.type === 'ice');
       if (!hasIce) {
         tutCoachTitleEl.textContent = '最後一課：試試「❄️ 寒冰射手」與「🍒 雙星爆爆」！';
-        tutCoachDescEl.innerHTML = '巨化砲塔超帥吧！贈送你 <b>+200☀️</b>，現在先點上方發亮的 <b>「❄️ 寒冰射手 (150☀️)」</b> 種在第 2 排減速敵人！（作用：讓怪物變慢更好打！）';
+        tutCoachDescEl.innerHTML = '超級賽亞碗豆已經會蓄力拋出「<b>🔥 元氣彈</b>」囉！現在贈送 <b>+200☀️</b>，請點上方發亮的 <b>「❄️ 寒冰射手 (150☀️)」</b> 種在第 2 排！（💡 實戰中寒冰變身超級賽亞人會發出全排「<b>⚡ 龜派氣功</b>」喔！）';
       } else if (!state.tutorialCherryUsed) {
         tutCoachTitleEl.textContent = '再試一招：「🍒 雙星爆爆」範圍炸彈！';
-        tutCoachDescEl.innerHTML = '最後再點上方發亮的 <b>「🍒 雙星爆爆 (150☀️)」</b>，直接放到敵人腳邊引爆清場！（作用：一放即爆，炸飛周圍一整群敵人！）';
+        tutCoachDescEl.innerHTML = '最後再點上方發亮的 <b>「🍒 雙星爆爆 (150☀️)」</b>，直接放到敵人腳邊引爆清場！（一放即爆，炸飛周圍一整群敵人！）';
       } else {
-        tutCoachTitleEl.textContent = '👑 全部 5 種砲塔與 3 靈石升級都學會囉！';
-        tutCoachDescEl.innerHTML = '太棒了！看著你的巨化砲塔與隊友消滅最後這幾隻訓練怪，就能畢業挑戰第 7 課《淡水小鎮》啦！（💡 小秘訣：在實戰中，「太陽花＋豌豆」或「堅果＋雙星」同格還能合體喔！）';
+        tutCoachTitleEl.textContent = '👑 超級賽亞人＋5 大砲塔全部學會囉！';
+        tutCoachDescEl.innerHTML = '太棒了！看著超級賽亞碗豆丟出「<b>🔥 元氣彈</b>」並與隊友一起消滅最後訓練怪，就能畢業挑戰第 7 課《淡水小鎮》囉！（實戰每關共有 <b>120 隻密集怪物潮</b> 等你挑戰！）';
       }
     }
     renderStoneSlots();
@@ -1896,7 +2018,8 @@
     state.tutorialStep = nextStep;
     tutorialCoachEl?.classList.remove('collapsed');
     if (nextStep === 6) ensureTutorialUpgradeStones();
-    if (nextStep === 7 && !state.tutorialWaveSpawned) {
+    if (nextStep === 7) ensureTutorialSaiyanStones();
+    if (nextStep === 8 && !state.tutorialWaveSpawned) {
       state.tutorialWaveSpawned = true;
       state.sun = Math.max(state.sun, 340);
       const tPlant = state.plants.find((p) => p.id === state.tutorialTargetPlantId);
@@ -1904,13 +2027,14 @@
       const altRow = mainRow === 2 ? 1 : 2;
       spawnTutorialZombie(altRow, 'mist', 460, 0.45);
       spawnTutorialZombie(altRow, 'hat', 720, 0.42);
-      spawnTutorialZombie(mainRow, 'pot', 950, 0.42);
-      spawnTutorialZombie(mainRow, 'mist', 420, 0.48);
-      showWaveBanner('👑 三系巨化完成！體驗寒冰與雙星！');
+      spawnTutorialZombie(mainRow, 'hat', 520, 0.45);
+      spawnTutorialZombie(mainRow, 'pot', 780, 0.42);
+      spawnTutorialZombie(mainRow, 'brute', 980, 0.40);
+      showWaveBanner('⚡ 超級賽亞人覺醒！快看「🔥 元氣彈」集氣大爆發！');
     }
     if (isPortraitZoomActive()) {
-      if (nextStep <= 2 || nextStep === 5 || nextStep === 6) panBattleToRatio(0);
-      else if (nextStep === 3 || nextStep === 7) panBattleToRatio(0.42);
+      if (nextStep <= 2 || nextStep === 5 || nextStep === 6 || nextStep === 7) panBattleToRatio(0);
+      else if (nextStep === 3 || nextStep === 8) panBattleToRatio(0.42);
     }
     renderTutorialCoach();
   }
@@ -1966,12 +2090,23 @@
       const giant = state.plants.find((p) => (p.elements?.length || 0) >= 3);
       if (giant) {
         state.tutorialTargetPlantId = giant.id;
+        window.gameAudio.playCorrect();
         setTutorialStep(7);
       } else {
         ensureTutorialUpgradeStones();
         renderTutorialCoach();
       }
     } else if (step === 7) {
+      const saiyan = state.plants.find((p) => p.saiyan);
+      if (saiyan) {
+        state.tutorialTargetPlantId = saiyan.id;
+        saiyan.ultTimer = Math.min(saiyan.ultTimer || 0.5, 0.5);
+        setTutorialStep(8);
+      } else {
+        ensureTutorialSaiyanStones();
+        renderTutorialCoach();
+      }
+    } else if (step === 8) {
       renderTutorialCoach();
     }
   }
@@ -2200,7 +2335,7 @@
   });
 
   btnStartGame.addEventListener('click', () => {
-    if (!Art.isReady()) return;
+    if (!Art.isReady() || !state) return;
     window.gameAudio.playSelect();
     if (isTutorialStage()) {
       introModal.classList.remove('open');
@@ -2433,9 +2568,18 @@
     ));
   }
 
+  function hasSaiyanSunBuff(plant) {
+    return state.plants.some((other) => (
+      other.saiyan &&
+      (other.type === 'sunflower' || other.fusion === 'sun_pea') &&
+      Math.abs(other.row - plant.row) + Math.abs(other.col - plant.col) <= 1
+    ));
+  }
+
   function update(dt) {
     if (!state) return;
     state.time += dt;
+    state.screenShake = Math.max(0, (state.screenShake || 0) - dt * 28);
     if (!state.running || state.pausedByModal || state.pausedByUser || state.ended) return;
 
     const bdt = dt * state.speed;
@@ -2657,24 +2801,27 @@
       if (p.glowTimer > 0) p.glowTimer = Math.max(0, p.glowTimer - bdt);
 
       const dScale = Art.depthScale(p.row);
+      const isSaiyan = !!p.saiyan;
       const windHaste = hasWindBuff(p) ? 1.25 : 1.0;
-      const speedMult = windHaste * feverMult;
+      const saiyanHaste = hasSaiyanSunBuff(p) ? 1.35 : 1.0;
+      const speedMult = windHaste * saiyanHaste * feverMult;
       const elems = p.elements && p.elements.length ? p.elements : (p.element ? [p.element] : []);
-      const isGiant = elems.length >= 3;
+      const isGiant = isSaiyan || elems.length >= 3;
       const hasEarth = elems.includes('earth');
 
-      // 太陽花或合體陽光機槍花產陽光（三系巨化雙倍掉落 2×+35☀️）
+      // 太陽花或合體陽光機槍花產陽光（超級賽亞太陽神：一次掉 3 顆 +50☀️ 並提供相鄰 1.35 倍加速！）
       if (p.type === 'sunflower' || p.fusion === 'sun_pea') {
-        p.sunTimer = (p.sunTimer !== undefined ? p.sunTimer : p.timer) - bdt * windHaste;
+        p.sunTimer = (p.sunTimer !== undefined ? p.sunTimer : p.timer) - bdt * windHaste * saiyanHaste;
         if (p.sunTimer <= 0) {
-          p.sunTimer = isGiant ? 8.2 : (state.heroTier >= 2 ? 9.5 : 10.5);
+          p.sunTimer = isSaiyan ? 7.8 : (isGiant ? 8.2 : (state.heroTier >= 2 ? 9.5 : 10.5));
           p.glowTimer = 0.95;
-          const orbVal = isGiant ? 35 : (p.fusion === 'sun_pea' ? 35 : (state.heroTier >= 3 ? 35 : (state.heroTier >= 2 ? 30 : 25)));
-          const orbCount = isGiant ? 2 : 1;
+          const orbVal = isSaiyan ? 50 : (isGiant ? 35 : (p.fusion === 'sun_pea' ? 35 : (state.heroTier >= 3 ? 35 : (state.heroTier >= 2 ? 30 : 25))));
+          const orbCount = isSaiyan ? 3 : (isGiant ? 2 : 1);
           for (let oi = 0; oi < orbCount; oi++) {
+            const spread = isSaiyan ? (oi - 1) * 20 : (oi === 0 ? -10 : 14);
             state.sunOrbs.push({
               id: Math.random(),
-              x: p.x + (oi === 0 ? -10 : 14) + (Math.random() * 14 - 7),
+              x: p.x + spread + (Math.random() * 12 - 6),
               y: p.footY - 56 * dScale,
               targetY: p.footY - 14,
               val: orbVal,
@@ -2684,22 +2831,109 @@
         }
       }
 
-      // 鐵甲堅果或土元素回血（三系巨化升級為 16/s）
+      // 鐵甲堅果或土元素回血（超級賽亞黃金神盾 28/s、三系巨化 16/s）
       if (p.type === 'egg' && (state.heroTier >= 3 || hasEarth || isGiant || p.fusion === 'wall_bomb') && p.hp < p.maxHp) {
-        p.hp = Math.min(p.maxHp, p.hp + (isGiant ? 16 : (hasEarth ? 10 : 6)) * bdt);
+        p.hp = Math.min(p.maxHp, p.hp + (isSaiyan ? 28 : (isGiant ? 16 : (hasEarth ? 10 : 6))) * bdt);
       }
 
-      // 射手與合體陽光機槍花攻擊（支援單屬性、雙屬性雙發、與三系巨化全彈齊發！）
+      // 射手與合體陽光機槍花攻擊（超級賽亞人支援🔥元氣彈 / ⚡龜派氣功必殺技！）
       if (p.type === 'pea' || p.type === 'ice' || p.fusion === 'sun_pea') {
-        p.timer -= bdt * speedMult;
         const hasTarget = state.enemies.some((e) => (e.rows ? e.rows.includes(p.row) : e.row === p.row) && e.x > p.x - (e.isBoss ? 70 : 10));
-        if (hasTarget && p.timer <= 0) {
+        const hasNearTarget = hasTarget || (isSaiyan && p.type === 'pea' && state.enemies.some((e) => {
+          const nearRow = e.rows ? e.rows.some((er) => Math.abs(er - p.row) <= 1) : Math.abs(e.row - p.row) <= 1;
+          return nearRow && e.x > p.x - 40;
+        }));
+
+        // 超級賽亞碗豆：定期蓄力拋出「🔥 元氣彈」大範圍炸裂！
+        if (isSaiyan && (p.type === 'pea' || p.fusion === 'sun_pea')) {
+          if (p.spiritCharging) {
+            p.spiritCharge = Math.min(1, (p.spiritCharge || 0) + (bdt * speedMult) / 0.72);
+            p.animScaleX = 1 + Math.sin(state.time * 28) * 0.04;
+            p.animScaleY = 1 - Math.sin(state.time * 28) * 0.04;
+            if (p.spiritCharge >= 1) {
+              p.spiritCharging = false;
+              p.spiritCharge = 0;
+              p.ultTimer = 6.8;
+              p.animScaleX = 0.88;
+              p.animScaleY = 1.16;
+
+              const cands = state.enemies.filter((e) => {
+                const nearRow = e.rows ? e.rows.some((er) => Math.abs(er - p.row) <= 1) : Math.abs(e.row - p.row) <= 1;
+                return nearRow && e.x > p.x - 30;
+              });
+              const pickTarget = cands.find((e) => e.row === p.row) || cands[0];
+              const targetRow = pickTarget ? (pickTarget.rows ? p.row : pickTarget.row) : p.row;
+              const fyTarget = Art.rowFootY(targetRow) - 8;
+              const spTarget = Art.rowSpanAtY(fyTarget);
+              const tx = pickTarget
+                ? Math.max(spTarget.left + 110, Math.min(spTarget.right - 16, pickTarget.x + 12))
+                : spTarget.left + spTarget.width * 0.65;
+
+              window.gameAudio.playWave();
+              state.spiritBombs.push({
+                startX: p.x + 8,
+                startY: p.footY - 145 * dScale,
+                targetX: tx,
+                targetY: fyTarget,
+                row: targetRow,
+                t: 0,
+                dmg: Math.round(520 * feverMult)
+              });
+              addFloatText(p.x, p.footY - 115 * dScale, '🔥 元氣彈發射!', '#7dd3fc');
+            }
+          } else {
+            p.ultTimer = Math.max(0, (p.ultTimer || 0) - bdt * speedMult);
+            if (p.ultTimer <= 0 && hasNearTarget) {
+              p.spiritCharging = true;
+              p.spiritCharge = 0.02;
+              window.gameAudio.playSelect();
+            }
+          }
+        }
+
+        // 超級賽亞寒冰：定期聚能發出全排貫穿「⚡ 龜派氣功」！
+        if (isSaiyan && p.type === 'ice') {
+          if (p.kameCharging) {
+            p.kameCharge = Math.min(1, (p.kameCharge || 0) + (bdt * speedMult) / 0.65);
+            p.animScaleX = 1 + Math.sin(state.time * 32) * 0.045;
+            p.animScaleY = 1 - Math.sin(state.time * 32) * 0.045;
+            if (p.kameCharge >= 1) {
+              p.kameCharging = false;
+              p.kameCharge = 0;
+              p.ultTimer = 6.2;
+              p.shootAnim = 1;
+              state.screenShake = Math.max(state.screenShake || 0, 8);
+              window.gameAudio.playShock();
+              window.gameAudio.playWave();
+              state.kameBeams.push({
+                x: p.x + 54 * dScale,
+                y: p.footY - 56 * dScale,
+                endX: W + 30,
+                row: p.row,
+                p: 0,
+                dmg: Math.round(460 * feverMult),
+                hitSet: new Set()
+              });
+              addFloatText(p.x + 20, p.footY - 112 * dScale, '⚡ 龜派氣功!!', '#7dd3fc');
+            }
+          } else {
+            p.ultTimer = Math.max(0, (p.ultTimer || 0) - bdt * speedMult);
+            if (p.ultTimer <= 0 && hasTarget) {
+              p.kameCharging = true;
+              p.kameCharge = 0.02;
+              window.gameAudio.playSelect();
+            }
+          }
+        }
+
+        p.timer -= bdt * speedMult;
+        if (hasTarget && p.timer <= 0 && !p.spiritCharging && !p.kameCharging) {
           const baseCd = p.fusion === 'sun_pea' ? 0.95 : (p.type === 'ice' ? 1.32 : 1.12);
-          p.timer = baseCd * (state.heroTier >= 2 ? 0.82 : 1) * (isGiant ? 0.75 : 1);
+          p.timer = baseCd * (state.heroTier >= 2 ? 0.82 : 1) * (isSaiyan ? 0.65 : (isGiant ? 0.75 : 1));
           p.shootAnim = 1;
           p.animScaleX = 0.86;
           p.animScaleY = 1.14;
-          const dmgBoost = (state.heroTier >= 2 ? 1.25 : 1.0) * feverMult * (isGiant ? 1.45 : (p.elemLv >= 2 ? 1.2 : 1.0));
+          const dmgBoost = (state.heroTier >= 2 ? 1.25 : 1.0) * feverMult * (isSaiyan ? 1.75 : (isGiant ? 1.45 : (p.elemLv >= 2 ? 1.2 : 1.0)));
           const baseDmg = Math.round((p.type === 'ice' ? 26 : 28) * dmgBoost);
           const bulletY = p.footY - 38 * dScale;
           const e1 = elems[0] || null;
@@ -2861,7 +3095,70 @@
       }
     }
 
-    // 7. 更新敵人移動、啃食與防禦反傷／爆裂盾
+    // 6b. 更新超級賽亞人「元氣彈」、「元氣爆発」與「龜派氣功光波」
+    for (let i = state.spiritBombs.length - 1; i >= 0; i--) {
+      const sb = state.spiritBombs[i];
+      sb.t += bdt / 0.68;
+      if (sb.t >= 1) {
+        state.spiritExplosions.push({ x: sb.targetX, y: sb.targetY, row: sb.row, p: 0 });
+        state.spiritBombs.splice(i, 1);
+        state.screenShake = Math.max(state.screenShake || 0, 12);
+        window.gameAudio.playBoom();
+        window.gameAudio.playShock();
+        addParticles(sb.targetX, sb.targetY - 24, '#38bdf8', 26);
+        addParticles(sb.targetX, sb.targetY - 24, '#fde047', 20);
+        addFloatText(sb.targetX, sb.targetY - 96, '💥 元氣彈大爆炸!!', '#fde047');
+
+        for (let j = state.enemies.length - 1; j >= 0; j--) {
+          const e = state.enemies[j];
+          const inRow = e.rows ? e.rows.some((er) => Math.abs(er - sb.row) <= 1) : Math.abs(e.row - sb.row) <= 1;
+          if (!inRow || Math.abs(e.x - sb.targetX) > (e.isBoss ? 235 : 190)) continue;
+          e.hp -= sb.dmg;
+          e.hitFlash = 0.34;
+          if (!e.isBoss) {
+            e.stunTimer = Math.max(e.stunTimer, 1.2);
+            const maxR = Art.rowSpanAtY(e.footY).right + 20;
+            e.x = Math.min(maxR, e.x + 56);
+          }
+          if (e.hp <= 0) handleEnemyZeroHp(j);
+        }
+        uiDirty = true;
+      }
+    }
+
+    for (let i = state.spiritExplosions.length - 1; i >= 0; i--) {
+      state.spiritExplosions[i].p += bdt / 0.72;
+      if (state.spiritExplosions[i].p >= 1) state.spiritExplosions.splice(i, 1);
+    }
+
+    for (let i = state.kameBeams.length - 1; i >= 0; i--) {
+      const beam = state.kameBeams[i];
+      beam.p += bdt / 0.88;
+      const reachRatio = Math.min(1, beam.p / 0.14);
+      const curEnd = beam.x + (beam.endX - beam.x) * reachRatio;
+      for (let j = state.enemies.length - 1; j >= 0; j--) {
+        const e = state.enemies[j];
+        const hitRow = e.rows ? e.rows.includes(beam.row) : e.row === beam.row;
+        if (!hitRow || beam.hitSet.has(e.id)) continue;
+        if (e.x >= beam.x - 40 && e.x <= curEnd) {
+          beam.hitSet.add(e.id);
+          e.hp -= beam.dmg;
+          e.hitFlash = 0.28;
+          e.slowTimer = Math.max(e.slowTimer, 4.5);
+          e.wetTimer = Math.max(e.wetTimer, 4.5);
+          if (!e.isBoss) {
+            const maxR = Art.rowSpanAtY(e.footY).right + 20;
+            e.x = Math.min(maxR, e.x + 66);
+          }
+          addParticles(e.x, e.footY - 40, '#7dd3fc', 10);
+          if (e.hp <= 0) handleEnemyZeroHp(j);
+          uiDirty = true;
+        }
+      }
+      if (beam.p >= 1) state.kameBeams.splice(i, 1);
+    }
+
+    // 7. 更新敵人移動、啃食與防禦反傷／爆裂盾（含超級賽亞黃金震波反傷）
     for (let i = state.enemies.length - 1; i >= 0; i--) {
       const e = state.enemies[i];
       if (!e) continue;
@@ -2886,10 +3183,24 @@
       });
       if (blocking) {
         blocking.hp -= e.dps * bdt;
-        // 🪨 土元素反傷／爆裂盾反傷（三系巨化 48 dmg/s）
+        // 🪨 土元素反傷／爆裂盾／超級賽亞黃金震波反傷（賽亞神盾 90/s＋震暈擊退）
         const isGiantPlant = (blocking.elements?.length || 0) >= 3;
         const bHasEarth = blocking.elements?.includes('earth') || blocking.element === 'earth';
-        if (bHasEarth || blocking.fusion === 'wall_bomb') {
+        if (blocking.saiyan && blocking.type === 'egg') {
+          e.hp -= 90 * bdt;
+          e.hitFlash = Math.max(e.hitFlash, 0.08);
+          if (!e.isBoss && (!e.saiyanShieldCd || e.saiyanShieldCd <= 0)) {
+            e.saiyanShieldCd = 1.6;
+            e.stunTimer = Math.max(e.stunTimer, 0.35);
+            e.x += 14;
+            addFloatText(e.x, e.footY - 72, '🛡️黃金震波!', '#fde047');
+          }
+          if (e.hp <= 0) {
+            handleEnemyZeroHp(i);
+            uiDirty = true;
+            continue;
+          }
+        } else if (bHasEarth || blocking.fusion === 'wall_bomb') {
           const reflectDps = isGiantPlant ? 48 : (blocking.fusion === 'wall_bomb' ? 35 : (blocking.elemLv >= 2 ? 32 : 24));
           e.hp -= reflectDps * bdt;
           if (e.hp <= 0) {
@@ -2898,6 +3209,7 @@
             continue;
           }
         }
+        if (e.saiyanShieldCd > 0) e.saiyanShieldCd = Math.max(0, e.saiyanShieldCd - bdt);
         if (blocking.hp <= 0) {
           const idx = state.plants.indexOf(blocking);
           if (idx !== -1) state.plants.splice(idx, 1);
@@ -3006,7 +3318,7 @@
 
     // 10. 勝利判定（總複習為純生存無盡模式，不於波間結束）
     if (isTut) {
-      if (state.tutorialStep === 7 && state.tutorialWaveSpawned && state.enemies.length === 0) {
+      if (state.tutorialStep === 8 && state.tutorialWaveSpawned && state.enemies.length === 0) {
         endGame(true);
         return;
       }
@@ -3139,7 +3451,7 @@
         : (victory ? '🎉 闖關成功！' : '💪 差一點點！');
       document.getElementById('resultStars').textContent = victory ? '⭐'.repeat(stars) : '繼續加油';
       document.getElementById('resultTitle').textContent = isTut && victory
-        ? '太厲害了！你已經學會架設砲塔、拿靈石與三系巨化升級了！'
+        ? '太厲害了！你已經學會架設砲塔、三系巨化與超級賽亞人變身了！'
         : (victory
           ? `太棒了！你成功守護了${prof.fortName}並擊退${prof.bossName}！`
           : `敵人衝進${prof.fortName}了，再試一次一定沒問題！`);
@@ -3182,6 +3494,10 @@
     const bgOpts = isGrandReviewStage()
       ? { cycleStageId: GRAND_REQUIRED_STAGES[(Math.max(1, state.currentWave || 1) - 1) % GRAND_REQUIRED_STAGES.length] }
       : null;
+    ctx.save();
+    if (state.screenShake > 0.2) {
+      ctx.translate((Math.random() - 0.5) * state.screenShake, (Math.random() - 0.5) * state.screenShake * 0.7);
+    }
     Art.drawBackground(ctx, W, H, state.time, sid, bgOpts);
 
     // 新手訓練營畫布引導格／目標砲塔發光圈
@@ -3194,7 +3510,7 @@
         guideCells.push({ r: 2, c: 0, label: '👇 點這格種太陽花!' });
       } else if (state.tutorialStep === 3) {
         guideCells.push({ r: 2, c: 4, label: '👇 點這格種堅果盾牌!' });
-      } else if (state.tutorialStep === 7) {
+      } else if (state.tutorialStep === 8) {
         if (!state.plants.some((p) => p.type === 'ice')) {
           guideCells.push({ r: 1, c: 1, label: '👇 點這格種寒冰射手!' });
         } else if (!state.tutorialCherryUsed && state.enemies.length > 0) {
@@ -3230,14 +3546,14 @@
         ctx.restore();
       });
 
-      if (state.tutorialStep === 5 || state.tutorialStep === 6) {
+      if (state.tutorialStep === 5 || state.tutorialStep === 6 || state.tutorialStep === 7) {
         const tp = state.plants.find((p) => p.id === state.tutorialTargetPlantId)
           || state.plants.find((p) => p.type === 'pea')
           || state.plants.find((p) => p.type !== 'orange');
         if (tp) {
           const q = Art.cellQuad(tp.row, tp.col);
           ctx.save();
-          ctx.strokeStyle = `rgba(56, 189, 248, ${pulse})`;
+          ctx.strokeStyle = state.tutorialStep === 7 ? `rgba(253, 224, 71, ${pulse})` : `rgba(56, 189, 248, ${pulse})`;
           ctx.lineWidth = 4.5;
           ctx.beginPath();
           ctx.moveTo(q.tl.x + 4, q.tl.y + 4);
@@ -3318,6 +3634,9 @@
       });
     }
 
+    state.spiritBombs.forEach((sb) => Art.drawSpiritBomb(ctx, sb, state.time));
+    state.spiritExplosions.forEach((exp) => Art.drawSpiritExplosion(ctx, exp, state.time));
+    state.kameBeams.forEach((beam) => Art.drawKamehameha(ctx, beam, state.time));
     state.arcs.forEach((arc) => Art.drawLightningArc(ctx, arc));
     state.sunOrbs.forEach((orb) => Art.drawSunOrb(ctx, orb, state.time));
 
@@ -3343,6 +3662,7 @@
       ctx.fillText(fl.text, fl.x, fl.y);
       ctx.restore();
     });
+    ctx.restore();
   }
 
   function loop(ts) {

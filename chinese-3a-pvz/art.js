@@ -985,21 +985,33 @@ window.TamsuiArt = (() => {
       drawKamehamehaCharge(ctx, 44 * dScale * giantScale, -46 * dScale * giantScale, p.kameCharge, dScale, time);
     }
 
-    // 元素徽章 / 三系巨化徽章 / 合體徽章
-    if (elems.length > 0 || p.fusion) {
+    // 元素徽章 / 三系巨化徽章 / 超級賽亞人蓄力與變身徽章 / 合體徽章
+    if (elems.length > 0 || p.fusion || isSaiyan) {
       const iconStr = elems.map((id) => ELEM_COLORS[id]?.icon || '').join('');
-      const prefix = elems.length >= 3 ? '👑' : '';
+      const saiyanCount = Array.isArray(p.saiyanElements) ? p.saiyanElements.length : 0;
+      let prefix = '';
+      if (isSaiyan) {
+        prefix = '⚡賽亞';
+      } else if (elems.length >= 3) {
+        prefix = saiyanCount > 0 ? `⚡${saiyanCount}/3・` : '👑';
+      }
       const label = p.fusion
-        ? (p.fusion === 'sun_pea' ? `✨合體${iconStr}` : `💥爆盾${iconStr}`)
+        ? (p.fusion === 'sun_pea'
+          ? (isSaiyan ? `⚡賽亞機槍${iconStr}` : `✨合體${iconStr}`)
+          : (isSaiyan ? `⚡神盾炸甲${iconStr}` : `💥爆盾${iconStr}`))
         : `${prefix}${iconStr}`;
-      ctx.fillStyle = elems.length >= 3 ? 'rgba(66, 20, 48, 0.92)' : 'rgba(24, 14, 10, 0.88)';
-      ctx.strokeStyle = elems.length >= 3 ? '#f472b6' : (p.fusion ? '#f472b6' : (elems.length >= 2 ? '#38bdf8' : '#fde047'));
-      ctx.lineWidth = elems.length >= 3 ? 2.2 : 1.8;
-      const bw = Math.max(36, 14 + label.length * 10);
+      ctx.fillStyle = isSaiyan
+        ? 'rgba(69, 26, 3, 0.94)'
+        : (elems.length >= 3 ? 'rgba(66, 20, 48, 0.92)' : 'rgba(24, 14, 10, 0.88)');
+      ctx.strokeStyle = isSaiyan
+        ? '#fde047'
+        : (elems.length >= 3 ? (saiyanCount > 0 ? '#f59e0b' : '#f472b6') : (p.fusion ? '#f472b6' : (elems.length >= 2 ? '#38bdf8' : '#fde047')));
+      ctx.lineWidth = (isSaiyan || elems.length >= 3) ? 2.2 : 1.8;
+      const bw = Math.max(38, 14 + label.length * 10.5);
       roundRect(ctx, 10 * dScale * giantScale, -22 * dScale, bw, 20, 8);
       ctx.fill();
       ctx.stroke();
-      ctx.fillStyle = '#fff9eb';
+      ctx.fillStyle = isSaiyan ? '#fef08a' : '#fff9eb';
       ctx.font = 'bold 11px "Microsoft JhengHei", sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';

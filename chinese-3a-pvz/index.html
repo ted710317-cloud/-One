@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230f172a' stroke='%23fde047' stroke-width='4'/%3E%3Ctext x='32' y='43' font-size='34' text-anchor='middle'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E" />
   <title>康軒三上國語大作戰：2.5D 冒險大地圖</title>
-  <link rel="stylesheet" href="./style.css?v=20261231l">
+  <link rel="stylesheet" href="./style.css?v=20270101b">
 </head>
 <body>
   <!-- ===== VIEW 1: 六關選關大地圖 ===== -->
@@ -21,6 +22,7 @@
         <span class="student-badge-pill" id="mapStudentBadge">👤 尚未登入</span>
         <button class="ctrl-btn" id="btnStudentLoginOpen">🔑 學生登入</button>
         <button class="ctrl-btn" id="btnTestModeOpen" title="免輸入班級座號密碼直接試玩，答題不會寫入後臺紀錄">🧪 測試模式</button>
+        <a class="ctrl-btn btn-teacher-link" href="./saiyan-preview.html" title="認識 5 種砲塔、4 種靈石與超級賽亞人動畫圖鑑">📖 遊戲圖鑑</a>
         <a class="ctrl-btn btn-teacher-link" href="./teacher.html" title="開啟教師管理與答題分析後臺">👨‍🏫 教師後臺</a>
         <button class="ctrl-btn" id="btnMapViewMode" title="切換手機直式放大捲動／全景模式">📱 直式</button>
         <button class="ctrl-btn" id="btnMapSound">🔊 音效</button>
@@ -174,16 +176,16 @@
       </div>
       <div class="intro-hero">
         <h2 id="introTitle">🌅 《淡水小鎮》8×5 大地圖保衛戰</h2>
-        <p id="introDesc">擴大為 <b>5 排 × 8 欄（40 格）</b>！共有 <b>100 隻加速怪物潮</b>＋<b>右側上／中／下隨機路線登陸</b>的復活 Boss，集滿 <b>3 種不同元素靈石</b> 還能讓砲塔巨化升級變大！</p>
+        <p id="introDesc">擴大為 <b>5 排 × 8 欄（40 格）</b>！共有 <b>120 隻高密度怪物潮</b>＋<b>右側上／中／下隨機路線登陸</b>的復活 Boss，集滿 <b>3 種不同靈石巨化</b> 後，再收集<b>第 2 輪相同 3 顆靈石</b>即可覺醒 <b>⚡超級賽亞人</b>！</p>
       </div>
       <div class="guide-grid">
         <div class="guide-item">
-          <strong>1. ✍️ 答題賺陽光＋挑靈石</strong>
-          4 個波次轉場會自動考 2 題保底，平常也可隨時點「答題拿靈石」！答對可拿 <b>+100☀️</b>＋ 1 顆靈石！
+          <strong>1. ✍️ 答題賺陽光＋4 選 1 挑靈石</strong>
+          4 個波次轉場會自動考 2 題保底，平常也可隨時點「答題拿靈石」！答對可拿 <b>+100☀️</b>，並從 <b>4 種靈石自由挑 1 顆</b>！
         </div>
         <div class="guide-item">
-          <strong>2. 👑 三系靈石巨化變大！</strong>
-          同一砲台裝備 <b>3 種不同屬性</b> 會變大 <b>1.38 倍</b> 發出三層光芒並齊發巨型三元素攻擊（🪨石頭／💧水柱／🌪️龍捲風／⚡閃電）！
+          <strong>2. ⚡ 三系巨化 ➔ 超級賽亞人變身！</strong>
+          先集 <b>3 種不同屬性</b> 變大 1.38 倍，再集<b>第 2 輪相同 3 顆靈石</b>覺醒超級賽亞人：碗豆轟出 <b>🔥元氣彈</b>、寒冰射出 <b>⚡龜派氣功</b>！
         </div>
         <div class="guide-item">
           <strong id="introRescueTitle">3. 🌟 15 題狂熱＋渡輪防線</strong>
@@ -191,6 +193,7 @@
         </div>
       </div>
       <div class="modal-actions">
+        <a class="btn-secondary" href="./saiyan-preview.html" style="text-decoration:none;">⚡ 看砲塔與必殺技動畫介紹</a>
         <button class="btn-secondary" id="btnIntroNotes">📖 先看第七課筆記</button>
         <button class="btn-primary" id="btnStartGame" disabled>⏳ 角色圖鑑載入中…</button>
       </div>
@@ -208,7 +211,7 @@
       <div class="quiz-options" id="quizOptions"></div>
       <div class="quiz-feedback" id="quizFeedback"></div>
       <div class="stone-picker-box" id="stonePickerBox">
-        <div class="stone-picker-title">💎 答對獎勵！請挑選 1 顆「元素靈石」（集滿 3 種不同屬性即可讓砲塔升級變大！）：</div>
+        <div class="stone-picker-title">💎 答對獎勵！請自由挑選 1 顆「元素靈石」（先集滿 3 種不同屬性巨化，再集相同 3 顆覺醒超級賽亞人！）：</div>
         <div class="stone-choices" id="stoneChoices"></div>
       </div>
       <div class="modal-actions">
@@ -316,11 +319,11 @@
     </div>
   </div>
 
-  <script src="./questions.js?v=20261231m"></script>
+  <script src="./questions.js?v=20270101b"></script>
   <script src="./config.js?v=20261231k"></script>
   <script src="./backend.js?v=20261231n"></script>
   <script src="./audio.js?v=20261231a"></script>
-  <script src="./art.js?v=20270101a"></script>
-  <script src="./game.js?v=20261231n"></script>
+  <script src="./art.js?v=20270101b"></script>
+  <script src="./game.js?v=20270101b"></script>
 </body>
 </html>
