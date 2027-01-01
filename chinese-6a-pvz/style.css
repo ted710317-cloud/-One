@@ -192,8 +192,8 @@ html, body {
 .node-landmark {
   position: relative;
   z-index: 2;
-  width: clamp(68px, 7.6vw, 98px);
-  height: clamp(68px, 7.6vw, 98px);
+  width: clamp(84px, 9.2vw, 118px);
+  height: clamp(84px, 9.2vw, 118px);
   object-fit: contain;
   filter: drop-shadow(0 8px 9px rgba(0, 0, 0, 0.45)) drop-shadow(0 0 8px rgba(254, 240, 138, 0.55));
   transition: filter 0.2s ease, transform 0.2s ease;
@@ -1127,8 +1127,8 @@ html, body {
   .stone-choice-desc { font-size: 11px; line-height: 1.3; }
   .node-card { min-width: 82px; padding: 3px 6px; }
   .node-card-sub { display: none; }
-  .node-landmark { width: 52px; height: 52px; }
-  .stage-node.grand-book .node-landmark { width: 76px; height: 76px; }
+  .node-landmark { width: 62px; height: 62px; }
+  .stage-node.grand-book .node-landmark { width: 82px; height: 82px; }
   .hero-zhen-img { height: 58px; }
   .hero-zhen-tag { display: none; }
 }
@@ -1140,8 +1140,8 @@ html, body {
   .map-hero-text h2 { font-size: 16px; }
   .map-hero-text p, .map-footer-legend { display: none; }
   .map-stats-pill { padding: 4px 10px; font-size: 12px; }
-  .node-landmark { width: 48px; height: 48px; }
-  .stage-node.grand-book .node-landmark { width: 70px; height: 70px; }
+  .node-landmark { width: 56px; height: 56px; }
+  .stage-node.grand-book .node-landmark { width: 76px; height: 76px; }
   .node-card { min-width: 78px; padding: 2px 5px; }
   .node-card-title { font-size: 10.5px; }
   .node-card-sub, .hero-zhen-tag { display: none; }
@@ -1533,8 +1533,8 @@ body.portrait-zoom-mode .map-board {
   height: 100%;
 }
 body.portrait-zoom-mode .node-landmark {
-  width: 70px;
-  height: 70px;
+  width: 78px;
+  height: 78px;
 }
 body.portrait-zoom-mode .stage-node.grand-book .node-landmark {
   width: 104px;

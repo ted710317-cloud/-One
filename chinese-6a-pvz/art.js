@@ -117,20 +117,20 @@ window.TamsuiArt = (() => {
     bg_lesson10: './assets/bg_lesson10_hd.png',
     bg_lesson11: './assets/bg_lesson11_hd.png',
     bg_lesson12: './assets/bg_lesson12_hd.png',
-    fort_l6: './assets/map_lesson6.svg',
-    fort_l7: './assets/map_lesson7.svg',
-    fort_l8: './assets/map_lesson8.svg',
-    fort_l9: './assets/map_lesson9.svg',
-    fort_l10: './assets/map_lesson10.svg',
-    fort_l11: './assets/map_lesson11.svg',
-    fort_l12: './assets/map_lesson12.svg',
-    rescue_l6: './assets/rescue_lesson6.svg',
-    rescue_l7: './assets/rescue_lesson7.svg',
-    rescue_l8: './assets/rescue_lesson8.svg',
-    rescue_l9: './assets/rescue_lesson9.svg',
-    rescue_l10: './assets/rescue_lesson10.svg',
-    rescue_l11: './assets/rescue_lesson11.svg',
-    rescue_l12: './assets/rescue_lesson12.svg',
+    fort_l6: './assets/landmark_lesson6.png',
+    fort_l7: './assets/landmark_lesson7.png',
+    fort_l8: './assets/landmark_lesson8.png',
+    fort_l9: './assets/landmark_lesson9.png',
+    fort_l10: './assets/landmark_lesson10.png',
+    fort_l11: './assets/landmark_lesson11.png',
+    fort_l12: './assets/landmark_lesson12.png',
+    rescue_l6: './assets/vehicle_lesson6.png',
+    rescue_l7: './assets/vehicle_lesson7.png',
+    rescue_l8: './assets/vehicle_lesson8.png',
+    rescue_l9: './assets/vehicle_lesson9.png',
+    rescue_l10: './assets/vehicle_lesson10.png',
+    rescue_l11: './assets/vehicle_lesson11.png',
+    rescue_l12: './assets/vehicle_lesson12.png',
     lesson6_1: './assets/lesson6_1.png',
     lesson6_2: './assets/lesson6_2.png',
     lesson6_3: './assets/lesson6_3.png',
@@ -615,7 +615,7 @@ window.TamsuiArt = (() => {
         const fitScale = Math.min(220 / fw, 204 / fh);
         const dw = fw * fitScale;
         const dh = fh * fitScale;
-        ctx.drawImage(fortImg, 110 - dw * 0.5, 214 - dh, dw, dh);
+        ctx.drawImage(fortImg, 110 - dw * 0.5, 223 - dh, dw, dh);
       } else {
         ctx.drawImage(fortImg, -10, 38, 256, 176);
       }
@@ -700,7 +700,7 @@ window.TamsuiArt = (() => {
 
     if (unitImg && unitImg.complete && unitImg.naturalWidth > 0) {
       if (th && unitKey !== 'bg_junk') {
-        ctx.drawImage(unitImg, -33, -62, 68, 68);
+        ctx.drawImage(unitImg, -39, -71, 78, 78);
       } else {
         ctx.drawImage(unitImg, -31, -59, 62, 65);
       }
