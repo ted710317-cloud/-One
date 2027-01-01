@@ -88,6 +88,10 @@ window.TamsuiArt = (() => {
     pea_1: './assets/peashooter.png',
     pea_2: './assets/peashooter_lv2.png',
     pea_3: './assets/peashooter_lv3.png',
+    pea_saiyan: './assets/pea_saiyan.png?v=20270101a',
+    sunflower_saiyan: './assets/sunflower_saiyan.png?v=20270101a',
+    egg_saiyan: './assets/walnut_saiyan.png?v=20270101a',
+    ice_saiyan: './assets/ice_saiyan.png?v=20270101a',
     egg_1: './assets/walnut.png',
     egg_2: './assets/walnut_lv2.png',
     egg_3: './assets/walnut_lv3.png',
@@ -739,6 +743,140 @@ window.TamsuiArt = (() => {
     ctx.restore();
   }
 
+  function drawSaiyanAura(ctx, dScale, time, giantScale) {
+    ctx.save();
+    // 1. 腳底黃金裂光陣與上升賽亞氣焰
+    const pulse = 1 + Math.sin(time * 12) * 0.08;
+    const auraW = 54 * dScale * giantScale * pulse;
+    const auraH = 128 * dScale * giantScale;
+
+    const baseGlow = ctx.createRadialGradient(0, -14 * dScale, 6, 0, -24 * dScale, auraW * 1.15);
+    baseGlow.addColorStop(0, 'rgba(255, 251, 210, 0.72)');
+    baseGlow.addColorStop(0.45, 'rgba(250, 204, 21, 0.44)');
+    baseGlow.addColorStop(0.78, 'rgba(245, 158, 11, 0.18)');
+    baseGlow.addColorStop(1, 'rgba(245, 158, 11, 0)');
+    ctx.fillStyle = baseGlow;
+    ctx.beginPath();
+    ctx.ellipse(0, -26 * dScale, auraW * 1.05, auraH * 0.52, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 2. 衝天黃金氣焰舌（7 道動態向上竄升）
+    for (let i = 0; i < 7; i++) {
+      const side = (i - 3) * 14 * dScale * giantScale;
+      const wave = Math.sin(time * 15 + i * 1.7);
+      const fh = (72 + (3 - Math.abs(i - 3)) * 18 + wave * 14) * dScale * giantScale;
+      const fw = (14 + wave * 2.5) * dScale * giantScale;
+      const fGrad = ctx.createLinearGradient(side, 6, side, -fh);
+      fGrad.addColorStop(0, 'rgba(253, 224, 71, 0.78)');
+      fGrad.addColorStop(0.55, 'rgba(250, 204, 21, 0.42)');
+      fGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      ctx.fillStyle = fGrad;
+      ctx.beginPath();
+      ctx.moveTo(side - fw, 4);
+      ctx.quadraticCurveTo(side - fw * 0.65, -fh * 0.55, side + wave * 5, -fh);
+      ctx.quadraticCurveTo(side + fw * 0.65, -fh * 0.55, side + fw, 4);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // 3. 環繞金色閃耀電弧
+    ctx.strokeStyle = '#fef08a';
+    ctx.lineWidth = 2.2 * dScale;
+    ctx.shadowColor = '#facc15';
+    ctx.shadowBlur = 10;
+    for (let s = 0; s < 3; s++) {
+      const ang = time * 5.2 + s * 2.1;
+      const rx = Math.cos(ang) * 42 * dScale * giantScale;
+      const ry = -32 * dScale + Math.sin(ang * 1.7) * 34 * dScale;
+      const nx = Math.cos(ang + 0.55) * 46 * dScale * giantScale;
+      const ny = ry - 22 * dScale;
+      ctx.beginPath();
+      ctx.moveTo(rx, ry);
+      ctx.lineTo((rx + nx) * 0.5 + Math.sin(time * 28 + s) * 8, (ry + ny) * 0.5);
+      ctx.lineTo(nx, ny);
+      ctx.stroke();
+    }
+    ctx.shadowBlur = 0;
+    ctx.restore();
+  }
+
+  function drawSpiritBombCharge(ctx, x, y, progress, dScale, time) {
+    const p = Math.max(0, Math.min(1, progress));
+    const r = (10 + p * 34) * dScale;
+    ctx.save();
+    ctx.translate(x, y);
+
+    // 聚氣：向內吸收的藍金能量流光點
+    for (let i = 0; i < 12; i++) {
+      const streamT = ((time * 2.4 + i / 12) % 1);
+      const dist = (1 - streamT) * (96 * dScale) + r * 0.4;
+      const ang = i * (Math.PI * 2 / 12) + time * 1.4;
+      const px = Math.cos(ang) * dist;
+      const py = Math.sin(ang) * dist;
+      ctx.strokeStyle = i % 2 === 0 ? 'rgba(56, 189, 248, 0.88)' : 'rgba(253, 224, 71, 0.9)';
+      ctx.lineWidth = (2.2 + (1 - streamT) * 1.5) * dScale;
+      ctx.beginPath();
+      ctx.moveTo(px, py);
+      ctx.lineTo(px * 0.72, py * 0.72);
+      ctx.stroke();
+    }
+
+    const aura = ctx.createRadialGradient(0, 0, r * 0.2, 0, 0, r * 2.1);
+    aura.addColorStop(0, '#ffffff');
+    aura.addColorStop(0.35, '#bae6fd');
+    aura.addColorStop(0.68, 'rgba(56, 189, 248, 0.75)');
+    aura.addColorStop(1, 'rgba(250, 204, 21, 0)');
+    ctx.fillStyle = aura;
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 2.1, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#e0f2fe';
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 0.72, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.strokeStyle = '#fef08a';
+    ctx.lineWidth = 2.4 * dScale;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, r * 1.15, r * 0.42, time * 4, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawKamehamehaCharge(ctx, x, y, progress, dScale, time) {
+    const p = Math.max(0, Math.min(1, progress));
+    const r = (6 + p * 18) * dScale;
+    ctx.save();
+    ctx.translate(x, y);
+
+    for (let i = 0; i < 8; i++) {
+      const streamT = (time * 3.4 + i / 8) % 1;
+      const dist = (1 - streamT) * (54 * dScale);
+      const ang = i * (Math.PI * 2 / 8) - time * 3;
+      ctx.fillStyle = i % 2 === 0 ? '#7dd3fc' : '#fde047';
+      ctx.beginPath();
+      ctx.arc(Math.cos(ang) * dist, Math.sin(ang) * dist, 2.8 * dScale, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    const g = ctx.createRadialGradient(0, 0, 2, 0, 0, r * 2.2);
+    g.addColorStop(0, '#ffffff');
+    g.addColorStop(0.4, '#7dd3fc');
+    g.addColorStop(0.75, 'rgba(250, 204, 21, 0.55)');
+    g.addColorStop(1, 'rgba(56, 189, 248, 0)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 2.2, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 0.55, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
   function drawPlant(ctx, p, time, heroTier = 1, feverActive = false) {
     const dScale = depthScale(p.row || 0);
     const baseH = p.type === 'egg' ? 84 : 88;
@@ -752,10 +890,15 @@ window.TamsuiArt = (() => {
     const fuseScale = p.type === 'orange' ? 1 + (p.fuseProgress || 0) * 0.28 : 1;
 
     const elems = (p.elements && p.elements.length > 0) ? p.elements : (p.element ? [p.element] : []);
-    const giantScale = elems.length >= 3 ? 1.38 : (elems.length === 2 ? 1.10 : 1.0);
+    const isSaiyan = !!p.saiyan;
+    const giantScale = isSaiyan ? 1.54 : (elems.length >= 3 ? 1.38 : (elems.length === 2 ? 1.10 : 1.0));
 
     ctx.save();
     ctx.translate(p.x + shootOffset, p.footY);
+
+    if (isSaiyan && p.type !== 'orange') {
+      drawSaiyanAura(ctx, dScale, time, giantScale);
+    }
 
     if (feverActive && p.type !== 'orange') {
       ctx.fillStyle = 'rgba(253, 224, 71, 0.26)';
@@ -786,8 +929,10 @@ window.TamsuiArt = (() => {
     ctx.save();
     ctx.scale(sx * fuseScale * giantScale, sy * fuseScale * giantScale);
 
-    // 砲台本體發光變色效果（1種單層、2種雙層、3種三系巨化霓虹光芒！）
-    if (elems.length >= 3) {
+    // 砲台本體發光變色效果（超級賽亞人金耀閃電 / 3系霓虹 / 2系 / 1系）
+    if (isSaiyan) {
+      ctx.filter = 'drop-shadow(0 0 10px #fde047) drop-shadow(0 0 22px #f59e0b) brightness(1.14)';
+    } else if (elems.length >= 3) {
       const c1 = ELEM_COLORS[elems[0]].hex;
       const c2 = ELEM_COLORS[elems[1]].hex;
       const c3 = ELEM_COLORS[elems[2]].hex;
@@ -802,8 +947,8 @@ window.TamsuiArt = (() => {
     }
 
     if (p.fusion === 'sun_pea') {
-      const sunImg = IMAGES.sunflower_2;
-      const peaImg = IMAGES.pea_3;
+      const sunImg = isSaiyan ? (IMAGES.sunflower_saiyan || IMAGES.sunflower_2) : IMAGES.sunflower_2;
+      const peaImg = isSaiyan ? (IMAGES.pea_saiyan || IMAGES.pea_3) : IMAGES.pea_3;
       const pad = drawH * (24 / 512);
       if (sunImg && sunImg.complete) {
         ctx.drawImage(sunImg, -drawW * 0.56, -drawH * 0.72 + pad + bob, drawW * 0.68, drawH * 0.68);
@@ -812,7 +957,7 @@ window.TamsuiArt = (() => {
         ctx.drawImage(peaImg, -drawW * 0.36, -drawH + pad + bob, drawW, drawH);
       }
     } else if (p.fusion === 'wall_bomb') {
-      const wallImg = IMAGES.egg_3;
+      const wallImg = isSaiyan ? (IMAGES.egg_saiyan || IMAGES.egg_3) : IMAGES.egg_3;
       const cherryImg = IMAGES.orange_2;
       const pad = drawH * (24 / 512);
       if (wallImg && wallImg.complete) {
@@ -822,8 +967,8 @@ window.TamsuiArt = (() => {
         ctx.drawImage(cherryImg, -drawW * 0.54, -drawH * 0.65 + pad + bob, drawW * 0.54, drawH * 0.54);
       }
     } else {
-      const key = `${p.type}_${Math.min(3, Math.max(1, heroTier))}`;
-      const img = IMAGES[key];
+      const key = isSaiyan ? `${p.type}_saiyan` : `${p.type}_${Math.min(3, Math.max(1, heroTier))}`;
+      const img = IMAGES[key] || IMAGES[`${p.type}_${Math.min(3, Math.max(1, heroTier))}`];
       if (img && img.complete && img.naturalWidth > 0) {
         const bottomPad = drawH * (24 / 512);
         ctx.drawImage(img, -drawW / 2, -drawH + bottomPad + bob, drawW, drawH);
@@ -831,6 +976,14 @@ window.TamsuiArt = (() => {
     }
     ctx.filter = 'none';
     ctx.restore();
+
+    // 賽亞蓄力動畫（頭頂元氣球 ／ 砲口龜派氣功聚能球）
+    if (p.spiritCharge > 0) {
+      drawSpiritBombCharge(ctx, 4 * dScale, -drawH * giantScale - 34 * dScale, p.spiritCharge, dScale, time);
+    }
+    if (p.kameCharge > 0) {
+      drawKamehamehaCharge(ctx, 44 * dScale * giantScale, -46 * dScale * giantScale, p.kameCharge, dScale, time);
+    }
 
     // 元素徽章 / 三系巨化徽章 / 合體徽章
     if (elems.length > 0 || p.fusion) {
@@ -1186,6 +1339,225 @@ window.TamsuiArt = (() => {
     }
   }
 
+  // ===== 超級賽亞人必殺技：高拋落地大爆炸元氣彈 ＆ 貫穿極光龜派氣功波 =====
+  function drawSpiritBomb(ctx, sb, time) {
+    const t = Math.max(0, Math.min(1, sb.t || 0));
+    const sx = sb.startX;
+    const sy = sb.startY;
+    const tx = sb.targetX;
+    const ty = sb.targetY;
+    const curX = sx + (tx - sx) * t;
+    const arcPeak = 195 * depthScale(sb.row || 2);
+    const curY = sy + (ty - sy) * t - Math.sin(Math.PI * t) * arcPeak;
+    const sc = depthScale(sb.row || 2);
+    const r = (32 + Math.sin(time * 18) * 3) * sc;
+
+    // 地面動態鎖定標記（讓孩子預見元氣彈落點！）
+    ctx.save();
+    ctx.strokeStyle = `rgba(250, 204, 21, ${0.45 + t * 0.45})`;
+    ctx.fillStyle = `rgba(56, 189, 248, ${0.14 + t * 0.24})`;
+    ctx.lineWidth = 2.6;
+    ctx.setLineDash([8, 6]);
+    ctx.beginPath();
+    ctx.ellipse(tx, ty, (30 + (1 - t) * 26) * sc, (12 + (1 - t) * 9) * sc, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+
+    // 拋物線流星光尾
+    ctx.save();
+    for (let k = 1; k <= 5; k++) {
+      const pt = Math.max(0, t - k * 0.035);
+      const px = sx + (tx - sx) * pt;
+      const py = sy + (ty - sy) * pt - Math.sin(Math.PI * pt) * arcPeak;
+      ctx.fillStyle = `rgba(56, 189, 248, ${(0.34 - k * 0.055)})`;
+      ctx.beginPath();
+      ctx.arc(px, py, r * (1 - k * 0.13), 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    ctx.translate(curX, curY);
+    const aura = ctx.createRadialGradient(0, 0, r * 0.18, 0, 0, r * 2.1);
+    aura.addColorStop(0, '#ffffff');
+    aura.addColorStop(0.32, '#e0f2fe');
+    aura.addColorStop(0.65, 'rgba(56, 189, 248, 0.82)');
+    aura.addColorStop(0.86, 'rgba(250, 204, 21, 0.42)');
+    aura.addColorStop(1, 'rgba(56, 189, 248, 0)');
+    ctx.fillStyle = aura;
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 2.1, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 核心電漿球與高速旋轉光環
+    ctx.fillStyle = '#f0f9ff';
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 0.78, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#fde047';
+    ctx.lineWidth = 3 * sc;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, r * 1.18, r * 0.36, time * 7, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.strokeStyle = '#7dd3fc';
+    ctx.beginPath();
+    ctx.ellipse(0, 0, r * 1.1, r * 0.34, -time * 6 + 1, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawSpiritExplosion(ctx, exp, time) {
+    const p = Math.max(0, Math.min(1, exp.p || 0));
+    const sc = depthScale(exp.row || 2);
+    const fade = Math.max(0, 1 - p * 0.95);
+    ctx.save();
+    ctx.translate(exp.x, exp.y);
+
+    // 1. 衝天藍金光柱（前段爆發）
+    if (p < 0.72) {
+      const colW = (92 * (1 - p * 0.6)) * sc;
+      const colH = (360 * Math.min(1, p * 3.5)) * sc;
+      const pGrad = ctx.createLinearGradient(0, 0, 0, -colH);
+      pGrad.addColorStop(0, `rgba(255, 255, 255, ${0.88 * fade})`);
+      pGrad.addColorStop(0.35, `rgba(56, 189, 248, ${0.72 * fade})`);
+      pGrad.addColorStop(0.75, `rgba(250, 204, 21, ${0.42 * fade})`);
+      pGrad.addColorStop(1, 'rgba(250, 204, 21, 0)');
+      ctx.fillStyle = pGrad;
+      roundRect(ctx, -colW / 2, -colH, colW, colH + 14, colW * 0.45);
+      ctx.fill();
+    }
+
+    // 2. 超巨大藍白金半球閃光穹頂
+    const domeR = (45 + Math.sin(Math.min(1, p * 1.6) * Math.PI * 0.5) * 145) * sc;
+    const domeG = ctx.createRadialGradient(0, -10, 4, 0, -10, domeR);
+    domeG.addColorStop(0, `rgba(255, 255, 255, ${0.95 * fade})`);
+    domeG.addColorStop(0.42, `rgba(125, 211, 252, ${0.82 * fade})`);
+    domeG.addColorStop(0.75, `rgba(250, 204, 21, ${0.52 * fade})`);
+    domeG.addColorStop(1, 'rgba(56, 189, 248, 0)');
+    ctx.fillStyle = domeG;
+    ctx.beginPath();
+    ctx.arc(0, -10, domeR, Math.PI, Math.PI * 2);
+    ctx.lineTo(domeR, 18);
+    ctx.ellipse(0, 18, domeR, domeR * 0.28, 0, 0, Math.PI);
+    ctx.fill();
+
+    // 3. 三層擴散地面震波衝擊環
+    [
+      { delay: 0, color: '#ffffff', w: 5.5 },
+      { delay: 0.12, color: '#38bdf8', w: 4.5 },
+      { delay: 0.24, color: '#fde047', w: 4.0 }
+    ].forEach((rw) => {
+      const rp = Math.max(0, p - rw.delay);
+      if (rp <= 0) return;
+      const rx = (40 + rp * 210) * sc;
+      const ry = (14 + rp * 74) * sc;
+      ctx.strokeStyle = rw.color;
+      ctx.globalAlpha = Math.max(0, (1 - rp) * 0.92);
+      ctx.lineWidth = rw.w * (1 - rp * 0.5);
+      ctx.beginPath();
+      ctx.ellipse(0, 4, rx, ry, 0, 0, Math.PI * 2);
+      ctx.stroke();
+    });
+
+    // 4. 飛散爆裂電漿碎片
+    ctx.globalAlpha = fade;
+    for (let k = 0; k < 12; k++) {
+      const ang = (k / 12) * Math.PI * 2 + 0.3;
+      const dist = (26 + p * 175) * sc;
+      const sx = Math.cos(ang) * dist;
+      const sy = Math.sin(ang) * dist * 0.48 - p * 44 * sc;
+      ctx.fillStyle = k % 2 === 0 ? '#fde047' : '#7dd3fc';
+      ctx.beginPath();
+      ctx.arc(sx, sy, (7 - p * 4) * sc, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawKamehameha(ctx, beam, time) {
+    const p = Math.max(0, Math.min(1, beam.p || 0)); // 0 -> 1 生命週期
+    const sc = depthScale(beam.row || 2);
+    const x0 = beam.x;
+    const y0 = beam.y;
+    const xEnd = beam.endX || (W + 40);
+    // 前 0.14 秒高速伸展到最右側，之後維持滿長高壓射擊並逐漸收束
+    const reachRatio = Math.min(1, p / 0.14);
+    const curEnd = x0 + (xEnd - x0) * reachRatio;
+    const len = Math.max(20, curEnd - x0);
+    const strength = p < 0.72 ? 1.0 : Math.max(0, (1 - p) / 0.28);
+    const pulse = 1 + Math.sin(time * 42) * 0.12;
+    const halfH = 26 * sc * strength * pulse;
+
+    ctx.save();
+    // 1. 砲口巨大藍金光球爆發源
+    const muzzleR = 42 * sc * strength * pulse;
+    const mGrad = ctx.createRadialGradient(x0 + 8, y0, 4, x0 + 8, y0, muzzleR * 1.45);
+    mGrad.addColorStop(0, '#ffffff');
+    mGrad.addColorStop(0.35, '#bae6fd');
+    mGrad.addColorStop(0.7, 'rgba(56, 189, 248, 0.85)');
+    mGrad.addColorStop(0.9, 'rgba(250, 204, 21, 0.45)');
+    mGrad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+    ctx.fillStyle = mGrad;
+    ctx.beginPath();
+    ctx.arc(x0 + 8, y0, muzzleR * 1.45, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 2. 外層黃金冰霜光暈＋電漿主光柱＋核心純白雷射
+    ctx.shadowColor = '#38bdf8';
+    ctx.shadowBlur = 18 * strength;
+    const outerGrad = ctx.createLinearGradient(0, y0 - halfH * 1.4, 0, y0 + halfH * 1.4);
+    outerGrad.addColorStop(0, 'rgba(250, 204, 21, 0)');
+    outerGrad.addColorStop(0.18, 'rgba(250, 204, 21, 0.55)');
+    outerGrad.addColorStop(0.35, 'rgba(56, 189, 248, 0.92)');
+    outerGrad.addColorStop(0.5, '#ffffff');
+    outerGrad.addColorStop(0.65, 'rgba(56, 189, 248, 0.92)');
+    outerGrad.addColorStop(0.82, 'rgba(250, 204, 21, 0.55)');
+    outerGrad.addColorStop(1, 'rgba(250, 204, 21, 0)');
+    ctx.fillStyle = outerGrad;
+    roundRect(ctx, x0, y0 - halfH * 1.35, len, halfH * 2.7, halfH);
+    ctx.fill();
+
+    ctx.fillStyle = '#ffffff';
+    roundRect(ctx, x0 + 6, y0 - halfH * 0.42, Math.max(10, len - 6), halfH * 0.84, halfH * 0.4);
+    ctx.fill();
+    ctx.shadowBlur = 0;
+
+    // 3. 沿光柱高速推進的氣壓衝擊環
+    const ringCount = 6;
+    for (let i = 0; i < ringCount; i++) {
+      const rt = (time * 3.8 + i / ringCount) % 1;
+      const rx = x0 + 24 + rt * (len - 30);
+      if (rx > curEnd) continue;
+      ctx.strokeStyle = i % 2 === 0 ? 'rgba(255, 255, 255, 0.9)' : 'rgba(253, 224, 71, 0.88)';
+      ctx.lineWidth = 3 * sc * strength;
+      ctx.beginPath();
+      ctx.ellipse(rx, y0, 9 * sc, halfH * 1.15, 0, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    // 4. 沿光束劈啪跳躍的高壓閃電
+    ctx.strokeStyle = '#fef08a';
+    ctx.lineWidth = 2.4 * sc * strength;
+    ctx.beginPath();
+    const segs = 12;
+    for (let s = 0; s <= segs; s++) {
+      const bx = x0 + (len * s) / segs;
+      const by = y0 + Math.sin(time * 45 + s * 2.3) * halfH * 0.9;
+      if (s === 0) ctx.moveTo(bx, by);
+      else ctx.lineTo(bx, by);
+    }
+    ctx.stroke();
+
+    // 5. 光束前端爆裂冰晶閃電星芒
+    if (reachRatio > 0.15) {
+      ctx.fillStyle = '#e0f2fe';
+      ctx.beginPath();
+      ctx.arc(curEnd, y0, halfH * 1.1, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
   return {
     W,
     H,
@@ -1203,6 +1575,10 @@ window.TamsuiArt = (() => {
     drawPlant,
     drawEnemy,
     drawBullet,
+    drawSaiyanAura,
+    drawSpiritBomb,
+    drawSpiritExplosion,
+    drawKamehameha,
     drawLightningArc,
     drawSunOrb,
     drawSeedPortrait
