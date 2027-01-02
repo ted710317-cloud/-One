@@ -1355,7 +1355,7 @@
         if (screenShake > 0.2) {
           ctx.translate((Math.random() - 0.5) * screenShake, (Math.random() - 0.5) * screenShake * 0.7);
         }
-        Art.drawBackground(ctx, Art.W, Art.H, simTime, 'lesson6');
+        Art.drawBackground(ctx, Art.W, Art.H, simTime, 'lesson7');
 
         let heroes = [];
         let enemies = [];
@@ -1653,7 +1653,7 @@
         const zoom = st.cv.width / 540;
         c.scale(zoom, zoom);
         c.translate(-268, -238);
-        Art.drawBackground(c, Art.W, Art.H, st.t, 'lesson6');
+        Art.drawBackground(c, Art.W, Art.H, st.t, 'lesson7');
 
         if (st.kind !== 'plant_orange' || st.cd <= 0) {
           Art.drawPlant(c, p, st.t, st.kind === 'plant_pea' ? 2 : 1, false);

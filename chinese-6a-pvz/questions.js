@@ -1,7 +1,23 @@
 /**
- * 翰林國語六上（第 6～12 課）・全關卡冒險大地圖與 350 題精華題庫
+ * 翰林國語六上（第 7～12 課期末考範圍）・全關卡冒險大地圖與 300 題精華題庫（含第 6 課 50 題完整封存）
  * 依據 115 學年度翰林版國小國語第十一冊（六上）題庫嚴選編製
  */
+window.ARCHIVED_LESSON6_STAGE = {
+  "id": "lesson6",
+  "stageNum": 1,
+  "lessonCode": "第 6 課",
+  "title": "善用自嘲展現幽默",
+  "subtitle": "脫口秀聚光燈保衛戰",
+  "landmarkName": "脫口秀舞台麥克風台",
+  "landmarkImg": "./assets/landmark_lesson6.png",
+  "unlockElement": "🎤 情緒舞台 5 階怪・脫口秀巡迴車救援",
+  "durationHint": "約 6～8 分鐘・50 題精選隨機出題",
+  "unlocked": true,
+  "xPct": 16,
+  "yPct": 47,
+  "icon": "🎤"
+};
+
 window.CAMPAIGN_STAGES = [
 
   {
@@ -16,28 +32,13 @@ window.CAMPAIGN_STAGES = [
     "durationHint": "約 1～2 分鐘・互動實戰上手",
     "unlocked": true,
     "isTutorial": true,
-    "xPct": 19,
-    "yPct": 79,
+    "xPct": 18,
+    "yPct": 78,
     "icon": "🎓"
   },
   {
-    "id": "lesson6",
-    "stageNum": 1,
-    "lessonCode": "第 6 課",
-    "title": "善用自嘲展現幽默",
-    "subtitle": "脫口秀聚光燈保衛戰",
-    "landmarkName": "脫口秀舞台麥克風台",
-    "landmarkImg": "./assets/landmark_lesson6.png",
-    "unlockElement": "🎤 情緒舞台 5 階怪・脫口秀巡迴車救援",
-    "durationHint": "約 6～8 分鐘・50 題精選隨機出題",
-    "unlocked": true,
-    "xPct": 16,
-    "yPct": 47,
-    "icon": "🎤"
-  },
-  {
     "id": "lesson7",
-    "stageNum": 2,
+    "stageNum": 1,
     "lessonCode": "第 7 課",
     "title": "跟著公共藝術去旅行",
     "subtitle": "公共藝術廣場保衛戰",
@@ -46,13 +47,13 @@ window.CAMPAIGN_STAGES = [
     "unlockElement": "🎨 廣場塗鴉 5 階怪・藝術巴士救援",
     "durationHint": "約 6～8 分鐘・50 題精選隨機出題",
     "unlocked": true,
-    "xPct": 30,
-    "yPct": 27,
+    "xPct": 20.5,
+    "yPct": 39,
     "icon": "🎨"
   },
   {
     "id": "lesson8",
-    "stageNum": 3,
+    "stageNum": 2,
     "lessonCode": "第 8 課",
     "title": "街頭藝術家",
     "subtitle": "街頭藝術舞台保衛戰",
@@ -61,13 +62,13 @@ window.CAMPAIGN_STAGES = [
     "unlockElement": "🎷 街頭吵鬧 5 階怪・街頭表演車救援",
     "durationHint": "約 6～8 分鐘・50 題精選隨機出題",
     "unlocked": true,
-    "xPct": 40,
-    "yPct": 63,
+    "xPct": 34,
+    "yPct": 65,
     "icon": "🎷"
   },
   {
     "id": "lesson9",
-    "stageNum": 4,
+    "stageNum": 3,
     "lessonCode": "第 9 課",
     "title": "戲台上的她與他",
     "subtitle": "歌仔戲炫光戲臺保衛戰",
@@ -76,13 +77,13 @@ window.CAMPAIGN_STAGES = [
     "unlockElement": "🎭 梨園水袖 5 階怪・戲臺花車救援",
     "durationHint": "約 6～8 分鐘・50 題精選隨機出題",
     "unlocked": true,
-    "xPct": 52,
+    "xPct": 47,
     "yPct": 31,
     "icon": "🎭"
   },
   {
     "id": "lesson10",
-    "stageNum": 5,
+    "stageNum": 4,
     "lessonCode": "第 10 課",
     "title": "過故人莊",
     "subtitle": "田園農莊詩意保衛戰",
@@ -91,13 +92,13 @@ window.CAMPAIGN_STAGES = [
     "unlockElement": "🌾 田園害蟲 5 階怪・農莊拖拉機車救援",
     "durationHint": "約 6～8 分鐘・50 題精選隨機出題",
     "unlocked": true,
-    "xPct": 61,
-    "yPct": 70,
+    "xPct": 59.5,
+    "yPct": 69,
     "icon": "🌾"
   },
   {
     "id": "lesson11",
-    "stageNum": 6,
+    "stageNum": 5,
     "lessonCode": "第 11 課",
     "title": "來一碗溫暖的羹湯",
     "subtitle": "宜蘭暖心夜市保衛戰",
@@ -106,13 +107,13 @@ window.CAMPAIGN_STAGES = [
     "unlockElement": "🍜 寒冰冷鍋 5 階怪・羹湯餐車救援",
     "durationHint": "約 6～8 分鐘・50 題精選隨機出題",
     "unlocked": true,
-    "xPct": 72,
-    "yPct": 37,
+    "xPct": 70.5,
+    "yPct": 36,
     "icon": "🍜"
   },
   {
     "id": "lesson12",
-    "stageNum": 7,
+    "stageNum": 6,
     "lessonCode": "第 12 課",
     "title": "存根",
     "subtitle": "老車站存根大對決",
@@ -127,18 +128,18 @@ window.CAMPAIGN_STAGES = [
   },
   {
     "id": "final_review",
-    "stageNum": 8,
+    "stageNum": 7,
     "lessonCode": "總複習",
     "title": "國語六上期末試煉",
-    "subtitle": "10 波終極決戰 × 七課隨機刷題",
+    "subtitle": "10 波終極決戰 × 六課隨機刷題",
     "landmarkName": "奇幻大立體書",
     "landmarkImg": "./assets/map_grand_book.png",
-    "unlockElement": "👑 共 10 波・第 4 波起雙魔王・第 10 波七課魔王全出擊破關！",
-    "durationHint": "第 6～12 課皆獲至少 1⭐ 後正式開啟！",
+    "unlockElement": "👑 共 10 波・第 4 波起雙魔王・第 10 波六課魔王全出擊破關！",
+    "durationHint": "第 7～12 課皆獲至少 1⭐ 後正式開啟！",
     "unlocked": false,
     "isGrandReview": true,
     "xPct": 90,
-    "yPct": 33,
+    "yPct": 34,
     "icon": "📖"
   }
 
@@ -211,10 +212,10 @@ window.TUTORIAL_DATA = {
     {
       id: 'tut_q1',
       category: '戰前暖身題',
-      prompt: '〈善用自嘲，展現幽默〉中，作者認為幽默的最高境界是哪一種表達方式？',
-      options: ['當眾挖苦別人的缺點', '自信、適度且不傷人的「自嘲」', '隨口說笑話帶過話題', '板起臉孔跟人爭辯'],
+      prompt: '〈跟著公共藝術去旅行〉中，〈大地之書〉是以什麼方式把臺灣原生植物封存於青銅雕塑中？',
+      options: ['把真樹枝直接黏在牆上', '用「拓印」把葉子、種子和花朵紋理壓印呈現在青銅上', '在公園草地擺放塑膠假花', '用彩色霓虹燈管排出植物外框'],
       answer: 1,
-      explanation: '答對了！自信且掌握分寸的自嘲，能化解尷尬並拉近距離，這正是幽默的最高境界！'
+      explanation: '答對了！〈大地之書〉將臺灣原生植物的葉子、種子與花朵「拓印」在青銅雕塑上，提醒大家欣賞近在身邊的植物之美！'
     },
     {
       id: 'tut_q2',
@@ -249,6 +250,15 @@ window.TUTORIAL_DATA = {
       explanation: '答對了！不管任何元素、就算重複也行，只要對同一座砲塔累積裝備滿「5 顆靈石」，就會立即覺醒成為超強的超級賽亞人！'
     }
   ]
+};
+
+window.ARCHIVED_TUTORIAL_Q1_L6 = {
+  id: 'tut_q1',
+  category: '戰前暖身題',
+  prompt: '〈善用自嘲，展現幽默〉中，作者認為幽默的最高境界是哪一種表達方式？',
+  options: ['當眾挖苦別人的缺點', '自信、適度且不傷人的「自嘲」', '隨口說笑話帶過話題', '板起臉孔跟人爭辯'],
+  answer: 1,
+  explanation: '答對了！自信且掌握分寸的自嘲，能化解尷尬並拉近距離，這正是幽默的最高境界！'
 };
 
 window.LESSON6_DATA = {

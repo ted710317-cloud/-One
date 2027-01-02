@@ -138,7 +138,7 @@
         <a href="./index.html" class="btn">🗺️ 返回冒險地圖</a>
         <div>
           <div style="font-size:18px;font-weight:900;color:#fef3c7;">👨‍🏫 教師管理與答題分析後臺</div>
-          <div style="font-size:12px;color:#fcd34d;">翰林國語六上（第 6～12 課）・學生個人作答歷程、班級統計與錯題診斷</div>
+          <div style="font-size:12px;color:#fcd34d;">翰林國語六上（第 7～12 課）・學生個人作答歷程、班級統計與錯題診斷</div>
         </div>
       </div>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -208,8 +208,7 @@
           </div>
           <div class="filter-row">
             <select id="filterLesson" class="input" style="width:auto;min-width:170px;padding:6px 10px;">
-              <option value="ALL">全部課次（第6～12課＋總複習）</option>
-              <option value="lesson6">第 6 課《善用自嘲展現幽默》</option>
+              <option value="ALL">全部課次（第7～12課＋總複習）</option>
               <option value="lesson7">第 7 課《跟著公共藝術去旅行》</option>
               <option value="lesson8">第 8 課《街頭藝術家》</option>
               <option value="lesson9">第 9 課《戲台上的她與他》</option>
@@ -343,7 +342,7 @@
 
   <script src="./questions.js?v=20261231k"></script>
   <script src="./config.js?v=20270101h"></script>
-  <script src="./backend.js?v=20261231n"></script>
+  <script src="./backend.js?v=20270102a"></script>
   <script>
     (() => {
       const modeBadge = document.getElementById('modeBadge');
@@ -536,11 +535,15 @@
       }
 
       function getFiltered() {
+        const ACTIVE_LESSONS = new Set(['lesson7', 'lesson8', 'lesson9', 'lesson10', 'lesson11', 'lesson12', 'final_review']);
         const lesson = filterLesson.value;
         const cls = filterClass.value;
         const seatQ = filterSeat.value.trim();
         const matchPerson = (r) => (cls === 'ALL' || String(r.className) === cls) && (!seatQ || String(r.seat).includes(seatQ));
-        const matchRecord = (r) => matchPerson(r) && (lesson === 'ALL' || inferLessonStageId(r) === lesson);
+        const matchRecord = (r) => {
+          const stId = inferLessonStageId(r);
+          return matchPerson(r) && (lesson === 'ALL' ? ACTIVE_LESSONS.has(stId) : stId === lesson);
+        };
         return {
           students: rawData.students.filter(matchPerson),
           quizLogs: rawData.quizLogs.filter(matchRecord),
@@ -629,14 +632,10 @@
           });
         });
 
-        // Tab 2: Question Analytics
+        // Tab 2: Question Analytics (僅顯示第 7～12 課期末考範圍；第 6 課資料保留於 questions.js 與試算表)
+        const ACTIVE_ANALYTICS_LESSONS = new Set(['lesson7', 'lesson8', 'lesson9', 'lesson10', 'lesson11', 'lesson12', 'final_review']);
         const lesson = filterLesson.value;
         const qMap = {};
-        if (lesson === 'ALL' || lesson === 'lesson6') {
-          (window.LESSON6_DATA?.questions || []).forEach((q) => {
-            qMap[q.id] = { id: q.id, stageId: 'lesson6', category: q.category, prompt: q.prompt, total: 0, right: 0, secSum: 0, wrongChoices: {} };
-          });
-        }
         if (lesson === 'ALL' || lesson === 'lesson7') {
           (window.LESSON7_DATA?.questions || []).forEach((q) => {
             qMap[q.id] = { id: q.id, stageId: 'lesson7', category: q.category, prompt: q.prompt, total: 0, right: 0, secSum: 0, wrongChoices: {} };
@@ -669,6 +668,7 @@
         }
         quizLogs.forEach((l) => {
           const stId = inferLessonStageId(l);
+          if (!ACTIVE_ANALYTICS_LESSONS.has(stId)) return;
           const item = qMap[l.questionId] || (qMap[l.questionId] = {
             id: l.questionId || '?', stageId: stId, category: l.category || '', prompt: l.prompt || '', total: 0, right: 0, secSum: 0, wrongChoices: {}
           });

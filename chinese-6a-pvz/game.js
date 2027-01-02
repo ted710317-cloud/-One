@@ -1,5 +1,5 @@
 /**
- * 翰林國語六上・七關冒險選關地圖 ＋ 第 6～12 課期末考精華複習（6～8 分鐘 / 元素靈石與合體版）
+ * 翰林國語六上・六關冒險選關地圖 ＋ 第 7～12 課期末考精華複習（6～8 分鐘 / 元素靈石與合體版）
  */
 (() => {
   const Art = window.TamsuiArt;
@@ -34,7 +34,7 @@
       theme: 'tutorial',
       introBadge: '🎓 第 0 關・第一次玩必學新手訓練',
       introTitle: '🎯 跟著 8 步驟一步一步學：架炮塔、拿靈石、累積 5 顆變身超級賽亞人！',
-      introDesc: '只要 <b>1～2 分鐘</b>！帶你親自練習「<b>5 種砲塔作用</b>」、「<b>4 選 1 答題拿靈石</b>」、「<b>3 顆巨化</b>」與「<b>不限屬性累積 5 顆靈石覺醒⚡超級賽亞人</b>」，學完就能挑戰第 6 課！',
+      introDesc: '只要 <b>1～2 分鐘</b>！帶你親自練習「<b>5 種砲塔作用</b>」、「<b>4 選 1 答題拿靈石</b>」、「<b>3 顆巨化</b>」與「<b>不限屬性累積 5 顆靈石覺醒⚡超級賽亞人</b>」，學完就能挑戰第 7 課！',
       introStartBtn: '🎓 開始新手教學！',
       notesBtn: '📖 看砲塔與靈石圖鑑',
       notesTitle: '📖 第 0 關《新手訓練營》砲塔與靈石圖鑑',
@@ -49,7 +49,7 @@
         brute: '訓練巨力兵',
         captain: '訓練總隊長'
       },
-      loseTip: '別擔心，訓練營可以隨時重來練習，熟悉操作再去挑戰第 6 課喔！'
+      loseTip: '別擔心，訓練營可以隨時重來練習，熟悉操作再去挑戰第 7 課喔！'
     },
     lesson6: {
       stageId: 'lesson6',
@@ -80,16 +80,16 @@
     },
     lesson7: {
       stageId: 'lesson7',
-      stageNum: 2,
+      stageNum: 1,
       lessonCode: '第 7 課',
       title: '跟著公共藝術去旅行',
       subtitle: '公共藝術廣場保衛戰',
       fortName: '公共藝術雕塑',
       theme: 'l7',
-      introBadge: '🏫 第 2 關・翰林國語六上第七課',
+      introBadge: '🏫 第 1 關・翰林國語六上第七課',
       introTitle: '🎨 《跟著公共藝術去旅行》8×5 廣場保衛戰',
       introDesc: '守護<b>公共藝術雕塑廣場</b>！擊退 <b>120 隻</b> 塗鴉怪、貼紙怪、刮痕怪、鴿子怪與 <b>4 格狂暴復活「巨型雕塑怪」</b>！答題集滿靈石覺醒超級賽亞人，每排還有「🚌 藝術巴士」保底救援！',
-      introStartBtn: '🚀 開始第二關！',
+      introStartBtn: '🚀 開始第一關！',
       notesBtn: '📖 先看第 7 課筆記',
       notesTitle: '📖 第七課《跟著公共藝術去旅行》重點與合體秘笈',
       rescueIcon: '🚌',
@@ -107,16 +107,16 @@
     },
     lesson8: {
       stageId: 'lesson8',
-      stageNum: 3,
+      stageNum: 2,
       lessonCode: '第 8 課',
       title: '街頭藝術家',
       subtitle: '街頭藝術舞台保衛戰',
       fortName: '街頭表演舞台',
       theme: 'l8',
-      introBadge: '🏫 第 3 關・翰林國語六上第八課',
+      introBadge: '🏫 第 2 關・翰林國語六上第八課',
       introTitle: '🎷 《街頭藝術家》8×5 街頭表演保衛戰',
       introDesc: '守護<b>街頭表演舞台</b>！迎戰 <b>120 隻</b> 噪音怪、搶位怪、亂丟怪、擋路怪與 <b>4 格狂暴復活「街頭霸王」</b>！失守時還有「🚚 街頭表演車」衝鋒護航！',
-      introStartBtn: '🚀 開始第三關！',
+      introStartBtn: '🚀 開始第二關！',
       notesBtn: '📖 先看第 8 課筆記',
       notesTitle: '📖 第八課《街頭藝術家》重點與合體秘笈',
       rescueIcon: '🚚',
@@ -134,16 +134,16 @@
     },
     lesson9: {
       stageId: 'lesson9',
-      stageNum: 4,
+      stageNum: 3,
       lessonCode: '第 9 課',
       title: '戲台上的她與他',
       subtitle: '歌仔戲炫光戲臺保衛戰',
       fortName: '歌仔戲戲臺',
       theme: 'l9',
-      introBadge: '🏫 第 4 關・翰林國語六上第九課',
+      introBadge: '🏫 第 3 關・翰林國語六上第九課',
       introTitle: '🎭 《戲台上的她與他》8×5 梨園戲臺保衛戰',
       introDesc: '守護<b>傳統歌仔戲臺</b>！擊退 <b>120 隻</b> 戲服妖、飄逸水袖怪、臉譜怪、鑼鼓怪與 <b>4 格狂暴復活「戲臺霸主」</b>，每排還有「🏮 戲臺花車」助陣！',
-      introStartBtn: '🚀 開始第四關！',
+      introStartBtn: '🚀 開始第三關！',
       notesBtn: '📖 先看第 9 課筆記',
       notesTitle: '📖 第九課《戲台上的她與他》重點與合體秘笈',
       rescueIcon: '🏮',
@@ -161,16 +161,16 @@
     },
     lesson10: {
       stageId: 'lesson10',
-      stageNum: 5,
+      stageNum: 4,
       lessonCode: '第 10 課',
       title: '過故人莊',
       subtitle: '田園農莊詩意保衛戰',
       fortName: '田園農莊小屋',
       theme: 'l10',
-      introBadge: '🏫 第 5 關・翰林國語六上第十課',
+      introBadge: '🏫 第 4 關・翰林國語六上第十課',
       introTitle: '🌾 《過故人莊》8×5 田園農莊保衛戰',
       introDesc: '守護孟浩然筆下的<b>田園農莊小屋</b>！擊退 <b>120 隻</b> 田鼠怪、偷菜怪、烏鴉怪、蝗蟲怪與 <b>4 格狂暴復活「莊園守衛」</b>，還有「🚜 農莊拖拉機車」守住最後防線！',
-      introStartBtn: '🚀 開始第五關！',
+      introStartBtn: '🚀 開始第四關！',
       notesBtn: '📖 先看第 10 課筆記',
       notesTitle: '📖 第十課《過故人莊》重點與合體秘笈',
       rescueIcon: '🚜',
@@ -188,16 +188,16 @@
     },
     lesson11: {
       stageId: 'lesson11',
-      stageNum: 6,
+      stageNum: 5,
       lessonCode: '第 11 課',
       title: '來一碗溫暖的羹湯',
       subtitle: '宜蘭暖心夜市保衛戰',
       fortName: '羹湯碗攤車',
       theme: 'l11',
-      introBadge: '🏫 第 6 關・翰林國語六上第十一課',
+      introBadge: '🏫 第 5 關・翰林國語六上第十一課',
       introTitle: '🍜 《來一碗溫暖的羹湯》8×5 小吃街保衛戰',
       introDesc: '守護熱氣蒸騰的<b>宜蘭羹湯碗攤車</b>！擊退 <b>120 隻</b> 冷羹怪、冰塊怪、酸味怪、糊鍋怪與 <b>4 格狂暴復活「冰凍魔王」</b>，各排還有「🍜 羹湯餐車」救援退敵！',
-      introStartBtn: '🚀 開始第六關！',
+      introStartBtn: '🚀 開始第五關！',
       notesBtn: '📖 先看第 11 課筆記',
       notesTitle: '📖 第十一課《來一碗溫暖的羹湯》重點與合體秘笈',
       rescueIcon: '🍜',
@@ -215,16 +215,16 @@
     },
     lesson12: {
       stageId: 'lesson12',
-      stageNum: 7,
+      stageNum: 6,
       lessonCode: '第 12 課',
       title: '存根',
       subtitle: '老車站存根大對決',
       fortName: '老車站月臺亭',
       theme: 'l12',
-      introBadge: '🏫 第 7 關・翰林國語六上第十二課',
+      introBadge: '🏫 第 6 關・翰林國語六上第十二課',
       introTitle: '🎫 《存根》8×5 老車站月臺保衛戰',
       introDesc: '守護<b>老車站月臺亭與布大爺的南瓜</b>！迎戰 <b>120 隻</b> 撕票怪、誤點怪、行李怪、月臺風怪與 <b>4 格狂暴復活「回憶守門人」</b>，還有「🚂 蒸汽小火車頭」守護防線！',
-      introStartBtn: '🚀 開始第七關！',
+      introStartBtn: '🚀 開始第六關！',
       notesBtn: '📖 先看第 12 課筆記',
       notesTitle: '📖 第十二課《存根》重點與合體秘笈',
       rescueIcon: '🚂',
@@ -242,33 +242,34 @@
     },
     final_review: {
       stageId: 'final_review',
-      stageNum: 8,
+      stageNum: 7,
       lessonCode: '總複習',
       title: '國語六上期末試煉',
-      subtitle: '10 波終極試煉・七課魔王大決戰',
+      subtitle: '10 波終極試煉・六課魔王大決戰',
       fortName: '奇幻大立體書',
-      theme: 'l6',
-      introBadge: '📖 最終隱藏試煉・翰林國語六上第 6～12 課全範圍總複習',
-      introTitle: '👑 《國語六上期末十波試煉》七課大匯流決戰',
-      introDesc: '第 6～12 課全破解鎖！共 <b>10 波終極試煉</b>：保留高難度怪物血量與速度成長，每波輪播<b>七課風景與混合救援車</b>，第 4～9 波出現<b>雙魔王壓境</b>；最終<b>第 10 波分為兩輪（第 1 輪 3 魔王 ＋ 第 2 輪 4 魔王）</b>，七課魔王全數出戰，守完兩輪即正式全破！',
+      theme: 'l7',
+      introBadge: '📖 最終隱藏試煉・翰林國語六上第 7～12 課全範圍總複習',
+      introTitle: '👑 《國語六上期末十波試煉》六課大匯流決戰',
+      introDesc: '第 7～12 課全破解鎖！共 <b>10 波終極試煉</b>：保留高難度怪物血量與速度成長，每波輪播<b>六課風景與混合救援車</b>，第 4～9 波出現<b>雙魔王壓境</b>；最終<b>第 10 波分為兩輪（第 1 輪 3 魔王 ＋ 第 2 輪 3 魔王）</b>，六課魔王全數出戰，守完兩輪即正式全破！',
       introStartBtn: '👑 開啟 10 波期末試煉！',
-      notesBtn: '📖 檢視第 6～12 課總筆記',
-      notesTitle: '📖 翰林六上國語（第 6～12 課）期末總複習精華',
+      notesBtn: '📖 檢視第 7～12 課總筆記',
+      notesTitle: '📖 翰林六上國語（第 7～12 課）期末總複習精華',
       rescueIcon: '✨',
-      rescueName: '七課聯合救援車',
+      rescueName: '六課聯合救援車',
       bossIcon: '👑',
-      bossName: '七課大魔王聯軍',
+      bossName: '六課大魔王聯軍',
       enemyNames: { mist: '混編小怪', hat: '混編先鋒', pot: '混編重甲', brute: '混編巨獸', captain: '聯軍魔王' },
-      loseTip: '第 4～9 波血量與速度大幅提升，第 10 波更有兩輪七大魔王接力壓境！記得多湊幾排超級賽亞人與 3 顆巨化砲塔＋「💧水＋⚡雷」感電控場，一路守到第 10 波第 2 輪！'
+      loseTip: '第 4～9 波血量與速度大幅提升，第 10 波更有兩輪六大魔王接力壓境！記得多湊幾排超級賽亞人與 3 顆巨化砲塔＋「💧水＋⚡雷」感電控場，一路守到第 10 波第 2 輪！'
     }
   };
 
   const GRAND_MAX_WAVE = 10;
-  const GRAND_REQUIRED_STAGES = ['lesson6', 'lesson7', 'lesson8', 'lesson9', 'lesson10', 'lesson11', 'lesson12'];
-  const GRAND_RESCUE_UNITS = ['rescue_l6', 'rescue_l7', 'rescue_l8', 'rescue_l9', 'rescue_l10', 'rescue_l11', 'rescue_l12'];
+  // 目前開放第 7～12 課；若日後要恢復第 6 課，於下列兩陣列補回 'lesson6' / 'rescue_l6' 即可
+  const GRAND_REQUIRED_STAGES = ['lesson7', 'lesson8', 'lesson9', 'lesson10', 'lesson11', 'lesson12'];
+  const GRAND_RESCUE_UNITS = ['rescue_l7', 'rescue_l8', 'rescue_l9', 'rescue_l10', 'rescue_l11', 'rescue_l12'];
 
   function getFirstLessonStage() {
-    return window.CAMPAIGN_STAGES.find((s) => s.id === 'lesson6') || window.CAMPAIGN_STAGES[0];
+    return window.CAMPAIGN_STAGES.find((s) => s.id === 'lesson7') || window.CAMPAIGN_STAGES[0];
   }
   let currentStage = getFirstLessonStage();
   function isTutorialStage() {
@@ -301,7 +302,6 @@
     if (currentStage && currentStage.id === 'tutorial' && window.TUTORIAL_DATA) return window.TUTORIAL_DATA;
     if (currentStage && currentStage.isGrandReview) {
       const datasets = [
-        { id: 'lesson6', code: '第 6 課', title: '善用自嘲展現幽默', data: window.LESSON6_DATA },
         { id: 'lesson7', code: '第 7 課', title: '跟著公共藝術去旅行', data: window.LESSON7_DATA },
         { id: 'lesson8', code: '第 8 課', title: '街頭藝術家', data: window.LESSON8_DATA },
         { id: 'lesson9', code: '第 9 課', title: '戲台上的她與他', data: window.LESSON9_DATA },
@@ -328,7 +328,8 @@
     if (currentStage && currentStage.id === 'lesson9' && window.LESSON9_DATA) return window.LESSON9_DATA;
     if (currentStage && currentStage.id === 'lesson8' && window.LESSON8_DATA) return window.LESSON8_DATA;
     if (currentStage && currentStage.id === 'lesson7' && window.LESSON7_DATA) return window.LESSON7_DATA;
-    return window.LESSON6_DATA;
+    if (currentStage && currentStage.id === 'lesson6' && window.LESSON6_DATA) return window.LESSON6_DATA;
+    return window.LESSON7_DATA;
   }
 
   // 每波速度倍率採循序漸進（8 欄長跑道：0.95x 暖身 -> 1.35x 漸強 -> 1.75x 決戰）
@@ -694,7 +695,7 @@
       document.getElementById('comingBadge').textContent = `📖 總複習解鎖進度（${sum.clearedCount} / ${sum.total} 課達標）`;
       document.getElementById('comingTitle').textContent = `${st.icon} 《${st.title}》`;
       document.getElementById('comingDesc').innerHTML =
-        `<b>🔒 解鎖條件：</b>需先通關「<b>第 6～12 課</b>」（每關至少獲得 <b>1 顆⭐</b>）才會開啟奇幻大立體書！<br>` +
+        `<b>🔒 解鎖條件：</b>需先通關「<b>第 7～12 課</b>」（每關至少獲得 <b>1 顆⭐</b>）才會開啟奇幻大立體書！<br>` +
         `<div style="margin:10px 0;padding:10px 12px;border-radius:12px;background:#fffbeb;border:1.5px solid #fcd34d;line-height:1.7;font-size:13.5px;">${sum.lines.join('<br>')}</div>` +
         `💡 老師或想搶先測試，也可點擊地圖上方「<b>🧪 測試模式</b>」立即體驗無限試煉！`;
     } else {
@@ -703,7 +704,7 @@
       document.getElementById('comingDesc').innerHTML =
         `地標圖示：<b>${st.landmarkName}</b><br>` +
         `本關主打機制：<b>${st.unlockElement}</b><br><br>` +
-        `目前老師已開放第 0 關新手訓練營，以及 <b>第 1～7 關（第 6～12 課）</b>，歡迎立即前往挑戰！`;
+        `目前老師已開放第 0 關新手訓練營，以及 <b>第 1～6 關（第 7～12 課）</b>，歡迎立即前往挑戰！`;
     }
     comingModal.classList.add('open');
   }
@@ -731,7 +732,7 @@
           const bestW = stProg.cleared ? '👑已全破' : (stProg.bestWave ? `最高第${stProg.bestWave}波` : '點擊開戰');
           starStr = stProg.stars > 0 ? `${'⭐'.repeat(stProg.stars)}・${bestW}` : bestW;
         } else {
-          starStr = `需6～12課≥1⭐(${sum.clearedCount}/7)`;
+          starStr = `需7～12課≥1⭐(${sum.clearedCount}/6)`;
         }
       } else {
         starStr = unlocked
@@ -763,7 +764,7 @@
 
     placeHeroZhen(HERO_START.x, HERO_START.y, 1, '🚩 朕老師出發！', false);
     heroState.curIdx = -1;
-    mapStatsPill.textContent = `⭐ 已收集星星：${totalStars} / 21`;
+    mapStatsPill.textContent = `⭐ 已收集星星：${totalStars} / 18`;
   }
 
   function applyStageChrome() {
@@ -1996,7 +1997,7 @@
         tutCoachDescEl.innerHTML = '最後再點上方發亮的 <b>「🍒 雙星爆爆 (150☀️)」</b>，直接放到敵人腳邊引爆清場！（一放即爆，炸飛周圍一整群敵人！）';
       } else {
         tutCoachTitleEl.textContent = '👑 超級賽亞人＋5 大砲塔全部學會囉！';
-        tutCoachDescEl.innerHTML = '太棒了！看著超級賽亞碗豆丟出「<b>🔥 元氣彈</b>」並與隊友一起消滅最後訓練怪，就能畢業挑戰第 6 課《善用自嘲展現幽默》囉！（實戰每關共有 <b>120 隻密集怪物潮</b> 等你挑戰！）';
+        tutCoachDescEl.innerHTML = '太棒了！看著超級賽亞碗豆丟出「<b>🔥 元氣彈</b>」並與隊友一起消滅最後訓練怪，就能畢業挑戰第 7 課《跟著公共藝術去旅行》囉！（實戰每關共有 <b>120 隻密集怪物潮</b> 等你挑戰！）';
       }
     }
     renderStoneSlots();
@@ -2271,7 +2272,7 @@
       if (preloadStatusText) preloadStatusText.textContent = '✅ 已退出測試模式，開戰前需輸入班級座號密碼（可隨時再點測試模式）';
     } else {
       activateTestMode(false);
-      if (preloadStatusText) preloadStatusText.textContent = '🧪 已開啟「測試模式」：可直接試玩第 0 關、第 6～12 課與總複習，不會寫入後臺紀錄！';
+      if (preloadStatusText) preloadStatusText.textContent = '🧪 已開啟「測試模式」：可直接試玩第 0 關、第 7～12 課與總複習，不會寫入後臺紀錄！';
     }
   });
 
@@ -2483,10 +2484,10 @@
         `敵軍 ${enemyTarget} 隻 ＋ 👑 三大魔王同時登場！（守完兩輪即破關）`
       ];
     } else if (w === GRAND_MAX_WAVE && r === 2) {
-      kicker = '🔥 第 1 輪三魔王擊退！勝利就在眼前，最後守住這 4 位魔王就全破！';
-      mainTitle = '👑 第 10 波（最終第 2 輪）四魔王大決戰！';
+      kicker = '🔥 第 1 輪三魔王擊退！勝利就在眼前，最後守住這 3 位魔王就全破！';
+      mainTitle = '👑 第 10 波（最終第 2 輪）三魔王大決戰！';
       subParts = [
-        '七大課剩餘 4 位魔王同時壓境（上／中上／中下／下全線齊發）',
+        '六大課剩餘 3 位魔王同時壓境（上／中／下三路齊發）',
         '全部擊敗即全破慶祝！'
       ];
     } else if (w === 3) {
@@ -2653,7 +2654,7 @@
             }
             const roundOffset = state.finalWaveRound === 2 ? 3 : 0;
             bossStageId = state.finalBossPlan[roundOffset + state.endlessWaveBossSpawned] || GRAND_REQUIRED_STAGES[0];
-            const lanes = state.finalWaveRound === 2 ? [0, 1, 2, 3] : [0, 2, 3];
+            const lanes = [0, 2, 3];
             forcedTopRow = lanes[state.endlessWaveBossSpawned % lanes.length];
           } else {
             const unusedThemes = GRAND_REQUIRED_STAGES.filter((id) => !state.endlessWaveThemesDone.includes(id));
@@ -2670,7 +2671,7 @@
           state.endlessBossTimer = (w === GRAND_MAX_WAVE) ? 0.45 : 2.8;
 
           if (w === GRAND_MAX_WAVE) {
-            const roundTag = state.finalWaveRound === 2 ? '四魔王' : '三魔王';
+            const roundTag = '三魔王';
             if (state.endlessWaveBossSpawned === 1) {
               showWaveBanner(`👑🔥 第 10 波（第 ${state.finalWaveRound} 輪）${roundTag}同時壓境！「${bossProf.bossName}」打頭陣從【${spotText}】現身！`);
             } else if (state.endlessWaveBossSpawned >= state.endlessWaveBossTarget) {
@@ -2693,7 +2694,7 @@
             state.endlessWaveSpawned = 0;
             state.endlessWaveTarget = 0;
             state.endlessWaveBossSpawned = 0;
-            state.endlessWaveBossTarget = 4;
+            state.endlessWaveBossTarget = 3;
             state.endlessSpawnTimer = 3.6;
             state.endlessBossTimer = 3.6;
             state.endlessUsedBossTopRows = [];
@@ -3437,16 +3438,16 @@
       if (victory) {
         document.getElementById('resultBadge').textContent = '🎉 總複習全破・制霸十波！';
         document.getElementById('resultStars').textContent = '⭐'.repeat(stars);
-        document.getElementById('resultTitle').textContent = '太傳奇了！你守住全部 10 波並擊敗第 10 波兩輪七大魔王聯軍！';
+        document.getElementById('resultTitle').textContent = '太傳奇了！你守住全部 10 波並擊敗第 10 波兩輪六大魔王聯軍！';
         document.getElementById('resultDesc').textContent = stars >= 3
-          ? `本場橫跨第 6～12 課共完成 ${state.quizAsked} 題（正確率 ${acc}%），完美拿下三星全破榮譽！`
+          ? `本場橫跨第 7～12 課共完成 ${state.quizAsked} 題（正確率 ${acc}%），完美拿下三星全破榮譽！`
           : `本場共完成 ${state.quizAsked} 題（正確率 ${acc}%）！已成功全破，下次把答題正確率衝到 80% 以上即可拿滿三星！`;
       } else {
         const roundLabel = (state.currentWave === GRAND_MAX_WAVE && state.finalWaveRound === 2) ? ' 波（最終第 2 輪）' : ' 波';
         document.getElementById('resultBadge').textContent = stars >= 1 ? '🛡️ 雖敗猶榮・戰績紀錄！' : '📖 總複習十波試煉再接再厲！';
         document.getElementById('resultStars').textContent = stars >= 1 ? '⭐'.repeat(stars) : '挺進第 3 波即可先拿 ⭐';
         document.getElementById('resultTitle').textContent = `守護止步於第 ${state.currentWave}${roundLabel}・共擊退 ${state.defeatedCount} 隻怪物！`;
-        document.getElementById('resultDesc').textContent = `本場橫跨第 6～12 課刷題 ${state.quizAsked} 題（正確率 ${acc}%）！第 10 波兩輪皆守住就能正式全破喔！`;
+        document.getElementById('resultDesc').textContent = `本場橫跨第 7～12 課刷題 ${state.quizAsked} 題（正確率 ${acc}%）！第 10 波兩輪皆守住就能正式全破喔！`;
       }
     } else {
       document.getElementById('resultBadge').textContent = isTut
@@ -3459,7 +3460,7 @@
           ? `太棒了！你成功守護了${prof.fortName}並擊退${prof.bossName}！`
           : `敵人衝進${prof.fortName}了，再試一次一定沒問題！`);
       document.getElementById('resultDesc').textContent = isTut && victory
-        ? '點擊下方「🚀 立即挑戰第 1 關《善用自嘲展現幽默》！」就可以正式開始國語冒險囉！'
+        ? '點擊下方「🚀 立即挑戰第 1 關《跟著公共藝術去旅行》！」就可以正式開始國語冒險囉！'
         : (victory
           ? `本場共完成 ${state.quizAsked} 題${prof.lessonCode}《${prof.title}》複習！`
           : prof.loseTip);
